@@ -189,7 +189,7 @@ const T = {
   },
   en: {
     seoTitle: 'Sailing from Porto Heli: catamaran cruise, Peloponnese | Yacht-Holiday',
-    seoDesc: 'Catamaran cruise from Porto Heli, Peloponnese: Nafplio, Leonidio, Kyparissi, Gerakas, Monemvasia. Fri–Fri, new Lagoon catamarans with skipper, price shown instantly.',
+    seoDesc: 'Catamaran cruise from Porto Heli, Peloponnese: Nafplio, Leonidio, Kyparissi, Gerakas, Monemvasia. Fri–Fri, new Lagoon catamarans with skipper, instant prices.',
     crumbDest: 'Destinations', crumbGr: 'Greece', crumbHere: 'Porto Heli',
     badgeNew: 'New for 2027', badgeFri: 'Departures every Friday',
     eyebrow: 'Peloponnese · Argolic Gulf',
