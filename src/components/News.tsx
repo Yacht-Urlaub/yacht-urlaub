@@ -6,6 +6,11 @@ import { Link } from '../router'
 
 type Offer = {
   img: string
+  /** Beschreibender Alt-Text (Bild-SEO/Barrierefreiheit); ohne Angabe dient der Titel */
+  alt?: string
+  /** Bildabmessungen in Pixel (width/height-Attribute, vermeidet Layout-Sprung) */
+  w: number
+  h: number
   tag: string
   title: string
   text: string
@@ -22,7 +27,9 @@ type Offer = {
 // aus der Top-News entfernt; die Komponente bleibt fuer eine spaetere Aktion erhalten.
 const offersEn: Offer[] = [
   {
-    img: '/images/news/porto-heli.webp',
+    img: '/images/news/porto-heli-segeln.webp',
+    alt: 'Lagoon 43 catamaran with a turquoise-striped sail sailing on calm blue water',
+    w: 800, h: 500,
     tag: 'New 2027',
     title: 'SAILING FROM PORTO HELI: THE PELOPONNESE BY CATAMARAN',
     text: 'Friday-to-Friday weeks on brand-new Lagoon catamarans with skipper, from Nafplio to Monemvasia. Pick your week and see the price straight away.',
@@ -30,7 +37,8 @@ const offersEn: Offer[] = [
     href: '/en/cruises/porto-heli',
   },
   {
-    img: '/images/news/charter-modelle-2027.webp',
+    img: '/images/news/charter-modelle-2027-card.webp',
+    w: 800, h: 500,
     tag: 'New 2027',
     title: 'SAILING ON YOUR SCHEDULE: NEW START DAYS FOR 2027',
     text: 'Alongside the classic Saturday charter, now also Wednesday starts and extended 10-day cruises. More weekends at sea, less hustle in the marina.',
@@ -41,7 +49,9 @@ const offersEn: Offer[] = [
 
 const offersDe: Offer[] = [
   {
-    img: '/images/news/porto-heli.webp',
+    img: '/images/news/porto-heli-segeln.webp',
+    alt: 'Lagoon-43-Katamaran mit türkis gestreiftem Segel unter Segeln auf ruhigem, blauem Wasser',
+    w: 800, h: 500,
     tag: 'Neu 2027',
     title: 'SEGELN AB PORTO HELI: DIE PELOPONNES MIT DEM KATAMARAN',
     text: 'Wochen von Freitag bis Freitag auf brandneuen Lagoon-Katamaranen mit Skipper, von Nafplio bis Monemvasia. Woche wählen und den Preis sofort sehen.',
@@ -50,6 +60,7 @@ const offersDe: Offer[] = [
   },
   {
     img: '/images/events/sail-into-the-seasons-2026/rueckblick-titel-2.webp',
+    w: 1620, h: 1080,
     tag: 'Rückblick',
     title: 'SAIL INTO THE SEASONS – VIENNA EDITION',
     text: 'Vielen Dank an alle, die am 14. November in Wien mit uns Segelfeeling erlebt haben! Hier gibt es die Fotos, die Highlights des Nachmittags und die Kojen-Angebote vom Sail-Off.',
@@ -57,7 +68,8 @@ const offersDe: Offer[] = [
     href: '/news/sail-into-the-seasons-2026',
   },
   {
-    img: '/images/news/charter-modelle-2027.webp',
+    img: '/images/news/charter-modelle-2027-card.webp',
+    w: 800, h: 500,
     tag: 'Neu 2027',
     title: 'SEGELN, WANN ES IHNEN PASST: NEUE STARTTAGE 2027',
     text: 'Neben dem klassischen Samstags-Charter jetzt auch Start am Mittwoch und verlängerte Törns mit 10 Tagen. Mehr Wochenende auf See, weniger Trubel in der Marina.',
@@ -112,7 +124,9 @@ export default function News() {
               <div style={{ position: 'relative', aspectRatio: '16/10', overflow: 'hidden' }}>
                 <img
                   src={o.img}
-                  alt={o.title}
+                  alt={o.alt ?? o.title}
+                  width={o.w}
+                  height={o.h}
                   loading="lazy"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s' }}
                   onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.04)')}
