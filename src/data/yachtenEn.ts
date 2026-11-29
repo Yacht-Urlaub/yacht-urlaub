@@ -227,6 +227,7 @@ export const yachtCategoriesEn: YachtCategory[] = [
    "/images/yachten/yachtbauer/bali-catamarans-2018.jpg",
    "/images/yachten/yachtbauer/nautitech-news-logo.jpg",
    "/images/yachten/yachtbauer/lagoon-logo.jpg",
+   "/images/yachten/yachtbauer/fountaine-pajot-logo.jpg",
    "/images/yachten/yachtbauer/leopard-catamarans-logo.jpg"
   ]
  }

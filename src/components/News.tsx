@@ -3,8 +3,6 @@ import { motion } from 'framer-motion'
 import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 import { Link } from '../router'
-import { bfActive } from '../blackFriday'
-import BlackFridayNewsCard from './BlackFridayNewsCard'
 
 type Offer = {
   img: string
@@ -19,9 +17,9 @@ type Offer = {
 // richtet sich nur an den deutschsprachigen Markt (Event in Wien) — deshalb
 // nur in offersDe, kein Pendant in offersEn. Es fand am 14.11.2026 statt;
 // die Karte verlinkt jetzt auf den Rueckblick /news/sail-into-the-seasons-2026.
-// Reihenfolge: Black-Friday-Karte (solange aktiv) ganz links, dann Porto Heli
-// in der Mitte, danach die Charter-Modelle. Porto Heli gibt es vorerst nur auf
-// Englisch (Deutsch folgt, siehe offersDe).
+// Reihenfolge: Porto Heli ganz links (in beiden Sprachen), danach die uebrigen
+// Karten. Die Black-Friday-Karte (BlackFridayNewsCard, Aktion bis 27.11.2026) ist
+// aus der Top-News entfernt; die Komponente bleibt fuer eine spaetere Aktion erhalten.
 const offersEn: Offer[] = [
   {
     img: '/images/news/porto-heli.webp',
@@ -43,6 +41,14 @@ const offersEn: Offer[] = [
 
 const offersDe: Offer[] = [
   {
+    img: '/images/news/porto-heli.webp',
+    tag: 'Neu 2027',
+    title: 'SEGELN AB PORTO HELI: DIE PELOPONNES MIT DEM KATAMARAN',
+    text: 'Wochen von Freitag bis Freitag auf brandneuen Lagoon-Katamaranen mit Skipper, von Nafplio bis Monemvasia. Woche wählen und den Preis sofort sehen.',
+    cta: 'Termine & Preise',
+    href: '/toerns/porto-heli',
+  },
+  {
     img: '/images/events/sail-into-the-seasons-2026/rueckblick-titel-2.webp',
     tag: 'Rückblick',
     title: 'SAIL INTO THE SEASONS – VIENNA EDITION',
@@ -63,8 +69,6 @@ const offersDe: Offer[] = [
 export default function News() {
   const lang = useLang()
   const offers = lang === 'en' ? offersEn : offersDe
-  // Black-Friday-Karte ganz links, bis zum Ablauf der Aktion (27.11.2026)
-  const bf = bfActive()
   const ref = useRef(null)
   const inView = useInView(ref, { once: true })
 
@@ -86,8 +90,7 @@ export default function News() {
           </div>
         </motion.div>
 
-        <div className="news-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(offers.length + (bf ? 1 : 0), 3)}, 1fr)`, gap: '2rem' }}>
-          {bf && <BlackFridayNewsCard index={0} />}
+        <div className="news-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(offers.length, 3)}, 1fr)`, gap: '2rem' }}>
           {offers.map((o, i) => {
             const external = !!o.href && o.href.startsWith('http')
             return (
@@ -96,7 +99,7 @@ export default function News() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.6, delay: (i + (bf ? 1 : 0)) * 0.12 }}
+              transition={{ duration: 0.6, delay: i * 0.12 }}
               style={{
                 background: '#fff',
                 borderRadius: '4px',

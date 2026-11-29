@@ -21,6 +21,7 @@ const logoBrands: Record<string, string> = {
   'bali-catamarans-2018.jpg': 'Bali Catamarans',
   'nautitech-news-logo.jpg': 'Nautitech Catamarans',
   'lagoon-logo.jpg': 'Lagoon',
+  'fountaine-pajot-logo.jpg': 'Fountaine Pajot',
   'leopard-catamarans-logo.jpg': 'Leopard Catamarans',
   'azimut.jpg': 'Azimut Yachts',
   'ferretti-yachts-logo.jpg': 'Ferretti Yachts',
