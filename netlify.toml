@@ -55,6 +55,33 @@
   status = 302
   force = true
 
+# --- 0c. Umbenannte Modell-URLs (30.11.2026): "Jeanneau Yachts 54/55/60/65" und "Oceanis Yacht 54"
+#     heissen jetzt Jeanneau 54/55/60/65 bzw. Oceanis 54. Alte URLs bleiben per 301 erreichbar (SEO, Backlinks).
+
+[[redirects]]
+  from = "/yachtmodelle/jeanneau-yachts-*"
+  to = "/yachtmodelle/jeanneau-:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/yachtmodelle/oceanis-yacht-54"
+  to = "/yachtmodelle/oceanis-54"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/yacht-models/jeanneau-yachts-*"
+  to = "/yacht-models/jeanneau-:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/yacht-models/oceanis-yacht-54"
+  to = "/yacht-models/oceanis-54"
+  status = 301
+  force = true
+
 # --- 1. Englische Domain: geaenderte Alt-Pfade ---
 [[redirects]]
   from = "https://www.yacht-holiday.net/charter/"
