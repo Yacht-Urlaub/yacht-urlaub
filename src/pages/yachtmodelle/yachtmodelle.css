@@ -42,6 +42,10 @@
 .ym .brand h2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .ym .brand h2 small{font-size:15px;font-weight:500;color:var(--mut)}
 .ym .brand .bd{color:var(--mut);margin:-4px 0 18px;max-width:760px}
+.ym .brand .bh{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.ym .brand .bt{flex:1 1 auto;min-width:0}
+.ym .brand .blogo{flex:0 0 auto;height:56px;width:auto;max-width:150px;object-fit:contain;margin-top:-4px}
+@media(max-width:560px){.ym .brand .blogo{height:40px;max-width:96px}}
 .ym .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
 .ym .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--g2);border-radius:3px;overflow:hidden;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s}
 .ym .card:hover{box-shadow:0 10px 30px rgba(7,27,47,.14);transform:translateY(-2px)}

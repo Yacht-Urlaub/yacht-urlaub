@@ -125,6 +125,18 @@ export const BRANDS_L: Record<Lang, Record<string, string>> = {
   },
 }
 
+/** Werft-Logos (liegen schon fuer die Seite "Yachten" im Projekt), fuer die Werft-Ueberschriften der Uebersicht */
+export const BRAND_LOGO: Record<string, string> = {
+  Lagoon: '/images/yachten/yachtbauer/lagoon-logo.jpg',
+  Bali: '/images/yachten/yachtbauer/bali-catamarans-2018.jpg',
+  'Fountaine Pajot': '/images/yachten/yachtbauer/fountaine-pajot-logo.jpg',
+  Jeanneau: '/images/yachten/yachtbauer/logo-jeanneau-yachts.jpg',
+  Beneteau: '/images/yachten/yachtbauer/Beneteau.jpg',
+  Bavaria: '/images/yachten/yachtbauer/Bavaria-Yachtbau-Logo.jpg',
+  Hanse: '/images/yachten/yachtbauer/hanse.jpg',
+  Dufour: '/images/yachten/yachtbauer/DUFOUR-YACHTS-NB.jpg',
+}
+
 export const EQUIP_L: Record<Lang, Record<Model['typ'], Record<string, string[]>>> = {
   de: {
     Katamaran: {
@@ -166,6 +178,7 @@ export const UI = {
     only3d: (n: number) => `Mit 3D-Rundgang (${n})`,
     search: 'Modell suchen',
     model: ['Modell', 'Modelle'], viewModel: 'Modell ansehen →', badge3d: '3D-Rundgang',
+    logoAlt: (b: string) => `${b} Logo`,
     empty: 'Kein Modell passt zu Ihrer Auswahl.', reset: 'Filter zurücksetzen',
     // Einbettungen
     illu: (n: string) => `${n}, Illustration`,
@@ -233,6 +246,7 @@ export const UI = {
     only3d: (n: number) => `With 3D tour (${n})`,
     search: 'Search models',
     model: ['model', 'models'], viewModel: 'View model →', badge3d: '3D tour',
+    logoAlt: (b: string) => `${b} logo`,
     empty: 'No model matches your selection.', reset: 'Reset filters',
     illu: (n: string) => `${n}, illustration`,
     picCard: (m: Model, len: string) => `${m.name} – ${m.typ === 'Katamaran' ? 'catamaran' : 'sailing yacht'} by ${m.brand}, ${len} m`,
