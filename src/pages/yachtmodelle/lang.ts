@@ -125,6 +125,18 @@ export const BRANDS_L: Record<Lang, Record<string, string>> = {
   },
 }
 
+/** Werft-Logos (liegen schon fuer die Seite "Yachten" im Projekt), fuer die Werft-Ueberschriften der Uebersicht */
+export const BRAND_LOGO: Record<string, string> = {
+  Lagoon: '/images/yachten/yachtbauer/lagoon-logo.jpg',
+  Bali: '/images/yachten/yachtbauer/bali-catamarans-2018.jpg',
+  'Fountaine Pajot': '/images/yachten/yachtbauer/fountaine-pajot-logo.jpg',
+  Jeanneau: '/images/yachten/yachtbauer/logo-jeanneau-yachts.jpg',
+  Beneteau: '/images/yachten/yachtbauer/Beneteau.jpg',
+  Bavaria: '/images/yachten/yachtbauer/Bavaria-Yachtbau-Logo.jpg',
+  Hanse: '/images/yachten/yachtbauer/hanse.jpg',
+  Dufour: '/images/yachten/yachtbauer/DUFOUR-YACHTS-NB.jpg',
+}
+
 export const EQUIP_L: Record<Lang, Record<Model['typ'], Record<string, string[]>>> = {
   de: {
     Katamaran: {
@@ -166,6 +178,7 @@ export const UI = {
     only3d: (n: number) => `Mit 3D-Rundgang (${n})`,
     search: 'Modell suchen',
     model: ['Modell', 'Modelle'], viewModel: 'Modell ansehen →', badge3d: '3D-Rundgang',
+    logoAlt: (b: string) => `${b} Logo`,
     empty: 'Kein Modell passt zu Ihrer Auswahl.', reset: 'Filter zurücksetzen',
     // Einbettungen
     illu: (n: string) => `${n}, Illustration`,
@@ -183,7 +196,7 @@ export const UI = {
     trust: ['Persönliche Beratung', '5 Sterne auf Google', 'Trusted Shops zertifiziert', 'Antwort innerhalb von 24 Stunden'],
     kickGlance: 'Auf einen Blick', h2Overview: (n: string) => `${n} chartern: der Überblick`,
     love: 'Das werden Sie lieben', know: 'Gut zu wissen', factsH: 'Steckbrief', pricePerWeek: 'Preis pro Woche', onRequest: 'auf Anfrage', askNow: 'Jetzt anfragen',
-    kickPics: 'Bilder', h2Pics: 'Eindrücke von Bord', galAria: 'Bildergalerie',
+    kickPics: 'Bilder', h2Pics: 'Eindrücke von Bord', galAria: 'Bildergalerie', galPrev: 'Vorheriges Bild', galNext: 'Nächstes Bild',
     kickLife: 'Leben an Bord', h2Life: (n: string) => `So fühlt sich eine Woche auf der ${n} an`,
     kickPlans: 'Grundrisse & Kabinen', h2Plans: (n: string) => `So ist die ${n} aufgeteilt`,
     plansIntro: (n: string, c: number) => `Die Werft baut die ${n} in ${c === 1 ? 'dieser Version' : `${c} Versionen`}. Welche Version eine bestimmte Charteryacht hat, steht in unserem Angebot.`,
@@ -233,6 +246,7 @@ export const UI = {
     only3d: (n: number) => `With 3D tour (${n})`,
     search: 'Search models',
     model: ['model', 'models'], viewModel: 'View model →', badge3d: '3D tour',
+    logoAlt: (b: string) => `${b} logo`,
     empty: 'No model matches your selection.', reset: 'Reset filters',
     illu: (n: string) => `${n}, illustration`,
     picCard: (m: Model, len: string) => `${m.name} – ${m.typ === 'Katamaran' ? 'catamaran' : 'sailing yacht'} by ${m.brand}, ${len} m`,
@@ -248,7 +262,7 @@ export const UI = {
     trust: ['Personal advice', '5 stars on Google', 'Trusted Shops certified', 'Reply within 24 hours'],
     kickGlance: 'At a glance', h2Overview: (n: string) => `Charter the ${n}: the overview`,
     love: 'What you will love', know: 'Good to know', factsH: 'Fact sheet', pricePerWeek: 'Price per week', onRequest: 'on request', askNow: 'Enquire now',
-    kickPics: 'Pictures', h2Pics: 'Impressions from on board', galAria: 'Image gallery',
+    kickPics: 'Pictures', h2Pics: 'Impressions from on board', galAria: 'Image gallery', galPrev: 'Previous image', galNext: 'Next image',
     kickLife: 'Life on board', h2Life: (n: string) => `What a week on the ${n} feels like`,
     kickPlans: 'Floor plans & cabins', h2Plans: (n: string) => `How the ${n} is laid out`,
     plansIntro: (n: string, c: number) => `The yard builds the ${n} in ${c === 1 ? 'this version' : `${c} versions`}. Which version a particular charter yacht has is stated in our offer.`,

@@ -3,7 +3,7 @@ import SEO from '../../components/SEO'
 import { Link } from '../../router'
 import { useLang } from '../../i18n'
 import { type Model } from './data'
-import { BRANDS_L, UI, brandList, absUrl, basePath, modelsFor, pathFor, typLabel, typPlural, useEnglishTexts } from './lang'
+import { BRAND_LOGO, BRANDS_L, UI, brandList, absUrl, basePath, modelsFor, pathFor, typLabel, typPlural, useEnglishTexts } from './lang'
 import { Pic } from './shared'
 
 type Typ = 'alle' | Model['typ']
@@ -129,8 +129,13 @@ export default function YachtModelleOverviewPage() {
         ) : (
           Object.keys(BRANDS).filter(b => byBrand[b]).map(b => (
             <section className="brand" key={b}>
-              <h2>{b} <small>{byBrand[b].length} {u.model[byBrand[b].length === 1 ? 0 : 1]}</small></h2>
-              <p className="bd">{BRANDS[b]}</p>
+              <div className="bh">
+                <div className="bt">
+                  <h2>{b} <small>{byBrand[b].length} {u.model[byBrand[b].length === 1 ? 0 : 1]}</small></h2>
+                  <p className="bd">{BRANDS[b]}</p>
+                </div>
+                {BRAND_LOGO[b] && <img className="blogo" src={BRAND_LOGO[b]} alt={u.logoAlt(b)} loading="lazy" decoding="async" />}
+              </div>
               <div className="grid">
                 {[...byBrand[b]].sort((a, c) => a.len - c.len).map(m => <Card key={m.id} m={m} />)}
               </div>
