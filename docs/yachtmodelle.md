@@ -54,7 +54,7 @@ und Dufour 45/512 in Törnberichten und Flottenbildern. Wird ein Modell neu aufg
 
 Die Kabinenzahlen in den Beschriftungen der Pläne (`plans[].caption`) stammen teils aus Dateinamen der Werft und waren nicht immer richtig
 (Lagoon 47, Lagoon 51 und zuletzt Lagoon 46 waren vertauscht). Bei jedem neuen Modell die Pläne ansehen und die Kabinen zählen, nicht
-der Dateireihenfolge trauen. Stand 29.11.2026: alle Modelle mit Kabinenzahl in der Beschriftung einmal gegen die Bilder geprüft. Die Bali 5.2 (13 Pläne: 3, 4, 5 und 6 Kabinen) und die Bali 5.8 (8 Pläne) sind komplett neu aus den offiziellen Plänen von bali-catamarans.com aufgebaut; die Beschriftungen folgen den Werft-Dateinamen („cab“, „Masters“, „Couchette“, „Pointes AV“), zu den Plänen vorher passten sie nicht. Bei anderen Modellen kann die Werft mehr Varianten zeigen, als hier stehen (nur die Bali 5.2 und 5.8 sind vollständig abgeglichen).
+der Dateireihenfolge trauen. Stand 29.11.2026: alle Modelle mit Kabinenzahl in der Beschriftung einmal gegen die Bilder geprüft. Die Bali 5.2 (die Werft zeigt 13 Pläne mit 3 bis 6 Kabinen; auf Wunsch eingeschränkt auf 5: 3 und 4 Kabinen Eigner, 5 und 6 Kabinen jeweils mit 2 Bugkojen, 6 Kabinen mit 2 Einzelkojen) und die Bali 5.8 (8 Pläne) sind neu aus den offiziellen Plänen von bali-catamarans.com aufgebaut; die Beschriftungen folgen den Werft-Dateinamen („cab“, „Masters“, „Couchette“, „Pointes AV“), zu den Plänen vorher passten sie nicht. Bei anderen Modellen kann die Werft mehr Varianten zeigen, als hier stehen (nur die Bali 5.2 und 5.8 sind vollständig abgeglichen).
 
 ## Dateien
 
