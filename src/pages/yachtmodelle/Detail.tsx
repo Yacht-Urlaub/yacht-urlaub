@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import SEO from '../../components/SEO'
 import { Link } from '../../router'
@@ -70,6 +70,38 @@ function RequestForm({ m, lang }: { m: Model; lang: Lang }) {
       </button>
       <p className="privnote full">{u.formPriv1}<Link to={u.privacyPath}>{u.formPriv2}</Link>.</p>
     </form>
+  )
+}
+
+function Gallery({ images, u }: { images: Model['images']; u: (typeof UI)['de' | 'en'] }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [edge, setEdge] = useState({ start: true, end: false })
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const upd = () => setEdge({ start: el.scrollLeft < 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 })
+    upd()
+    el.addEventListener('scroll', upd, { passive: true })
+    window.addEventListener('resize', upd)
+    return () => { el.removeEventListener('scroll', upd); window.removeEventListener('resize', upd) }
+  }, [images.length])
+  const step = (dir: 1 | -1) => {
+    const el = ref.current
+    if (!el) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const fig = el.querySelector('figure')
+    el.scrollBy({ left: dir * ((fig?.getBoundingClientRect().width ?? el.clientWidth * 0.8) + 14), behavior: reduce ? 'auto' : 'smooth' })
+  }
+  return (
+    <div className="galw">
+      <div className="gal" ref={ref} tabIndex={0} aria-label={u.galAria}>
+        {images.map(im => (
+          <figure key={im.src}><img src={im.src} alt={im.alt} loading="lazy" decoding="async" {...(im.w && im.h ? { width: im.w, height: im.h } : {})} /><figcaption>{im.alt}</figcaption></figure>
+        ))}
+      </div>
+      <button type="button" className="galb prev" aria-label={u.galPrev} onClick={() => step(-1)} hidden={edge.start}>‹</button>
+      <button type="button" className="galb next" aria-label={u.galNext} onClick={() => step(1)} hidden={edge.end}>›</button>
+    </div>
   )
 }
 
@@ -210,11 +242,7 @@ export default function YachtModellDetailPage() {
       {m.images.length > 0 && (
         <section className="band" id="bilder"><div className="wrap">
           <p className="kick">{u.kickPics}</p><h2>{u.h2Pics}</h2>
-          <div className="gal" tabIndex={0} aria-label={u.galAria}>
-            {m.images.map(im => (
-              <figure key={im.src}><img src={im.src} alt={im.alt} loading="lazy" decoding="async" {...(im.w && im.h ? { width: im.w, height: im.h } : {})} /><figcaption>{im.alt}</figcaption></figure>
-            ))}
-          </div>
+          <Gallery images={m.images} u={u} />
         </div></section>
       )}
 
