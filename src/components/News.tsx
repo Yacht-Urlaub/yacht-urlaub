@@ -27,8 +27,8 @@ type Offer = {
 // aus der Top-News entfernt; die Komponente bleibt fuer eine spaetere Aktion erhalten.
 const offersEn: Offer[] = [
   {
-    img: '/images/news/porto-heli-segeln.webp',
-    alt: 'Lagoon 43 catamaran with a turquoise-striped sail sailing on calm blue water',
+    img: '/images/news/porto-heli-monemvasia.webp',
+    alt: 'Aerial view of Monemvasia: the medieval walled town beneath its rock on the Peloponnese coast, with turquoise sea',
     w: 800, h: 500,
     tag: 'New 2027',
     title: 'SAILING FROM PORTO HELI: THE PELOPONNESE BY CATAMARAN',
@@ -49,8 +49,8 @@ const offersEn: Offer[] = [
 
 const offersDe: Offer[] = [
   {
-    img: '/images/news/porto-heli-segeln.webp',
-    alt: 'Lagoon-43-Katamaran mit türkis gestreiftem Segel unter Segeln auf ruhigem, blauem Wasser',
+    img: '/images/news/porto-heli-monemvasia.webp',
+    alt: 'Luftbild von Monemvasia: die mittelalterliche Festungsstadt unter ihrem Felsen an der Küste der Peloponnes, davor türkisfarbenes Meer',
     w: 800, h: 500,
     tag: 'Neu 2027',
     title: 'SEGELN AB PORTO HELI: DIE PELOPONNES MIT DEM KATAMARAN',

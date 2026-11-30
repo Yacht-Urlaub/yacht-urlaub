@@ -773,13 +773,13 @@
   "plans": [
    {
     "img": "/images/yachtmodelle/plans/lagoon-46-1-n.webp",
-    "caption": "3 Kabinen",
+    "caption": "4 Kabinen",
     "w": 1600,
     "h": 947
    },
    {
     "img": "/images/yachtmodelle/plans/lagoon-46-2-n.webp",
-    "caption": "4 Kabinen",
+    "caption": "3 Kabinen (Eigner)",
     "w": 1600,
     "h": 947
    }
@@ -2725,34 +2725,34 @@
   "card": "/images/yachtmodelle/bali-5-2-foto-card.jpg",
   "plans": [
    {
-    "img": "/images/yachtmodelle/plans/bali-5-2-1-n.webp",
-    "caption": "3 Kabinen (Variante 1)",
-    "w": 1600,
-    "h": 1074
+    "img": "/images/yachtmodelle/plans/bali-5-2-1-w.webp",
+    "caption": "3 Kabinen · Eigner, 2 Bugkojen",
+    "w": 1400,
+    "h": 927
    },
    {
-    "img": "/images/yachtmodelle/plans/bali-5-2-2-n.webp",
-    "caption": "3 Kabinen (Variante 2)",
-    "w": 1600,
-    "h": 1074
+    "img": "/images/yachtmodelle/plans/bali-5-2-4-w.webp",
+    "caption": "4 Kabinen · Eigner, 2 Bugkojen",
+    "w": 1400,
+    "h": 927
    },
    {
-    "img": "/images/yachtmodelle/plans/bali-5-2-3-n.webp",
-    "caption": "4 Kabinen (Variante 1)",
-    "w": 1600,
-    "h": 1074
+    "img": "/images/yachtmodelle/plans/bali-5-2-9-w.webp",
+    "caption": "5 Kabinen · 2 Bugkojen",
+    "w": 1400,
+    "h": 927
    },
    {
-    "img": "/images/yachtmodelle/plans/bali-5-2-4-n.webp",
-    "caption": "4 Kabinen (Variante 2)",
-    "w": 1600,
-    "h": 1074
+    "img": "/images/yachtmodelle/plans/bali-5-2-11-w.webp",
+    "caption": "6 Kabinen · 2 Bugkojen",
+    "w": 1400,
+    "h": 927
    },
    {
-    "img": "/images/yachtmodelle/plans/bali-5-2-5-n.webp",
-    "caption": "4 Kabinen (Variante 3)",
-    "w": 1600,
-    "h": 1074
+    "img": "/images/yachtmodelle/plans/bali-5-2-12-w.webp",
+    "caption": "6 Kabinen · 2 Einzelkojen, 2 Bugkojen",
+    "w": 1400,
+    "h": 927
    }
   ]
  },
@@ -2878,6 +2878,13 @@
     "note": ""
    },
    {
+    "v": "4 Kabinen · Eigner",
+    "cab": "4",
+    "bath": "je nach Yacht",
+    "fit": "Familien und Paare mit Freunden",
+    "note": ""
+   },
+   {
     "v": "4 Kabinen mit 2 Master",
     "cab": "4",
     "bath": "je nach Yacht",
@@ -2925,34 +2932,52 @@
   "card": "/images/yachtmodelle/bali-5-8-foto-card.jpg",
   "plans": [
    {
-    "img": "/images/yachtmodelle/plans/bali-5-8-3-n.webp",
-    "caption": "3 Kabinen",
-    "w": 1600,
-    "h": 1081
+    "img": "/images/yachtmodelle/plans/bali-5-8-1-w.webp",
+    "caption": "3 Kabinen · 2 Master",
+    "w": 1400,
+    "h": 928
    },
    {
-    "img": "/images/yachtmodelle/plans/bali-5-8-4-n.webp",
-    "caption": "4 Kabinen (Variante 1)",
-    "w": 1600,
-    "h": 1081
+    "img": "/images/yachtmodelle/plans/bali-5-8-2-w.webp",
+    "caption": "4 Kabinen · Eigner",
+    "w": 1400,
+    "h": 928
    },
    {
-    "img": "/images/yachtmodelle/plans/bali-5-8-5-n.webp",
-    "caption": "4 Kabinen (Variante 2)",
-    "w": 1600,
-    "h": 1081
+    "img": "/images/yachtmodelle/plans/bali-5-8-3-w.webp",
+    "caption": "4 Kabinen · 2 Master",
+    "w": 1400,
+    "h": 928
    },
    {
-    "img": "/images/yachtmodelle/plans/bali-5-8-1-n.webp",
-    "caption": "6 Kabinen (Variante 1)",
-    "w": 1600,
-    "h": 1081
+    "img": "/images/yachtmodelle/plans/bali-5-8-4-w.webp",
+    "caption": "5 Kabinen · Eigner",
+    "w": 1400,
+    "h": 928
    },
    {
-    "img": "/images/yachtmodelle/plans/bali-5-8-2-n.webp",
-    "caption": "6 Kabinen (Variante 2)",
-    "w": 1600,
-    "h": 1081
+    "img": "/images/yachtmodelle/plans/bali-5-8-5-w.webp",
+    "caption": "6 Kabinen · 2 Einzelbetten mittig",
+    "w": 1400,
+    "h": 928
+   },
+   {
+    "img": "/images/yachtmodelle/plans/bali-5-8-6-w.webp",
+    "caption": "6 Kabinen",
+    "w": 1400,
+    "h": 928
+   },
+   {
+    "img": "/images/yachtmodelle/plans/bali-5-8-7-w.webp",
+    "caption": "6 Kabinen · 1 Einzelbett mittig (Backbord)",
+    "w": 1400,
+    "h": 928
+   },
+   {
+    "img": "/images/yachtmodelle/plans/bali-5-8-8-w.webp",
+    "caption": "6 Kabinen · 1 Einzelbett mittig (Steuerbord)",
+    "w": 1400,
+    "h": 928
    },
    {
     "img": "/images/yachtmodelle/plans/bali-5-8-6-n.webp",
