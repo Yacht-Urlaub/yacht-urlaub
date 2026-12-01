@@ -83,7 +83,6 @@ export const PH_PHOTOS: Record<string, { by: string; lic: string; url: string }>
   ph1: { by: 'dronepicr', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Cove_in_Hinitsa,_Porto_Heli,_Greece_(48760330952).jpg' },
   naf3: { by: 'Giles Laurent', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:1007_Bourtzi_Castle_in_Nafplio_Photo_by_Giles_Laurent.jpg' },
   leo2: { by: 'Herbert Ortner', lic: 'CC BY 3.0', url: 'https://commons.wikimedia.org/wiki/File:Leonidi_from_west_1993.jpg' },
-  mon2: { by: 'DimitrisP67', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Monemvasia_(photo_5).jpg' },
   spe1: { by: 'Matankic', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Spetses_boats.jpg' },
   ela2: { by: 'DimitrisP67', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Elafonisos_island_Small_Simos_beach.jpg' },
 }
