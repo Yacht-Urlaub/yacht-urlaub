@@ -61,7 +61,7 @@ const MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'
 const dm = (d: string, lang: Lang) =>
   lang === 'en' ? `${+d.slice(8, 10)} ${MON_SHORT[+d.slice(5, 7) - 1]}` : `${d.slice(8, 10)}.${d.slice(5, 7)}.`
 const dmy = (d: string, lang: Lang) => (lang === 'en' ? `${dm(d, lang)} ${d.slice(0, 4)}` : `${dm(d, lang)}${d.slice(0, 4)}`)
-// Preisstand nur als Monat/Jahr, z. B. "Nov. 26"
+// Preisstand nur als Monat/Jahr, z. B. "Dez.26"
 const standText = (lang: Lang) => {
   const [y, m] = PH_CONFIG.stand.split('-')
   const mon = lang === 'en' ? MON_SHORT[+m - 1] : MON_SHORT_DE[+m - 1]
@@ -179,8 +179,8 @@ const T = {
       ['Wie windig ist es im Argolischen Golf?', 'Der Golf ist gut geschützt und meist ruhiger als die Kykladen. Im Hochsommer weht nachmittags oft eine frische Brise, ideal zum Segeln.'],
       ['Wie bezahle ich?', 'Die Zahlung erfolgt in zwei Raten: 50 % bei Buchung mit der Buchungsbestätigung, die Sie kurz nach Ihrer Buchungsanfrage von uns erhalten, und die restlichen 50 % sechs Wochen vor Reiseantritt. Bei der Buchung auf dieser Seite wird noch nichts bezahlt.'],
     ] as [string, string][],
-    ctaKick: 'Neu in der Flotte', ctaH2: 'Brandneue Lagoon 43: Ihre Wunschwoche ist noch frei',
-    ctaText: 'Unser Neuzugang 2026 ist für die Saison 2027 noch in jeder Woche verfügbar. Sichern Sie sich Ihren Termin, bevor sich das Revier herumspricht. Fragen? Wir beraten Sie kostenlos und unverbindlich.',
+    ctaKick: 'Neu in der Flotte', ctaH2: 'Brandneue Lagoon 43: die ersten Wochen sind schon vergeben',
+    ctaText: 'Unser Neuzugang 2026 ist gefragt. Sichern Sie sich Ihre Wunschwoche, bevor sich das Revier herumspricht. Fragen? Wir beraten Sie kostenlos und unverbindlich.',
     ctaPick: 'Lagoon 43 wählen →', ctaWa: 'WhatsApp +43 660 2652481', ctaPhone: 'Telefon +43 1 997 15 82 · Mo–Fr 10–19 Uhr',
     credits: 'Bildnachweise (Wikimedia Commons)', creditsRest: 'Yachtfotos: Eigner. Kartendaten © OpenStreetMap-Mitwirkende.',
     productName: 'Katamaran-Törn ab Porto Heli (Peloponnes)',
@@ -293,8 +293,8 @@ const T = {
       ['How windy is it in the Argolic Gulf?', 'The gulf is well sheltered and usually calmer than the Cyclades. In high summer a fresh breeze often blows in the afternoon, ideal for sailing.'],
       ['How do I pay?', 'Payment is made in two instalments: 50% on booking, with the booking confirmation that you receive from us shortly after your booking request, and the remaining 50% six weeks before the start of your trip. Nothing is paid when you book on this page.'],
     ] as [string, string][],
-    ctaKick: 'New in the fleet', ctaH2: 'Brand-new Lagoon 43: your preferred week is still free',
-    ctaText: 'Our 2026 newcomer is still available every week of the 2027 season. Secure your date before word gets around about the area. Questions? We advise you free of charge and without obligation.',
+    ctaKick: 'New in the fleet', ctaH2: 'Brand-new Lagoon 43: the first weeks are already taken',
+    ctaText: 'Our 2026 newcomer is in demand. Secure your preferred week before word gets around about the area. Questions? We advise you free of charge and without obligation.',
     ctaPick: 'Choose the Lagoon 43 →', ctaWa: 'WhatsApp +43 660 2652481', ctaPhone: 'Phone +43 1 997 15 82 · Mon–Fri 10 am–7 pm',
     credits: 'Photo credits (Wikimedia Commons)', creditsRest: 'Yacht photos: owners. Map data © OpenStreetMap contributors.',
     productName: 'Catamaran cruise from Porto Heli (Peloponnese)',
