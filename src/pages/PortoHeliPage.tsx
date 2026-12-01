@@ -61,7 +61,7 @@ const MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'
 const dm = (d: string, lang: Lang) =>
   lang === 'en' ? `${+d.slice(8, 10)} ${MON_SHORT[+d.slice(5, 7) - 1]}` : `${d.slice(8, 10)}.${d.slice(5, 7)}.`
 const dmy = (d: string, lang: Lang) => (lang === 'en' ? `${dm(d, lang)} ${d.slice(0, 4)}` : `${dm(d, lang)}${d.slice(0, 4)}`)
-// Preisstand nur als Monat/Jahr, z. B. "Nov. 26"
+// Preisstand nur als Monat/Jahr, z. B. "Dez.26"
 const standText = (lang: Lang) => {
   const [y, m] = PH_CONFIG.stand.split('-')
   const mon = lang === 'en' ? MON_SHORT[+m - 1] : MON_SHORT_DE[+m - 1]
@@ -82,7 +82,7 @@ const T = {
     h1: 'Segeln, wo Griechenland noch leise ist',
     lead: 'Von Porto Heli nach Nafplio, in die Bergdörfer Leonidio und Kyparissi, durch den Fjord von Gerakas bis zum Felsen von Monemvasia. Eine Woche auf brandneuen Lagoon-Katamaranen, mit Skipper.',
     ctaBook: 'Freie Wochen & Preise →', ctaRoute: 'Route ansehen',
-    heroAlt: 'Lagoon-Katamaran unter Segeln vor der Küste der Peloponnes',
+    heroAlt: 'Luftbild der Felsenstadt Monemvasia auf der Peloponnes: Altstadt, Stadtmauer und Felsplateau über dem Meer',
     trust: ['5 Sterne auf Google', 'Trusted Shops zertifiziert', 'Über 10 Jahre Erfahrung', 'Antwort innerhalb von 24 Stunden'],
     whyKick: 'Warum Porto Heli', whyH2: 'Das Revier, das noch kaum jemand kennt',
     whyIntro: 'Zwei Stunden von Athen, aber weit weg vom Trubel der Kykladen. Hier ankern Sie unter Kletterfelsen, essen in Fischtavernen ohne Reservierung und haben die Bucht oft für sich.',
@@ -110,7 +110,7 @@ const T = {
       { d: 'Samstag', nm: 'ca. 24 sm', place: 'Nafplio', text: 'Quer über den Golf in Griechenlands erste Hauptstadt. Wasserburg Bourtzi, 999 Stufen hinauf zur Festung Palamidi und abends Tavernen in den venezianischen Gassen der Altstadt.', photo: 'naf3', alt: 'Nafplio, Wasserburg Bourtzi' },
       { d: 'Sonntag', nm: 'ca. 25 sm', place: 'Leonidio (Plaka)', text: 'Entlang der Küste nach Süden. Rote Kletterwände ragen über dem kleinen Hafen Plaka auf, die Fischtaverne liegt direkt am Kai.', photo: 'leo2', alt: 'Leonidio mit den roten Felswänden' },
       { d: 'Montag', nm: 'ca. 11 sm', place: 'Kyparissi', text: 'Kurzer Schlag, langer Badetag. Das Dorf war lange nur per Boot erreichbar und ist bis heute ein Geheimtipp mit glasklarem Wasser.' },
-      { d: 'Dienstag', nm: 'ca. 20 sm', place: 'Gerakas & Monemvasia', text: 'Mittagspause im Fjord von Gerakas, abends der Höhepunkt der Woche: die autofreie Felsenstadt Monemvasia mit byzantinischen Gassen und Blick bis zum Horizont.', hi: true, photo: 'mon2', alt: 'Monemvasia, Felsen und Altstadt' },
+      { d: 'Dienstag', nm: 'ca. 20 sm', place: 'Gerakas & Monemvasia', text: 'Mittagspause im Fjord von Gerakas, abends der Höhepunkt der Woche: die autofreie Felsenstadt Monemvasia mit byzantinischen Gassen und Blick bis zum Horizont.', hi: true, photo: 'mon3', alt: 'Monemvasia von oben: byzantinische Altstadt hinter der Stadtmauer am Meer' },
       { d: 'Mittwoch', nm: 'ca. 20 sm', place: 'Kyparissi', text: 'Morgens hinauf zur Oberstadt, dann zurück nach Norden mit Badestopp in einer Bucht unter den Parnon-Bergen.' },
       { d: 'Donnerstag', nm: 'ca. 25 sm', place: 'Spetses & Porto Heli', text: 'Mittagsstopp auf der Insel Spetses mit ihren Kapitänshäusern und Pferdekutschen, abends zurück in die Basis.', photo: 'spe1', alt: 'Hafen von Spetses' },
       { d: 'Freitag', nm: 'Abreise', place: 'Porto Heli', text: 'Check-out bis 9 Uhr. Frühstück an Bord, dann mit Fähre oder Transfer zurück nach Athen.' },
@@ -172,6 +172,7 @@ const T = {
     ] as { top?: boolean; badge?: string; h: string; p: string; s: string }[],
     faqH: 'Häufige Fragen',
     faq: [
+      ['Was ist das Highlight der Route?', 'Der Höhepunkt der Woche ist Monemvasia am Dienstag: eine autofreie, byzantinische Felsenstadt auf einer Felseninsel vor der Küste der Peloponnes, nur über einen Damm mit dem Festland verbunden. Mittags machen Sie Pause im Fjord von Gerakas, abends gehört Ihnen die Altstadt mit ihren Gassen und der Stadtmauer.'],
       ['Brauche ich einen Segelschein?', 'Nein. Unser Skipper ist bei diesem Törn immer dabei und übernimmt die Verantwortung für die Yacht. Mitsegeln ist ausdrücklich erwünscht.'],
       ['Ist die Buchung sofort verbindlich?', 'Ihre Buchungsanfrage ist verbindlich. Wir prüfen die Verfügbarkeit und bestätigen Ihnen die Buchung innerhalb von 24 Stunden. Erst mit unserer Buchungsbestätigung kommt der Vertrag zustande. Ist die Woche nicht mehr verfügbar, informieren wir Sie und unterbreiten Ihnen auf Wunsch eine Alternative. Sie zahlen nichts, solange keine Buchung bestätigt wurde.'],
       ['Was ist im Preis enthalten?', 'Ein Preis für alles rund um die Yacht: Katamaran für 7 Nächte, Yacht-Urlaub-Skipper, alle Charter-Nebenkosten, Dinghy mit Außenborder, Bettwäsche, Handtücher und Welcome Pack. Vor Ort zahlen Sie nur die Bordkasse (Treibstoff, Häfen, Verpflegung inkl. Skipper) und hinterlegen die Kaution.'],
@@ -179,8 +180,8 @@ const T = {
       ['Wie windig ist es im Argolischen Golf?', 'Der Golf ist gut geschützt und meist ruhiger als die Kykladen. Im Hochsommer weht nachmittags oft eine frische Brise, ideal zum Segeln.'],
       ['Wie bezahle ich?', 'Die Zahlung erfolgt in zwei Raten: 50 % bei Buchung mit der Buchungsbestätigung, die Sie kurz nach Ihrer Buchungsanfrage von uns erhalten, und die restlichen 50 % sechs Wochen vor Reiseantritt. Bei der Buchung auf dieser Seite wird noch nichts bezahlt.'],
     ] as [string, string][],
-    ctaKick: 'Neu in der Flotte', ctaH2: 'Brandneue Lagoon 43: Ihre Wunschwoche ist noch frei',
-    ctaText: 'Unser Neuzugang 2026 ist für die Saison 2027 noch in jeder Woche verfügbar. Sichern Sie sich Ihren Termin, bevor sich das Revier herumspricht. Fragen? Wir beraten Sie kostenlos und unverbindlich.',
+    ctaKick: 'Neu in der Flotte', ctaH2: 'Brandneue Lagoon 43: die ersten Wochen sind schon vergeben',
+    ctaText: 'Unser Neuzugang 2026 ist gefragt. Sichern Sie sich Ihre Wunschwoche, bevor sich das Revier herumspricht. Fragen? Wir beraten Sie kostenlos und unverbindlich.',
     ctaPick: 'Lagoon 43 wählen →', ctaWa: 'WhatsApp +43 660 2652481', ctaPhone: 'Telefon +43 1 997 15 82 · Mo–Fr 10–19 Uhr',
     credits: 'Bildnachweise (Wikimedia Commons)', creditsRest: 'Yachtfotos: Eigner. Kartendaten © OpenStreetMap-Mitwirkende.',
     productName: 'Katamaran-Törn ab Porto Heli (Peloponnes)',
@@ -196,7 +197,7 @@ const T = {
     h1: 'Sail where Greece is still quiet',
     lead: 'From Porto Heli to Nafplio, the mountain villages of Leonidio and Kyparissi, through the fjord of Gerakas to the rock of Monemvasia. One week on brand-new Lagoon catamarans, with a skipper.',
     ctaBook: 'Free weeks & prices →', ctaRoute: 'View the route',
-    heroAlt: 'Lagoon catamaran under sail off the coast of the Peloponnese',
+    heroAlt: 'Aerial view of the rock town of Monemvasia on the Peloponnese: old town, town wall and rocky plateau above the sea',
     trust: ['5 stars on Google', 'Trusted Shops certified', 'Over 10 years of experience', 'Reply within 24 hours'],
     whyKick: 'Why Porto Heli', whyH2: 'The sailing area hardly anyone knows yet',
     whyIntro: 'Two hours from Athens, yet far from the bustle of the Cyclades. Anchor beneath climbing cliffs, eat in fish tavernas without a reservation and often have the bay to yourself.',
@@ -224,7 +225,7 @@ const T = {
       { d: 'Saturday', nm: 'approx. 24 nm', place: 'Nafplio', text: "Across the gulf to Greece's first capital. The Bourtzi water fortress, 999 steps up to the Palamidi fortress and, in the evening, tavernas in the Venetian lanes of the old town.", photo: 'naf3', alt: 'Nafplio, Bourtzi water fortress' },
       { d: 'Sunday', nm: 'approx. 25 nm', place: 'Leonidio (Plaka)', text: 'South along the coast. Red climbing walls tower over the little harbour of Plaka, and the fish taverna sits right on the quay.', photo: 'leo2', alt: 'Leonidio with its red rock walls' },
       { d: 'Monday', nm: 'approx. 11 nm', place: 'Kyparissi', text: 'A short hop and a long day for swimming. The village could only be reached by boat for a long time and is still an insider tip with crystal-clear water.' },
-      { d: 'Tuesday', nm: 'approx. 20 nm', place: 'Gerakas & Monemvasia', text: 'Lunch break in the fjord of Gerakas, then the highlight of the week in the evening: the car-free rock town of Monemvasia with Byzantine lanes and views to the horizon.', hi: true, photo: 'mon2', alt: 'Monemvasia, rock and old town' },
+      { d: 'Tuesday', nm: 'approx. 20 nm', place: 'Gerakas & Monemvasia', text: 'Lunch break in the fjord of Gerakas, then the highlight of the week in the evening: the car-free rock town of Monemvasia with Byzantine lanes and views to the horizon.', hi: true, photo: 'mon3', alt: 'Monemvasia from above: Byzantine old town behind the town wall by the sea' },
       { d: 'Wednesday', nm: 'approx. 20 nm', place: 'Kyparissi', text: 'Up to the upper town in the morning, then back north with a swim stop in a bay beneath the Parnon mountains.' },
       { d: 'Thursday', nm: 'approx. 25 nm', place: 'Spetses & Porto Heli', text: 'Lunch stop on the island of Spetses with its captains’ houses and horse-drawn carriages, then back to base in the evening.', photo: 'spe1', alt: 'Harbour of Spetses' },
       { d: 'Friday', nm: 'Departure', place: 'Porto Heli', text: 'Check-out by 9 am. Breakfast on board, then back to Athens by ferry or transfer.' },
@@ -286,6 +287,7 @@ const T = {
     ] as { top?: boolean; badge?: string; h: string; p: string; s: string }[],
     faqH: 'Frequently asked questions',
     faq: [
+      ['What is the highlight of the route?', 'The highlight of the week is Monemvasia on Tuesday: a car-free Byzantine rock town on a rocky island off the coast of the Peloponnese, linked to the mainland only by a causeway. You take a lunch break in the fjord of Gerakas, and in the evening the old town with its lanes and town wall is yours.'],
       ['Do I need a sailing licence?', 'No. Our skipper is always on board on this cruise and takes responsibility for the yacht. Joining in on the sailing is very welcome.'],
       ['Is the booking binding straight away?', 'Your booking request is binding. We check availability and confirm the booking to you within 24 hours. The contract only comes into being with our booking confirmation. If the week is no longer available, we will let you know and, if you wish, offer you an alternative. You pay nothing as long as no booking has been confirmed.'],
       ['What is included in the price?', 'One price for everything around the yacht: catamaran for 7 nights, Yacht-Urlaub skipper, all charter extras, dinghy with outboard, bed linen, towels and welcome pack. On site you only pay the kitty (fuel, harbour fees, provisions incl. the skipper) and leave the deposit.'],
@@ -293,8 +295,8 @@ const T = {
       ['How windy is it in the Argolic Gulf?', 'The gulf is well sheltered and usually calmer than the Cyclades. In high summer a fresh breeze often blows in the afternoon, ideal for sailing.'],
       ['How do I pay?', 'Payment is made in two instalments: 50% on booking, with the booking confirmation that you receive from us shortly after your booking request, and the remaining 50% six weeks before the start of your trip. Nothing is paid when you book on this page.'],
     ] as [string, string][],
-    ctaKick: 'New in the fleet', ctaH2: 'Brand-new Lagoon 43: your preferred week is still free',
-    ctaText: 'Our 2026 newcomer is still available every week of the 2027 season. Secure your date before word gets around about the area. Questions? We advise you free of charge and without obligation.',
+    ctaKick: 'New in the fleet', ctaH2: 'Brand-new Lagoon 43: the first weeks are already taken',
+    ctaText: 'Our 2026 newcomer is in demand. Secure your preferred week before word gets around about the area. Questions? We advise you free of charge and without obligation.',
     ctaPick: 'Choose the Lagoon 43 →', ctaWa: 'WhatsApp +43 660 2652481', ctaPhone: 'Phone +43 1 997 15 82 · Mon–Fri 10 am–7 pm',
     credits: 'Photo credits (Wikimedia Commons)', creditsRest: 'Yacht photos: owners. Map data © OpenStreetMap contributors.',
     productName: 'Catamaran cruise from Porto Heli (Peloponnese)',
@@ -401,13 +403,23 @@ export default function PortoHeliPage() {
         '@type': 'Product',
         name: t.productName,
         description: t.seoDesc,
-        image: `${base}/images/porto-heli/hero.jpg`,
+        image: [`${base}/images/porto-heli/hero.jpg`, `${base}/images/porto-heli/d-mon3.webp`],
         url: pageUrl,
         brand: { '@type': 'Brand', name: lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub' },
         offers: {
           '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: lowest, highPrice: highest,
           offerCount: dates.length * PH_YACHTS.length, availability: 'https://schema.org/InStock', url: pageUrl,
         },
+      },
+      {
+        '@type': 'TouristAttraction',
+        name: 'Monemvasia',
+        description: t.days.find(d => d.photo === 'mon3')?.text,
+        image: `${base}/images/porto-heli/d-mon3.webp`,
+        geo: { '@type': 'GeoCoordinates', latitude: 36.6868, longitude: 23.0386 },
+        address: { '@type': 'PostalAddress', addressRegion: lang === 'en' ? 'Peloponnese' : 'Peloponnes', addressCountry: 'GR' },
+        isAccessibleForFree: true,
+        url: `${pageUrl}#route`,
       },
       {
         '@type': 'FAQPage',
@@ -433,7 +445,7 @@ export default function PortoHeliPage() {
 
       {/* Hero */}
       <section className="ph-hero" id="top">
-        <img className="ph-scene" src="/images/porto-heli/hero.jpg" alt={t.heroAlt} fetchPriority="high" width={1600} height={900} />
+        <img className="ph-scene" src="/images/porto-heli/hero-mon.webp" alt={t.heroAlt} fetchPriority="high" width={1800} height={1014} />
         <div className="container ph-hero-in">
           <p className="ph-crumbs">
             <Link to={t.destPath}>{t.crumbDest}</Link> › <Link to={t.grPath}>{t.crumbGr}</Link> › {t.crumbHere}
@@ -504,8 +516,8 @@ export default function PortoHeliPage() {
                     <p>{d.text}</p>
                     {d.photo && (
                       <figure>
-                        <img src={`/images/porto-heli/d-${d.photo}.jpg`} alt={d.alt} width={600} height={400} loading="lazy" />
-                        <figcaption>{t.photoBy}: {PH_PHOTOS[d.photo].by}</figcaption>
+                        <img src={`/images/porto-heli/d-${d.photo}.${d.photo === 'mon3' ? 'webp' : 'jpg'}`} alt={d.alt} width={d.photo === 'mon3' ? 856 : 600} height={d.photo === 'mon3' ? 571 : 400} loading="lazy" decoding="async" />
+                        {PH_PHOTOS[d.photo] && <figcaption>{t.photoBy}: {PH_PHOTOS[d.photo].by}</figcaption>}
                       </figure>
                     )}
                   </li>
@@ -735,7 +747,7 @@ const CSS = `
 .ph a:not(.btn){color:var(--blue)}
 .ph h1,.ph h2,.ph h3,.ph p{margin:0}
 .ph-hero{position:relative;color:#fff;background:var(--navy);overflow:hidden;min-height:min(78vh,700px);display:flex;align-items:flex-end}
-.ph-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.ph-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .ph-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,27,47,.15) 30%,rgba(7,27,47,.85))}
 .ph-hero-in{position:relative;z-index:2;padding-bottom:56px;padding-top:96px;width:100%}
 .ph-crumbs{font-size:.8rem;color:rgba(255,255,255,.8);margin-bottom:14px!important}
