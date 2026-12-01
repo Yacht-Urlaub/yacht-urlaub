@@ -82,9 +82,7 @@ const T = {
     h1: 'Segeln, wo Griechenland noch leise ist',
     lead: 'Von Porto Heli nach Nafplio, in die Bergdörfer Leonidio und Kyparissi, durch den Fjord von Gerakas bis zum Felsen von Monemvasia. Eine Woche auf brandneuen Lagoon-Katamaranen, mit Skipper.',
     ctaBook: 'Freie Wochen & Preise →', ctaRoute: 'Route ansehen',
-    heroAlt: 'Lagoon-Katamaran unter Segeln vor der Küste der Peloponnes',
-    monCardAlt: 'Luftbild der Felsenstadt Monemvasia: Altstadt, Stadtmauer und Felsplateau über dem Meer',
-    monCardTitle: 'Monemvasia', monCardCap: 'Highlight am Dienstag: die autofreie Felsenstadt',
+    heroAlt: 'Luftbild der Felsenstadt Monemvasia auf der Peloponnes: Altstadt, Stadtmauer und Felsplateau über dem Meer',
     trust: ['5 Sterne auf Google', 'Trusted Shops zertifiziert', 'Über 10 Jahre Erfahrung', 'Antwort innerhalb von 24 Stunden'],
     whyKick: 'Warum Porto Heli', whyH2: 'Das Revier, das noch kaum jemand kennt',
     whyIntro: 'Zwei Stunden von Athen, aber weit weg vom Trubel der Kykladen. Hier ankern Sie unter Kletterfelsen, essen in Fischtavernen ohne Reservierung und haben die Bucht oft für sich.',
@@ -199,9 +197,7 @@ const T = {
     h1: 'Sail where Greece is still quiet',
     lead: 'From Porto Heli to Nafplio, the mountain villages of Leonidio and Kyparissi, through the fjord of Gerakas to the rock of Monemvasia. One week on brand-new Lagoon catamarans, with a skipper.',
     ctaBook: 'Free weeks & prices →', ctaRoute: 'View the route',
-    heroAlt: 'Lagoon catamaran under sail off the coast of the Peloponnese',
-    monCardAlt: 'Aerial view of the rock town of Monemvasia: old town, town wall and rocky plateau above the sea',
-    monCardTitle: 'Monemvasia', monCardCap: 'Tuesday highlight: the car-free rock town',
+    heroAlt: 'Aerial view of the rock town of Monemvasia on the Peloponnese: old town, town wall and rocky plateau above the sea',
     trust: ['5 stars on Google', 'Trusted Shops certified', 'Over 10 years of experience', 'Reply within 24 hours'],
     whyKick: 'Why Porto Heli', whyH2: 'The sailing area hardly anyone knows yet',
     whyIntro: 'Two hours from Athens, yet far from the bustle of the Cyclades. Anchor beneath climbing cliffs, eat in fish tavernas without a reservation and often have the bay to yourself.',
@@ -449,7 +445,7 @@ export default function PortoHeliPage() {
 
       {/* Hero */}
       <section className="ph-hero" id="top">
-        <img className="ph-scene" src="/images/porto-heli/hero.jpg" alt={t.heroAlt} fetchPriority="high" width={1600} height={900} />
+        <img className="ph-scene" src="/images/porto-heli/hero-mon.webp" alt={t.heroAlt} fetchPriority="high" width={1800} height={1014} />
         <div className="container ph-hero-in">
           <p className="ph-crumbs">
             <Link to={t.destPath}>{t.crumbDest}</Link> › <Link to={t.grPath}>{t.crumbGr}</Link> › {t.crumbHere}
@@ -463,10 +459,6 @@ export default function PortoHeliPage() {
             <a className="btn ph-ghost" href="#route">{t.ctaRoute}</a>
           </div>
         </div>
-        <a className="ph-hero-card" href="#route">
-          <img src="/images/porto-heli/hero-monemvasia.webp" alt={t.monCardAlt} width={640} height={752} decoding="async" />
-          <span><b>{t.monCardTitle}</b>{t.monCardCap}</span>
-        </a>
       </section>
 
       <div className="ph-trust"><div className="container">{t.trust.map(x => <span key={x}>{x}</span>)}</div></div>
@@ -755,15 +747,9 @@ const CSS = `
 .ph a:not(.btn){color:var(--blue)}
 .ph h1,.ph h2,.ph h3,.ph p{margin:0}
 .ph-hero{position:relative;color:#fff;background:var(--navy);overflow:hidden;min-height:min(78vh,700px);display:flex;align-items:flex-end}
-.ph-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.ph-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .ph-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,27,47,.15) 30%,rgba(7,27,47,.85))}
 .ph-hero-in{position:relative;z-index:2;padding-bottom:56px;padding-top:96px;width:100%}
-.ph-hero-card{position:absolute;right:max(24px,calc((100vw - 1180px)/2));bottom:56px;z-index:3;width:clamp(210px,19vw,280px);display:none;border-radius:6px;overflow:hidden;background:rgba(7,27,47,.55);box-shadow:0 10px 30px rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.85);color:#fff;text-decoration:none}
-.ph-hero-card img{display:block;width:100%;height:auto;aspect-ratio:640/752;object-fit:cover}
-.ph-hero-card span{display:block;padding:10px 12px 12px;font-size:.78rem;line-height:1.35;color:rgba(255,255,255,.92)}
-.ph-hero-card b{display:block;font-size:1rem;color:#fff;margin-bottom:2px}
-.ph .ph-hero-card:hover{border-color:var(--gold)}
-@media(min-width:1280px){.ph-hero-card{display:block}.ph-hero h1,.ph-lead{max-width:min(660px,56vw)}}
 .ph-crumbs{font-size:.8rem;color:rgba(255,255,255,.8);margin-bottom:14px!important}
 .ph .ph-crumbs a{color:inherit;text-decoration:none}
 .ph .ph-crumbs a:hover{text-decoration:underline}
