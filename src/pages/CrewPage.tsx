@@ -94,7 +94,7 @@ const personal = [
     adresse: '3970 Weitra',
     kontakt: MAIL.de,
     img: '/images/crew/Jutta.jpg',
-    bio: 'Jutta ist unsere gute Seele im Back-Office: Sie nimmt Ihre Anfragen entgegen, stimmt Termine und Unterlagen ab und sorgt dafür, dass Ihr Törn reibungslos beginnt. Bei Fragen vor der Buchung ist sie Ihre erste Ansprechpartnerin.',
+    bio: 'Jutta ist unsere gute Seele im Back-Office: Sie nimmt Ihre Anfragen entgegen, stimmt Termine und Unterlagen ab und sorgt dafür, dass Ihr Törn reibungslos beginnt. Bei Anfragen ist sie eine der ersten Ansprechpartnerinnen.',
   },
 ]
 
@@ -113,7 +113,7 @@ const personalEn = [
     adresse: '3970 Weitra',
     kontakt: MAIL.en,
     img: '/images/crew/Jutta.jpg',
-    bio: 'Jutta is the heart of our back office: she handles your enquiries, coordinates dates and paperwork and makes sure your cruise gets off to a smooth start. If you have questions before booking, she is your first point of contact.',
+    bio: 'Jutta is the heart of our back office: she handles your enquiries, coordinates dates and paperwork and makes sure your cruise gets off to a smooth start. When you enquire, she is one of your first points of contact.',
   },
 ]
 
