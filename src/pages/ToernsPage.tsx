@@ -8,8 +8,8 @@ import PackagesGrid from '../components/PackagesGrid'
 const categories = [
   {
     id: 'einsteiger',
-    title: 'Zum ersten Mal hier?',
-    text: 'Noch nie gesegelt? Perfekt. Spüren Sie das Kribbeln, wenn sich die Yacht in Bewegung setzt – sicher begleitet von einem erfahrenen Skipper.',
+    title: 'Segeln ohne Vorkenntnisse',
+    text: 'Ein erfahrener Skipper ist an Bord, erklärt, was Sie wissen möchten, und kümmert sich um Navigation und Sicherheit. Sie legen Hand an, wenn Sie möchten – und genießen den Rest.',
     img: '/images/toerns/card-einsteiger.webp',
     cta: 'Einsteiger-Törns',
   },
@@ -69,7 +69,7 @@ const tol = {
 }
 const enCruiseIds: Record<string, string> = { einsteiger: 'for-beginners', freunde: 'for-friends', familien: 'for-families', luxury: 'luxury' }
 const catTitlesEn: Record<string, { title: string; text: string; cta: string }> = {
-  einsteiger: { title: 'New to sailing?', text: "Join our beginner's cruise and delve into everything you've ever wanted to know about life on a yacht.", cta: 'Beginner cruises' },
+  einsteiger: { title: 'Sailing without prior experience', text: 'An experienced skipper is on board, explains whatever you want to know and takes care of navigation and safety. Lend a hand if you like – and enjoy the rest.', cta: 'Beginner cruises' },
   freunde: { title: 'Sail with friends', text: 'Come aboard and embark on a unique holiday adventure with your friends.', cta: 'Cruises for friends' },
   familien: { title: 'Create Family Memories', text: 'Experience a joy-filled family holiday with memorable experiences. Little pirates can take the helm.', cta: 'Family cruises' },
   luxury: { title: 'Luxury sailing', text: 'Experience pure luxury and timeless elegance on board our motor yachts.', cta: 'Luxury cruises' },

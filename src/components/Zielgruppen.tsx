@@ -6,8 +6,8 @@ import { useLang } from '../i18n'
 
 const groupsEn = [
   {
-    title: 'New to sailing?',
-    text: "Join our beginner's cruise and delve into everything you've ever wanted to know about life on a yacht, all while relishing a distinctive holiday experience.",
+    title: 'Sailing without prior experience',
+    text: 'An experienced skipper is on board, explains whatever you want to know and takes care of navigation and safety. Lend a hand if you like – and enjoy the rest.',
     img: '/images/toerns/card-einsteiger.webp',
     cta: 'Learn more',
     href: '/en/cruises/for-beginners',
@@ -37,8 +37,8 @@ const groupsEn = [
 
 const groupsDe = [
   {
-    title: 'Zum ersten Mal hier?',
-    text: 'Noch nie gesegelt? Perfekt. Spüren Sie das Kribbeln, wenn sich die Yacht in Bewegung setzt – sicher begleitet von einem Skipper, der Sie entspannt einführt.',
+    title: 'Segeln ohne Vorkenntnisse',
+    text: 'Ein erfahrener Skipper ist an Bord, erklärt, was Sie wissen möchten, und kümmert sich um Navigation und Sicherheit. Sie legen Hand an, wenn Sie möchten – und genießen den Rest.',
     img: '/images/toerns/card-einsteiger.webp',
     cta: 'Einsteiger-Törns',
     href: '/toerns/einsteiger',
