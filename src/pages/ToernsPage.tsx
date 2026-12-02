@@ -8,7 +8,6 @@ import PackagesGrid from '../components/PackagesGrid'
 const categories = [
   {
     id: 'einsteiger',
-    subtitle: 'Für Einsteiger',
     title: 'Zum ersten Mal hier?',
     text: 'Noch nie gesegelt? Perfekt. Spüren Sie das Kribbeln, wenn sich die Yacht in Bewegung setzt – sicher begleitet von einem erfahrenen Skipper.',
     img: '/images/toerns/card-einsteiger.webp',
@@ -16,7 +15,6 @@ const categories = [
   },
   {
     id: 'freunde',
-    subtitle: 'Für Freunde',
     title: 'Mit Freunden',
     text: 'Auf eurer Yacht erlebt ihr gemeinsam, was sonst nur in Filmen passiert. Sonne, Meer, Freiheit — und das gemeinsam.',
     img: '/images/toerns/card-freunde.webp',
@@ -24,7 +22,6 @@ const categories = [
   },
   {
     id: 'familien',
-    subtitle: 'Für Familien',
     title: 'Familien-Törns',
     text: 'Ein Segelabenteuer, das Kinder staunen und Eltern durchatmen lässt. Unvergessliche Momente für die ganze Familie.',
     img: '/images/toerns/card-familien.webp',
@@ -32,7 +29,6 @@ const categories = [
   },
   {
     id: 'luxury',
-    subtitle: 'Für Anspruchsvolle',
     title: 'Luxury',
     text: 'Gönnen Sie sich Meer mit Stil. An Bord unserer Luxusyachten wird jeder Sonnenuntergang zur Privataufführung.',
     img: '/images/toerns/card-luxury.webp',
@@ -49,7 +45,7 @@ const highlights = [
 
 const tol = {
   de: { tag: 'Unsere Törns', h1: 'Ihr perfekter Segeltörn',
-    sub: 'Von der ersten Segelstunde bis zum Luxuserlebnis — wir haben den passenden Törn für jeden.',
+    sub: 'Von der ersten Segelstunde bis zum Luxuserlebnis — wir haben den passenden Törn für Sie.',
     forAll: 'Für jeden der Richtige', choose: 'Wählen Sie Ihren Törn',
     chooseSub: 'Egal ob Sie zum ersten Mal auf See gehen oder erfahrener Segler sind — bei uns finden Sie den Törn, der perfekt zu Ihnen passt.',
     hl: [
@@ -60,7 +56,7 @@ const tol = {
     ],
     base: '/toerns' },
   en: { tag: 'Our cruises', h1: 'Your perfect sailing cruise',
-    sub: 'From your first sailing lesson to a luxury experience — we have the right cruise for everyone.',
+    sub: 'From your first sailing lesson to a luxury experience — we have the right cruise for you.',
     forAll: 'The right one for everyone', choose: 'Choose your cruise',
     chooseSub: 'Whether you are going to sea for the first time or are an experienced sailor — with us you will find the cruise that fits you perfectly.',
     hl: [
@@ -72,11 +68,11 @@ const tol = {
     base: '/en/cruises' },
 }
 const enCruiseIds: Record<string, string> = { einsteiger: 'for-beginners', freunde: 'for-friends', familien: 'for-families', luxury: 'luxury' }
-const catTitlesEn: Record<string, { subtitle: string; title: string; text: string; cta: string }> = {
-  einsteiger: { subtitle: 'For beginners', title: 'New to sailing?', text: "Join our beginner's cruise and delve into everything you've ever wanted to know about life on a yacht.", cta: 'Beginner cruises' },
-  freunde: { subtitle: 'For friends', title: 'Sail with friends', text: 'Come aboard and embark on a unique holiday adventure with your friends.', cta: 'Cruises for friends' },
-  familien: { subtitle: 'For families', title: 'Create Family Memories', text: 'Experience a joy-filled family holiday with memorable experiences. Little pirates can take the helm.', cta: 'Family cruises' },
-  luxury: { subtitle: 'Luxury', title: 'Luxury sailing', text: 'Experience pure luxury and timeless elegance on board our motor yachts.', cta: 'Luxury cruises' },
+const catTitlesEn: Record<string, { title: string; text: string; cta: string }> = {
+  einsteiger: { title: 'New to sailing?', text: "Join our beginner's cruise and delve into everything you've ever wanted to know about life on a yacht.", cta: 'Beginner cruises' },
+  freunde: { title: 'Sail with friends', text: 'Come aboard and embark on a unique holiday adventure with your friends.', cta: 'Cruises for friends' },
+  familien: { title: 'Create Family Memories', text: 'Experience a joy-filled family holiday with memorable experiences. Little pirates can take the helm.', cta: 'Family cruises' },
+  luxury: { title: 'Luxury sailing', text: 'Experience pure luxury and timeless elegance on board our motor yachts.', cta: 'Luxury cruises' },
 }
 
 const catAlt: Record<'de' | 'en', Record<string, string>> = {
@@ -266,7 +262,6 @@ export default function ToernsPage() {
                   background: 'linear-gradient(to top, rgba(18,43,64,0.9) 0%, rgba(18,43,64,0.3) 50%, transparent 100%)',
                 }} />
                 <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '1.75rem' }}>
-                  <p style={{ color: 'var(--blue-light)', fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>{en ? catTitlesEn[cat.id].subtitle : cat.subtitle}</p>
                   <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: '#fff', fontSize: '1.4rem', marginBottom: '0.75rem', lineHeight: 1.25 }}>{en ? catTitlesEn[cat.id].title : cat.title}</h3>
                   <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.82rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>{en ? catTitlesEn[cat.id].text : cat.text}</p>
                   <Link to={en ? `/en/cruises/${enCruiseIds[cat.id]}` : `/toerns/${cat.id}`} className="btn btn-outline" style={{ fontSize: '0.72rem', padding: '9px 18px' }}>
