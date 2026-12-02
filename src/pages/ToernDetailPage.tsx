@@ -29,6 +29,7 @@ type ToernPage = {
   heroSet?: string // srcset fuer das Hero-Bild (responsive Varianten)
   heroPos?: string // object-position, damit das Motiv im 440-px-Band sitzt
   ogImg?: string // eigenes Vorschaubild (JPG) statt heroImg
+  heroAlt?: string // Alt-Text des Hero-Bildes (sonst die H1)
   faqHeading?: string
   seoTitle: string
   seoDesc: string
@@ -114,7 +115,11 @@ const toernData: Record<string, ToernPage> = {
     id: 'freunde',
     breadcrumb: 'für Freunde',
     h1: 'Segeltörn für Freunde',
-    heroImg: '/images/Zielgruppen/Freunde Snap.jpg',
+    heroImg: '/images/Zielgruppen/freunde-header-1280.webp',
+    heroSet: '/images/Zielgruppen/freunde-header-800.webp 800w, /images/Zielgruppen/freunde-header-1280.webp 1280w, /images/Zielgruppen/freunde-header-1672.webp 1672w',
+    heroPos: '50% 12%',
+    heroAlt: 'Vier gut gelaunte Freunde sitzen lachend auf dem Vordeck einer Segelyacht, dahinter blaues Meer und eine felsige Küste',
+    ogImg: '/images/Zielgruppen/og-freunde.jpg',
     seoTitle: 'Segeltörn für Freunde – Mit Freunden segeln und feiern | Yacht-Urlaub',
     seoDesc: 'Segeltörns für Freundesgruppen: Geburtstag, Junggesellenabschied oder einfach Urlaub mit Freunden. Kommt an Bord einer unserer modernen Yachten!',
     packageTeasers: ['dalmatien', 'karibik-bvi', 'griechenland'],
@@ -452,7 +457,7 @@ export default function ToernDetailPage() {
           src={data.heroImg}
           srcSet={data.heroSet}
           sizes={data.heroSet ? '100vw' : undefined}
-          alt={data.h1}
+          alt={data.heroAlt ?? data.h1}
           fetchPriority="high"
           decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: data.heroPos }}
