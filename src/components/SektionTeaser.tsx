@@ -4,7 +4,7 @@ import { useLang } from '../i18n'
 
 // Sektions-Teaser wie auf der Originalseite: 4 runde Verlinkungen
 const teasersEn = [
-  { id: 'crew', heading: 'Crew', img: '/images/teaser/crew.png', title: 'Manuel Göschl', text: 'and his team', href: '/en/contact/crew' },
+  { id: 'crew', heading: 'Skipper & Crew', img: '/images/teaser/crew.png', title: 'Manuel Göschl', text: 'and his team', href: '/en/contact/crew' },
   { id: 'destinationen', heading: 'Destinations', img: '/images/teaser/destinationen.jpg', title: 'Our destinations', text: 'Learn more about Croatia, Greece and other sailing areas..', href: '/en/destinations' },
   { id: 'yachten', heading: 'Yachts', img: '/images/teaser/yachten.jpg', title: 'Our yacht categories', text: 'Learn more about sailing monohulls, sailing catamarans, motor yachts, power catamarans ...', href: '/en/yachts' },
 ]
@@ -12,7 +12,7 @@ const teasersEn = [
 const teasersDe = [
   {
     id: 'crew',
-    heading: 'Crew',
+    heading: 'Skipper & Crew',
     img: '/images/teaser/crew.png',
     title: 'Manuel Göschl',
     text: 'und sein Team',
