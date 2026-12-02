@@ -18,12 +18,12 @@ const skipperEn = [
     bio: "For over 20 years, the sea has been my second home – a place where freedom comes alive, where the wind tells stories, and every sunset marks the start of something new.\nA yacht holiday is more than just a getaway – it's a feeling. A feeling of freedom without limits, of safety in experienced hands, and the thrill of knowing that your next adventure is just a breeze away.\nWith more than 30,000 nautical miles sailed and nearly 200 personally led voyages, I know what matters most: reliability, quality, safety – and that special touch that transforms a trip into a truly unforgettable experience.\nEvery journey, every route, every skipper is chosen with care – guided by my experience and my passion for the sea.\nWhether you dream of hidden coves, charming harbor towns, or simply drifting with the rhythm of the waves – your time at sea is in the best hands.",
   },
   {
-    name: 'Toni Liebscher',
+    name: 'Tharuka Pathirana',
     role: 'Skipper',
-    adresse: '1100 Vienna',
+    adresse: '8010 Graz',
     kontakt: 'office@yacht-holiday.net',
-    img: '/images/crew/Toni.jpg',
-    bio: 'Since my childhood I have been sailing on small yawls and big yachts. I love the sea, the wind and the climate of freedom you experience while sailing. You can spend a pleasant evening in a secluded cove or enjoy the luxury and vibrant nightlife of the city harbour. This spirit makes sailing an exceptional experience to me, every time.\nA few years ago I successfully completed my training as a RYA Yachtmaster Offshore and since then I have logged more than 3000 nautical miles. Security and caution, a positive atmosphere and much relaxation provide the foundation for an enjoyable Yacht-Holiday.',
+    img: '/images/crew/Tharuka.png',
+    bio: '',
   },
   {
     name: 'Freddie Großmayer',
@@ -34,12 +34,12 @@ const skipperEn = [
     bio: 'Also does yacht deliveries and offers consulting for preparation and buying an owner-yacht.',
   },
   {
-    name: 'Tharuka Pathirana',
+    name: 'Toni Liebscher',
     role: 'Skipper',
-    adresse: '8010 Graz',
+    adresse: '1100 Vienna',
     kontakt: 'office@yacht-holiday.net',
-    img: '/images/crew/Tharuka.png',
-    bio: '',
+    img: '/images/crew/Toni.jpg',
+    bio: 'Since my childhood I have been sailing on small yawls and big yachts. I love the sea, the wind and the climate of freedom you experience while sailing. You can spend a pleasant evening in a secluded cove or enjoy the luxury and vibrant nightlife of the city harbour. This spirit makes sailing an exceptional experience to me, every time.\nA few years ago I successfully completed my training as a RYA Yachtmaster Offshore and since then I have logged more than 3000 nautical miles. Security and caution, a positive atmosphere and much relaxation provide the foundation for an enjoyable Yacht-Holiday.',
   },
 ]
 
@@ -54,12 +54,12 @@ const skipper = [
     bio: 'Seit über 20 Jahren zieht es mich hinaus aufs Meer – dorthin, wo Freiheit spürbar wird, wo der Wind Geschichten erzählt und jeder Sonnenuntergang ein neues Kapitel beginnt.\nYachturlaub ist nicht nur Urlaub – es ist ein Gefühl. Ein Gefühl von grenzenloser Freiheit, von Sicherheit in erfahrenen Händen und der Gewissheit, dass das nächste Abenteuer nur eine Wende entfernt liegt.\nMit über 30.000 Seemeilen Erfahrung und fast 200 persönlich begleiteten Törns weiß ich, worauf es ankommt: Verlässlichkeit, Qualität, Sicherheit – und das gewisse Etwas, das aus einer Reise ein unvergessliches Erlebnis macht.\nJeder Törn, jede Route und jede Crew trägt meine Handschrift – mit höchstem Anspruch an Professionalität und einem offenen Herzen für die Schönheit der Weltmeere. Ob Sie einsame Buchten entdecken, charmante Hafenstädtchen erkunden oder einfach den Rhythmus der Wellen genießen möchten – Ihre Auszeit auf See ist bei uns in den besten Händen.',
   },
   {
-    name: 'Toni Liebscher',
-    role: 'Skipper',
-    adresse: '1100 Wien',
+    name: 'Tharuka Pathirana',
+    role: 'Skipper & Ausbilder',
+    adresse: '8010 Graz',
     kontakt: 'skipper@yacht-urlaub.net',
-    img: '/images/crew/Toni.jpg',
-    bio: 'Ich segle seit meiner Kindheit auf kleinen Jollen und großen Yachten. Ich liebe das Meer, den Wind und die entspannte Freiheit die man beim Segeln erleben kann. Einen Abend in einer ruhigen, abgelegenen Bucht zu verbringen um am nächsten Abend den Luxus und das Nachtleben in einem großen Stadthafen zu genießen, macht das Fahrtensegeln für mich zu einem besonderen Erlebnis und das jedesmal aufs Neue.\nVor einigen Jahren habe ich eine Ausbildung zum RYA Yachtmaster Offshore abgeschlossen und allein seitdem über 3000 Seemeilen geloggt. Für mich sind die Sicherheit, eine positive Atmosphäre und viel Entspannung die Grundlagen für einen angenehmen Yacht-Urlaub.',
+    img: '/images/crew/Tharuka.png',
+    bio: 'Ich bin in Graz geboren und aufgewachsen. Bereits als Teenager sammelte ich meine ersten Segel-Erfahrungen auf einem österreichischen See und verliebte mich sofort in das Segeln. Seit 2015 bin ich professioneller Skipper mit mittlerweile über 25.000sm Erfahrung.\nIch verbringe so viel Zeit wie möglich auf dem Wasser (hauptsächlich in der kroatischen Adria, in Griechenland aber auch in den italienischen und spanischen Gewässern und am Atlantik). Ebenfalls arbeite ich ehrenamtlich für das weltweit größte Segelprojekt für sozial benachteiligte junge Menschen, die Mirno More, welche auch tatkräftig von Yacht-Urlaub unterstützt wird, und nehme, wann immer möglich, auch an Regatten teil. Ich spreche Deutsch, Englisch, ein bisschen Französisch und Spanisch, und lerne gerade Kroatisch.',
   },
   {
     name: 'Freddie Großmayer',
@@ -70,12 +70,12 @@ const skipper = [
     bio: 'Unser erfahrenster im Team ist mit allen Wassern gewaschen und ist nach wie vor begeisterter Segler und Nautiker. Wer ihn kennt, weiß: der nächste Lacher ist nicht weit entfernt, behält immer einen kühlen Kopf und hat meist immer die richtige Antwort parat, auch wenn es mal etwas schwieriger wird. Freddie ist nicht müde auch immer wieder neue Reviere, Yachten und Technologien zu nutzen, führt auch Yacht-Überstellungen durch und berät bei Kauf von Eigner-Yachten und Vorbereitung dergleichen.',
   },
   {
-    name: 'Tharuka Pathirana',
-    role: 'Skipper & Ausbilder',
-    adresse: '8010 Graz',
+    name: 'Toni Liebscher',
+    role: 'Skipper',
+    adresse: '1100 Wien',
     kontakt: 'skipper@yacht-urlaub.net',
-    img: '/images/crew/Tharuka.png',
-    bio: 'Ich bin in Graz geboren und aufgewachsen. Bereits als Teenager sammelte ich meine ersten Segel-Erfahrungen auf einem österreichischen See und verliebte mich sofort in das Segeln. Seit 2015 bin ich professioneller Skipper mit mittlerweile über 25.000sm Erfahrung.\nIch verbringe so viel Zeit wie möglich auf dem Wasser (hauptsächlich in der kroatischen Adria, in Griechenland aber auch in den italienischen und spanischen Gewässern und am Atlantik). Ebenfalls arbeite ich ehrenamtlich für das weltweit größte Segelprojekt für sozial benachteiligte junge Menschen, die Mirno More, welche auch tatkräftig von Yacht-Urlaub unterstützt wird, und nehme, wann immer möglich, auch an Regatten teil. Ich spreche Deutsch, Englisch, ein bisschen Französisch und Spanisch, und lerne gerade Kroatisch.',
+    img: '/images/crew/Toni.jpg',
+    bio: 'Ich segle seit meiner Kindheit auf kleinen Jollen und großen Yachten. Ich liebe das Meer, den Wind und die entspannte Freiheit die man beim Segeln erleben kann. Einen Abend in einer ruhigen, abgelegenen Bucht zu verbringen um am nächsten Abend den Luxus und das Nachtleben in einem großen Stadthafen zu genießen, macht das Fahrtensegeln für mich zu einem besonderen Erlebnis und das jedesmal aufs Neue.\nVor einigen Jahren habe ich eine Ausbildung zum RYA Yachtmaster Offshore abgeschlossen und allein seitdem über 3000 Seemeilen geloggt. Für mich sind die Sicherheit, eine positive Atmosphäre und viel Entspannung die Grundlagen für einen angenehmen Yacht-Urlaub.',
   },
 ]
 
@@ -88,6 +88,14 @@ const personal = [
     img: '/images/crew/Rebecca.jpg',
     bio: '',
   },
+  {
+    name: 'Jutta',
+    role: 'Back-Office',
+    adresse: '',
+    kontakt: MAIL.de,
+    img: '/images/crew/Jutta.jpg',
+    bio: 'Jutta ist unsere gute Seele im Back-Office: Sie nimmt Ihre Anfragen entgegen, stimmt Termine und Unterlagen ab und sorgt dafür, dass Ihr Törn reibungslos beginnt. Bei Fragen vor der Buchung ist sie Ihre erste Ansprechpartnerin.',
+  },
 ]
 
 const personalEn = [
@@ -98,6 +106,14 @@ const personalEn = [
     kontakt: MAIL.en,
     img: '/images/crew/Rebecca.jpg',
     bio: '',
+  },
+  {
+    name: 'Jutta',
+    role: 'Back office',
+    adresse: '',
+    kontakt: MAIL.en,
+    img: '/images/crew/Jutta.jpg',
+    bio: 'Jutta is the heart of our back office: she handles your enquiries, coordinates dates and paperwork and makes sure your cruise gets off to a smooth start. If you have questions before booking, she is your first point of contact.',
   },
 ]
 
@@ -127,7 +143,7 @@ function CrewCard({ p, i }: { p: typeof skipper[number] & { motto?: string }; i:
         </div>
         <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.25rem' }}>{p.name}</h3>
         <p style={{ color: 'var(--blue)', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.65rem' }}>{p.role}</p>
-        <p style={{ color: 'var(--gray)', fontSize: '0.78rem' }}>{en ? 'Address' : 'Adresse'}: {p.adresse}</p>
+        {p.adresse && <p style={{ color: 'var(--gray)', fontSize: '0.78rem' }}>{en ? 'Address' : 'Adresse'}: {p.adresse}</p>}
         <p style={{ color: 'var(--gray)', fontSize: '0.78rem' }}>
           {en ? 'Contact' : 'Kontakt'}: <a href={`mailto:${p.kontakt}`} style={{ color: 'var(--blue)', fontWeight: 600 }}>{p.kontakt}</a>
         </p>
@@ -182,8 +198,8 @@ export default function CrewPage() {
       <SEO
         title={lang === 'en' ? "Crew – our skippers & staff | Yacht-Holiday" : "Crew – Unsere Stamm-Skipper & unser Personal | Yacht-Urlaub"}
         description={lang === 'en'
-          ? 'The Yacht-Holiday crew: 7 regular skippers and more professionals. Meet Manuel, Toni, Freddie, Tharuka and our onboard staff.'
-          : 'Die Crew von Yacht-Urlaub: 7 Stamm-Skipper und weitere Profis. Lernen Sie Manuel, Toni, Freddie, Tharuka und unser Bord-Personal kennen.'}
+          ? 'The Yacht-Holiday crew: 7 regular skippers and more professionals. Meet Manuel, Tharuka, Freddie, Toni, our onboard staff and our back office.'
+          : 'Die Crew von Yacht-Urlaub: 7 Stamm-Skipper und weitere Profis. Lernen Sie Manuel, Tharuka, Freddie, Toni, unser Bord-Personal und unser Back-Office kennen.'}
         image="/images/crew/Team Ferien-Messe.jpg"
       />
 
