@@ -21,6 +21,7 @@ export type CruisePage = {
   heroSet?: string
   heroPos?: string
   ogImg?: string
+  heroAlt?: string
   faqHeading?: string
   faq?: { q: string; a: string }[]
 }
@@ -61,7 +62,11 @@ export const cruisesEn: Record<string, CruisePage> = {
     id: 'for-friends',
     breadcrumb: 'for friends',
     h1: 'Cruise for friends',
-    heroImg: '/images/Zielgruppen/Freunde Snap.jpg',
+    heroImg: '/images/Zielgruppen/freunde-header-1280.webp',
+    heroSet: '/images/Zielgruppen/freunde-header-800.webp 800w, /images/Zielgruppen/freunde-header-1280.webp 1280w, /images/Zielgruppen/freunde-header-1672.webp 1672w',
+    heroPos: '50% 12%',
+    heroAlt: 'Four cheerful friends laughing together on the foredeck of a sailing yacht, with blue sea and a rocky coastline behind them',
+    ogImg: '/images/Zielgruppen/og-freunde.jpg',
     seoTitle: 'Cruise for friends – sail and celebrate together | Yacht-Holiday',
     seoDesc: 'Sailing trips for groups of friends: birthdays, bachelor parties or just a week with friends. Get on deck of one of our dreamlike yachts!',
     packageTeasers: ['dalmatien', 'karibik-bvi', 'griechenland'],
