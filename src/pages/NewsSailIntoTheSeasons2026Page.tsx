@@ -76,7 +76,7 @@ const card = { background: '#fff', border: '1px solid #eee', borderRadius: '4px'
 
 export default function NewsSailIntoTheSeasons2026Page() {
   const [open, setOpen] = useState<number | null>(null)
-  const url = `${BASE_DE}/news/sail-into-the-seasons-2026`
+  const url = `${BASE_DE}/news/sail-into-the-seasons-2026/`
 
   useEffect(() => {
     if (open === null) return

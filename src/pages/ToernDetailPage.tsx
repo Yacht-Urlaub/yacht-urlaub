@@ -5,7 +5,7 @@ import SEO from '../components/SEO'
 import { packages } from '../components/Packages'
 import { packagesEn } from '../data/packagesEn'
 import { cruisesEn } from '../data/cruisesEn'
-import { useLang, enPkgSlugs, isEnHost, BASE_DE, BASE_EN } from '../i18n'
+import { useLang, enPkgSlugs, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
 
 const enPkgPath: Record<string, string> = Object.fromEntries(Object.entries(enPkgSlugs).map(([slug, id]) => [id, slug]))
 
@@ -372,7 +372,7 @@ export default function ToernDetailPage() {
 
   const { pathname } = useLocation()
   const base = isEnHost() ? BASE_EN : BASE_DE
-  const pageUrl = `${base}${pathname.replace(/\/+$/, '') || '/'}`
+  const pageUrl = `${base}${withSlash(pathname.replace(/\/+$/, '') || '/')}`
   const en = lang === 'en'
   const schema: object[] = [
     {
@@ -380,7 +380,7 @@ export default function ToernDetailPage() {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: s.home, item: `${base}/` },
-        { '@type': 'ListItem', position: 2, name: s.toerns, item: `${base}${en ? '/cruises' : '/toerns'}` },
+        { '@type': 'ListItem', position: 2, name: s.toerns, item: `${base}${en ? '/cruises/' : '/toerns/'}` },
         { '@type': 'ListItem', position: 3, name: data.breadcrumb, item: pageUrl },
       ],
     },

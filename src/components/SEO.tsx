@@ -1,4 +1,4 @@
-import { useLang, isEnHost, toInternal, stripEn, langPair, BASE_DE, BASE_EN } from '../i18n'
+import { useLang, isEnHost, toInternal, stripEn, langPair, withSlash, BASE_DE, BASE_EN } from '../i18n'
 import { useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
@@ -34,8 +34,11 @@ export default function SEO({ title, description, image, schema }: Props) {
   // Frueher trug jede englische Seite die deutsche Adresse als Canonical und
   // forderte Suchmaschinen damit auf, die englische Fassung nicht zu fuehren.
   // Ohne Query-String, damit z. B. /yachten?tab=katamaran auf /yachten zeigt.
+  // Mit abschliessendem Slash: genau die Adresse, unter der Netlify die Seite
+  // ausliefert (siehe withSlash in i18n.ts). Ohne Slash waere der Canonical eine
+  // Weiterleitung und Google bekaeme widerspruechliche Signale.
   const path = pathname.replace(/\/+$/, '') || '/'
-  const fullCanonical = `${base}${path}`
+  const fullCanonical = `${base}${withSlash(path)}`
 
   // GA4-Seitenaufruf pro Seitenwechsel (nur mit Einwilligung, sonst no-op)
   useEffect(() => { trackPageView(fullTitle) }, [path, fullTitle])
@@ -62,9 +65,9 @@ export default function SEO({ title, description, image, schema }: Props) {
       <meta name="facebook-domain-verification" content={META_DOMAIN_VERIFICATION[isEnHost() ? 'en' : 'de']} />
 
       {/* Sprachzuordnung ueber die beiden Domains hinweg */}
-      {pair && <link rel="alternate" hrefLang="de" href={`${BASE_DE}${pair.de}`} />}
-      {pair && <link rel="alternate" hrefLang="en" href={`${BASE_EN}${stripEn(pair.en)}`} />}
-      {pair && <link rel="alternate" hrefLang="x-default" href={`${BASE_DE}${pair.de}`} />}
+      {pair && <link rel="alternate" hrefLang="de" href={`${BASE_DE}${withSlash(pair.de)}`} />}
+      {pair && <link rel="alternate" hrefLang="en" href={`${BASE_EN}${withSlash(stripEn(pair.en))}`} />}
+      {pair && <link rel="alternate" hrefLang="x-default" href={`${BASE_DE}${withSlash(pair.de)}`} />}
 
       {/* Open Graph */}
       <meta property="og:title" content={fullTitle} />

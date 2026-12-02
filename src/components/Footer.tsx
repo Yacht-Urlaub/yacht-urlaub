@@ -21,10 +21,8 @@ const colsEn = [
   {
     title: 'Yachts & charter',
     links: [
-      { label: 'Sailing yacht', href: '/en/yachts?tab=monohull' },
-      { label: 'Sailing catamaran', href: '/en/yachts?tab=katamaran' },
-      { label: 'Motor yacht', href: '/en/yachts?tab=motoryacht' },
-      { label: 'Power catamaran', href: '/en/yachts?tab=motorkat' },
+      { label: 'Our yachts', href: '/en/yachts' },
+      { label: 'Yacht models', href: '/en/yacht-models' },
       { label: 'Yacht charter', href: '/en/charter/yacht-charter' },
       { label: 'Crew charter', href: '/en/charter/crew-charter' },
     ],
@@ -75,10 +73,8 @@ const colsDe = [
   {
     title: 'Yachten & Charter',
     links: [
-      { label: 'Segelyacht', href: '/yachten?tab=monohull' },
-      { label: 'Segel-Katamaran', href: '/yachten?tab=katamaran' },
-      { label: 'Motoryacht', href: '/yachten?tab=motoryacht' },
-      { label: 'Motor-Katamaran', href: '/yachten?tab=motorkat' },
+      { label: 'Unsere Yachten', href: '/yachten' },
+      { label: 'Yachtmodelle', href: '/yachtmodelle' },
       { label: 'Yacht-Charter', href: '/charter' },
       { label: 'Skipper- & Bord-Service', href: '/skipper' },
       { label: 'Crew-Charter', href: '/charter' },

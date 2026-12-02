@@ -146,7 +146,7 @@ export default function KabinenPage() {
   const labelStyle = { fontSize: '0.78rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '5px', display: 'block' } as const
 
   const base = isEnHost() ? BASE_EN : BASE_DE
-  const kabinenUrl = `${base}${lang === 'en' ? '/cabin-offers' : '/kabinen'}`
+  const kabinenUrl = `${base}${lang === 'en' ? '/cabin-offers/' : '/kabinen/'}`
   const brand = lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'
   const schema = [
     {

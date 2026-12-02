@@ -75,7 +75,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.2 }}
           style={{ fontSize: '0.8rem', letterSpacing: '0.3em', textTransform: 'uppercase', marginBottom: '1.2rem', opacity: 0.8 }}
         >
-          {lang === 'en' ? 'For more than 10 years' : 'Seit über 10 Jahren'}
+          {lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'}
         </motion.p>
 
         <motion.h1
@@ -84,7 +84,7 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.4 }}
           style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 5rem)', fontWeight: 700, lineHeight: 1.15, marginBottom: '0.5rem' }}
         >
-          {lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'}
+          {lang === 'en' ? 'Sailing holidays & yacht trips with skipper' : 'Segelurlaub & Yachtreisen mit Skipper'}
         </motion.h1>
 
         <motion.p
@@ -102,7 +102,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.8 }}
           style={{ fontSize: '0.95rem', maxWidth: '520px', lineHeight: 1.9, opacity: 0.85, marginBottom: '2.5rem' }}
         >
-          {lang === 'en' ? 'High-quality sailing holidays with skipper — from Croatia to the Caribbean, for beginners to luxury.' : 'Segel- und Yachtreisen mit Qualität — von Kroatien bis Karibik, für Einsteiger bis Luxury.'}
+          {lang === 'en' ? 'For more than 10 years: high-quality sailing holidays with skipper — from Croatia to the Caribbean, for beginners to luxury.' : 'Seit über 10 Jahren Segel- und Yachtreisen mit Qualität — von Kroatien bis Karibik, für Einsteiger bis Luxury.'}
         </motion.p>
 
         <motion.div

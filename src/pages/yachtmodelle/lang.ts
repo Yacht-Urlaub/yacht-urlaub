@@ -12,7 +12,7 @@
  * (typ === 'Katamaran'); angezeigt wird immer ein Label der Sprache (typLabel).
  */
 import { use } from 'react'
-import { BASE_DE, BASE_EN, stripEn, type Lang } from '../../i18n'
+import { BASE_DE, BASE_EN, stripEn, type Lang, withSlash } from '../../i18n'
 import { MODELS, type Model } from './data'
 
 /** Das englische Woerterbuch (ca. 150 KB) wird nur auf der englischen Seite nachgeladen und
@@ -100,7 +100,7 @@ export const pathFor = (id: string, lang: Lang) => `${basePath(lang)}/${id}`
 
 /** Absolute Adresse (fuer Schema/Canonical-artige Angaben): richtige Domain je Sprache */
 export const absUrl = (internalPath: string, lang: Lang) =>
-  lang === 'en' ? `${BASE_EN}${stripEn(internalPath)}` : `${BASE_DE}${internalPath}`
+  lang === 'en' ? `${BASE_EN}${withSlash(stripEn(internalPath))}` : `${BASE_DE}${withSlash(internalPath)}`
 
 export const BRANDS_L: Record<Lang, Record<string, string>> = {
   de: {

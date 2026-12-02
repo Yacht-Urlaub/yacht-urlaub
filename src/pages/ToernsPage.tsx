@@ -115,7 +115,7 @@ export default function ToernsPage() {
   const en = lang === 'en'
   const base = isEnHost() ? BASE_EN : BASE_DE
   const brand = en ? 'Yacht-Holiday' : 'Yacht-Urlaub'
-  const hubUrl = `${base}${en ? '/cruises' : '/toerns'}`
+  const hubUrl = `${base}${en ? '/cruises/' : '/toerns/'}`
   const catUrl = (id: string) => `${hubUrl}/${en ? enCruiseIds[id] : id}`
   const metaDescription = en
     ? 'Skippered sailing cruises for everyone: beginner, friends, family and luxury cruises in Croatia, Greece, the Caribbean and beyond – no sailing experience needed.'

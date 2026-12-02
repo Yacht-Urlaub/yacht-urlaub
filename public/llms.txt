@@ -6,31 +6,31 @@ Yacht-Urlaub (yacht-urlaub.net, englischsprachig: yacht-holiday.net) vermittelt 
 
 ## Angebote
 
-- [Reise-Packages](https://www.yacht-urlaub.net/toerns): fertige, buchbare Segeltörns mit festem Preis, nach Zielgruppe sortiert (Einsteiger, Familien, Freunde, Luxury)
-- [Kabinen-Angebote](https://www.yacht-urlaub.net/kabinen): einzelne Kabine auf einer Gemeinschaftsyacht buchen, ideal für Alleinreisende und kleine Gruppen
-- [Destinationen](https://www.yacht-urlaub.net/destinationen): Kroatien, Griechenland, Balearen, Kanaren, Karibik (BVI und Windward Islands), Seychellen, Thailand
-- [Jetzt buchen](https://www.yacht-urlaub.net/buchen): Startdatum und Dauer wählen, verfügbare Yachten und Packages finden und direkt online buchen
-- [Segeln ab Porto Heli](https://www.yacht-urlaub.net/toerns/porto-heli): neu für 2027 — Katamaran-Törn Fr–Fr auf dem Peloponnes (Nafplio, Leonidio, Kyparissi, Monemvasia) mit Skipper; Termine, Preise und Buchungsanfrage direkt auf der Seite
-- [Yachtmodelle](https://www.yacht-urlaub.net/yachtmodelle): Übersicht von 52 Charteryachten (Katamarane von Lagoon, Bali und Fountaine Pajot, Segelyachten von Jeanneau, Beneteau, Bavaria und Dufour) mit Kabinenversionen, Grundrissen, Videos und FAQ je Modell.
-- [Urlaubsplaner](https://www.yacht-urlaub.net/urlaubsplaner): individuelle Reise nach eigenen Wünschen zusammenstellen
-- [Yachten](https://www.yacht-urlaub.net/yachten): die Flotte — Segelyachten, Segel-Katamarane, Motoryachten und Motor-Katamarane von 35 bis 55 Fuß (Dufour, Bavaria, Lagoon, Bali u. a.)
-- [Yachtcharter](https://www.yacht-urlaub.net/charter): Yacht ohne Skipper chartern
-- [Skipper & Bordservice](https://www.yacht-urlaub.net/skipper): Crew-Charter, Skipper und Bordservice dazubuchen
-- [Yoga-Retreat](https://www.yacht-urlaub.net/yoga): Segeltörn mit Yoga an Bord
-- [Sailaway](https://www.yacht-urlaub.net/sailaway): 7 Tage Flottillen-Törn mit Freunden und Gleichgesinnten, Kroatien-Route ab Split (Hvar, Brač, Makarska)
+- [Reise-Packages](https://www.yacht-urlaub.net/toerns/): fertige, buchbare Segeltörns mit festem Preis, nach Zielgruppe sortiert (Einsteiger, Familien, Freunde, Luxury)
+- [Kabinen-Angebote](https://www.yacht-urlaub.net/kabinen/): einzelne Kabine auf einer Gemeinschaftsyacht buchen, ideal für Alleinreisende und kleine Gruppen
+- [Destinationen](https://www.yacht-urlaub.net/destinationen/): Kroatien, Griechenland, Balearen, Kanaren, Karibik (BVI und Windward Islands), Seychellen, Thailand
+- [Jetzt buchen](https://www.yacht-urlaub.net/buchen/): Startdatum und Dauer wählen, verfügbare Yachten und Packages finden und direkt online buchen
+- [Segeln ab Porto Heli](https://www.yacht-urlaub.net/toerns/porto-heli/): neu für 2027 — Katamaran-Törn Fr–Fr auf dem Peloponnes (Nafplio, Leonidio, Kyparissi, Monemvasia) mit Skipper; Termine, Preise und Buchungsanfrage direkt auf der Seite
+- [Yachtmodelle](https://www.yacht-urlaub.net/yachtmodelle/): Übersicht von 52 Charteryachten (Katamarane von Lagoon, Bali und Fountaine Pajot, Segelyachten von Jeanneau, Beneteau, Bavaria und Dufour) mit Kabinenversionen, Grundrissen, Videos und FAQ je Modell.
+- [Urlaubsplaner](https://www.yacht-urlaub.net/urlaubsplaner/): individuelle Reise nach eigenen Wünschen zusammenstellen
+- [Yachten](https://www.yacht-urlaub.net/yachten/): die Flotte — Segelyachten, Segel-Katamarane, Motoryachten und Motor-Katamarane von 35 bis 55 Fuß (Dufour, Bavaria, Lagoon, Bali u. a.)
+- [Yachtcharter](https://www.yacht-urlaub.net/charter/): Yacht ohne Skipper chartern
+- [Skipper & Bordservice](https://www.yacht-urlaub.net/skipper/): Crew-Charter, Skipper und Bordservice dazubuchen
+- [Yoga-Retreat](https://www.yacht-urlaub.net/yoga/): Segeltörn mit Yoga an Bord
+- [Sailaway](https://www.yacht-urlaub.net/sailaway/): 7 Tage Flottillen-Törn mit Freunden und Gleichgesinnten, Kroatien-Route ab Split (Hvar, Brač, Makarska)
 
 ## Neuigkeiten
 
-- [Charter-Modelle 2027](https://www.yacht-urlaub.net/news/charter-modelle-2027): ab 2027 buchbar — Mittwochs-Starts und verlängerte 10-Tage-Törns bei ausgewählten Yachten in Kroatien, zusätzlich zum klassischen Wochencharter
-- [Rückblick „Sail into the Seasons“](https://www.yacht-urlaub.net/news/sail-into-the-seasons-2026): Fotos und Highlights des Yacht-Urlaub-Events am 14.11.2026 in Wien (Einsteiger-Vortrag, British Virgin Islands, Sail-Off, Kojen-Angebote 2027)
+- [Charter-Modelle 2027](https://www.yacht-urlaub.net/news/charter-modelle-2027/): ab 2027 buchbar — Mittwochs-Starts und verlängerte 10-Tage-Törns bei ausgewählten Yachten in Kroatien, zusätzlich zum klassischen Wochencharter
+- [Rückblick „Sail into the Seasons“](https://www.yacht-urlaub.net/news/sail-into-the-seasons-2026/): Fotos und Highlights des Yacht-Urlaub-Events am 14.11.2026 in Wien (Einsteiger-Vortrag, British Virgin Islands, Sail-Off, Kojen-Angebote 2027)
 
 ## Hintergrund & Vertrauen
 
-- [FAQ](https://www.yacht-urlaub.net/faq): Antworten zu Buchung, Leben an Bord, Kosten, Bordkassa, Kaution
-- [Törnberichte](https://www.yacht-urlaub.net/toernberichte): Erfahrungsberichte früherer Gäste aus verschiedenen Revieren
-- [Crew](https://www.yacht-urlaub.net/crew): die Stamm-Skipper, das Bord-Personal und das Back-Office im Porträt
-- [Kontakt](https://www.yacht-urlaub.net/kontakt): Fragen, Beratung und Anfragen
-- [Reisebüro-Partner](https://www.yacht-urlaub.net/reisebuero): Informationen für Reisebüros und Vertriebspartner
+- [FAQ](https://www.yacht-urlaub.net/faq/): Antworten zu Buchung, Leben an Bord, Kosten, Bordkassa, Kaution
+- [Törnberichte](https://www.yacht-urlaub.net/toernberichte/): Erfahrungsberichte früherer Gäste aus verschiedenen Revieren
+- [Crew](https://www.yacht-urlaub.net/crew/): die Stamm-Skipper, das Bord-Personal und das Back-Office im Porträt
+- [Kontakt](https://www.yacht-urlaub.net/kontakt/): Fragen, Beratung und Anfragen
+- [Reisebüro-Partner](https://www.yacht-urlaub.net/reisebuero/): Informationen für Reisebüros und Vertriebspartner
 
 ## Englische Fassung
 
@@ -38,6 +38,6 @@ Die englischsprachige Version läuft unter einer eigenen Domain: https://www.yac
 
 ## Optional
 
-- [Impressum](https://www.yacht-urlaub.net/impressum)
-- [AGB](https://www.yacht-urlaub.net/agb)
-- Sitemaps: https://www.yacht-urlaub.net/sitemap.xml (Deutsch), https://www.yacht-holiday.net/sitemap-en.xml (Englisch)
+- [Impressum](https://www.yacht-urlaub.net/impressum/)
+- [AGB](https://www.yacht-urlaub.net/agb/)
+- Sitemaps: https://www.yacht-urlaub.net/sitemap/.xml (Deutsch), https://www.yacht-holiday.net/sitemap-en/.xml (Englisch)

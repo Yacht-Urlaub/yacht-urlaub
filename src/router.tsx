@@ -18,10 +18,10 @@ import {
   type NavigateProps,
   type To,
 } from 'react-router-dom'
-import { toHref } from './i18n'
+import { linkHref } from './i18n'
 
 function translate(to: To): To {
-  return typeof to === 'string' ? toHref(to) : to
+  return typeof to === 'string' ? linkHref(to) : to
 }
 
 export function Link({ to, ...rest }: LinkProps) {

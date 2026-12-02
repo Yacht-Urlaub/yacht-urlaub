@@ -75,6 +75,26 @@ export function toHref(pathname: string): string {
   return stripEn(pathname)
 }
 
+/** Haengt den abschliessenden Schraegstrich an (Query und #Anker bleiben erhalten).
+ *  Eine URL-Form fuer alles: Netlify liefert die vorgerenderten Seiten als
+ *  Verzeichnis-Index aus und leitet /pfad auf /pfad/ weiter. Canonical, hreflang,
+ *  Sitemap und interne Links verwenden deshalb durchgehend die Form MIT Slash,
+ *  sonst zeigen sie auf eine Weiterleitung. Dateien (".pdf", ".jpg") bleiben
+ *  unveraendert, ebenso reine Anker ("#buchen"). */
+export function withSlash(href: string): string {
+  const m = href.match(/^([^?#]*)(.*)$/)
+  const path = m ? m[1] : href
+  const rest = m ? m[2] : ''
+  if (!path || path.endsWith('/') || /\.[a-z0-9]{2,5}$/i.test(path)) return href
+  return `${path}/${rest}`
+}
+
+/** Adresse fuer einen internen Link (<Link>, navigate): wie toHref, aber mit Slash.
+ *  Fuer Routen-Definitionen weiter toHref verwenden (React Router ignoriert dort den Slash). */
+export function linkHref(pathname: string): string {
+  return withSlash(toHref(pathname))
+}
+
 /** Entfernt das /en-Praefix unabhaengig vom aktuellen Host */
 export function stripEn(pathname: string): string {
   if (pathname === '/en') return '/'
@@ -248,10 +268,10 @@ export function switchLangUrl(pathname: string, target: Lang): string {
   const pair = langPair(internal)
   if (target === 'en') {
     const en = pair ? pair.en : switchLangPath(internal, 'en')
-    return `${BASE_EN}${stripEn(en)}`
+    return `${BASE_EN}${withSlash(stripEn(en))}`
   }
   const de = pair ? pair.de : switchLangPath(internal, 'de')
-  return `${BASE_DE}${de}`
+  return `${BASE_DE}${withSlash(de)}`
 }
 
 /** UI-Wörterbuch für gemeinsame Komponenten */

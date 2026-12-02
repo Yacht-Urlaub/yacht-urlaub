@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
 import { AnchorIcon } from '../components/Icons'
-import { useLang, MAIL, isEnHost, BASE_DE, BASE_EN } from '../i18n'
+import { useLang, MAIL, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
 import { sendForm } from '../lib/sendForm'
 import RecaptchaHinweis from '../components/RecaptchaHinweis'
 
@@ -316,7 +316,7 @@ export default function UrlaubsplanerPage() {
   const loc = (group: keyof typeof optEn, v: string) => (en ? optEn[group][v] ?? v : v)
   const stepNow = en ? `Step ${step + 1} of ${s.steps.length}: ${s.steps[step]}` : `Schritt ${step + 1} von ${s.steps.length}: ${s.steps[step]}`
   const base = isEnHost() ? BASE_EN : BASE_DE
-  const pageUrl = `${base}${en ? '/holiday-planner' : '/urlaubsplaner'}`
+  const pageUrl = `${base}${withSlash(en ? '/holiday-planner' : '/urlaubsplaner')}`
   const metaTitle = en ? 'Holiday planner – request your sailing holiday | Yacht-Holiday' : 'Urlaubsplaner – Segelurlaub unverbindlich anfragen | Yacht-Urlaub'
   const metaDesc = en
     ? 'Request your sailing holiday in 5 steps: choose sailing yacht, catamaran or motor yacht, sailing area, dates and crew – free, non-binding and with personal advice.'
