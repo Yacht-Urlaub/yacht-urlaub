@@ -9,6 +9,8 @@ type Props = {
   description: string
   image?: string
   schema?: object
+  /** false: Titel genau wie uebergeben, ohne " | Marke" (z. B. wenn der Titel schon ~60 Zeichen lang ist) */
+  brandSuffix?: boolean
 }
 
 // Meta (Facebook/Instagram) Domain-Bestaetigung. Der Tag muss je Domain im
@@ -22,13 +24,13 @@ const META_DOMAIN_VERIFICATION = {
 
 const DEFAULT_IMAGE = '/images/Destinationsbilder/Header/seychelles1.jpg'
 
-export default function SEO({ title, description, image, schema }: Props) {
+export default function SEO({ title, description, image, schema, brandSuffix = true }: Props) {
   const lang = useLang()
   const { pathname } = useLocation()
   const base = isEnHost() ? BASE_EN : BASE_DE
 
   const brand = lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'
-  const fullTitle = title.includes('Yacht-Urlaub') || title.includes('Yacht-Holiday') ? title : `${title} | ${brand}`
+  const fullTitle = !brandSuffix || title.includes('Yacht-Urlaub') || title.includes('Yacht-Holiday') ? title : `${title} | ${brand}`
 
   // Canonical aus der aufgerufenen Seite ableiten, nicht aus einem festen Wert.
   // Frueher trug jede englische Seite die deutsche Adresse als Canonical und

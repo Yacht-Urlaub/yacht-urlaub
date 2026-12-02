@@ -7,6 +7,7 @@ const colsEn = [
   {
     title: 'Cruises',
     links: [
+      { label: 'Sailing holiday', href: '/en/sailing-holiday' },
       { label: 'All cruises', href: '/en/cruises' },
       { label: 'For beginners', href: '/en/cruises/for-beginners' },
       { label: 'For friends', href: '/en/cruises/for-friends' },
@@ -58,6 +59,7 @@ const colsDe = [
   {
     title: 'Törns',
     links: [
+      { label: 'Segelurlaub', href: '/segelurlaub' },
       { label: 'Alle Törns', href: '/toerns' },
       { label: 'Für Einsteiger', href: '/toerns/einsteiger' },
       { label: 'Für Freunde', href: '/toerns/freunde' },

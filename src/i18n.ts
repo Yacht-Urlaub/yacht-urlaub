@@ -109,6 +109,7 @@ export function langFromPath(pathname: string): Lang {
 /** Routen-Paare: deutsche Route ↔ englische Route (Slugs wie auf yacht-holiday.net) */
 export const routePairs: [de: string, en: string][] = [
   ['/', '/en'],
+  ['/segelurlaub', '/en/sailing-holiday'],
   ['/toerns', '/en/cruises'],
   ['/toerns/einsteiger', '/en/cruises/for-beginners'],
   ['/toerns/freunde', '/en/cruises/for-friends'],
