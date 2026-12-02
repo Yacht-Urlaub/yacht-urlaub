@@ -6,16 +6,14 @@ import { useLang } from '../i18n'
 
 const groupsEn = [
   {
-    title: 'New to sailing?',
-    subtitle: 'For beginners',
-    text: "Join our beginner's cruise and delve into everything you've ever wanted to know about life on a yacht, all while relishing a distinctive holiday experience.",
+    title: 'Sailing without prior experience',
+    text: 'An experienced skipper is on board, explains whatever you want to know and takes care of navigation and safety. Lend a hand if you like – and enjoy the rest.',
     img: '/images/toerns/card-einsteiger.webp',
     cta: 'Learn more',
     href: '/en/cruises/for-beginners',
   },
   {
     title: 'Sail with friends',
-    subtitle: 'For friends',
     text: 'Come aboard and embark on a unique holiday adventure with your friends - perfect for special occasions or as a refreshing break from the routine of everyday life.',
     img: '/images/toerns/card-freunde.webp',
     cta: 'Learn more',
@@ -23,7 +21,6 @@ const groupsEn = [
   },
   {
     title: 'Create Family Memories',
-    subtitle: 'For families',
     text: 'Experience a joy-filled family holiday with memorable experiences. Little pirates can take the helm and feel absolutely fantastic.',
     img: '/images/toerns/card-familien.webp',
     cta: 'Learn more',
@@ -31,7 +28,6 @@ const groupsEn = [
   },
   {
     title: 'Luxury sailing',
-    subtitle: 'Luxury',
     text: 'Experience pure luxury and timeless elegance on board our motor yachts full of unforgettable moments and exclusive experiences tailored to your desires.',
     img: '/images/toerns/card-luxury.webp',
     cta: 'Learn more',
@@ -41,16 +37,14 @@ const groupsEn = [
 
 const groupsDe = [
   {
-    title: 'Zum ersten Mal hier?',
-    subtitle: 'Für Einsteiger',
-    text: 'Noch nie gesegelt? Perfekt. Spüren Sie das Kribbeln, wenn sich die Yacht in Bewegung setzt – sicher begleitet von einem Skipper, der Sie entspannt einführt.',
+    title: 'Segeln ohne Vorkenntnisse',
+    text: 'Ein erfahrener Skipper ist an Bord, erklärt, was Sie wissen möchten, und kümmert sich um Navigation und Sicherheit. Sie legen Hand an, wenn Sie möchten – und genießen den Rest.',
     img: '/images/toerns/card-einsteiger.webp',
     cta: 'Einsteiger-Törns',
     href: '/toerns/einsteiger',
   },
   {
     title: 'Mit Freunden',
-    subtitle: 'Für Freunde',
     text: 'Ob Action oder Chillen: Auf eurer Yacht erlebt ihr gemeinsam, was sonst nur in Filmen passiert. Ein Urlaub, der für immer verbindet.',
     img: '/images/toerns/card-freunde.webp',
     cta: 'Freunde-Törns',
@@ -58,7 +52,6 @@ const groupsDe = [
   },
   {
     title: 'Familien-Törns',
-    subtitle: 'Für Familien',
     text: 'Ein Segelabenteuer, das Kinder staunen und Eltern durchatmen lässt. Zeit für Entdeckungen – ganz ohne Alltagsstress.',
     img: '/images/toerns/card-familien.webp',
     cta: 'Familien-Törns',
@@ -66,7 +59,6 @@ const groupsDe = [
   },
   {
     title: 'Luxury',
-    subtitle: 'Für Anspruchsvolle',
     text: 'Gönnen Sie sich Meer mit Stil. An Bord unserer Luxusyachten wird jeder Sonnenuntergang zur Privataufführung.',
     img: '/images/toerns/card-luxury.webp',
     cta: 'Luxury-Törns',
@@ -105,7 +97,6 @@ function Card({ g, i }: { g: typeof groupsDe[0]; i: number }) {
         background: 'linear-gradient(to top, rgba(18,43,64,0.9) 0%, rgba(18,43,64,0.3) 50%, transparent 100%)',
       }} />
       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '1.75rem' }}>
-        <p style={{ color: 'var(--blue-light)', fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>{g.subtitle}</p>
         <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: '#fff', fontSize: '1.4rem', marginBottom: '0.75rem', lineHeight: 1.25 }}>{g.title}</h3>
         <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.82rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>{g.text}</p>
         <Link to={g.href} className="btn btn-outline" style={{ fontSize: '0.72rem', padding: '9px 18px' }}>{g.cta} →</Link>
@@ -134,7 +125,7 @@ export default function Zielgruppen() {
             {lang === 'en' ? 'Holiday-Trips' : 'Unsere Törns'}
           </p>
           <h2 className="section-title">{lang === 'en' ? 'The right thing for everybody' : 'Ihr perfekter Segeltörn'}</h2>
-          <p className="section-subtitle">{lang === 'en' ? 'From your first sailing lesson to a luxury experience — we have the right cruise for everyone.' : 'Von der ersten Segelstunde bis zum Luxuserlebnis — wir haben den passenden Törn für jeden.'}</p>
+          <p className="section-subtitle">{lang === 'en' ? 'From your first sailing lesson to a luxury experience — we have the right cruise for you.' : 'Von der ersten Segelstunde bis zum Luxuserlebnis — wir haben den passenden Törn für Sie.'}</p>
         </motion.div>
 
         <div className="zielgruppen-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.5rem' }}>
