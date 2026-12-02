@@ -70,7 +70,7 @@ export default function DestinationPage() {
     '@type': 'TouristDestination',
     name: dest.name,
     description,
-    url: lang === 'en' ? `${base}/en/destinations/${enDestPath[dest.id] ?? dest.id}` : `${base}/destinationen/${dest.id}`,
+    url: lang === 'en' ? `${base}/destinations/${enDestPath[dest.id] ?? dest.id}/` : `${base}/destinationen/${dest.id}/`,
     image: `${base}${dest.headerImg}`,
     touristType: lang === 'en' ? ['Sailing tourism', 'Yacht charter', 'Water sports'] : ['Segeltourismus', 'Yachtcharter', 'Wassersport'],
   }

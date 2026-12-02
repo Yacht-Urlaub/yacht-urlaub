@@ -13,7 +13,7 @@ import { useMemo, useRef, useState } from 'react'
 import SEO from '../components/SEO'
 import RecaptchaHinweis from '../components/RecaptchaHinweis'
 import { Link } from '../router'
-import { useLang, isEnHost, BASE_DE, BASE_EN, MAIL, yachtModelPath } from '../i18n'
+import { useLang, isEnHost, BASE_DE, BASE_EN, MAIL, yachtModelPath, withSlash } from '../i18n'
 import { sendForm } from '../lib/sendForm'
 import { trackEvent } from '../analytics'
 import { PH_CONFIG, PH_PHOTOS, PH_PRICES, PH_SEASON, PH_SKYSCANNER_URL, PH_YACHTS, type PhYacht } from '../data/portoHeli'
@@ -312,7 +312,7 @@ export default function PortoHeliPage() {
   const lang = useLang() as Lang
   const t = T[lang]
   const base = isEnHost() ? BASE_EN : BASE_DE
-  const pageUrl = `${base}${PH_PATH[lang]}`
+  const pageUrl = `${base}${withSlash(PH_PATH[lang])}`
 
   const [yachtId, setYachtId] = useState<PhYacht['id']>('L43')
   const [week, setWeek] = useState<string | null>(null)
@@ -428,8 +428,8 @@ export default function PortoHeliPage() {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: t.crumbDest, item: `${base}${lang === 'en' ? '/destinations' : '/destinationen'}` },
-          { '@type': 'ListItem', position: 2, name: t.crumbGr, item: `${base}${lang === 'en' ? '/destinations/greece' : '/destinationen/griechenland'}` },
+          { '@type': 'ListItem', position: 1, name: t.crumbDest, item: `${base}${lang === 'en' ? '/destinations/' : '/destinationen/'}` },
+          { '@type': 'ListItem', position: 2, name: t.crumbGr, item: `${base}${lang === 'en' ? '/destinations/greece/' : '/destinationen/griechenland/'}` },
           { '@type': 'ListItem', position: 3, name: t.crumbHere, item: pageUrl },
         ],
       },

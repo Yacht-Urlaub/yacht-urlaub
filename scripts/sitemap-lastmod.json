@@ -1,838 +1,838 @@
 {
   "https://www.yacht-holiday.net/": {
-    "hash": "06f1871163d22cfc",
+    "hash": "a759d68856d904be",
     "lastmod": "2026-12-02"
   },
-  "https://www.yacht-holiday.net/book-now": {
-    "hash": "c03536d0ee633693",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/cabin-offers": {
-    "hash": "95af725f9cb81fce",
-    "lastmod": "2026-11-27"
-  },
-  "https://www.yacht-holiday.net/charter/crew-charter": {
-    "hash": "fad5194846c344c7",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/charter/yacht-charter": {
-    "hash": "a2f791d6df6f5d0d",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/contact": {
-    "hash": "a84b0d4dc8f8630b",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/contact/crew": {
-    "hash": "304ea25a59e76be8",
+  "https://www.yacht-holiday.net/book-now/": {
+    "hash": "2ac768c2458bc05f",
     "lastmod": "2026-12-02"
   },
-  "https://www.yacht-holiday.net/contact/travel-agencies": {
-    "hash": "c2c5202db883915c",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/cruises": {
-    "hash": "3311984392c786a7",
+  "https://www.yacht-holiday.net/cabin-offers/": {
+    "hash": "ee67f94017467f24",
     "lastmod": "2026-12-02"
   },
-  "https://www.yacht-holiday.net/cruises/caribbean-bvi": {
-    "hash": "65160f3d60378bd4",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/cruises/caribbean-grenadines": {
-    "hash": "6288a2c47ca7fbed",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/cruises/dalmatia-croatia": {
-    "hash": "f156481e979c2af3",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/cruises/for-beginners": {
-    "hash": "8a4efe99de453000",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/cruises/for-families": {
-    "hash": "fdf02550e3815464",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/cruises/for-friends": {
-    "hash": "929f8c86dc611bfe",
+  "https://www.yacht-holiday.net/charter/crew-charter/": {
+    "hash": "52b420284bceddf4",
     "lastmod": "2026-12-02"
   },
-  "https://www.yacht-holiday.net/cruises/greece": {
-    "hash": "7034219aed750495",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/cruises/kornati-croatia": {
-    "hash": "a64fdfdaca9b4c4f",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/cruises/luxury": {
-    "hash": "e8daf1e47eaafa08",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/cruises/porto-heli": {
-    "hash": "94a7c4ee0e12d45a",
-    "lastmod": "2026-12-01"
-  },
-  "https://www.yacht-holiday.net/data-privacy": {
-    "hash": "750af5d9c3fb6a77",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/destinations": {
-    "hash": "f2f7b7684c4a0190",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/destinations/balearic-islands": {
-    "hash": "33a147ab1744ec32",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/destinations/canaries": {
-    "hash": "2a039daab6ab6675",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/destinations/caribbean-british-virgin-islands": {
-    "hash": "e6a85bafe10b6455",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/destinations/caribbean-windward-islands": {
-    "hash": "a3a169b30d741e66",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/destinations/croatia": {
-    "hash": "f459b41277105a51",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/destinations/greece": {
-    "hash": "d3182ead955987c4",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/destinations/seychelles": {
-    "hash": "e32e9a00cff1aa4e",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/destinations/thailand": {
-    "hash": "04066bc06ff38b74",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/faq": {
-    "hash": "070e24cf41d886cf",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/holiday-planner": {
-    "hash": "5a4c15c947342974",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/imprint": {
-    "hash": "425f9ff74cc1a6bb",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/news/charter-models-2027": {
-    "hash": "715ce2534bfaace1",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/terms": {
-    "hash": "45f783ed2fb772af",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports": {
-    "hash": "26f0017d1efc8882",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports/british-virgin-islands": {
-    "hash": "59b1ce3b88b90032",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports/caribbean-a-taste-of-paradise": {
-    "hash": "90a8bae0ca83ea8f",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports/cuba-an-island-full-of-treasures": {
-    "hash": "846162e73a2d593a",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports/istria-and-the-kvarner-gulf": {
-    "hash": "e55d2582479e53c3",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports/mallorca-menorca-cabrera": {
-    "hash": "65644661bc3a989e",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports/off-to-the-kornati-islands": {
-    "hash": "24b43b6874ab2729",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports/portoroz-piran-novigrad": {
-    "hash": "a89488aa8f78bbe4",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports/sardinia-to-corsica": {
-    "hash": "5c6213c6f72f9e70",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports/sicily": {
-    "hash": "15639fce33e83864",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports/southern-dalmatia": {
-    "hash": "49c12fe354a26477",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports/split-to-dubrovnik": {
-    "hash": "4ed41a7f8e652e27",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports/the-dodecanese": {
-    "hash": "21622c56ad5ee407",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/trip-reports/the-kornati-islands": {
-    "hash": "e131272b329e92f4",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-holiday.net/yacht-models": {
-    "hash": "1008c430ccd85448",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bali-4-2": {
-    "hash": "f5298aa1bbddc2b2",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bali-4-3": {
-    "hash": "628f5a8c4e6fd7b1",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bali-4-4": {
-    "hash": "7a9fe006c15179b8",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bali-4-6": {
-    "hash": "2220580ec5952eb3",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bali-4-8": {
-    "hash": "9b39a7ccf7092ab1",
-    "lastmod": "2026-11-27"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bali-5-2": {
-    "hash": "81be7260819f72e5",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bali-5-8": {
-    "hash": "f26e7c8c002952e1",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bali-catsmart": {
-    "hash": "db06c6a891af51cb",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bali-catspace": {
-    "hash": "fd500a5c6fa7df86",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bavaria-c38": {
-    "hash": "55dbe2ffce29fe5a",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bavaria-c42": {
-    "hash": "fabc92b3b85f607f",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bavaria-c46": {
-    "hash": "6b798868daae3ff0",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bavaria-c50": {
-    "hash": "dd64c84949d6253e",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bavaria-c57": {
-    "hash": "48a0611c699d1715",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/bavaria-voyager-45": {
-    "hash": "9ee142a545bfcd43",
-    "lastmod": "2026-11-27"
-  },
-  "https://www.yacht-holiday.net/yacht-models/dufour-37": {
-    "hash": "e4ffd49b8c8937d4",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/dufour-39": {
-    "hash": "ffdaf7ae44c445cd",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/dufour-41": {
-    "hash": "4d015d3a78a6b47a",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/dufour-44": {
-    "hash": "a607865bde2b8e35",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/dufour-48": {
-    "hash": "f4d8c4acdbffdbdb",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/dufour-54": {
-    "hash": "2ed2aef0ca82d7dd",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/first-44": {
-    "hash": "e478ff357a1cee0c",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/fountaine-pajot-fp41": {
-    "hash": "b13dd88d44ed4b2c",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/fountaine-pajot-fp44": {
-    "hash": "d1409d17a48aa2bc",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/fountaine-pajot-fp48": {
-    "hash": "432eb324f72f3662",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/fountaine-pajot-fp51": {
-    "hash": "daeeb9380d59a663",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/fountaine-pajot-fp55": {
-    "hash": "9b361a7a8009d05f",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/jeanneau-54": {
-    "hash": "034d50b0bf0c03f1",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/jeanneau-55": {
-    "hash": "3fbb240e364cff63",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/jeanneau-60": {
-    "hash": "7f299106fe43c0a7",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/jeanneau-65": {
-    "hash": "17652a0439a23cdf",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/lagoon-38": {
-    "hash": "b59f67dc4f2e8a32",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/lagoon-42": {
-    "hash": "45c0c68b683bd3de",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/lagoon-43": {
-    "hash": "532c49d4a35eafa6",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/lagoon-46": {
-    "hash": "569b34fd010ccad1",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/lagoon-47": {
-    "hash": "e4568ffb5d3ba1cd",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/lagoon-50": {
-    "hash": "e1c708beae608e07",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/lagoon-51": {
-    "hash": "b346608d848666cc",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/lagoon-55": {
-    "hash": "e03d6ae1f0a78a01",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/oceanis-42": {
-    "hash": "592d72d7779fce2c",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/oceanis-47": {
-    "hash": "da1001580f476c4d",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/oceanis-48": {
-    "hash": "5dca5e00cbf0c36c",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/oceanis-51-1": {
-    "hash": "c5972591f7fa50d3",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/oceanis-52": {
-    "hash": "89a4698d71c299b5",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/oceanis-54": {
-    "hash": "3cc9f44090d0eb6c",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-380": {
-    "hash": "3357e815d7fbfa67",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-385": {
-    "hash": "eb76b6946e7982b8",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-410": {
-    "hash": "b2b2723c0f276740",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-415": {
-    "hash": "ca0c15b45432e427",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-440": {
-    "hash": "a92830a42722a050",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-455": {
-    "hash": "2f0fb687d1cab3ae",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-490": {
-    "hash": "f3f17a265b069da9",
-    "lastmod": "2026-11-30"
-  },
-  "https://www.yacht-holiday.net/yachts": {
-    "hash": "588c09fe0a20d614",
-    "lastmod": "2026-11-27"
-  },
-  "https://www.yacht-holiday.net/yoga": {
-    "hash": "776725cba1dc9508",
-    "lastmod": "2026-11-26"
+  "https://www.yacht-holiday.net/charter/yacht-charter/": {
+    "hash": "7ea2476b9c0c9c4c",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/contact/": {
+    "hash": "f2dc8378621ed23b",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/contact/crew/": {
+    "hash": "0beb1c65d014ca60",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/contact/travel-agencies/": {
+    "hash": "b844de79959295b8",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/cruises/": {
+    "hash": "527905acc6c91bac",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/cruises/caribbean-bvi/": {
+    "hash": "16385e0a3d12284d",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/cruises/caribbean-grenadines/": {
+    "hash": "1b2c25b52abfcfad",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/cruises/dalmatia-croatia/": {
+    "hash": "f27a70e84b2680ff",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/cruises/for-beginners/": {
+    "hash": "ed60e43038525960",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/cruises/for-families/": {
+    "hash": "d4e5dc5dc2e4fc10",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/cruises/for-friends/": {
+    "hash": "cb8f6f6a493b281d",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/cruises/greece/": {
+    "hash": "253db79a6ce428b0",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/cruises/kornati-croatia/": {
+    "hash": "dbb6f776e5ff1215",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/cruises/luxury/": {
+    "hash": "c1c1a2769cb07ad0",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/cruises/porto-heli/": {
+    "hash": "d20cde6f32f2390a",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/data-privacy/": {
+    "hash": "4f56165201403603",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/destinations/": {
+    "hash": "e2b3364b62298dd3",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/destinations/balearic-islands/": {
+    "hash": "cc49167a064ec613",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/destinations/canaries/": {
+    "hash": "364aeff5eeb174c4",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/destinations/caribbean-british-virgin-islands/": {
+    "hash": "0426bb41641c2f9f",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/destinations/caribbean-windward-islands/": {
+    "hash": "afa79cd48bc9dcdd",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/destinations/croatia/": {
+    "hash": "691cf168f022aca0",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/destinations/greece/": {
+    "hash": "57ce2853de571c71",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/destinations/seychelles/": {
+    "hash": "e3ce75684f5761c7",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/destinations/thailand/": {
+    "hash": "0afdb0e740a5c8d4",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/faq/": {
+    "hash": "c8db1140e4175d63",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/holiday-planner/": {
+    "hash": "92189d34f59d6fec",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/imprint/": {
+    "hash": "c38f1c81f014fd60",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/news/charter-models-2027/": {
+    "hash": "fea58f6e121dcae3",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/terms/": {
+    "hash": "164c71c8e4c02542",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/": {
+    "hash": "afd6f0473fdb989c",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/british-virgin-islands/": {
+    "hash": "be10fa7c5422c435",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/caribbean-a-taste-of-paradise/": {
+    "hash": "b21033229474a306",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/cuba-an-island-full-of-treasures/": {
+    "hash": "2fed6079d5916348",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/istria-and-the-kvarner-gulf/": {
+    "hash": "85dfa7e55415b643",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/mallorca-menorca-cabrera/": {
+    "hash": "8807d408612fb4aa",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/off-to-the-kornati-islands/": {
+    "hash": "672db6d1c6d64ca8",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/portoroz-piran-novigrad/": {
+    "hash": "4ac79ccf01f6bdba",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/sardinia-to-corsica/": {
+    "hash": "5fd3e9eb59375332",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/sicily/": {
+    "hash": "6d24fccd9222255d",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/southern-dalmatia/": {
+    "hash": "087e74eb9e2ddcbf",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/split-to-dubrovnik/": {
+    "hash": "13966b04c8cf2a39",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/the-dodecanese/": {
+    "hash": "4369730e64e79418",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/trip-reports/the-kornati-islands/": {
+    "hash": "8a7e4e7f4f866c47",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/": {
+    "hash": "b330688d33cf5fbb",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bali-4-2/": {
+    "hash": "cdb9bd5df03946ae",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bali-4-3/": {
+    "hash": "4f265537f69ad9d5",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bali-4-4/": {
+    "hash": "bc397393f6f81795",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bali-4-6/": {
+    "hash": "cec39b444c542815",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bali-4-8/": {
+    "hash": "58c89f5a9d1c6a85",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bali-5-2/": {
+    "hash": "0cefa2383c427853",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bali-5-8/": {
+    "hash": "ea83330a24358d2c",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bali-catsmart/": {
+    "hash": "566b86711ce7913f",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bali-catspace/": {
+    "hash": "b559daed11c4a9fe",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bavaria-c38/": {
+    "hash": "4f078f2bc5e019c4",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bavaria-c42/": {
+    "hash": "d77fba8af87c0d05",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bavaria-c46/": {
+    "hash": "9a0d65d2c0231b3a",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bavaria-c50/": {
+    "hash": "773b6fe3d35e863f",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bavaria-c57/": {
+    "hash": "f211dae2fdfef9f6",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/bavaria-voyager-45/": {
+    "hash": "893cf56a76ce32f5",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/dufour-37/": {
+    "hash": "a192dda558b50f7d",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/dufour-39/": {
+    "hash": "764e9aa2d1802c4a",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/dufour-41/": {
+    "hash": "5221729f683be805",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/dufour-44/": {
+    "hash": "ec069f11c4a588ca",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/dufour-48/": {
+    "hash": "e4bd422bd3c6b3b0",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/dufour-54/": {
+    "hash": "f0e0e64b64ea562b",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/first-44/": {
+    "hash": "84eb35682171ec00",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/fountaine-pajot-fp41/": {
+    "hash": "9316caa839489cc0",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/fountaine-pajot-fp44/": {
+    "hash": "390825330360865f",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/fountaine-pajot-fp48/": {
+    "hash": "89fc4fda07964281",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/fountaine-pajot-fp51/": {
+    "hash": "03d2a713d0735344",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/fountaine-pajot-fp55/": {
+    "hash": "24b022ba19697747",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/jeanneau-54/": {
+    "hash": "5460e6266a219916",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/jeanneau-55/": {
+    "hash": "85d75ceae60b5a40",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/jeanneau-60/": {
+    "hash": "7691baae01b48ba7",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/jeanneau-65/": {
+    "hash": "a165086ffac055ea",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/lagoon-38/": {
+    "hash": "547aa1160e26dcff",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/lagoon-42/": {
+    "hash": "2cfd5b4b0cda4092",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/lagoon-43/": {
+    "hash": "b83623276491422e",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/lagoon-46/": {
+    "hash": "da51ee9d789e1eda",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/lagoon-47/": {
+    "hash": "322b509a665c5879",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/lagoon-50/": {
+    "hash": "79567f2e7f5ecaca",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/lagoon-51/": {
+    "hash": "9715c8756ca1daa7",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/lagoon-55/": {
+    "hash": "aa93035abac71116",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/oceanis-42/": {
+    "hash": "6bf1b939e76c803a",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/oceanis-47/": {
+    "hash": "a8099f2123eedd3a",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/oceanis-48/": {
+    "hash": "9032b29af3f65ccb",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/oceanis-51-1/": {
+    "hash": "22860a2339e96bdc",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/oceanis-52/": {
+    "hash": "a68c1a9f05019628",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/oceanis-54/": {
+    "hash": "9bb90ea71f7c7022",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-380/": {
+    "hash": "44d38d27698f5e20",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-385/": {
+    "hash": "aa027fe7fe8ceda1",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-410/": {
+    "hash": "57e2d6bb496806d2",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-415/": {
+    "hash": "7a13d59d9557e602",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-440/": {
+    "hash": "34a431c9d131f79a",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-455/": {
+    "hash": "9dc36f91a88c4f16",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yacht-models/sun-odyssey-490/": {
+    "hash": "556c1c6d65854f50",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yachts/": {
+    "hash": "d13ad004320e79f0",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-holiday.net/yoga/": {
+    "hash": "b1bb6d9e31a53b9d",
+    "lastmod": "2026-12-02"
   },
   "https://www.yacht-urlaub.net/": {
-    "hash": "f63136f5f55dc847",
+    "hash": "572916f1325755cb",
     "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/agb": {
-    "hash": "0630e1603d54ff21",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/buchen": {
-    "hash": "5259d44591ac78d0",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/charter": {
-    "hash": "278da7f2221081a3",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/crew": {
-    "hash": "d6a7e101e1acf62d",
+  "https://www.yacht-urlaub.net/agb/": {
+    "hash": "080725b963ac90f4",
     "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/datenschutz": {
-    "hash": "a4038d25af7a637f",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/destinationen": {
-    "hash": "345436b7210dedba",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/destinationen/balearen": {
-    "hash": "d86eabb2c6a15e12",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/destinationen/griechenland": {
-    "hash": "37dfc55b9d19e2b0",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/destinationen/kanaren": {
-    "hash": "c8e44ba7527e8409",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/destinationen/karibik-bvi": {
-    "hash": "e4f5208051e8eb79",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/destinationen/karibik-windward-islands": {
-    "hash": "2a2c79f4dac06e96",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/destinationen/kroatien": {
-    "hash": "516ccb33dfc09e7c",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/destinationen/seychellen": {
-    "hash": "96b69e1ceb352d47",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/destinationen/thailand": {
-    "hash": "4575c34dacf7f6fc",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/faq": {
-    "hash": "83cb7c4320aa4ee0",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/impressum": {
-    "hash": "b08f6823bdc759b5",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/kabinen": {
-    "hash": "3f4faf384e3244f8",
-    "lastmod": "2026-11-27"
-  },
-  "https://www.yacht-urlaub.net/kontakt": {
-    "hash": "14d8aa000628d9db",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/news/charter-modelle-2027": {
-    "hash": "605db57edd4a731c",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/news/sail-into-the-seasons-2026": {
-    "hash": "86c0a635386d2ea1",
-    "lastmod": "2026-11-27"
-  },
-  "https://www.yacht-urlaub.net/packages/dalmatien": {
-    "hash": "56dd8072f3b82f54",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/packages/griechenland": {
-    "hash": "9dd3768192933b2c",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/packages/istrien": {
-    "hash": "96c23c2746e46efb",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/packages/karibik-bvi": {
-    "hash": "2dcc8d60797bc78e",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/packages/karibik-grenadinen": {
-    "hash": "96c242ad65268e17",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/packages/kornaten": {
-    "hash": "259bdaa942876847",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/reisebuero": {
-    "hash": "23954480593c5d7a",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/sailaway": {
-    "hash": "b73e1932da4ae7f0",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/skipper": {
-    "hash": "47bba014270d4266",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte": {
-    "hash": "07e909ec5cd8d927",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte/auf-den-spuren-der-kultur-in-sueddalmatien": {
-    "hash": "98b7d449e2dcb8fb",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte/auf-in-die-kornaten": {
-    "hash": "9a00fb4c2a3cffda",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte/britische-jungferninseln": {
-    "hash": "dcba5289bba9c0e3",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte/die-inselwelt-der-kornaten": {
-    "hash": "2757c145a6b58497",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte/eine-faszinierende-reise-durch-die-inselwelt-der-dodekanes-in-der-aegaeis": {
-    "hash": "992cc9b93a7a0c0a",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte/istrien-und-die-kvarner-bucht": {
-    "hash": "847b900ee8415b93",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte/kuba-eine-insel-voller-schaetze": {
-    "hash": "93310793c805fdfd",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte/mallorca-menorca-cabrera": {
-    "hash": "013d9e0a8458335b",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte/pororoz-piran-novigrad": {
-    "hash": "19ce349c20a034d0",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte/segelurlaub-in-der-karibik-a-taste-of-paradise": {
-    "hash": "2646bae367ba5b2a",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte/sizilien": {
-    "hash": "576762bbb3638c31",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte/von-sardinien-bis-korsika": {
-    "hash": "9715b97672d6f2b5",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toernberichte/von-split-nach-dubrovnik": {
-    "hash": "99e176bce360f18e",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toerns": {
-    "hash": "b736d3eb97af6b3f",
+  "https://www.yacht-urlaub.net/buchen/": {
+    "hash": "5b37abbbe569d76f",
     "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/toerns/einsteiger": {
-    "hash": "1b3e0a2504e4d599",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toerns/familien": {
-    "hash": "15d265e5b64677e0",
-    "lastmod": "2026-11-26"
-  },
-  "https://www.yacht-urlaub.net/toerns/freunde": {
-    "hash": "ee0a2e3245667c0c",
+  "https://www.yacht-urlaub.net/charter/": {
+    "hash": "340919dbf5b499c0",
     "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/toerns/luxury": {
-    "hash": "ee977fd7eaf7f521",
-    "lastmod": "2026-11-26"
+  "https://www.yacht-urlaub.net/crew/": {
+    "hash": "d39884bbda256e7c",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/toerns/porto-heli": {
-    "hash": "5bb87cdb9be63a3c",
-    "lastmod": "2026-12-01"
+  "https://www.yacht-urlaub.net/datenschutz/": {
+    "hash": "69feb5da97aecf16",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/urlaubsplaner": {
-    "hash": "26cd6ce6c9a7e880",
-    "lastmod": "2026-11-26"
+  "https://www.yacht-urlaub.net/destinationen/": {
+    "hash": "768be4a340b1f40e",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachten": {
-    "hash": "c380826d48a6c404",
-    "lastmod": "2026-11-27"
+  "https://www.yacht-urlaub.net/destinationen/balearen/": {
+    "hash": "1c9d1515c3a95f01",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle": {
-    "hash": "1e7479ec7487be29",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/destinationen/griechenland/": {
+    "hash": "c5ec6086ed2f9063",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bali-4-2": {
-    "hash": "5dfb1a2b2dd8a379",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/destinationen/kanaren/": {
+    "hash": "c57e92d520f9ff14",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bali-4-3": {
-    "hash": "fbba520a70a28f12",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/destinationen/karibik-bvi/": {
+    "hash": "e9f3c06d93c3241f",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bali-4-4": {
-    "hash": "6063f3311fc362e2",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/destinationen/karibik-windward-islands/": {
+    "hash": "8da6099c2ced7b4b",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bali-4-6": {
-    "hash": "389df3b5d49ecd98",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/destinationen/kroatien/": {
+    "hash": "6dd5407dbc3204c8",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bali-4-8": {
-    "hash": "410194a46714ad3f",
-    "lastmod": "2026-11-27"
+  "https://www.yacht-urlaub.net/destinationen/seychellen/": {
+    "hash": "71c9616e944aa255",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bali-5-2": {
-    "hash": "a4f749aab17365d7",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/destinationen/thailand/": {
+    "hash": "5db2c3be1e615342",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bali-5-8": {
-    "hash": "da349091653879d7",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/faq/": {
+    "hash": "6baceddf7cc51488",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bali-catsmart": {
-    "hash": "2f61577190ae7f2a",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/impressum/": {
+    "hash": "a8a98ee643233241",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bali-catspace": {
-    "hash": "9c9efb98fa296f75",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/kabinen/": {
+    "hash": "f08e8295cfc866a4",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bavaria-c38": {
-    "hash": "1c7db4e64c2c9c2d",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/kontakt/": {
+    "hash": "7b98452ee22a6cd1",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bavaria-c42": {
-    "hash": "5ac85eeb6efe11b5",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/news/charter-modelle-2027/": {
+    "hash": "8d1fc8d1ac819b9f",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bavaria-c46": {
-    "hash": "793d98d3d721b832",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/news/sail-into-the-seasons-2026/": {
+    "hash": "a626be9a14831792",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bavaria-c50": {
-    "hash": "acad23178edebdec",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/packages/dalmatien/": {
+    "hash": "82cc125c56327875",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bavaria-c57": {
-    "hash": "d78276b078d76d21",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/packages/griechenland/": {
+    "hash": "c8ecc5d2ec7f40dd",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/bavaria-voyager-45": {
-    "hash": "c4ea608965a1e7df",
-    "lastmod": "2026-11-27"
+  "https://www.yacht-urlaub.net/packages/istrien/": {
+    "hash": "789d22025c169e16",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/dufour-37": {
-    "hash": "86ff7656344e14f0",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/packages/karibik-bvi/": {
+    "hash": "b624c3fac4dbc183",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/dufour-39": {
-    "hash": "03a4a0c99eeb5897",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/packages/karibik-grenadinen/": {
+    "hash": "409a9f8053528f0c",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/dufour-41": {
-    "hash": "9174936e08ea243c",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/packages/kornaten/": {
+    "hash": "803d487b08b43b19",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/dufour-44": {
-    "hash": "2665d955444175ce",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/reisebuero/": {
+    "hash": "f5bdabf6c326b3ab",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/dufour-48": {
-    "hash": "4ca743a290d0a316",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/sailaway/": {
+    "hash": "5c9ddb34a7da2f2a",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/dufour-54": {
-    "hash": "b26c0b2e8b3f6a76",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/skipper/": {
+    "hash": "4521fbc71de4ce92",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/first-44": {
-    "hash": "4d468c5257070fe7",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/": {
+    "hash": "8a2da8b1e315bd20",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/fountaine-pajot-fp41": {
-    "hash": "85088c7da2589b51",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/auf-den-spuren-der-kultur-in-sueddalmatien/": {
+    "hash": "04f8b1c270819ec1",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/fountaine-pajot-fp44": {
-    "hash": "61c168935a6843af",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/auf-in-die-kornaten/": {
+    "hash": "4ef8e9e1ed179c2c",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/fountaine-pajot-fp48": {
-    "hash": "bcb0a60ff1938990",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/britische-jungferninseln/": {
+    "hash": "794176af0e8b4a72",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/fountaine-pajot-fp51": {
-    "hash": "97e581203e6b8f71",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/die-inselwelt-der-kornaten/": {
+    "hash": "d6a751c8bbd7e4b9",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/fountaine-pajot-fp55": {
-    "hash": "bd8d11cb37b4467a",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/eine-faszinierende-reise-durch-die-inselwelt-der-dodekanes-in-der-aegaeis/": {
+    "hash": "ddfd74000a9ed767",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/jeanneau-54": {
-    "hash": "9493547e9d27870e",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/istrien-und-die-kvarner-bucht/": {
+    "hash": "330e36cba9ea88ab",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/jeanneau-55": {
-    "hash": "af8754846ee83b27",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/kuba-eine-insel-voller-schaetze/": {
+    "hash": "179e8c83fdb9debc",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/jeanneau-60": {
-    "hash": "79bb79e4823c1e3e",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/mallorca-menorca-cabrera/": {
+    "hash": "0d025fcb6a904c2e",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/jeanneau-65": {
-    "hash": "78dec3033c313c1c",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/pororoz-piran-novigrad/": {
+    "hash": "fef9f1dd80004791",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-38": {
-    "hash": "193aa7068baaed92",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/segelurlaub-in-der-karibik-a-taste-of-paradise/": {
+    "hash": "93b64876622f0f5b",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-42": {
-    "hash": "1eb2997eb03783ea",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/sizilien/": {
+    "hash": "d30ed73862a5a93a",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-43": {
-    "hash": "a12d4c0279e83d65",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/von-sardinien-bis-korsika/": {
+    "hash": "e3b14c42fef6b832",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-46": {
-    "hash": "7d1139362aff93eb",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toernberichte/von-split-nach-dubrovnik/": {
+    "hash": "48948b27cf88fc54",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-47": {
-    "hash": "c26802b7951625f5",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toerns/": {
+    "hash": "665e7517ff1d67d8",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-50": {
-    "hash": "499eb8af5a5fa446",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toerns/einsteiger/": {
+    "hash": "1a47c693f5e85840",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-51": {
-    "hash": "b2062c9c743326b5",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toerns/familien/": {
+    "hash": "b3941b5252faed72",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-55": {
-    "hash": "cedb456a6c906dc9",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toerns/freunde/": {
+    "hash": "a3e6376004f9b420",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/oceanis-42": {
-    "hash": "0ee0d3eacffb2909",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toerns/luxury/": {
+    "hash": "95505aa212f3b89d",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/oceanis-47": {
-    "hash": "228fb2db5897e733",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/toerns/porto-heli/": {
+    "hash": "82ca24e48fbcb638",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/oceanis-48": {
-    "hash": "1a5b4ebbbd20b9ff",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/urlaubsplaner/": {
+    "hash": "46f2fe83c2637faa",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/oceanis-51-1": {
-    "hash": "6e9940302804d87e",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/yachten/": {
+    "hash": "9ae5b62e3bd3436b",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/oceanis-52": {
-    "hash": "f1b7b7735b9ae3f0",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/yachtmodelle/": {
+    "hash": "27b2ea24816b976b",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/oceanis-54": {
-    "hash": "de8b51e0baf7091f",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/yachtmodelle/bali-4-2/": {
+    "hash": "28561eb73424c61e",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-380": {
-    "hash": "b15be37496b30411",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/yachtmodelle/bali-4-3/": {
+    "hash": "59eef01ebbf8701b",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-385": {
-    "hash": "0aa33ab4d48421ba",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/yachtmodelle/bali-4-4/": {
+    "hash": "3cc09320b4e5959d",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-410": {
-    "hash": "9a8af837603f3a73",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/yachtmodelle/bali-4-6/": {
+    "hash": "0aba914f47da4d8f",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-415": {
-    "hash": "b0bbc645193ac194",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/yachtmodelle/bali-4-8/": {
+    "hash": "f8a155a8f1fe9d2e",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-440": {
-    "hash": "3252c14073a1101b",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/yachtmodelle/bali-5-2/": {
+    "hash": "96779dc97a988963",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-455": {
-    "hash": "36762f9a3205ef24",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/yachtmodelle/bali-5-8/": {
+    "hash": "4050d2d2873416b7",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-490": {
-    "hash": "30c614f231535e56",
-    "lastmod": "2026-11-30"
+  "https://www.yacht-urlaub.net/yachtmodelle/bali-catsmart/": {
+    "hash": "13185de2342bb202",
+    "lastmod": "2026-12-02"
   },
-  "https://www.yacht-urlaub.net/yoga": {
-    "hash": "5f4c10dac5100a2d",
-    "lastmod": "2026-11-26"
+  "https://www.yacht-urlaub.net/yachtmodelle/bali-catspace/": {
+    "hash": "c5efb49b0483a363",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/bavaria-c38/": {
+    "hash": "ff1795cb6b48fbf4",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/bavaria-c42/": {
+    "hash": "f67bc1068041c02d",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/bavaria-c46/": {
+    "hash": "71ea6c817ba059ab",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/bavaria-c50/": {
+    "hash": "ee59b9661bd57fc8",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/bavaria-c57/": {
+    "hash": "7aeb5d5a8e3003ae",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/bavaria-voyager-45/": {
+    "hash": "e5ab5d0e5ad5d7f0",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/dufour-37/": {
+    "hash": "bcf91df0cde69789",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/dufour-39/": {
+    "hash": "e8164d7c7ff48bc4",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/dufour-41/": {
+    "hash": "6a0e2de321198e3b",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/dufour-44/": {
+    "hash": "5cd112a4e2c89354",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/dufour-48/": {
+    "hash": "bbe49e825263efa5",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/dufour-54/": {
+    "hash": "4f54ffb46626e3f8",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/first-44/": {
+    "hash": "f6e9640ab0409fa9",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/fountaine-pajot-fp41/": {
+    "hash": "228933efd4567ac0",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/fountaine-pajot-fp44/": {
+    "hash": "a0d2bda395135b11",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/fountaine-pajot-fp48/": {
+    "hash": "9fc41ebde4052af7",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/fountaine-pajot-fp51/": {
+    "hash": "d1fe54bcde730a5b",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/fountaine-pajot-fp55/": {
+    "hash": "37b9d80dbba33569",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/jeanneau-54/": {
+    "hash": "eed07ac555556109",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/jeanneau-55/": {
+    "hash": "026ba2a52cf45fad",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/jeanneau-60/": {
+    "hash": "7024c2caf127e759",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/jeanneau-65/": {
+    "hash": "d73dfa5cf1590062",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-38/": {
+    "hash": "321e557df0acfe32",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-42/": {
+    "hash": "b57a5a9dd6e042f2",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-43/": {
+    "hash": "f0d3805c89a3d835",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-46/": {
+    "hash": "a9d9bf3a0641fcc0",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-47/": {
+    "hash": "225505fff3f3c73c",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-50/": {
+    "hash": "b328f03e1a3e009d",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-51/": {
+    "hash": "f8f5fa63bfa01a66",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/lagoon-55/": {
+    "hash": "0ecedf0844df7411",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/oceanis-42/": {
+    "hash": "14d532a5f1201a97",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/oceanis-47/": {
+    "hash": "1c9b744f8cce894f",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/oceanis-48/": {
+    "hash": "748b4b1dae01e1d1",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/oceanis-51-1/": {
+    "hash": "014e1c585375d64f",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/oceanis-52/": {
+    "hash": "c421ba8be8add22b",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/oceanis-54/": {
+    "hash": "aed5bce0016d32aa",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-380/": {
+    "hash": "53454e9e4a852e51",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-385/": {
+    "hash": "06a06c1d917afd71",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-410/": {
+    "hash": "b32337758dc4dc48",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-415/": {
+    "hash": "eb94ca3de0a04dc3",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-440/": {
+    "hash": "eeeba549f82ffe85",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-455/": {
+    "hash": "90f01c8e2ed74c26",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yachtmodelle/sun-odyssey-490/": {
+    "hash": "7662dacb3238faf1",
+    "lastmod": "2026-12-02"
+  },
+  "https://www.yacht-urlaub.net/yoga/": {
+    "hash": "43829f7dd162c295",
+    "lastmod": "2026-12-02"
   }
 }

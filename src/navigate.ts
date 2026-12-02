@@ -6,12 +6,12 @@
  * exportieren sollte — sonst greift Fast Refresh im Dev-Server nicht mehr.
  */
 import { useNavigate as useRouterNavigate, type NavigateOptions, type To } from 'react-router-dom'
-import { toHref } from './i18n'
+import { linkHref } from './i18n'
 
 export function useNavigate() {
   const navigate = useRouterNavigate()
   return (to: To | number, options?: NavigateOptions) => {
     if (typeof to === 'number') return navigate(to)
-    return navigate(typeof to === 'string' ? toHref(to) : to, options)
+    return navigate(typeof to === 'string' ? linkHref(to) : to, options)
   }
 }

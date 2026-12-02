@@ -32,7 +32,7 @@ export default function HomePage() {
   return (
     <main>
       <SEO
-        title={lang === 'en' ? "Yacht-Holiday – A Taste of Paradise | Sailing holidays" : "Yacht-Urlaub – A Taste of Paradise | Segel- & Yachtreisen"}
+        title={lang === 'en' ? "Sailing Holidays & Yacht Trips with Skipper | Yacht-Holiday" : "Segelurlaub & Yachtreisen mit Skipper | Yacht-Urlaub"}
         description={lang === 'en'
           ? 'Yacht-Holiday: over 10 years of quality sailing and yacht trips. From Croatia to the Caribbean, Seychelles and Thailand — for beginners, families and luxury travellers.'
           : 'Yacht-Urlaub: Seit über 10 Jahren Segel- und Yachtreisen mit Qualität. Von Kroatien bis Karibik, Seychellen und Thailand – für Einsteiger, Familien und Luxury-Reisende.'}

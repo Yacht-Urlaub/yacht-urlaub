@@ -143,7 +143,7 @@ export default function NewsCharterModelle2027Page() {
   const s = kl[lang]
   const base = isEnHost() ? BASE_EN : BASE_DE
   const path = lang === 'en' ? '/news/charter-models-2027' : '/news/charter-modelle-2027'
-  const url = `${base}${path}`
+  const url = `${base}${path}/`
 
   const schema = {
     '@context': 'https://schema.org',

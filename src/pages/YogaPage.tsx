@@ -111,7 +111,7 @@ export default function YogaPage() {
   ]
 
   const base = isEnHost() ? BASE_EN : BASE_DE
-  const yogaUrl = `${base}/yoga`
+  const yogaUrl = `${base}/yoga/`
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Product',

@@ -85,7 +85,7 @@ async function main() {
     let out = xml
 
     for (const loc of urls) {
-      const urlPath = loc.replace(base, '') || '/'
+      const urlPath = loc.replace(base, '').replace(/\/$/, '') || '/' // Sitemap: Adressen mit Slash
       const snap = snapshotFile(host, urlPath)
       if (!existsSync(snap)) {
         console.error(`Snapshot fehlt fuer ${loc}: ${path.relative(ROOT, snap)} — zuerst prerender.cjs ausfuehren.`)

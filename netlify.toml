@@ -20,7 +20,7 @@
 #      pfadgleichen DE-Regeln — z. B. /toernbericht/*)
 #   2. /en/* der DE-Domain auf die EN-Domain
 #   3. Regeln der DE-Domain
-#   4. SPA-Fallback ganz am Ende
+#   4. Unbekannte URLs: 404 (kein SPA-Fallback mehr, alles ist vorgerendert)
 #
 # Auffangregeln (/pfad/*) duerfen NIE auf ihren eigenen Elternpfad zeigen:
 # Netlify laesst den Splat auch leer matchen, die Regel traefe damit sich
@@ -45,13 +45,13 @@
 
 [[redirects]]
   from = "/yachtmodelle/hanse-*"
-  to = "/yachtmodelle"
+  to = "/yachtmodelle/"
   status = 302
   force = true
 
 [[redirects]]
   from = "/yacht-models/hanse-*"
-  to = "/yacht-models"
+  to = "/yacht-models/"
   status = 302
   force = true
 
@@ -66,7 +66,7 @@
 
 [[redirects]]
   from = "/yachtmodelle/oceanis-yacht-54"
-  to = "/yachtmodelle/oceanis-54"
+  to = "/yachtmodelle/oceanis-54/"
   status = 301
   force = true
 
@@ -78,158 +78,158 @@
 
 [[redirects]]
   from = "/yacht-models/oceanis-yacht-54"
-  to = "/yacht-models/oceanis-54"
+  to = "/yacht-models/oceanis-54/"
   status = 301
   force = true
 
 # --- 1. Englische Domain: geaenderte Alt-Pfade ---
 [[redirects]]
   from = "https://www.yacht-holiday.net/charter/"
-  to = "/charter/yacht-charter"
+  to = "/charter/yacht-charter/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/charter/results/"
-  to = "/charter/yacht-charter"
+  to = "/charter/yacht-charter/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/contact/for-travel-agencies-affiliate-partner/"
-  to = "/contact/travel-agencies"
+  to = "/contact/travel-agencies/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruises/bespoke-cruise/"
-  to = "/holiday-planner"
+  to = "/holiday-planner/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruises/bespoke-cruise/holiday-planner/"
-  to = "/holiday-planner"
+  to = "/holiday-planner/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruises/book-now/"
-  to = "/book-now"
+  to = "/book-now/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruises/kabinen-angebote/"
-  to = "/cabin-offers"
+  to = "/cabin-offers/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruises/luxury-sailing-trip/"
-  to = "/cruises/luxury"
+  to = "/cruises/luxury/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/termsconditions/"
-  to = "/terms"
+  to = "/terms/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/toernbericht/british-virgin-islands/"
-  to = "/trip-reports/british-virgin-islands"
+  to = "/trip-reports/british-virgin-islands/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/yachts/sailing-yacht-monohull/"
-  to = "/yachts?tab=monohull"
+  to = "/yachts/?tab=monohull"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/yachts/sailing-yacht-monohull/sailing-yacht-monohull/"
-  to = "/yachts?tab=monohull"
+  to = "/yachts/?tab=monohull"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/yachts/sailing-catamaran/"
-  to = "/yachts?tab=katamaran"
+  to = "/yachts/?tab=katamaran"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruise/dalmatia-package/"
-  to = "/cruises/dalmatia-croatia"
+  to = "/cruises/dalmatia-croatia/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruise/dalmatia-package-1/"
-  to = "/cruises/dalmatia-croatia"
+  to = "/cruises/dalmatia-croatia/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruise/kornati-package/"
-  to = "/cruises/kornati-croatia"
+  to = "/cruises/kornati-croatia/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruise/kornati-package-1/"
-  to = "/cruises/kornati-croatia"
+  to = "/cruises/kornati-croatia/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruise/greece-package/"
-  to = "/cruises/greece"
+  to = "/cruises/greece/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruise/greece-package-1/"
-  to = "/cruises/greece"
+  to = "/cruises/greece/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruise/caribbean-package/"
-  to = "/cruises/caribbean-bvi"
+  to = "/cruises/caribbean-bvi/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruise/caribbean-package-1/"
-  to = "/cruises/caribbean-bvi"
+  to = "/cruises/caribbean-bvi/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruise/grenadines-package/"
-  to = "/cruises/caribbean-grenadines"
+  to = "/cruises/caribbean-grenadines/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruise/grenadines-package-1/"
-  to = "/cruises/caribbean-grenadines"
+  to = "/cruises/caribbean-grenadines/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruise/*"
-  to = "/cruises"
+  to = "/cruises/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/toernbericht/*"
-  to = "/trip-reports"
+  to = "/trip-reports/"
   status = 301
   force = true
 
@@ -271,91 +271,91 @@
 #     zeigen direkt auf das Ziel, keine Weiterleitungskette.
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruises/book-now/dalmatia-croatia"
-  to = "/cruises/dalmatia-croatia"
+  to = "/cruises/dalmatia-croatia/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruises/book-now/kornati-croatia"
-  to = "/cruises/kornati-croatia"
+  to = "/cruises/kornati-croatia/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruises/book-now/greece"
-  to = "/cruises/greece"
+  to = "/cruises/greece/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruises/book-now/caribbean-bvi"
-  to = "/cruises/caribbean-bvi"
+  to = "/cruises/caribbean-bvi/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/cruises/book-now/caribbean-grenadines"
-  to = "/cruises/caribbean-grenadines"
+  to = "/cruises/caribbean-grenadines/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-urlaub.net/en/cruises/book-now/dalmatia-croatia"
-  to = "https://www.yacht-holiday.net/cruises/dalmatia-croatia"
+  to = "https://www.yacht-holiday.net/cruises/dalmatia-croatia/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://yacht-urlaub.net/en/cruises/book-now/dalmatia-croatia"
-  to = "https://www.yacht-holiday.net/cruises/dalmatia-croatia"
+  to = "https://www.yacht-holiday.net/cruises/dalmatia-croatia/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-urlaub.net/en/cruises/book-now/kornati-croatia"
-  to = "https://www.yacht-holiday.net/cruises/kornati-croatia"
+  to = "https://www.yacht-holiday.net/cruises/kornati-croatia/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://yacht-urlaub.net/en/cruises/book-now/kornati-croatia"
-  to = "https://www.yacht-holiday.net/cruises/kornati-croatia"
+  to = "https://www.yacht-holiday.net/cruises/kornati-croatia/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-urlaub.net/en/cruises/book-now/greece"
-  to = "https://www.yacht-holiday.net/cruises/greece"
+  to = "https://www.yacht-holiday.net/cruises/greece/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://yacht-urlaub.net/en/cruises/book-now/greece"
-  to = "https://www.yacht-holiday.net/cruises/greece"
+  to = "https://www.yacht-holiday.net/cruises/greece/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-urlaub.net/en/cruises/book-now/caribbean-bvi"
-  to = "https://www.yacht-holiday.net/cruises/caribbean-bvi"
+  to = "https://www.yacht-holiday.net/cruises/caribbean-bvi/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://yacht-urlaub.net/en/cruises/book-now/caribbean-bvi"
-  to = "https://www.yacht-holiday.net/cruises/caribbean-bvi"
+  to = "https://www.yacht-holiday.net/cruises/caribbean-bvi/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-urlaub.net/en/cruises/book-now/caribbean-grenadines"
-  to = "https://www.yacht-holiday.net/cruises/caribbean-grenadines"
+  to = "https://www.yacht-holiday.net/cruises/caribbean-grenadines/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://yacht-urlaub.net/en/cruises/book-now/caribbean-grenadines"
-  to = "https://www.yacht-holiday.net/cruises/caribbean-grenadines"
+  to = "https://www.yacht-holiday.net/cruises/caribbean-grenadines/"
   status = 301
   force = true
 
@@ -391,68 +391,68 @@
 # Uebersichtsseite statt auf dem jeweiligen Angebot.
 [[redirects]]
   from = "/toern/kornati-package-1"
-  to = "/packages/kornaten"
+  to = "/packages/kornaten/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/kornati-package"
-  to = "/packages/kornaten"
+  to = "/packages/kornaten/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/greece-package-1"
-  to = "/packages/griechenland"
+  to = "/packages/griechenland/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/greece-package"
-  to = "/packages/griechenland"
+  to = "/packages/griechenland/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/dalmatia-package-1"
-  to = "/packages/dalmatien"
+  to = "/packages/dalmatien/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/dalmatia-package"
-  to = "/packages/dalmatien"
+  to = "/packages/dalmatien/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/grenadines-package-1"
-  to = "/packages/karibik-grenadinen"
+  to = "/packages/karibik-grenadinen/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/grenadines-package"
-  to = "/packages/karibik-grenadinen"
+  to = "/packages/karibik-grenadinen/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/caribbean-package-1"
-  to = "/packages/karibik-bvi"
+  to = "/packages/karibik-bvi/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/caribbean-package"
-  to = "/packages/karibik-bvi"
+  to = "/packages/karibik-bvi/"
   status = 301
   force = true
 
 # Sprachpraefix aus einem frueheren Relaunch
 [[redirects]]
   from = "/english/your-skipper"
-  to = "https://www.yacht-holiday.net/charter/crew-charter"
+  to = "https://www.yacht-holiday.net/charter/crew-charter/"
   status = 301
   force = true
 
@@ -462,310 +462,353 @@
   status = 301
   force = true
 
+# Weitere Alt-URLs aus der Search Console (02.12.2026): jeweils auf die passende
+# neue Seite (301) bzw. "gone" (410), damit sie nicht als Duplikat ohne Canonical
+# oder als Soft-404 haengen bleiben. Die PDF-Regel muss VOR der Sammelregel
+# /fileadmin/files/images/paradise/* stehen.
+
+[[redirects]]
+  from = "/fileadmin/files/images/paradise/A Taste of Paradise - Karibik.pdf"
+  to = "/toernberichte/segelurlaub-in-der-karibik-a-taste-of-paradise/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/paradise"
+  to = "/toernberichte/segelurlaub-in-der-karibik-a-taste-of-paradise/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/index.php"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/buchen-widget.html"
+  to = "/buchen/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/newsbeitrag/covid19-news/"
+  to = "/404.html"
+  status = 410
+  force = true
+
+# Porto Heli: gueltig ist /toerns/porto-heli/ (Sitemap); /destinationen/porto-heli
+# kennt Google noch aus einer frueheren Struktur.
+[[redirects]]
+  from = "/destinationen/porto-heli"
+  to = "/toerns/porto-heli/"
+  status = 301
+  force = true
+
 # Dokumente der Altseite auf die entsprechenden Seiten
 [[redirects]]
   from = "/fileadmin/user_upload/AGB.pdf"
-  to = "/agb"
+  to = "/agb/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/fileadmin/user_upload/Terms.pdf"
-  to = "https://www.yacht-holiday.net/terms"
+  to = "https://www.yacht-holiday.net/terms/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/fileadmin/files/images/paradise/*"
-  to = "/toernberichte"
+  to = "/toernberichte/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toerns/jetzt-buchen/"
-  to = "/buchen"
+  to = "/buchen/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toerns/fuer-einsteiger/"
-  to = "/toerns/einsteiger"
+  to = "/toerns/einsteiger/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toerns/fuer-freunde/"
-  to = "/toerns/freunde"
+  to = "/toerns/freunde/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toerns/fuer-familien/"
-  to = "/toerns/familien"
+  to = "/toerns/familien/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toerns/individuell-planen/"
-  to = "/urlaubsplaner"
+  to = "/urlaubsplaner/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toerns/individuell/urlaubsplaner/"
-  to = "/urlaubsplaner"
+  to = "/urlaubsplaner/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toerns/jetzt-buchen/dalmatien-kroatien/"
-  to = "/packages/dalmatien"
+  to = "/packages/dalmatien/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toerns/jetzt-buchen/kornaten-kroatien/"
-  to = "/packages/kornaten"
+  to = "/packages/kornaten/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toerns/jetzt-buchen/griechenland/"
-  to = "/packages/griechenland"
+  to = "/packages/griechenland/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toerns/jetzt-buchen/karibik-bvi/"
-  to = "/packages/karibik-bvi"
+  to = "/packages/karibik-bvi/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toerns/jetzt-buchen/karibik-grenadinen/"
-  to = "/packages/karibik-grenadinen"
+  to = "/packages/karibik-grenadinen/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toerns/jetzt-buchen/kabinen-angebote/"
-  to = "/kabinen"
+  to = "/kabinen/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/charter/yacht-charter-anfragen/"
-  to = "/charter"
+  to = "/charter/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/charter/skipper-und-bord-service/"
-  to = "/skipper"
+  to = "/skipper/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/charter/ergebnisse/"
-  to = "/charter"
+  to = "/charter/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/destinationen/toernberichte/"
-  to = "/toernberichte"
+  to = "/toernberichte/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/kontakt/crew/"
-  to = "/crew"
+  to = "/crew/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/kontakt/partner/"
-  to = "/reisebuero"
+  to = "/reisebuero/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/kabinenangebote/"
-  to = "/kabinen"
+  to = "/kabinen/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/deutsch/faq/"
-  to = "/faq"
+  to = "/faq/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/yachten/segelyacht-monohull/"
-  to = "/yachten?tab=monohull"
+  to = "/yachten/?tab=monohull"
   status = 301
   force = true
 
 [[redirects]]
   from = "/yachten/segelyacht-monohull/segelyacht-monohull/"
-  to = "/yachten?tab=monohull"
+  to = "/yachten/?tab=monohull"
   status = 301
   force = true
 
 [[redirects]]
   from = "/yachten/segel-katamaran/"
-  to = "/yachten?tab=katamaran"
+  to = "/yachten/?tab=katamaran"
   status = 301
   force = true
 
 [[redirects]]
   from = "/yachten/motoryacht-monohull/"
-  to = "/yachten?tab=motoryacht"
+  to = "/yachten/?tab=motoryacht"
   status = 301
   force = true
 
 [[redirects]]
   from = "/yachten/motor-katamaran/"
-  to = "/yachten?tab=motorkat"
+  to = "/yachten/?tab=motorkat"
   status = 301
   force = true
 
 [[redirects]]
   from = "/seychellen/"
-  to = "/destinationen/seychellen"
+  to = "/destinationen/seychellen/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/karibik/"
-  to = "/destinationen/karibik-bvi"
+  to = "/destinationen/karibik-bvi/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/grenadinen/"
-  to = "/packages/karibik-grenadinen"
+  to = "/packages/karibik-grenadinen/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/yacht-holiday-bvi-landing-onlyenglisch/"
-  to = "https://www.yacht-holiday.net/destinations/caribbean-british-virgin-islands"
+  to = "https://www.yacht-holiday.net/destinations/caribbean-british-virgin-islands/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/dalmatien-package/"
-  to = "/packages/dalmatien"
+  to = "/packages/dalmatien/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/istrien-package/"
-  to = "/packages/istrien"
+  to = "/packages/istrien/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/kornaten-package/"
-  to = "/packages/kornaten"
+  to = "/packages/kornaten/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/griechenland-package/"
-  to = "/packages/griechenland"
+  to = "/packages/griechenland/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/karibik-package/"
-  to = "/packages/karibik-bvi"
+  to = "/packages/karibik-bvi/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toern/grenadinen-package/"
-  to = "/packages/karibik-grenadinen"
+  to = "/packages/karibik-grenadinen/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toernbericht/segelurlaub-in-der-karibik-a-taste-of-paradise/"
-  to = "/toernberichte/segelurlaub-in-der-karibik-a-taste-of-paradise"
+  to = "/toernberichte/segelurlaub-in-der-karibik-a-taste-of-paradise/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toernbericht/istrien-und-die-kvarner-bucht/"
-  to = "/toernberichte/istrien-und-die-kvarner-bucht"
+  to = "/toernberichte/istrien-und-die-kvarner-bucht/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toernbericht/britische-jungferninseln/"
-  to = "/toernberichte/britische-jungferninseln"
+  to = "/toernberichte/britische-jungferninseln/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toernbericht/von-sardinien-bis-korsika/"
-  to = "/toernberichte/von-sardinien-bis-korsika"
+  to = "/toernberichte/von-sardinien-bis-korsika/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toernbericht/eine-faszinierende-reise-durch-die-inselwelt-der-dodekanes-in-der-aegaeis/"
-  to = "/toernberichte/eine-faszinierende-reise-durch-die-inselwelt-der-dodekanes-in-der-aegaeis"
+  to = "/toernberichte/eine-faszinierende-reise-durch-die-inselwelt-der-dodekanes-in-der-aegaeis/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toernbericht/sizilien/"
-  to = "/toernberichte/sizilien"
+  to = "/toernberichte/sizilien/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toernbericht/von-split-nach-dubrovnik/"
-  to = "/toernberichte/von-split-nach-dubrovnik"
+  to = "/toernberichte/von-split-nach-dubrovnik/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toernbericht/die-inselwelt-der-kornaten/"
-  to = "/toernberichte/die-inselwelt-der-kornaten"
+  to = "/toernberichte/die-inselwelt-der-kornaten/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toernbericht/kuba-eine-insel-voller-schaetze/"
-  to = "/toernberichte/kuba-eine-insel-voller-schaetze"
+  to = "/toernberichte/kuba-eine-insel-voller-schaetze/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toernbericht/pororoz-piran-novigrad/"
-  to = "/toernberichte/pororoz-piran-novigrad"
+  to = "/toernberichte/pororoz-piran-novigrad/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toernbericht/mallorca-menorca-cabrera/"
-  to = "/toernberichte/mallorca-menorca-cabrera"
+  to = "/toernberichte/mallorca-menorca-cabrera/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toernbericht/auf-in-die-kornaten/"
-  to = "/toernberichte/auf-in-die-kornaten"
+  to = "/toernberichte/auf-in-die-kornaten/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/toernbericht/auf-den-spuren-der-kultur-in-sueddalmatien/"
-  to = "/toernberichte/auf-den-spuren-der-kultur-in-sueddalmatien"
+  to = "/toernberichte/auf-den-spuren-der-kultur-in-sueddalmatien/"
   status = 301
   force = true
 
@@ -773,19 +816,19 @@
 #      host-gebunden, damit sie nicht auf yacht-holiday.net feuern
 [[redirects]]
   from = "https://www.yacht-urlaub.net/toerns/jetzt-buchen/*"
-  to = "/buchen"
+  to = "/buchen/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-urlaub.net/toern/*"
-  to = "/toerns"
+  to = "/toerns/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-urlaub.net/toernbericht/*"
-  to = "/toernberichte"
+  to = "/toernberichte/"
   status = 301
   force = true
 
@@ -797,19 +840,19 @@
 
 [[redirects]]
   from = "https://yacht-urlaub.net/toerns/jetzt-buchen/*"
-  to = "/buchen"
+  to = "/buchen/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://yacht-urlaub.net/toern/*"
-  to = "/toerns"
+  to = "/toerns/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://yacht-urlaub.net/toernbericht/*"
-  to = "/toernberichte"
+  to = "/toernberichte/"
   status = 301
   force = true
 
@@ -857,14 +900,18 @@
 [[redirects]]
   from = "/form/*"
   to = "/404.html"
-  status = 404
+  status = 410
   force = true
 
-# --- 4. SPA-Fallback: muss die LETZTE Regel bleiben ---
+# --- 4. Unbekannte URLs: echtes 404 statt Soft-404 ---
+# Frueher "/* -> /index.html 200" (SPA-Fallback). Das lieferte jede unbekannte
+# URL als 200er-Kopie der Startseite. Alle gueltigen Routen (DE und EN, auch
+# alle Detailseiten per ID) haben einen Prerender-Snapshot; vorhandene Dateien
+# gehen dieser Regel (nicht erzwungen) vor. Muss die LETZTE Regel bleiben.
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "/404.html"
+  status = 404
 
 # ==========================================================================
 # Cache-Header

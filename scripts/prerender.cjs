@@ -103,7 +103,9 @@ async function serveStatic() {
 function parseSitemap(xml, baseUrl) {
   return [...xml.matchAll(/<loc>(.*?)<\/loc>/g)]
     .map(m => m[1].replace(baseUrl, ''))
-    .map(p => (p === '' ? '/' : p))
+    // Die Sitemap fuehrt die Adressen mit abschliessendem Slash (so, wie Netlify sie ausliefert);
+    // fuer Dateipfad und Routenvergleich hier ohne Slash weiterarbeiten.
+    .map(p => p.replace(/\/$/, '') || '/')
 }
 
 // Pfade, die es auf beiden Domains identisch gibt — dort braucht die

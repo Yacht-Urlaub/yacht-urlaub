@@ -240,7 +240,7 @@ export default function PackageDetailPage() {
 
   const base = isEnHost() ? BASE_EN : BASE_DE
   const pkgPath = lang === 'en' ? `/cruises/${enPkgPath[pkg.id] ?? pkg.id}` : `/packages/${pkg.id}`
-  const pkgUrl = `${base}${pkgPath}`
+  const pkgUrl = `${base}${pkgPath}/`
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
