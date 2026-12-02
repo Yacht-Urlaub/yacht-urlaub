@@ -5,15 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Minimaler Fallback, bevor React mountet bzw. fuer Routen ohne eigenen
-         Snapshot (siehe scripts/prerender.cjs). Title/Description/OG/Twitter
-         NICHT hier hart codieren: react-helmet-async (SEO.tsx) haengt seine
-         Tags nur an, statt die hier vorhandenen zu ersetzen — zwei <meta
-         name="description"> mit unterschiedlichem Inhalt sind fuer Crawler
-         ohne JavaScript (WhatsApp, GPTBot, ...) nicht zuverlaessig
-         aufloesbar, welcher gilt. Title ist die eine Ausnahme: der Browser
-         (und ein einfacher Parser) nimmt per Spezifikation ohnehin den
-         ERSTEN <title> im <head>, und react-helmet-async fuegt seinen genau
-         dort ein — ein statischer Platzhalter hier ist also harmlos. */ -->
+         Snapshot (siehe scripts/prerender.cjs). Title, Description, OG,
+         Twitter und Schema.org NICHT hier hart codieren: react-helmet-async
+         (SEO.tsx) haengt seine Tags nur an, statt die hier vorhandenen zu
+         ersetzen. Zwei Description-Tags mit unterschiedlichem Inhalt sind
+         fuer Crawler ohne JavaScript (WhatsApp, GPTBot, ...) nicht
+         zuverlaessig aufloesbar, welcher gilt. Der Platzhalter-Titel unten ist
+         die eine Ausnahme: ein Parser nimmt ohnehin den ersten Titel im Head,
+         und react-helmet-async setzt seinen genau dort ein. -->
     <title>Bavaria Voyager 45 – Segelyacht chartern | Yacht-Urlaub</title>
     <meta name="keywords" content="Yachtreisen, Segelurlaub, Kroatien segeln, Karibik segeln, Seychellen, Katamaran, Yacht Charter, Skipperreise">
     <meta name="author" content="YACHT-URLAUB Ing. Manuel Göschl, MBA">
