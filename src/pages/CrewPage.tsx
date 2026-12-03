@@ -93,7 +93,7 @@ const personal = [
     role: 'Back-Office',
     adresse: '3970 Weitra',
     kontakt: MAIL.de,
-    img: '/images/crew/Jutta.jpg',
+    img: '/images/crew/Jutta-2.jpg',
     bio: 'Jutta ist unsere gute Seele im Back-Office: Sie stimmt Termine und Unterlagen ab und sorgt dafür, dass Ihr Törn reibungslos beginnt. Bei Anfragen ist sie eine der ersten Ansprechpartnerinnen.',
   },
 ]
@@ -112,7 +112,7 @@ const personalEn = [
     role: 'Back office',
     adresse: '3970 Weitra',
     kontakt: MAIL.en,
-    img: '/images/crew/Jutta.jpg',
+    img: '/images/crew/Jutta-2.jpg',
     bio: 'Jutta is the heart of our back office: she coordinates dates and paperwork and makes sure your cruise gets off to a smooth start. When you enquire, she is one of your first points of contact.',
   },
 ]
