@@ -18,10 +18,10 @@ function isSubheading(b: DestBlock, next?: DestBlock) {
 }
 
 const dd = {
-  de: { back: '← Alle Destinationen', dest: 'Destination', pkgs: 'Unsere Packages in', offer: '▶ ZUM ANGEBOT',
+  de: { sailing: 'Segelurlaub – alle Reviere im Überblick', back: '← Alle Destinationen', dest: 'Destination', pkgs: 'Unsere Packages in', offer: '▶ ZUM ANGEBOT',
     travel: 'Reisedaten', season: 'Ideale Reisezeit', onreq: 'auf Anfrage', geo: 'Geografie',
     info: 'Allgemeine Informationen', cta: (n: string) => `Törn nach ${n} anfragen →`, planer: '/urlaubsplaner' },
-  en: { back: '← All destinations', dest: 'Destination', pkgs: 'Our packages in', offer: '▶ TO THE OFFER',
+  en: { sailing: 'Sailing holiday – all destinations at a glance', back: '← All destinations', dest: 'Destination', pkgs: 'Our packages in', offer: '▶ TO THE OFFER',
     travel: 'Travel facts', season: 'Best travel time', onreq: 'on request', geo: 'Geography',
     info: 'General information', cta: (n: string) => `Get a quote for ${n} →`, planer: '/en/holiday-planner' },
 }
@@ -57,6 +57,9 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
             {dest.country} {s.dest}
           </p>
           <h1 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#fff' }}>{dest.title}</h1>
+          <Link to={lang === 'en' ? '/en/sailing-holiday' : '/segelurlaub'} style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem', marginTop: '0.75rem', textDecoration: 'underline' }}>
+            {s.sailing}
+          </Link>
         </div>
       </div>
 

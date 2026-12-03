@@ -183,7 +183,7 @@ function PriceBlockSection({ block, bookingUrl, track }: { block: PriceBlock; bo
 const L = {
   de: { included: 'inkludiert sind:', facts: 'Reise-Facts:', route: 'Die Route', detail: 'Ihre Reise im Detail',
     map: 'Routenkarte', maps: 'Routenkarten', impressions: 'Eindrücke', prices: 'Preise', base: 'Basis-Preis',
-    pp: 'pro Person', from: 'ab', zusatz: 'Diese ZUSATZpakete sind optional bei Buchung wählbar',
+    sailing: 'Segelurlaub', pp: 'pro Person', from: 'ab', zusatz: 'Diese ZUSATZpakete sind optional bei Buchung wählbar',
     premium: 'Diese PREMIUMpakete sind optional bei Buchung wählbar', plus: 'zzgl.',
     hints: 'Generelle Hinweise', faqQ: '„Was kostet mich die gesamte Reise?" –', faqL: 'Verweis zu den FAQs »',
     book: '▶ JETZT BUCHEN!', dates: '▶ FREIE TERMINE & PREISE', indiv: 'Individueller Törn?',
@@ -192,7 +192,7 @@ const L = {
     buchen: '/buchen', planer: '/urlaubsplaner', faq: '/faq' },
   en: { included: 'included:', facts: 'Facts:', route: 'The route', detail: 'Your journey details',
     map: 'Route map', maps: 'Route maps', impressions: 'Gallery', prices: 'Prices', base: 'Base price',
-    pp: 'per person', from: 'from', zusatz: 'Following ADDITIONAL packages are available',
+    sailing: 'Sailing holiday', pp: 'per person', from: 'from', zusatz: 'Following ADDITIONAL packages are available',
     premium: 'Following PREMIUM packages are available', plus: 'plus',
     hints: 'General information', faqQ: '"What does the whole trip cost?" –', faqL: 'see our FAQs »',
     book: '▶ BOOK NOW!', dates: '▶ CHECK PRICE & AVAILABILITY', indiv: 'Bespoke cruise?',
@@ -295,6 +295,11 @@ export default function PackageDetailPage() {
 
       {/* Main content */}
       <div className="container" style={{ padding: '4rem 20px' }}>
+        <nav aria-label="Breadcrumb" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', fontSize: '0.8rem', color: '#777', marginBottom: '1.5rem' }}>
+          <Link to={lang === 'en' ? '/en/sailing-holiday' : '/segelurlaub'} style={{ color: 'var(--blue)', fontWeight: 600 }}>{s.sailing}</Link>
+          <span aria-hidden="true">›</span>
+          <span>{pkg.title}</span>
+        </nav>
         {pkg.heroIntro && (
           <p style={{ ...pStyle, fontSize: '1.02rem', marginBottom: '2.5rem', maxWidth: '860px' }}>{pkg.heroIntro}</p>
         )}

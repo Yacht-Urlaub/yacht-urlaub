@@ -83,6 +83,11 @@ export default function ToernberichtDetailPage() {
             {tb.title}
           </motion.h1>
           <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.95rem' }}>{tb.teaser}</p>
+          {(slug === 'segelurlaub-in-der-karibik-a-taste-of-paradise' || slug === 'caribbean-a-taste-of-paradise') && (
+            <Link to={lang === 'en' ? '/en/sailing-holiday' : '/segelurlaub'} style={{ color: '#fff', fontSize: '0.88rem', marginTop: '0.75rem', textDecoration: 'underline' }}>
+              {lang === 'en' ? 'Sailing holiday – overview' : 'Segelurlaub – Überblick'}
+            </Link>
+          )}
         </div>
       </div>
 
