@@ -121,10 +121,14 @@ export function disableMetaPixel() {
   deleteMetaCookies()
 }
 
-// GA4-Ereignis -> Meta-Standardereignis (+ Parametern)
+// GA4-Ereignis -> Meta-Ereignis (+ Parametern). custom: true = Meta-Custom-Event (trackCustom),
+// sonst Standardereignis. null = fuer diesen Aufruf kein Meta-Ereignis (Doppelzaehlung vermeiden).
 const num = (v: unknown) => (typeof v === 'number' && isFinite(v) ? v : undefined)
-const META_EVENTS: Record<string, (p: Record<string, unknown>) => { name: string; params: Record<string, unknown> }> = {
-  generate_lead: p => ({ name: 'Lead', params: { content_name: p.form_name } }),
+const opt = (o: Record<string, unknown>) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined))
+type MetaMap = { name: string; params: Record<string, unknown>; custom?: boolean }
+const META_EVENTS: Record<string, (p: Record<string, unknown>) => MetaMap | null> = {
+  // Urlaubsplaner: Lead kommt von planner_submit (mit Revier), nicht zusaetzlich von sendForm
+  generate_lead: p => (p.form_name === 'urlaubsplaner' ? null : { name: 'Lead', params: { content_name: p.form_name } }),
   contact_click: p => ({ name: 'Contact', params: { content_category: p.method } }),
   booking_start: p => {
     const value = num(p.value)
@@ -133,6 +137,10 @@ const META_EVENTS: Record<string, (p: Record<string, unknown>) => { name: string
       params: { ...(value !== undefined ? { value } : {}), currency: 'EUR', content_name: p.package_name },
     }
   },
+  planner_start: () => ({ name: 'PlannerStart', params: {}, custom: true }),
+  planner_step: p => ({ name: 'PlannerStep', params: opt({ step_number: p.step_number, step_name: p.step_name, destination: p.destination }), custom: true }),
+  planner_yacht_select: p => ({ name: 'PlannerYachtSelect', params: opt({ yacht_model: p.yacht_model, destination: p.destination }), custom: true }),
+  planner_submit: p => ({ name: 'Lead', params: opt({ content_name: 'urlaubsplaner', content_category: p.destination, yacht_model: p.yacht_model }) }),
 }
 
 /** PageView (bei jedem SPA-Seitenwechsel). Gibt die eventID zurueck (oder undefined ohne Einwilligung). */
@@ -148,8 +156,9 @@ export function trackMetaEvent(gaName: string, params: Record<string, unknown> =
   if (!active || !window.fbq) return undefined
   const map = META_EVENTS[gaName]
   if (!map) return undefined
-  const { name, params: metaParams } = map(params)
+  const mapped = map(params)
+  if (!mapped) return undefined
   const eventID = newEventId()
-  window.fbq('track', name, metaParams, { eventID })
+  window.fbq(mapped.custom ? 'trackCustom' : 'track', mapped.name, mapped.params, { eventID })
   return eventID
 }
