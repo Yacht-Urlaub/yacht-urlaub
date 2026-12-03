@@ -84,7 +84,7 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.4 }}
           style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 5rem)', fontWeight: 700, lineHeight: 1.15, marginBottom: '0.5rem' }}
         >
-          {lang === 'en' ? 'Sailing holidays & yacht trips with skipper' : 'Segelurlaub & Yachtreisen mit Skipper'}
+          {lang === 'en' ? 'Sailing holidays & yacht trips with\u00a0skipper' : 'Segelurlaub & Yachtreisen mit\u00a0Skipper'}
         </motion.h1>
 
         <motion.p

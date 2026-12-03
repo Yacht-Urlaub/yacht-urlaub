@@ -143,13 +143,15 @@ const T = {
         {
           title: 'Segelyacht (Monohull)',
           text: 'Das klassische Segelgefühl: ein schlankes Schiff, das sich beim Segeln leicht zur Seite neigt. Die Wohnbereiche sind kompakter, dafür ist der Charterpreis meist niedriger. Eine gute Wahl für Paare, Freunde und kleinere Gruppen.',
-          img: '/images/yachten/51er vor Split.jpg',
-          alt: 'Segelyacht (Monohull) unter Segeln vor Split, Kroatien',
+          img: '/images/yachten/Dufour_41_Performance.jpg',
+          pos: '50% 62%',
+          alt: 'Segelyacht (Monohull) vor Anker in einer türkisfarbenen Bucht',
         },
         {
           title: 'Segel-Katamaran',
           text: 'Mehr Platz und mehr Ruhe im Seegang: ein großes Cockpit, breites Vordeck und Kabinen mit eigenem Bad pro Rumpf. Dafür liegt der Preis meist höher; bei unseren Packages gilt für Katamarane eine Mindestteilnehmerzahl von 6 Personen.',
           img: '/images/yachten/katamaran.jpg',
+          pos: '50% 50%',
           alt: 'Segel-Katamaran mit großem Cockpit für den Segelurlaub mit Familie oder Freunden',
         },
       ],
@@ -166,10 +168,10 @@ const T = {
         { title: 'Für Freunde', text: 'Gemeinsam segeln, baden und feiern.', link: [{ to: '/toerns/freunde', label: 'Freunde-Törns' }], img: '/images/toerns/card-freunde.webp', alt: 'Segelurlaub mit Freunden auf dem Vordeck' },
         { title: 'Segelurlaub mit Familie', text: 'Ein Abenteuer, das Kinder staunen und Eltern durchatmen lässt.', link: [{ to: '/toerns/familien', label: 'Familien-Törns' }], img: '/images/toerns/card-familien.webp', alt: 'Segelurlaub mit Familie: Eltern und Kinder an Bord' },
         { title: 'Luxury', text: 'Yachtcharter der Extraklasse mit Crew.', link: [{ to: '/toerns/luxury', label: 'Luxury-Törns' }], img: '/images/toerns/card-luxury.webp', alt: 'Luxus-Yachtreise auf einer Motoryacht' },
-        { title: 'Kabinen-Angebote', text: 'Einzelne Kabine buchen – ideal für Alleinreisende und Paare.', link: [{ to: '/kabinen', label: 'Kabinen-Angebote' }] },
-        { title: 'Yoga-Retreat', text: 'Yoga und Segeln: Entspannung an Bord und an Land.', link: [{ to: '/yoga', label: 'Yoga-Törn' }] },
+        { title: 'Kabinen-Angebote', text: 'Einzelne Kabine buchen – ideal für Alleinreisende und Paare.', link: [{ to: '/kabinen', label: 'Kabinen-Angebote' }], img: '/images/kabinen/dubrovnik/doppelkabine.webp', alt: 'Doppelkabine auf einer Gemeinschaftsyacht für Kabinen-Angebote' },
+        { title: 'Yoga-Retreat', text: 'Yoga und Segeln: Entspannung an Bord und an Land.', link: [{ to: '/yoga', label: 'Yoga-Törn' }], img: '/images/yoga/Rebecca_Yoga_Bucht.jpg', pos: '50% 46%', alt: 'Yoga-Übung über einer Bucht mit Booten beim Yoga-Segeltörn' },
         { title: 'SailAway', text: 'Die Partyflotte für junge Gruppen.', link: [{ to: '/sailaway', label: 'SailAway Partyflotte' }] },
-      ] as (Card & { img?: string; alt?: string })[],
+      ] as (Card & { img?: string; alt?: string; pos?: string })[],
     },
     cost: {
       h: 'Was kostet ein Segelurlaub?',
@@ -326,13 +328,15 @@ const T = {
         {
           title: 'Sailing yacht (monohull)',
           text: 'The classic sailing feel: a slim boat that heels slightly under sail. Living areas are more compact, but the charter price is usually lower. A good choice for couples, friends and smaller groups.',
-          img: '/images/yachten/51er vor Split.jpg',
-          alt: 'Sailing yacht (monohull) under sail off Split, Croatia',
+          img: '/images/yachten/Dufour_41_Performance.jpg',
+          pos: '50% 62%',
+          alt: 'Sailing yacht (monohull) at anchor in a turquoise bay',
         },
         {
           title: 'Sailing catamaran',
           text: 'More space and a steadier ride: a large cockpit, a wide foredeck and cabins with their own bathroom in each hull. The price is usually higher; on our cruises catamarans need a minimum of 6 guests.',
           img: '/images/yachten/katamaran.jpg',
+          pos: '50% 50%',
           alt: 'Sailing catamaran with a large cockpit for a sailing holiday with family or friends',
         },
       ],
@@ -349,9 +353,9 @@ const T = {
         { title: 'For friends', text: 'Sail, swim and celebrate together.', link: [{ to: '/en/cruises/for-friends', label: 'Cruises for friends' }], img: '/images/toerns/card-freunde.webp', alt: 'Sailing holiday with friends on the foredeck' },
         { title: 'Sailing holiday with family', text: 'An adventure that amazes the kids and lets parents breathe out.', link: [{ to: '/en/cruises/for-families', label: 'Family cruises' }], img: '/images/toerns/card-familien.webp', alt: 'Sailing holiday with family: parents and children on board' },
         { title: 'Luxury', text: 'Premium yacht charter with crew.', link: [{ to: '/en/cruises/luxury', label: 'Luxury cruises' }], img: '/images/toerns/card-luxury.webp', alt: 'Luxury yacht trip on a motor yacht' },
-        { title: 'Cabin offers', text: 'Book a single cabin – ideal for solo travellers and couples.', link: [{ to: '/en/cabin-offers', label: 'Cabin offers' }] },
-        { title: 'Yoga retreat', text: 'Yoga and sailing: relaxation on board and ashore.', link: [{ to: '/en/yoga', label: 'Yoga cruise' }] },
-      ] as (Card & { img?: string; alt?: string })[],
+        { title: 'Cabin offers', text: 'Book a single cabin – ideal for solo travellers and couples.', link: [{ to: '/en/cabin-offers', label: 'Cabin offers' }], img: '/images/kabinen/dubrovnik/doppelkabine.webp', alt: 'Double cabin on a shared yacht for single cabin bookings' },
+        { title: 'Yoga retreat', text: 'Yoga and sailing: relaxation on board and ashore.', link: [{ to: '/en/yoga', label: 'Yoga cruise' }], img: '/images/yoga/Rebecca_Yoga_Bucht.jpg', pos: '50% 46%', alt: 'Yoga pose above a bay with small boats on a yoga sailing cruise' },
+      ] as (Card & { img?: string; alt?: string; pos?: string })[],
     },
     cost: {
       h: 'How much does a sailing holiday cost?',
@@ -575,7 +579,7 @@ export default function SegelurlaubPage() {
             {s.boat.cards.map(c => (
               <div key={c.title} style={card}>
                 <div style={{ height: '220px', overflow: 'hidden' }}>
-                  <img src={c.img} alt={c.alt} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src={c.img} alt={c.alt} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: c.pos }} />
                 </div>
                 <div style={{ padding: '1.35rem' }}>
                   <h3 style={h3}>{c.title}</h3>
@@ -598,7 +602,7 @@ export default function SegelurlaubPage() {
               <div key={c.title} style={card}>
                 {c.img && (
                   <div style={{ height: '150px', overflow: 'hidden' }}>
-                    <img src={c.img} alt={c.alt ?? ''} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src={c.img} alt={c.alt ?? ''} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: c.pos }} />
                   </div>
                 )}
                 <div style={{ padding: '1.2rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
