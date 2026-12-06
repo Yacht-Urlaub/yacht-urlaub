@@ -146,6 +146,7 @@ export const routePairs: [de: string, en: string][] = [
   ['/destinationen', '/en/destinations'],
   ['/destinationen/kroatien', '/en/destinations/croatia'],
   ['/destinationen/griechenland', '/en/destinations/greece'],
+  ['/destinationen/tuerkei', '/en/destinations/turkey'],
   ['/destinationen/balearen', '/en/destinations/balearic-islands'],
   ['/destinationen/kanaren', '/en/destinations/canaries'],
   ['/destinationen/karibik-bvi', '/en/destinations/caribbean-british-virgin-islands'],
@@ -171,6 +172,7 @@ export const routePairs: [de: string, en: string][] = [
 export const enDestSlugs: Record<string, string> = {
   croatia: 'kroatien',
   greece: 'griechenland',
+  turkey: 'tuerkei',
   'balearic-islands': 'balearen',
   canaries: 'kanaren',
   'caribbean-british-virgin-islands': 'karibik-bvi',

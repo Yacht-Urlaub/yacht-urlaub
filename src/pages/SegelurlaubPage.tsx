@@ -70,7 +70,7 @@ const T = {
     },
     reviere: {
       h: 'Die schönsten Reviere für Ihren Segelurlaub',
-      intro: 'Ob kurze Etappen in Kroatien, Inselhüpfen in Griechenland oder Karibik im Winter: Hier sind unsere Reviere im Überblick.',
+      intro: 'Ob kurze Etappen in Kroatien, Inselhüpfen in Griechenland, Buchten in der Türkei oder Karibik im Winter: Hier sind unsere Reviere im Überblick.',
       season: 'Beste Reisezeit',
       cards: [
         {
@@ -91,6 +91,11 @@ const T = {
             { to: '/packages/griechenland', label: 'Package Griechenland' },
             { to: '/toerns/porto-heli', label: 'Segeln ab Porto Heli' },
           ],
+        },
+        {
+          id: 'tuerkei', title: 'Segelurlaub in der Türkei',
+          text: 'Ab Bodrum, Marmaris oder Göcek: Pinienbuchten, antike Stätten direkt am Ufer und Abende am Restaurant-Steg. Das Revier ist lang befahrbar und oft günstiger als Kroatien oder Griechenland.',
+          link: [{ to: '/destinationen/tuerkei', label: 'Revier Türkei' }],
         },
         {
           id: 'karibik-bvi', title: 'Segelurlaub auf den Britischen Jungferninseln (BVI)',
@@ -198,7 +203,7 @@ const T = {
       h: 'Häufige Fragen zum Segelurlaub',
       all: 'Alle Fragen und Antworten ansehen »', allTo: '/faq',
       items: [
-        { q: 'Wann ist die beste Reisezeit für einen Segelurlaub?', a: 'In Kroatien, Griechenland und auf den Balearen von April bzw. Mai bis Oktober, in der Karibik und in Thailand von November bis April, auf den Kanaren ganzjährig. Der Hochsommer ist am wärmsten, Frühjahr und Herbst sind ruhiger und milder.' },
+        { q: 'Wann ist die beste Reisezeit für einen Segelurlaub?', a: 'In Kroatien, Griechenland, der Türkei und auf den Balearen von April bzw. Mai bis Oktober, in der Karibik und in Thailand von November bis April, auf den Kanaren ganzjährig. Der Hochsommer ist am wärmsten, Frühjahr und Herbst sind ruhiger und milder.' },
         { q: 'Wie viele Personen können mitreisen?', a: 'Unsere Packages sind für Gruppen von etwa 4 bis 12 Personen ausgelegt; die Mindestteilnehmerzahl liegt bei 4 Personen, bei Katamaranen bei 6. Für Einzelreisende und Paare gibt es Kabinen-Angebote, bei denen Sie einen Platz auf einer Yacht buchen.' },
         { q: 'Brauche ich einen Segelschein oder Segelerfahrung?', a: 'Nein. Bei Reisen mit Skipper sind weder Vorkenntnisse noch ein Bootsführerschein nötig. Wer ohne Skipper segeln möchte, braucht in der Regel einen Bootsführerschein; dazu beraten wir Sie gerne.' },
         { q: 'Was ist im Preis enthalten?', a: 'Im Basis-Preis sind die Yacht mit Übernachtung an Bord und der Skipper enthalten. Nicht enthalten sind unter anderem Endreinigung, Sprit, Hafengebühren, Proviant und die Anreise. Einiges davon lässt sich als Zusatzpaket buchen, zum Beispiel eine Spritpauschale oder das Comfort-Package.' },
@@ -256,7 +261,7 @@ const T = {
     },
     reviere: {
       h: 'The best destinations for your sailing holiday',
-      intro: 'Short hops in Croatia, island-hopping in Greece or the Caribbean in winter: here are our sailing areas at a glance.',
+      intro: 'Short hops in Croatia, island-hopping in Greece, bays in Turkey or the Caribbean in winter: here are our sailing areas at a glance.',
       season: 'Best time to travel',
       cards: [
         {
@@ -276,6 +281,11 @@ const T = {
             { to: '/en/cruises/greece', label: 'Greece cruise' },
             { to: '/en/cruises/porto-heli', label: 'Sailing from Porto Heli' },
           ],
+        },
+        {
+          id: 'tuerkei', title: 'Sailing holiday in Turkey',
+          text: 'From Bodrum, Marmaris or Göcek: pine-fringed bays, ancient sites right on the shore and evenings at the restaurant jetty. A long season, and often cheaper than Croatia or Greece.',
+          link: [{ to: '/en/destinations/turkey', label: 'Turkey' }],
         },
         {
           id: 'karibik-bvi', title: 'Sailing holiday in the British Virgin Islands (BVI)',
@@ -382,7 +392,7 @@ const T = {
       h: 'Frequently asked questions about sailing holidays',
       all: 'See all questions and answers »', allTo: '/en/faq',
       items: [
-        { q: 'When is the best time for a sailing holiday?', a: 'In Croatia, Greece and the Balearics from April or May to October, in the Caribbean and Thailand from November to April, and year-round in the Canary Islands. High summer is the warmest; spring and autumn are quieter and milder.' },
+        { q: 'When is the best time for a sailing holiday?', a: 'In Croatia, Greece, Turkey and the Balearics from April or May to October, in the Caribbean and Thailand from November to April, and year-round in the Canary Islands. High summer is the warmest; spring and autumn are quieter and milder.' },
         { q: 'How many people can join?', a: 'Our cruises are designed for groups of roughly 4 to 12 people; the minimum is 4 guests, or 6 on catamarans. For solo travellers and couples there are cabin offers where you book a place on a yacht.' },
         { q: 'Do I need a sailing licence or experience?', a: 'No. On trips with a skipper you need neither experience nor a boating licence. If you want to sail without a skipper you usually need a boating licence; we are happy to advise you.' },
         { q: 'What is included in the price?', a: 'The base price covers the yacht with accommodation on board and the skipper. Not included are, among other things, final cleaning, fuel, port fees, provisions and travel to the departure port. Some of these can be added as extra packages, for example a fuel flat rate or the Comfort package.' },

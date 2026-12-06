@@ -33,6 +33,7 @@ const colsEn = [
     links: [
       { label: 'Croatia', href: '/en/destinations/croatia' },
       { label: 'Greece', href: '/en/destinations/greece' },
+      { label: 'Turkey', href: '/en/destinations/turkey' },
       { label: 'Balearic Islands', href: '/en/destinations/balearic-islands' },
       { label: 'Canary Islands', href: '/en/destinations/canaries' },
       { label: 'Caribbean - BVI', href: '/en/destinations/caribbean-british-virgin-islands' },
@@ -87,6 +88,7 @@ const colsDe = [
     links: [
       { label: 'Kroatien', href: '/destinationen/kroatien' },
       { label: 'Griechenland', href: '/destinationen/griechenland' },
+      { label: 'Türkei', href: '/destinationen/tuerkei' },
       { label: 'Balearen', href: '/destinationen/balearen' },
       { label: 'Kanaren', href: '/destinationen/kanaren' },
       { label: 'Karibik-BVI', href: '/destinationen/karibik-bvi' },

@@ -7,7 +7,7 @@ import { useLang, enDestSlugs } from '../i18n'
 
 const enDestPath: Record<string, string> = Object.fromEntries(Object.entries(enDestSlugs).map(([slug, id]) => [id, slug]))
 
-// Einheitliches Raster: alle 8 Destinationen, beste Bilder.
+// Einheitliches Raster: alle 9 Destinationen, beste Bilder.
 // Eigene, auf die Kartengroesse (max. ~280px Desktop / ~340px mobil, siehe
 // .dest-card) verkleinerte WebP-Thumbnails statt der Originaldateien — die
 // werden an anderer Stelle (Headerbilder, Packages-Karten) in voller
@@ -15,6 +15,7 @@ const enDestPath: Record<string, string> = Object.fromEntries(Object.entries(enD
 const grid = [
   { id: 'kroatien', img: '/images/Destinationsbilder/grid/kroatien.webp' },
   { id: 'griechenland', img: '/images/Destinationsbilder/grid/griechenland.webp' },
+  { id: 'tuerkei', img: '/images/Destinationsbilder/grid/tuerkei.webp' },
   { id: 'balearen', img: '/images/Destinationsbilder/grid/balearen.webp' },
   { id: 'kanaren', img: '/images/Destinationsbilder/grid/kanaren.webp' },
   { id: 'karibik-bvi', img: '/images/Destinationsbilder/grid/karibik-bvi.webp' },
@@ -61,7 +62,7 @@ export default function DestinationenOverview({ standalone = false }: { standalo
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.5, delay: (i % 4) * 0.08 }}
+                transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
                 onClick={() => navigate(destHref(item.id))}
                 className="dest-card"
                 aria-label={`Destination ${d.name}`}
@@ -111,13 +112,13 @@ export default function DestinationenOverview({ standalone = false }: { standalo
         .dest-promo-cta { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-light); white-space: nowrap; }
         .dest-grid {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(3, 1fr);
           gap: 14px;
         }
         .dest-card {
           position: relative;
           display: block;
-          aspect-ratio: 3 / 4;
+          aspect-ratio: 4 / 3;
           border: none;
           border-radius: 12px;
           overflow: hidden;
