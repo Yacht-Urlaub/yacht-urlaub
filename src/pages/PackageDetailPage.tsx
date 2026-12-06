@@ -11,6 +11,7 @@ import { packagesEn } from '../data/packagesEn'
 import { useLang, enPkgSlugs, enPkgPath, isEnHost, BASE_DE, BASE_EN } from '../i18n'
 import type { PriceBlock, Addon } from '../components/Packages'
 import Buchungsstrecke from '../components/Buchungsstrecke'
+import { ladeKalender, abPreis as berechneAbPreis } from '../lib/planyo'
 
 // Packages mit eigener Buchungsstrecke statt Planyo-Iframe (Block 1: Pilot Dalmatien).
 // Weitere Packages brauchen zusätzlich einen Eintrag in netlify/lib/packages.mjs.
@@ -220,6 +221,15 @@ export default function PackageDetailPage() {
   const pid = lang === 'en' ? (enPkgSlugs[id ?? ''] ?? id) : id
   const pkg = list.find(p => p.id === pid)
   const [lightbox, setLightbox] = useState<number | null>(null)
+  // Bei Direktbuchung kommt der „ab“-Preis aus Planyo (günstigster Starttag, 7 Tage).
+  // Bis er da ist (und im Snapshot) steht der gepflegte Wert aus den Package-Daten.
+  const [planyoAb, setPlanyoAb] = useState<number | null>(null)
+  useEffect(() => {
+    if (!pkg || !DIREKTBUCHUNG.has(pkg.id)) return
+    let aktiv = true
+    ladeKalender(pkg.id, lang).then((k) => { if (aktiv) setPlanyoAb(berechneAbPreis(k)) }).catch(() => {})
+    return () => { aktiv = false }
+  }, [pkg, lang])
   const [mapIdx, setMapIdx] = useState(0)
 
   useEffect(() => {
@@ -241,6 +251,7 @@ export default function PackageDetailPage() {
   }
 
   const direkt = DIREKTBUCHUNG.has(pkg.id)
+  const abAnzeige = planyoAb !== null ? String(Math.round(planyoAb)) : pkg.price
   const bookingUrl = direkt ? DIREKT_ANKER : planyoBookingUrl(pkg.id, lang)
   // GA4 booking_start: Paketname + Einstiegspreis pro Person (EUR), siehe docs/analytics.md
   const bookingTrack = {
@@ -377,7 +388,7 @@ export default function PackageDetailPage() {
                         boxShadow: '0 6px 20px rgba(2,132,199,0.4)', textAlign: 'center', lineHeight: 1.15,
                       }}>
                         <span style={{ fontSize: '0.72rem', opacity: 0.9 }}>{s.from}</span>
-                        <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.55rem', fontWeight: 700 }}>€ {pkg.price},-</span>
+                        <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.55rem', fontWeight: 700 }}>€ {abAnzeige},-</span>
                         <span style={{ fontSize: '0.7rem', opacity: 0.9 }}>{s.pp}</span>
                       </div>
                     </div>
@@ -402,7 +413,7 @@ export default function PackageDetailPage() {
                 }}>
                   <p style={{ fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.3rem', opacity: 0.85 }}>{s.from}</p>
                   <p style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '3rem', fontWeight: 700, lineHeight: 1, marginBottom: '0.3rem' }}>
-                    € {pkg.price},-
+                    € {abAnzeige},-
                   </p>
                   <p style={{ fontSize: '0.85rem', opacity: 0.85 }}>{s.pp}{pkg.priceNote ? ` (${pkg.priceNote})` : ''}</p>
                 </div>
@@ -576,7 +587,7 @@ export default function PackageDetailPage() {
 
         {/* Preise */}
         {pkg.priceBlocks.map((block, i) => (
-          <PriceBlockSection key={i} block={block} bookingUrl={bookingUrl} track={bookingTrack} />
+          <PriceBlockSection key={i} block={direkt && planyoAb !== null && block.base === pkg.price ? { ...block, base: abAnzeige } : block} bookingUrl={bookingUrl} track={bookingTrack} />
         ))}
 
         {/* CTA */}

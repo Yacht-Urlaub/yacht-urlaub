@@ -87,8 +87,23 @@ async function holeJson<T>(url: string, init?: RequestInit): Promise<T> {
   return body.data as T
 }
 
+// Ein Aufruf je Package und Sprache pro Seitenaufruf (Package-Seite und Strecke teilen ihn)
+const kalenderCache = new Map<string, Promise<Kalender>>()
 export function ladeKalender(pkg: string, lang: Lang): Promise<Kalender> {
-  return holeJson<Kalender>(`/.netlify/functions/planyo-kalender?${new URLSearchParams({ pkg, lang })}`)
+  const k = `${pkg}|${lang}`
+  let p = kalenderCache.get(k)
+  if (!p) {
+    p = holeJson<Kalender>(`/.netlify/functions/planyo-kalender?${new URLSearchParams({ pkg, lang })}`)
+    p.catch(() => kalenderCache.delete(k))
+    kalenderCache.set(k, p)
+  }
+  return p
+}
+
+/** Günstigster Wochenpreis p.P. (7 Tage) über alle buchbaren Starttage, aus Planyo. */
+export function abPreis(kal: Kalender): number | null {
+  const preise = Object.values(kal.tage).map((t) => t[7]?.preis).filter((x): x is number => typeof x === 'number')
+  return preise.length ? Math.min(...preise) : null
 }
 
 export function ladePreis(a: Auswahl, lang: Lang, signal?: AbortSignal, nurReise = false): Promise<Preis> {

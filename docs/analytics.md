@@ -17,8 +17,11 @@ Stand: Dezember 2026. Code: `src/analytics.ts`, `src/metaPixel.ts`,
   Domains. Läuft über dieselbe Einwilligung und dieselben Aufrufstellen wie
   GA4 (siehe Abschnitt „Meta-Pixel“ unten). Conversions API (serverseitig) und
   `Purchase` sind **nicht** Teil dieses Stands.
-- Planyo-Buchungen (`purchase`) sind **nicht** Teil dieses Stands (kommt mit
-  dem Umbau der Customer Journey). Der Planyo-iFrame wird nicht angefasst.
+- Planyo-Buchungen (`purchase`): Für Packages mit eigener Buchungsstrecke
+  (Block 1, Pilot Dalmatien) feuert `purchase` im Browser auf der
+  Bestätigungsseite. Noch **nicht** als Schlüsselereignis markiert und noch
+  ohne Meta-Gegenstück; serverseitige Messung über die Planyo-Webhooks folgt
+  in Block 2. Für alle anderen Packages bleibt der Planyo-iFrame.
 
 ## Einwilligung (Consent Mode v2, „Advanced“)
 
@@ -108,6 +111,9 @@ mitgeben).
 | `contact_click` | Klick auf WhatsApp-, `tel:`- oder `mailto:`-Link (ein Listener in `App.tsx`) | `method`: `whatsapp` \| `phone` \| `email`; `link_location`: `fab` \| `side_contact` \| `header` \| `footer` \| `contact_page` \| `contact_section` \| `content` |
 | `booking_start` | Klick auf „Jetzt buchen“ bei einem Package (öffnet das Planyo-Buchungsfenster) | `package_name`, `package_id`, `value` (Einstiegspreis pro Person), `currency` = `EUR` |
 | `booking_search` | Suche im Planyo-Widget auf /buchen abgeschickt | – |
+| `booking_start` (Direktbuchung) | Packages mit eigener Buchungsstrecke (Pilot Dalmatien): erste Interaktion mit der Strecke (Klick/Fokus), einmal pro Seitenaufruf | wie oben, `value` = günstigster Wochenpreis p.P. aus Planyo |
+| `booking_step` | Eigene Buchungsstrecke: Wechsel auf Schritt 1–4 (Termin, Yacht & Extras, Kontakt, Prüfen) | `package_id`, `step` (1–4) |
+| `purchase` | Eigene Buchungsstrecke: Buchung in Planyo **erfolgreich angelegt** (Bestätigungsseite), nicht bei Sandbox-Buchungen | `transaction_id` = Planyo-Buchungsnummer, `value` = Gesamtpreis, `currency` = `EUR`, `items` |
 | `planner_start` | Urlaubsplaner (`/urlaubsplaner`, EN `/holiday-planner`): erste echte Interaktion (erste Auswahl oder Eingabe), **einmal pro Sitzung** (Merker `yu_planner_started` in `sessionStorage`) | – |
 | `planner_step` | Urlaubsplaner: jeder Schrittwechsel (weiter, zurück, Klick auf einen abgeschlossenen Schritt); nicht beim Laden | `step_number` (1–5), `step_name`, `destination` (falls schon gewählt) |
 | `planner_yacht_select` | Urlaubsplaner: Klick auf eine Yachtkachel (auch bei Änderung der Wahl) | `yacht_model`, `destination` (falls schon gewählt) |

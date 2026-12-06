@@ -15,7 +15,7 @@ import { Link } from '../router'
 import { trackEvent } from '../analytics'
 import { getRecaptchaToken } from '../lib/recaptcha'
 import {
-  ladeKalender, ladePreis, buche, PlanyoError,
+  ladeKalender, ladePreis, buche, abPreis, PlanyoError,
   type Auswahl, type Buchung, type Dauer, type Kalender, type Kontakt, type Preis,
 } from '../lib/planyo'
 
@@ -260,7 +260,8 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
     if (gestartet.current) return
     gestartet.current = true
     // Gleiches Ereignis wie bisher beim Öffnen des Planyo-Fensters (docs/analytics.md)
-    trackEvent('booking_start', { package_name: titel, package_id: pkg, currency: 'EUR' })
+    const ab = kal ? abPreis(kal) : null
+    trackEvent('booking_start', { package_name: titel, package_id: pkg, value: ab ?? undefined, currency: 'EUR' })
   }
 
   const geheZu = (s: Zustand['schritt']) => {
