@@ -433,7 +433,7 @@ export default function PackageDetailPage() {
           </div>
         </div>
 
-        {direkt && <Buchungsstrecke pkg={pkg.id} titel={pkg.title} />}
+        {direkt && <Buchungsstrecke key={pkg.id} pkg={pkg.id} titel={pkg.title} />}
 
         {/* Routenkarten */}
         <div style={{ marginBottom: '4rem' }}>

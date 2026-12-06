@@ -164,11 +164,30 @@ function startZustand(pkg: string): Zustand {
 
 /* ------------------------------------------------------------- Komponente */
 
+function ladeZustand(pkg: string, speicherKey: string): Zustand {
+  let basis = startZustand(pkg)
+  if (typeof window === 'undefined') return basis
+  try {
+    const s = sessionStorage.getItem(speicherKey)
+    if (s) basis = { ...basis, ...JSON.parse(s) }
+  } catch { /* ohne Speicher weiter */ }
+  const q = new URLSearchParams(window.location.search)
+  const termin = q.get('termin'), dauer = Number(q.get('dauer')), pers = Number(q.get('personen'))
+  if (termin && /^\d{4}-\d{2}-\d{2}$/.test(termin)) {
+    basis = { ...basis, schritt: 1, monat: termin.slice(0, 7), auswahl: { ...basis.auswahl, start: termin } }
+    if (DAUERN.includes(dauer as Dauer)) basis.auswahl.dauer = dauer as Dauer
+    if (pers >= MIN_PERSONEN && pers <= MAX_PERSONEN) basis.auswahl.personen = pers
+  }
+  if (basis.schritt === 5 && !basis.buchung) basis.schritt = 1
+  return basis
+}
+
 export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: string; titel: string; id?: string }) {
   const lang = useLang()
   const t = T[lang]
   const speicherKey = `yu-buchung-${pkg}`
-  const [z, setZ] = useState<Zustand>(() => startZustand(pkg))
+  // Gespeicherten Stand (gleicher Tab) bzw. geteilten Link gleich beim Start übernehmen
+  const [z, setZ] = useState<Zustand>(() => ladeZustand(pkg, speicherKey))
   const [kal, setKal] = useState<Kalender | null>(null)
   const [kalFehler, setKalFehler] = useState<string | null>(null)
   const [preis, setPreis] = useState<Preis | null>(null)
@@ -185,23 +204,6 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
   const setA = (p: Partial<Auswahl>) => setZ((v) => ({ ...v, auswahl: { ...v.auswahl, ...p }, kennung: v.schritt === 5 ? v.kennung : null }))
   const setK = (p: Partial<Kontakt>) => setZ((v) => ({ ...v, kontakt: { ...v.kontakt, ...p } }))
 
-  // Gespeicherten Stand (gleicher Tab) bzw. geteilten Link übernehmen
-  useEffect(() => {
-    let basis = startZustand(pkg)
-    try {
-      const s = sessionStorage.getItem(speicherKey)
-      if (s) basis = { ...basis, ...JSON.parse(s) }
-    } catch { /* ohne Speicher weiter */ }
-    const q = new URLSearchParams(window.location.search)
-    const termin = q.get('termin'), dauer = Number(q.get('dauer')), pers = Number(q.get('personen'))
-    if (termin && /^\d{4}-\d{2}-\d{2}$/.test(termin)) {
-      basis = { ...basis, schritt: 1, monat: termin.slice(0, 7), auswahl: { ...basis.auswahl, start: termin } }
-      if (DAUERN.includes(dauer as Dauer)) basis.auswahl.dauer = dauer as Dauer
-      if (pers >= MIN_PERSONEN && pers <= MAX_PERSONEN) basis.auswahl.personen = pers
-    }
-    if (basis.schritt === 5 && !basis.buchung) basis.schritt = 1
-    setZ(basis)
-  }, [pkg, speicherKey])
 
   useEffect(() => {
     try { sessionStorage.setItem(speicherKey, JSON.stringify(z)) } catch { /* egal */ }
