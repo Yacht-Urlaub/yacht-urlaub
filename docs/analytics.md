@@ -1,6 +1,6 @@
 # Analytics, Einwilligung und Ereignisse
 
-Stand: November 2026. Code: `src/analytics.ts`, `src/metaPixel.ts`,
+Stand: Dezember 2026. Code: `src/analytics.ts`, `src/metaPixel.ts`,
 `src/consent.ts`, `src/components/CookieBanner.tsx`.
 
 ## Aufbau
@@ -82,11 +82,15 @@ Code: `src/metaPixel.ts` (eingehängt in `src/analytics.ts`).
 | GA4-Ereignis | Meta-Ereignis | Parameter |
 | --- | --- | --- |
 | `page_view` | `PageView` | – |
-| `generate_lead` | `Lead` | `content_name` = `form_name` |
+| `generate_lead` | `Lead` | `content_name` = `form_name` (nicht für `form_name` = `urlaubsplaner`, dort kommt der `Lead` von `planner_submit`) |
+| `planner_start` | `PlannerStart` (Custom) | – |
+| `planner_step` | `PlannerStep` (Custom) | `step_number`, `step_name`, `destination` |
+| `planner_yacht_select` | `PlannerYachtSelect` (Custom) | `yacht_model`, `destination` |
+| `planner_submit` | `Lead` | `content_name` = `urlaubsplaner`, `content_category` = `destination`, `yacht_model` |
 | `contact_click` | `Contact` | `content_category` = `method` (`phone` \| `whatsapp` \| `email`) |
 | `booking_start` | `InitiateCheckout` | `value`, `currency` = `EUR`, `content_name` = `package_name` |
 
-`booking_search` und `affiliate_click` haben kein Meta-Gegenstück.
+`booking_search` und `affiliate_click` haben kein Meta-Gegenstück. Die `Planner…`-Ereignisse sind Meta-Custom-Events (`fbq('trackCustom', …)`), `Lead` ein Standardereignis.
 
 **eventID:** Jedes Meta-Ereignis bekommt eine UUID und sendet sie als
 `eventID` mit (`fbq('track', name, params, { eventID })`). `trackMetaEvent` /
@@ -104,6 +108,10 @@ mitgeben).
 | `contact_click` | Klick auf WhatsApp-, `tel:`- oder `mailto:`-Link (ein Listener in `App.tsx`) | `method`: `whatsapp` \| `phone` \| `email`; `link_location`: `fab` \| `side_contact` \| `header` \| `footer` \| `contact_page` \| `contact_section` \| `content` |
 | `booking_start` | Klick auf „Jetzt buchen“ bei einem Package (öffnet das Planyo-Buchungsfenster) | `package_name`, `package_id`, `value` (Einstiegspreis pro Person), `currency` = `EUR` |
 | `booking_search` | Suche im Planyo-Widget auf /buchen abgeschickt | – |
+| `planner_start` | Urlaubsplaner (`/urlaubsplaner`, EN `/holiday-planner`): erste echte Interaktion (erste Auswahl oder Eingabe), **einmal pro Sitzung** (Merker `yu_planner_started` in `sessionStorage`) | – |
+| `planner_step` | Urlaubsplaner: jeder Schrittwechsel (weiter, zurück, Klick auf einen abgeschlossenen Schritt); nicht beim Laden | `step_number` (1–5), `step_name`, `destination` (falls schon gewählt) |
+| `planner_yacht_select` | Urlaubsplaner: Klick auf eine Yachtkachel (auch bei Änderung der Wahl) | `yacht_model`, `destination` (falls schon gewählt) |
+| `planner_submit` | Urlaubsplaner: Anfrage **erfolgreich** abgeschickt (nach dem `generate_lead`) | `yacht_model`, `destination` |
 
 `generate_lead` – `form_name`-Werte: `anfrage` (Kontaktformular auf den
 Seiten, u. a. Yoga), `kontakt` (Kontaktseite), `urlaubsplaner`,
@@ -120,6 +128,35 @@ auf einer Seite, `content` = alles andere.
 In GA4 als **Schlüsselereignisse** markiert: `generate_lead`, `contact_click`,
 `booking_start`. Ereignisnamen nicht ändern, sonst bricht der Ads-Import.
 
+## Urlaubsplaner-Ereignisse
+
+Code: `src/pages/UrlaubsplanerPage.tsx` (Aufrufe über `trackEvent`), Meta-Zuordnung in
+`src/metaPixel.ts`. Gleiche Einwilligungslogik wie alle anderen Ereignisse (GA4 mit
+Consent Mode v2, Meta nur nach „Alle akzeptieren“).
+
+- **Werte sind sprachunabhängig**, DE und EN senden dasselbe, und enthalten keine
+  personenbezogenen Daten.
+- `step_name`: `yacht`, `destination`, `dates`, `crew`, `contact` (= Schritt 1–5).
+- `yacht_model`: Der Planer fragt den **Schiffstyp**, kein konkretes Modell:
+  `segelyacht`, `katamaran`, `motoryacht` oder `beratung` („Beraten lassen“).
+- `destination`: gewählte Reviere als Kleinbuchstaben ohne Umlaute und Klammerzusatz,
+  mehrere kommagetrennt (`kroatien,griechenland`; `italien` für „Italien (Festland)“;
+  `balearen`, `kanaren`, `suedsee`, …); `sonstiges`, wenn ein eigenes Revier eingetragen
+  wurde. Der Parameter fehlt, solange noch kein Revier gewählt ist (also bei
+  `planner_start`, bei der ersten Yachtwahl und beim Wechsel auf Schritt 2).
+- **`generate_lead`** (`form_name` = `urlaubsplaner`) sendet weiterhin `sendForm`
+  selbst, direkt vor `planner_submit`. Er wird bewusst **nicht** zusätzlich im
+  Planer ausgelöst (sonst zählt jede Anfrage doppelt). `planner_submit` ist daher
+  **kein** Schlüsselereignis, die Lead-Zählung läuft über `generate_lead`.
+- **Meta:** `planner_submit` sendet `Lead`; damit es nicht doppelt zählt, sendet
+  `generate_lead` mit `form_name` = `urlaubsplaner` **keinen** Meta-`Lead` (siehe
+  `META_EVENTS`). Die anderen drei sind Custom-Events (`PlannerStart`, `PlannerStep`,
+  `PlannerYachtSelect`).
+- **GA4 einrichten (einmalig, damit die Parameter in Berichten erscheinen):**
+  Verwaltung → Benutzerdefinierte Definitionen → benutzerdefinierte Dimensionen
+  (Bereich „Ereignis“): `step_number`, `step_name`, `yacht_model`, `destination`.
+  Erst ab dem Anlegen werden die Werte erfasst und berichtet.
+
 ## Testen
 
 - URL mit `?ga_debug=1` öffnen, im Banner „Alle akzeptieren“ klicken →
@@ -131,6 +168,13 @@ In GA4 als **Schlüsselereignisse** markiert: `generate_lead`, `contact_click`,
   Anwendung → Cookies darf keine `_ga*` zeigen. Meta (`facebook`) darf vor der
   Einwilligung nichts senden.
 - uBlock Origin & Co. blockieren Google Analytics — zum Testen abschalten.
+- **Urlaubsplaner:** `/urlaubsplaner?ga_debug=1` (EN: `/holiday-planner?ga_debug=1`), „Alle
+  akzeptieren“, dann in DebugView der Reihe nach: `planner_start` → `planner_yacht_select`
+  → `planner_step` (Schritt 2 bis 5, bei zurück/weiter erneut) → bei „Abschicken“ erst
+  `generate_lead`, dann `planner_submit`. `planner_start` darf pro Browser-Tab nur
+  einmal erscheinen (zum Wiederholen neuen Tab/privates Fenster öffnen). Meta: im
+  Pixel Helper bzw. in den Test-Ereignissen `PlannerStart`, `PlannerYachtSelect`,
+  `PlannerStep` und **ein** `Lead` mit `content_name` = `urlaubsplaner`.
 
 ### Meta-Pixel testen
 

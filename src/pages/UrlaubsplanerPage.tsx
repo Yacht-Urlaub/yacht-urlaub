@@ -4,6 +4,7 @@ import SEO from '../components/SEO'
 import { AnchorIcon } from '../components/Icons'
 import { useLang, MAIL, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
 import { sendForm } from '../lib/sendForm'
+import { trackEvent } from '../analytics'
 import RecaptchaHinweis from '../components/RecaptchaHinweis'
 
 // Optionen 1:1 vom Original-Urlaubsplaner (yacht-urlaub.net/urlaubsplaner)
@@ -37,6 +38,26 @@ const kommunikationsWege = ['E-Mail', 'Whatsapp', 'Facebook', 'Skype', 'Telefon/
 const erfahrenOptionen = ['Freunde und Bekannte', 'Online-Suche (Website)', 'Facebook', 'Instagram', 'Ferien-Messe', 'Sonstiges']
 
 const steps = ['Yachtauswahl', 'Revierauswahl', 'Terminplanung', 'Crew & Kommunikation', 'Kontaktperson']
+
+// GA4/Meta-Messung (docs/analytics.md, Abschnitt "Urlaubsplaner"): Parameterwerte sind
+// sprachunabhaengig (DE und EN schreiben dieselben Werte), keine personenbezogenen Daten.
+const STEP_KEYS = ['yacht', 'destination', 'dates', 'crew', 'contact']
+const YACHT_KEYS: Record<string, string> = {
+  'Gemütliche Segelyacht': 'segelyacht',
+  'Geräumiger Katamaran': 'katamaran',
+  'Luxuriöse Motoryacht': 'motoryacht',
+  'Beratung gewünscht': 'beratung', // = BERATEN_ID (unten definiert)
+}
+const PLANNER_STARTED_KEY = 'yu_planner_started'
+
+/** "Italien (Festland)" -> "italien", "Südsee" -> "suedsee"; mehrere Reviere kommagetrennt. */
+function destinationParam(reviere: string[], sonstiges: string): string | undefined {
+  const keys = reviere.map(r =>
+    r.toLowerCase().replace(/\s*\(.*?\)/g, '').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+      .trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))
+  if (sonstiges.trim()) keys.push('sonstiges')
+  return keys.length ? keys.join(',') : undefined
+}
 
 // Wert fuer form.yacht, wenn die "Beraten lassen"-Kachel gewaehlt wird (wie
 // yachtTypes[].id immer auf Deutsch, unabhaengig von der Anzeigesprache —
@@ -262,13 +283,45 @@ export default function UrlaubsplanerPage() {
     if (sent) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [sent])
 
-  const update = <K extends keyof FormData>(key: K, val: FormData[K]) => setForm(prev => ({ ...prev, [key]: val }))
+  // Messung: Revier (falls schon gewaehlt) an jedes Ereignis haengen
+  const destParam = destinationParam(form.reviere, form.revierSonstiges)
+  // planner_start: erste echte Interaktion, einmal pro Sitzung (Browser-Tab), nicht pro Seitenaufruf
+  const startedRef = useRef(false)
+  const trackStart = () => {
+    if (startedRef.current) return
+    startedRef.current = true
+    try {
+      if (sessionStorage.getItem(PLANNER_STARTED_KEY)) return
+      sessionStorage.setItem(PLANNER_STARTED_KEY, '1')
+    } catch {
+      // sessionStorage gesperrt: dann gilt nur der Merker pro Seitenaufruf
+    }
+    trackEvent('planner_start')
+  }
+  // Jeder Schrittwechsel (weiter, zurueck, Klick auf einen abgeschlossenen Schritt) laeuft hier durch
+  const goStep = (target: number) => {
+    if (target === step || target < 0 || target >= STEP_KEYS.length) return
+    setStep(target)
+    trackEvent('planner_step', { step_number: target + 1, step_name: STEP_KEYS[target], ...(destParam ? { destination: destParam } : {}) })
+  }
+  const selectYacht = (id: string) => {
+    trackStart()
+    setForm(prev => ({ ...prev, yacht: id }))
+    trackEvent('planner_yacht_select', { yacht_model: YACHT_KEYS[id] ?? id, ...(destParam ? { destination: destParam } : {}) })
+  }
 
-  const toggleArr = (key: 'reviere' | 'kommunikation', val: string) =>
+  const update = <K extends keyof FormData>(key: K, val: FormData[K]) => {
+    trackStart()
+    setForm(prev => ({ ...prev, [key]: val }))
+  }
+
+  const toggleArr = (key: 'reviere' | 'kommunikation', val: string) => {
+    trackStart()
     setForm(prev => ({
       ...prev,
       [key]: prev[key].includes(val) ? prev[key].filter(v => v !== val) : [...prev[key], val],
     }))
+  }
 
   const now = new Date()
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
@@ -307,8 +360,11 @@ export default function UrlaubsplanerPage() {
     })
     setSending(false)
     // Frueher wurde der Erfolg ungeprueft gemeldet — auch wenn nichts ankam.
-    if (ok) setSent(true)
-    else setFailed(true)
+    if (ok) {
+      // generate_lead (form_name "urlaubsplaner") sendet sendForm bereits selbst: hier nicht doppelt zaehlen.
+      trackEvent('planner_submit', { yacht_model: YACHT_KEYS[form.yacht] ?? form.yacht, ...(destParam ? { destination: destParam } : {}) })
+      setSent(true)
+    } else setFailed(true)
   }
 
   const info = planerInfo[lang]
@@ -418,7 +474,7 @@ export default function UrlaubsplanerPage() {
                   )
                   // Bereits abgeschlossene Schritte sind per Tastatur/Screenreader anspringbar
                   return i < step ? (
-                    <button type="button" className="planer-step-btn" onClick={() => setStep(i)}
+                    <button type="button" className="planer-step-btn" onClick={() => goStep(i)}
                       aria-label={en ? `Back to step ${i + 1}: ${st}` : `Zurück zu Schritt ${i + 1}: ${st}`}>
                       {dot}
                     </button>
@@ -456,7 +512,7 @@ export default function UrlaubsplanerPage() {
                       key={y.id}
                       className="yacht-card"
                       aria-pressed={form.yacht === y.id}
-                      onClick={() => update('yacht', y.id)}
+                      onClick={() => selectYacht(y.id)}
                       style={{
                         position: 'relative', overflow: 'hidden', border: '3px solid',
                         borderColor: form.yacht === y.id ? 'var(--blue)' : 'transparent',
@@ -491,7 +547,7 @@ export default function UrlaubsplanerPage() {
                     type="button"
                     className="yacht-card yacht-card-beraten"
                     aria-pressed={form.yacht === BERATEN_ID}
-                    onClick={() => update('yacht', BERATEN_ID)}
+                    onClick={() => selectYacht(BERATEN_ID)}
                     style={{
                       position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                       gap: '0.85rem', aspectRatio: '4/3', borderRadius: '6px', padding: '1.5rem 1rem',
@@ -754,7 +810,7 @@ export default function UrlaubsplanerPage() {
             <div className="planer-nav" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '2.5rem', maxWidth: step === 0 ? '1136px' : '860px', gap: '0.75rem', flexWrap: 'wrap' }}>
               <button
                 type="button"
-                onClick={() => setStep(s => Math.max(0, s - 1))}
+                onClick={() => goStep(step - 1)}
                 disabled={step === 0}
                 style={{
                   background: 'none', border: '1.5px solid var(--gray-mid)', color: 'var(--gray)',
@@ -767,7 +823,7 @@ export default function UrlaubsplanerPage() {
               </button>
               <button
                 type="button"
-                onClick={() => setStep(s => s + 1)}
+                onClick={() => goStep(step + 1)}
                 disabled={!canNext()}
                 className="btn btn-primary"
                 style={{ fontSize: '0.85rem', padding: '11px 32px', opacity: canNext() ? 1 : 0.5, cursor: canNext() ? 'pointer' : 'not-allowed' }}
@@ -780,7 +836,7 @@ export default function UrlaubsplanerPage() {
             <div style={{ display: 'flex', justifyContent: 'flex-start', marginTop: '1rem', maxWidth: '560px', margin: '1rem auto 0' }}>
               <button
                 type="button"
-                onClick={() => setStep(3)}
+                onClick={() => goStep(3)}
                 style={{
                   background: 'none', border: '1.5px solid var(--gray-mid)', color: 'var(--gray)',
                   padding: '11px 24px', borderRadius: '4px', cursor: 'pointer',
