@@ -27,6 +27,19 @@ export const destinationsEn: Destination[] = [
     info: ["Area: 131,957 km²", "Population: 10.8 million", "Capital: Athens", "Languages: Greek", "Foreign Languages: English", "Currency: Euro €", "Ideal travelseason: April - October", "Religion: Greek Orthodox, Minorities include Muslims, Catholics, Protestants and Monophysites"],
   },
   {
+    id: "tuerkei",
+    name: "Turkey",
+    title: "Turkey",
+    country: "🇹🇷",
+    headerImg: "/images/destinationen/tuerkei/bucht-steg.jpg",
+    mapImg: "",
+    bestTime: "April - October",
+    packageIds: [],
+    // Own page (TuerkeiPage, route /destinations/turkey): only the data for the overview, navigation and links
+    blocks: [{ t: "h", x: "Turkey" }],
+    info: [],
+  },
+  {
     id: "balearen",
     name: "Balearic Islands",
     title: "Balearic Islands",

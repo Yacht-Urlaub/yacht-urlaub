@@ -103,6 +103,19 @@ export const destinations: Destination[] = [
     info: ["Fläche: 131.957 km²", "Einwohner: 10,8 Mio.", "Hauptstadt: Athen", "Sprache: Griechisch", "Fremdsprachen: Englisch", "Währung: €uro", "Zeitunterschied zu MEZ: +1 h", "Ideale Reisezeit: April - Oktober", "Religion: griechisch-orthodox. Minderheiten sind Muslime, Katholiken, Protestanten und Monophysitens."],
   },
   {
+    id: "tuerkei",
+    name: "Türkei",
+    title: "Türkei",
+    country: "🇹🇷",
+    headerImg: "/images/destinationen/tuerkei/bucht-steg.jpg",
+    mapImg: "",
+    bestTime: "April - Oktober",
+    packageIds: [],
+    // Eigene Seite (TuerkeiPage, Route /destinationen/tuerkei): hier nur die Daten fuer Uebersicht, Navigation und Verlinkung
+    blocks: [{ t: "h", x: "Türkei" }],
+    info: [],
+  },
+  {
     id: "balearen",
     name: "Balearen",
     title: "Balearen",
