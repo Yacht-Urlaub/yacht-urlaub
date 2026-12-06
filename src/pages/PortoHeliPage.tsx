@@ -56,16 +56,14 @@ const MONTHS: Record<Lang, string[]> = {
   de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 }
-const MON_SHORT_DE = ['Jan', 'Feb', 'März', 'Apr', 'Mai', 'Juni', 'Juli', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']
 const MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const dm = (d: string, lang: Lang) =>
   lang === 'en' ? `${+d.slice(8, 10)} ${MON_SHORT[+d.slice(5, 7) - 1]}` : `${d.slice(8, 10)}.${d.slice(5, 7)}.`
 const dmy = (d: string, lang: Lang) => (lang === 'en' ? `${dm(d, lang)} ${d.slice(0, 4)}` : `${dm(d, lang)}${d.slice(0, 4)}`)
-// Preisstand nur als Monat/Jahr, z. B. "Dez.26"
+// Stand der Verfuegbarkeit als Datum, z. B. "06.12.26" (EN: "6 Dec 2026")
 const standText = (lang: Lang) => {
-  const [y, m] = PH_CONFIG.stand.split('-')
-  const mon = lang === 'en' ? MON_SHORT[+m - 1] : MON_SHORT_DE[+m - 1]
-  return lang === 'en' ? `${mon} ${y.slice(2)}` : `${mon}.${y.slice(2)}`
+  const [y, m, d] = PH_CONFIG.stand.split('-')
+  return lang === 'en' ? `${+d} ${MON_SHORT[+m - 1]} ${y}` : `${d}.${m}.${y.slice(2)}`
 }
 
 // ───────────────────────── Texte ─────────────────────────
