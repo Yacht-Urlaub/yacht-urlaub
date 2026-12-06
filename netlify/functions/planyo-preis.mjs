@@ -18,9 +18,26 @@ import { pruefeAuswahl, planyoParameter } from '../lib/auswahl.mjs'
 
 const preis = async (params, lang) => Number((await planyoAufruf('get_rental_price', params, { lang })).total)
 
-export default async (req) => {
+// Einfache Bremse je IP und Function-Instanz (kein exaktes Limit): schützt das
+// gemeinsame Planyo-Kontingent und verhindert das Durchprobieren von Gutscheinen.
+const zugriffe = new Map() // ip → { t, n, codes:Set }
+function gebremst(ip, gutschein) {
+  if (!ip) return false
+  const jetzt = Date.now()
+  let z = zugriffe.get(ip)
+  if (!z || jetzt - z.t > 10 * 60 * 1000) { z = { t: jetzt, n: 0, codes: new Set() }; zugriffe.set(ip, z) }
+  z.n++
+  if (gutschein) z.codes.add(gutschein)
+  if (zugriffe.size > 5000) zugriffe.clear()
+  return z.n > 150 || z.codes.size > 8
+}
+
+export default async (req, context) => {
   if (req.method !== 'GET') return jsonAntwort({ ok: false, error: 'Nur GET erlaubt' }, 405)
   const url = new URL(req.url)
+  if (gebremst(context?.ip, url.searchParams.get('gutschein'))) {
+    return jsonAntwort({ ok: false, error: url.searchParams.get('lang') === 'en' ? 'Too many requests, please try again in a few minutes.' : 'Zu viele Anfragen, bitte in ein paar Minuten erneut versuchen.' }, 429)
+  }
   const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'de'
   const a = pruefeAuswahl(url.searchParams)
   if (a.fehler) return jsonAntwort({ ok: false, error: a.fehler }, 400)
@@ -49,8 +66,12 @@ export default async (req) => {
     try {
       const p = await preis(planyoParameter(a, lang, variante), lang)
       optionen[name] = Math.round((gewaehlt ? reise - p : p - reise) * 100) / 100
-    } catch {
-      optionen[name] = null
+    } catch (err) {
+      // null = Planyo lehnt die (nicht gewählte) Option ab → wird ausgeblendet.
+      // Netz-/Limit-Fehler oder Fehler beim Abwählen: Wert offen lassen (Anzeige „…“),
+      // nie eine Auswahl des Kunden deshalb entfernen.
+      const abgelehnt = !gewaehlt && err instanceof PlanyoFehler && typeof err.code === 'number' && !/limit/i.test(err.message)
+      if (abgelehnt) optionen[name] = null
     }
   }))
 

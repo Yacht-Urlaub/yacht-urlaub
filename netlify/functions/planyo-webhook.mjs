@@ -23,8 +23,8 @@
 //     Grundlage für die serverseitige Conversion-Messung in Block 2.
 //   - Planyo wiederholt Aufrufe: gleiche Ereignisse werden nur einmal verarbeitet.
 //
-// Antwortet immer schnell mit 200, sobald das Token stimmt, damit Planyo nicht
-// endlos wiederholt; Fehler stehen in den Function-Logs.
+// Antwortet mit 200, wenn das Ereignis verarbeitet (oder bewusst ignoriert) ist,
+// sonst 503, damit Planyo es erneut schickt (z. B. wenn die Büro-Mail scheiterte).
 
 import { timingSafeEqual } from 'node:crypto'
 import { getStore } from '@netlify/blobs'
@@ -103,7 +103,7 @@ export function mailText({ ereignis, id, d, pkgName, refcode, zahlung }) {
 async function sendeMail(betreff, text, antwortAn) {
   const apiKey = process.env.RESEND_API_KEY
   const an = process.env.BUCHUNG_MAIL_TO || process.env.CONTACT_TO
-  if (!apiKey || !an) { console.log('planyo-webhook: keine Mail (RESEND_API_KEY/BUCHUNG_MAIL_TO fehlt)'); return false }
+  if (!apiKey || !an) { console.error('planyo-webhook: keine Mail (RESEND_API_KEY/BUCHUNG_MAIL_TO fehlt)'); return false }
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
@@ -135,7 +135,9 @@ export default async (req) => {
 
   const store = speicher()
   const schluessel = `${id}-${typ}-${daten.payment_time || ''}`
-  if (await store.get(schluessel)) return new Response('ok (bereits verarbeitet)')
+  const vorher = await store.get(schluessel)
+  const vorherDaten = typeof vorher === 'string' ? JSON.parse(vorher) : vorher
+  if (vorherDaten && vorherDaten.mail !== 'offen') return new Response('ok (bereits verarbeitet)')
 
   try {
     // Nicht dem Inhalt glauben: Buchung selbst bei Planyo abfragen
@@ -146,22 +148,33 @@ export default async (req) => {
     const rid = Number(d.resource_id)
     const pkgKey = Object.keys(PACKAGES).find((k) => PACKAGES[k].resourceId === rid) || null
     const ausWebsite = /^web-/.test(String(refcode || ''))
+    const mailNoetig = ausWebsite || process.env.WEBHOOK_ALLE === '1'
 
-    await store.setJSON(schluessel, {
+    const eintrag = {
       zeit: new Date().toISOString(), typ, art: ereignis.art, reservationId: id, resourceId: rid, pkg: pkgKey,
       refcode: String(refcode || ''), gesamt: Number(d.total_price) || 0, bezahlt: Number(d.amount_paid) || 0,
       zahlung: daten.payment_amount ? Number(daten.payment_amount) : null, status: Number(d.status), sandbox: istSandbox(),
-    })
+      mail: mailNoetig ? 'offen' : 'keine',
+    }
+    await store.setJSON(schluessel, eintrag)
 
-    if (ausWebsite || process.env.WEBHOOK_ALLE === '1') {
+    if (mailNoetig) {
       const pkgName = d.name || (pkgKey ? pkgKey : `Ressource ${rid}`)
       const betreff = `${istSandbox() ? '[TEST] ' : ''}${ereignis.de}: ${pkgName}, ${tag(d.start_time)}, ${d.quantity} Pers. (Nr. ${id})`
-      await sendeMail(betreff, mailText({ ereignis, id, d, pkgName, refcode, zahlung: daten.payment_amount }), d.email)
+      const gesendet = await sendeMail(betreff, mailText({ ereignis, id, d, pkgName, refcode, zahlung: daten.payment_amount }), d.email).catch((e) => {
+        console.error('planyo-webhook: Mail-Fehler', e?.message)
+        return false
+      })
+      if (!gesendet) {
+        // Eintrag bleibt „offen“: Planyos Wiederholung versucht die Mail erneut
+        return new Response('Mail nicht gesendet', { status: 503 })
+      }
+      await store.setJSON(schluessel, { ...eintrag, mail: 'gesendet' })
     }
     console.log('planyo-webhook: verarbeitet', typ, id, pkgKey || rid, ausWebsite ? 'Website' : 'andere Quelle')
   } catch (err) {
-    // Planyo soll nicht endlos wiederholen; Fehler steht im Log
     console.error('planyo-webhook: Fehler', typ, id, err?.message)
+    return new Response('Fehler', { status: 503 })
   }
   return new Response('ok')
 }

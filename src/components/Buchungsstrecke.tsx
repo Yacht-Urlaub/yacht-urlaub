@@ -253,8 +253,10 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
   const produkte = kal?.produkte || []
   const produktSumme = produkte.reduce((s, p) => s + p.preis * (a.produkte[p.id] || 0) * (p.proPerson ? a.personen : 1), 0)
   const gesamt = preis ? preis.reise + produktSumme : null
-  const anteil = Number(String(kal?.anzahlung || '25%').replace('%', '')) / 100 || 0.25
-  const anzahlung = gesamt !== null ? Math.round(gesamt * anteil * 100) / 100 : null
+  // Vorschau; verbindlich sind die Werte, die Planyo nach der Buchung liefert
+  const anzahlungText = String(kal?.anzahlung || '')
+  const anteil = /^\s*\d+(?:[.,]\d+)?\s*%\s*$/.test(anzahlungText) ? Number(anzahlungText.replace('%', '').replace(',', '.')) / 100 : null
+  const anzahlung = gesamt !== null && anteil !== null ? Math.round(gesamt * anteil * 100) / 100 : null
 
   const starte = () => {
     if (gestartet.current) return
@@ -377,7 +379,7 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
               <strong>{preisLaedt && !preis ? '…' : gesamt !== null ? eur(gesamt, lang) : '–'}</strong>
             </div>
             <div className="bs-summe-zeile klein">
-              <span>{t.anzahlung} {Math.round(anteil * 100)} %</span>
+              <span>{t.anzahlung}{anteil !== null ? ` ${Math.round(anteil * 100)} %` : ''}</span>
               <span>{anzahlung !== null ? eur(anzahlung, lang) : '–'}</span>
             </div>
             {fehler && <p className="bs-fehler" role="alert">{fehler}</p>}
@@ -486,7 +488,7 @@ function SchrittTermin({ lang, kal, kalFehler, onNochmal, z, setZ, setA, hinweis
 
       <div className="bs-feld bs-zeile">
         <span className="bs-label">{t.personen}</span>
-        <Stepper wert={a.personen} min={MIN_PERSONEN} max={MAX_PERSONEN} label={t.personen} onChange={(n) => setA({ personen: n, kabinen: Math.min(a.kabinen, n) })} />
+        <Stepper wert={a.personen} min={MIN_PERSONEN} max={Math.max(MIN_PERSONEN, Math.min(MAX_PERSONEN, (a.start && kal?.tage[a.start]?.[a.dauer]?.frei) || MAX_PERSONEN))} label={t.personen} onChange={(n) => setA({ personen: n, kabinen: Math.min(a.kabinen, n) })} />
       </div>
       {a.personen < 4 && <p className="bs-klein">{t.min4}</p>}
     </div>
@@ -502,11 +504,9 @@ function SchrittExtras({ lang, a, setA, preis, produkte }: {
   const opt = preis?.optionen || {}
   const extras = Object.values(EXTRAS[lang])
   const umschalten = (eid: string) => setA({ extras: a.extras.includes(eid) ? a.extras.filter((x) => x !== eid) : [...a.extras, eid] })
-  // Ein Extra, das Planyo für diese Auswahl nicht zulässt (null), wird ausgeblendet und abgewählt
-  useEffect(() => {
-    const gesperrt = a.extras.filter((e) => opt[e] === null)
-    if (gesperrt.length) setA({ extras: a.extras.filter((e) => !gesperrt.includes(e)) })
-  }, [preis]) // eslint-disable-line react-hooks/exhaustive-deps
+  // Ein Extra, das Planyo für diese Auswahl nicht zulässt (null), wird ausgeblendet.
+  // Gewählte Extras werden nie automatisch entfernt: Lässt Planyo eines nicht zu,
+  // scheitert schon der Gesamtpreis und der Kunde sieht Planyos Hinweis.
   const wert = (k: string) => (opt[k] === undefined ? '…' : opt[k] === null ? t.nichtVerfuegbar : opt[k] === 0 ? t.inkl : `+ ${eur(opt[k] as number, lang)}`)
 
   return (

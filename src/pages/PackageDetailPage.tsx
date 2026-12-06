@@ -223,13 +223,16 @@ export default function PackageDetailPage() {
   const [lightbox, setLightbox] = useState<number | null>(null)
   // Bei Direktbuchung kommt der „ab“-Preis aus Planyo (günstigster Starttag, 7 Tage).
   // Bis er da ist (und im Snapshot) steht der gepflegte Wert aus den Package-Daten.
-  const [planyoAb, setPlanyoAb] = useState<number | null>(null)
+  const [planyoAbRoh, setPlanyoAbRoh] = useState<{ id: string; wert: number | null } | null>(null)
   useEffect(() => {
     if (!pkg || !DIREKTBUCHUNG.has(pkg.id)) return
     let aktiv = true
-    ladeKalender(pkg.id, lang).then((k) => { if (aktiv) setPlanyoAb(berechneAbPreis(k)) }).catch(() => {})
+    const id = pkg.id
+    ladeKalender(id, lang).then((k) => { if (aktiv) setPlanyoAbRoh({ id, wert: berechneAbPreis(k) }) }).catch(() => {})
     return () => { aktiv = false }
   }, [pkg, lang])
+  // Nur der Wert des gerade angezeigten Packages zählt (gleiche Komponente bei Wechsel /packages/a → /packages/b)
+  const planyoAb = pkg && planyoAbRoh?.id === pkg.id ? planyoAbRoh.wert : null
   const [mapIdx, setMapIdx] = useState(0)
 
   useEffect(() => {
@@ -251,7 +254,7 @@ export default function PackageDetailPage() {
   }
 
   const direkt = DIREKTBUCHUNG.has(pkg.id)
-  const abAnzeige = planyoAb !== null ? String(Math.round(planyoAb)) : pkg.price
+  const abAnzeige = direkt && planyoAb !== null ? String(Math.round(planyoAb)) : pkg.price
   const bookingUrl = direkt ? DIREKT_ANKER : planyoBookingUrl(pkg.id, lang)
   // GA4 booking_start: Paketname + Einstiegspreis pro Person (EUR), siehe docs/analytics.md
   const bookingTrack = {
@@ -274,7 +277,7 @@ export default function PackageDetailPage() {
     brand: { '@type': 'Brand', name: lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub' },
     offers: {
       '@type': 'Offer',
-      price: pkg.price,
+      price: abAnzeige,
       priceCurrency: 'EUR',
       availability: 'https://schema.org/InStock',
       url: pkgUrl,

@@ -28,7 +28,9 @@ import { pruefeRecaptcha, recaptchaErzwingen } from '../lib/recaptcha.mjs'
 const KENNUNG = /^[A-Za-z0-9-]{16,64}$/
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const LAND = /^[A-Z]{2}$/
-const SPERRE_MS = 120000
+// Sperre, solange eine Buchung läuft. Großzügig, weil die Function abbrechen
+// kann, während Planyo die Buchung schon anlegt (dann lieber Rückfrage als Dublette).
+const SPERRE_MS = 10 * 60 * 1000
 
 // Speicher für die Doppelbuchungs-Sperre. Außerhalb von Netlify (lokale Tests)
 // reicht ein Speicher im Arbeitsspeicher.
@@ -63,6 +65,41 @@ function pruefeKontakt(k = {}) {
   if (!LAND.test(kontakt.land)) return { fehler: 'Ungültiges Land' }
   if (!kontakt.telefonVorwahl) return { fehler: 'Pflichtfeld fehlt: telefonVorwahl' }
   return kontakt
+}
+
+const UNKLAR = {
+  de: 'Ihre Buchung wird gerade noch geprüft. Bitte nicht erneut buchen: Wir melden uns per E-Mail, oder Sie rufen uns an (+43 1 997 15 82).',
+  en: 'Your booking is still being checked. Please do not book again: we will email you, or call us on +43 1 997 15 82.',
+}
+
+// Ausgang unklar: Büro informieren, damit jemand in Planyo nachsieht und sich meldet
+async function meldeUnklar(a, k, kennung) {
+  const apiKey = process.env.RESEND_API_KEY
+  const an = process.env.BUCHUNG_MAIL_TO || process.env.CONTACT_TO
+  if (!apiKey || !an) return console.error('planyo-buchen: keine Hinweismail (RESEND_API_KEY/BUCHUNG_MAIL_TO fehlt)')
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: process.env.RESEND_FROM || 'Yacht-Urlaub Kontakt <kontakt@yacht-urlaub.net>',
+        to: an.split(',').map((x) => x.trim()).filter(Boolean),
+        reply_to: k.email,
+        subject: `${istSandbox() ? '[TEST] ' : ''}BITTE PRÜFEN: Buchung ${a.pkgKey} ${a.start} – Ausgang unklar`,
+        text: [
+          'Planyo hat auf eine Buchung von der Website nicht rechtzeitig geantwortet. Die Buchung kann angelegt sein oder nicht.',
+          'Bitte in Planyo nachsehen (Name/E-Mail) und dem Kunden Bescheid geben. Der Kunde wurde gebeten, nicht erneut zu buchen.',
+          '',
+          `Package: ${a.pkgKey}, Termin: ${a.start} bis ${a.ende}, ${a.dauer} Tage, ${a.personen} Personen`,
+          `Kunde: ${k.vorname} ${k.nachname}, ${k.email}, +${k.telefonVorwahl} ${k.telefon}`,
+          `Vorgang: ${kennung}`,
+        ].join('\n'),
+      }),
+    })
+    console.log('planyo-buchen: Hinweismail', res.ok ? 'gesendet' : `fehlgeschlagen (${res.status})`)
+  } catch (e) {
+    console.error('planyo-buchen: Hinweismail nicht möglich', e?.message)
+  }
 }
 
 const TEMPLATE = '$(online_payment_amount)|$(payment_form_url:$(online_payment_amount))'
@@ -102,6 +139,9 @@ export default async (req, context) => {
   const schluessel = `k-${body.kennung}`
   const vorher = await lies(store, schluessel)
   if (vorher?.ergebnis) return jsonAntwort({ ok: true, data: vorher.ergebnis, wiederholt: true })
+  if (vorher?.unklar) {
+    return jsonAntwort({ ok: false, error: UNKLAR[lang], unklar: true }, 409)
+  }
   if (vorher?.seit && Date.now() - vorher.seit < SPERRE_MS) {
     return jsonAntwort({ ok: false, error: 'Diese Buchung wird gerade verarbeitet.', laeuft: true }, 409)
   }
@@ -132,11 +172,19 @@ export default async (req, context) => {
       user_notes: k.anmerkungen,
       rental_prop_agreement: 'yes',
       rental_prop_captcha: 'website',
-      refcode: String(body.refcode || `website-${a.pkgKey}`).replace(/[^\w.:/-]/g, '').slice(0, 100),
+      refcode: String(body.refcode || `web-${a.pkgKey}`).replace(/[^\w.:/-]/g, '').slice(0, 100),
       send_notifications: process.env.PLANYO_NOTIFICATIONS === '0' ? 'false' : 'true',
       admin_mode: 'false',
     }, { lang, timeout: 25000 })
   } catch (err) {
+    if (err instanceof PlanyoFehler && err.code === 'netz') {
+      // Zeitüberschreitung/Netz: Planyo kann die Buchung trotzdem angelegt haben.
+      // Sperre behalten, damit ein zweiter Klick keine Dublette erzeugt.
+      console.error('planyo-buchen: Ausgang unklar (make_reservation)', body.kennung, a.pkgKey, a.start, k.email ? 'mit E-Mail' : '')
+      await store.setJSON(schluessel, { seit: Date.now(), unklar: true })
+      await meldeUnklar(a, k, body.kennung)
+      return jsonAntwort({ ok: false, error: UNKLAR[lang], unklar: true }, 502)
+    }
     await store.delete(schluessel)
     return jsonAntwort({ ok: false, error: err.message }, 422)
   }
@@ -145,6 +193,9 @@ export default async (req, context) => {
     reservationId, sandbox: istSandbox(), start: a.start, ende: a.ende, dauer: a.dauer, personen: a.personen,
     gesamt: Number(reservierung.total_price), anzahlung: null, zahlungsLink: null, waehrung: 'EUR', teilweise: false,
   }
+  // Sofort sichern: bricht die Function in Schritt 5/6 ab, bekommt die Wiederholung
+  // diese Buchung statt einer zweiten.
+  await store.setJSON(schluessel, { seit: Date.now(), ergebnis: { ...ergebnis, teilweise: true } })
 
   // 5. Zusatzprodukte
   const produkte = Object.entries(a.produkte).filter(([, n]) => n > 0)

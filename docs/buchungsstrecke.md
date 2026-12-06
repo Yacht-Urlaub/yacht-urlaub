@@ -78,3 +78,22 @@ prüft das Token und fragt jede gemeldete Buchung selbst bei Planyo nach.
   („10 Days“ ignoriert Planyo, dann fehlt der 10-Tage-Abzug).
 - Trusted Shops: Ist die Bewertungseinladung zusätzlich in Planyo aktiv,
   kommen zwei Einladungen. Für direkt buchbare Packages dort abschalten.
+
+## Schutzmechanismen (nach Code-Prüfung 06.12.2026)
+
+- **Doppelbuchung:** Jede Buchung trägt eine Kennung aus dem Browser. Die
+  Buchungsnummer wird sofort nach `make_reservation` gespeichert; eine
+  Wiederholung bekommt dieselbe Buchung zurück. Antwortet Planyo beim Anlegen
+  nicht (Zeitüberschreitung/Netz), bleibt die Kennung gesperrt, der Kunde wird
+  gebeten, nicht erneut zu buchen, und das Büro bekommt eine Mail
+  „BITTE PRÜFEN“ mit den Kontaktdaten.
+- **Extras:** Eine Option wird nur ausgeblendet, wenn Planyo sie ausdrücklich
+  ablehnt. Gewählte Extras werden nie automatisch entfernt.
+- **Preisabfrage:** je IP höchstens 150 Abfragen bzw. 8 verschiedene
+  Gutscheincodes in 10 Minuten (je Function-Instanz), schützt das
+  Planyo-Kontingent und gegen das Durchprobieren von Gutscheinen.
+- **Webhook:** Ein Ereignis gilt erst als erledigt, wenn die Büro-Mail
+  verschickt ist; sonst antwortet die Function mit 503 und Planyo wiederholt.
+- **Personen:** höchstens so viele, wie am gewählten Termin frei sind.
+- **Anzahlung** wird vor der Buchung nur als Vorschau angezeigt (Prozentsatz
+  aus Planyo); verbindlich ist der Betrag, den Planyo nach der Buchung liefert.
