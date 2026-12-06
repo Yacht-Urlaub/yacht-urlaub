@@ -415,8 +415,9 @@ img {
 .bs-summe-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
 .bs-summe-zeile strong { font-family: 'DM Sans', sans-serif; font-size: 1.6rem; }
 .bs-summe-zeile.klein { font-size: 0.85rem; color: #cfe4ff; margin-top: 0.2rem; }
-.bs-nav { display: flex; gap: 0.5rem; margin-top: 1rem; }
-.bs-weiter { flex: 1; }
+.bs-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.bs-weiter { flex: 1 1 12rem; min-width: 0; white-space: normal; padding-left: 1rem; padding-right: 1rem; }
+.bs-zurueck { flex: 1 1 6rem; padding-left: 1rem; padding-right: 1rem; }
 .bs-weiter:disabled { opacity: 0.6; cursor: wait; }
 .bs-zurueck { background: transparent; border: 1px solid currentColor; color: inherit; }
 .bs-teilen { margin-top: 0.75rem; background: none; border: 0; color: #cfe4ff; font: inherit; font-size: 0.8rem; text-decoration: underline; cursor: pointer; padding: 0; }
@@ -448,5 +449,5 @@ img {
   .bs-segment button { padding: 0.55rem 0.75rem; }
 }
 @media (max-width: 900px) {
-  body.bs-aktiv .side-contact, body.bs-aktiv #MyCustomTrustbadge, body.bs-aktiv .whatsapp-fab { display: none !important; }
+  body.bs-aktiv .side-contact, body.bs-aktiv [id^="trustbadge-container"], body.bs-aktiv trstd-login, body.bs-aktiv .whatsapp-fab { display: none !important; }
 }
