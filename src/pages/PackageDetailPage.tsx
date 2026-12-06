@@ -10,6 +10,12 @@ import { packages } from '../components/Packages'
 import { packagesEn } from '../data/packagesEn'
 import { useLang, enPkgSlugs, enPkgPath, isEnHost, BASE_DE, BASE_EN } from '../i18n'
 import type { PriceBlock, Addon } from '../components/Packages'
+import Buchungsstrecke from '../components/Buchungsstrecke'
+
+// Packages mit eigener Buchungsstrecke statt Planyo-Iframe (Block 1: Pilot Dalmatien).
+// Weitere Packages brauchen zusätzlich einen Eintrag in netlify/lib/packages.mjs.
+const DIREKTBUCHUNG = new Set(['dalmatien'])
+const DIREKT_ANKER = '#buchen'
 
 // Planyo-Blanko-Buchungslinks pro Package (wie Originalseite yacht-urlaub.net)
 const PLANYO_CAL = '46954'
@@ -76,6 +82,10 @@ function BookNowButton({ bookingUrl, fallbackTo, label, className, style, track 
   track?: Record<string, unknown>
 }) {
   const [open, setOpen] = useState(false)
+  if (bookingUrl === DIREKT_ANKER) {
+    const zuStrecke = () => document.getElementById('buchen')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    return <a href={DIREKT_ANKER} data-track-visible="book_button" onClick={(e) => { e.preventDefault(); zuStrecke() }} className={className} style={style}>{label}</a>
+  }
   if (!bookingUrl) return <Link to={fallbackTo} data-track-visible="book_button" className={className} style={style}>{label}</Link>
   return (
     <>
@@ -230,7 +240,8 @@ export default function PackageDetailPage() {
     )
   }
 
-  const bookingUrl = planyoBookingUrl(pkg.id, lang)
+  const direkt = DIREKTBUCHUNG.has(pkg.id)
+  const bookingUrl = direkt ? DIREKT_ANKER : planyoBookingUrl(pkg.id, lang)
   // GA4 booking_start: Paketname + Einstiegspreis pro Person (EUR), siehe docs/analytics.md
   const bookingTrack = {
     package_name: pkg.title,
@@ -407,6 +418,8 @@ export default function PackageDetailPage() {
             </div>
           </div>
         </div>
+
+        {direkt && <Buchungsstrecke pkg={pkg.id} titel={pkg.title} />}
 
         {/* Routenkarten */}
         <div style={{ marginBottom: '4rem' }}>

@@ -44,13 +44,15 @@ export function pruefeAuswahl(quelle) {
 }
 
 // Planyo-Parameter für get_rental_price / make_reservation
+// rental_duration_text immer „N Tage“ (Name der Dauer in Planyo), auch auf Englisch:
+// „10 Days“ erkennt Planyo nicht, dann fehlt der 10-Tage-Abzug (geprüft 06.12.2026).
 export function planyoParameter(a, lang = 'de', { ohne = null, mit = null } = {}) {
   const p = {
     resource_id: a.pkg.resourceId,
     start_time: a.start,
     end_time: a.ende,
     quantity: a.personen,
-    rental_duration_text: `${a.dauer} ${lang === 'en' ? 'Days' : 'Tage'}`,
+    rental_duration_text: `${a.dauer} Tage`,
     rental_prop_Yacht_Typ: a.yacht === 'kat' ? KAT : MONO,
   }
   for (const e of a.extras) if (e !== ohne) p[`rental_prop_${e}`] = 'yes'

@@ -3,6 +3,7 @@
 // GET /.netlify/functions/planyo-kalender?pkg=dalmatien&lang=de
 // Antwort: { ok, data: { resourceId, plaetze, anzahlung, dauern,
 //            tage: { 'JJJJ-MM-TT': { '7': { frei, preis }, '10': … } } } }
+// produkte = freigegebene Zusatzprodukte mit Planyo-Preis (pauschal je Buchung)
 // preis = Reisepreis pro Person für diese Dauer, so wie Planyo ihn rechnet
 // (get_rental_price mit rental_duration_text, also inkl. 10-Tage-Abzug).
 //
@@ -19,7 +20,7 @@ async function preiseFuer(resourceId, dauer, starttage, lang) {
   const preise = {}
   for (let i = 0; i < starttage.length; i += BATCH) {
     const teil = starttage.slice(i, i + BATCH)
-    const p = { resource_id: resourceId, quantity: 1, rental_duration_text: `${dauer} ${lang === 'en' ? 'Days' : 'Tage'}` }
+    const p = { resource_id: resourceId, quantity: 1, rental_duration_text: `${dauer} Tage` }
     teil.forEach((d, j) => {
       const ende = new Date(ausIso(d).getTime() + dauer * TAG).toISOString().slice(0, 10)
       const suffix = j === 0 ? '' : `_${j + 1}`
@@ -46,10 +47,15 @@ export default async (req) => {
     const rid = pkg.resourceId
     const jetzt = new Date()
     const von = ausIso(jetzt.toISOString())
-    const [info, saisonDaten] = await Promise.all([
+    const [info, saisonDaten, produktDaten] = await Promise.all([
       planyoAufruf('get_resource_info', { resource_id: rid }, { lang }),
       planyoAufruf('get_resource_seasons', { resource_id: 0, site_id: SITE_ID() }, { lang }),
+      planyoAufruf('list_additional_products', { resource_id: rid, site_id: SITE_ID() }, { lang }),
     ])
+    // Zusatzprodukte: nur die für dieses Package freigegebenen, Preise aus Planyo
+    const produkte = Object.values(produktDaten?.products || {})
+      .filter((x) => pkg.produkte.includes(Number(x.id)) && !(x.incompatible_resources || []).includes(String(rid)))
+      .map((x) => ({ id: Number(x.id), name: x.name, beschreibung: x.description || '', preis: Number(x.price), max: Number(x.max_quantity) || 1, proPerson: x.is_per_person === '1' }))
     const bis = new Date(von.getTime() + Math.min(Number(info.max_days_to_rental) || 548, 548) * TAG)
     const usageDaten = await planyoAufruf('get_resource_usage', {
       resource_id: rid,
@@ -82,6 +88,7 @@ export default async (req) => {
         plaetze: Number(info.quantity),
         anzahlung: info.prepayment_amount || null,
         dauern: DAUERN,
+        produkte,
         tage,
       },
     }, 200, 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600')

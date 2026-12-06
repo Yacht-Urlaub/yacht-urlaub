@@ -2,7 +2,8 @@
 //
 // GET /.netlify/functions/planyo-preis?pkg=dalmatien&start=2027-06-05&dauer=7
 //     &personen=6&yacht=mono|kat&extras=Comfort_Package,Bord_Service&kabinen=0
-//     &gutschein=CODE&lang=de
+//     &gutschein=CODE&lang=de[&nur=reise]
+//   nur=reise: nur den Gesamtpreis (1 Planyo-Aufruf statt bis zu 7), für Schritt 1
 //
 // Antwort: { ok, data: { reise, optionen } }
 //   reise     Gesamtpreis ohne Zusatzprodukte (get_rental_price mit allen Feldern)
@@ -31,6 +32,10 @@ export default async (req) => {
     // Typisch: ungültiger Gutschein oder nicht buchbarer Termin. Planyo-Text weitergeben.
     const status = err instanceof PlanyoFehler && err.code === 'config' ? 500 : 422
     return jsonAntwort({ ok: false, error: err.message }, status)
+  }
+
+  if (url.searchParams.get('nur') === 'reise') {
+    return jsonAntwort({ ok: true, data: { reise, optionen: {} } }, 200, 'public, max-age=0, s-maxage=300')
   }
 
   // Preiswirkung jeder Option: Auswahl mit bzw. ohne diese Option rechnen lassen

@@ -95,7 +95,9 @@ Ergebnis identisch):
   (so macht es auch das Planyo-Formular; `rental_time_value=240` allein
   reicht nicht). Deshalb bei `get_rental_price` und `make_reservation`
   **immer** `rental_duration_text=<7|10|14> Tage` mitgeben. Gilt auch für
-  alle Termine eines Sammelaufrufs (`start_time_2…`). Der Abzug wirkt nur
+  alle Termine eines Sammelaufrufs (`start_time_2…`). Auch bei
+  `language=EN` den Namen „10 Tage“ schicken: „10 days“ geht, „10 Days“
+  erkennt Planyo nicht (kein Abzug, geprüft 06.12.2026). Der Abzug wirkt nur
   auf den Reisepreis, Extras werden danach anteilig addiert. Am 16.11.2026
   mit Extras, Katamaran und einer Testbuchung geprüft (identisch mit dem
   Formular).
