@@ -234,7 +234,7 @@ export default function SkipperPage() {
           </>}
           <figure style={{ margin: '1.75rem 0' }}>
             <img src="/images/charter/skipper-hd.jpg" alt={en ? 'Yacht-Urlaub skipper at the helm of a sailing yacht off the Istrian coast' : 'Yacht-Urlaub-Skipper am Steuer einer Segelyacht vor der istrischen Küste'} width={2000} height={1125} loading="lazy" decoding="async"
-              style={{ width: '100%', borderRadius: '6px', boxShadow: '0 2px 16px rgba(0,0,0,0.1)' }}
+              style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '6px', boxShadow: '0 2px 16px rgba(0,0,0,0.1)' }}
               onError={e => { (e.target as HTMLImageElement).parentElement!.style.display = 'none' }} />
             <figcaption style={{ color: 'var(--gray)', fontSize: '0.78rem', marginTop: '0.45rem', fontStyle: 'italic' }}>{en ? 'Professional Yacht-Urlaub skippers' : 'Professionelle Yacht-Urlaub Skipper'}</figcaption>
           </figure>
