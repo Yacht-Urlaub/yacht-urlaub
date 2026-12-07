@@ -30,7 +30,7 @@ const angebote = [
     plaetzeColor: '#16a34a',
     bord: false,
     desc: 'Erleben Sie eine unvergessliche Woche auf einer gemütlichen Einrumpf-Segelyacht! Perfekt für Meeresliebhaber.',
-    img: '/images/packages/Kornaten/gallery/Telascica.webp',
+    img: '/images/packages/Kornaten/kornaten-bucht-card.webp',
   },
   {
     id: 'kornaten-august',
