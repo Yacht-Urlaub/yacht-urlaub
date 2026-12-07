@@ -486,12 +486,6 @@
   force = true
 
 [[redirects]]
-  from = "/buchen-widget.html"
-  to = "/buchen/"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/newsbeitrag/covid19-news/"
   to = "/404.html"
   status = 410
@@ -931,6 +925,13 @@
 #              Bild ersetzt und es sofort sehen muss: unter neuem Namen
 #              ablegen.
 # ==========================================================================
+# Das Buchen-Suchfeld (iframe auf /buchen/) ist eine echte Datei und darf NICHT weitergeleitet werden
+# (eine Weiterleitung laedt sonst die Buchen-Seite in sich selbst). Aus dem Suchindex halten wir es per noindex.
+[[headers]]
+  for = "/buchen-widget.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+
 [[headers]]
   for = "/assets/*"
   [headers.values]
