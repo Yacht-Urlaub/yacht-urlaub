@@ -117,6 +117,7 @@ const bordBilder = [
   { src: '/images/charter/essen-an-bord.png', de: 'Essen an Bord', en: 'Meal on board' },
   { src: '/images/charter/bordservice.jpg', de: 'Unser Bordservice', en: 'Our board service' },
   { src: '/images/charter/typisches-fruehstueck.jpg', de: 'Typisches Frühstück an Bord', en: 'Typical breakfast on board' },
+  { src: '/images/charter/hostess-an-bord.webp', de: 'Hostess serviert das Essen an Bord', en: 'Hostess serving a meal on board' },
 ]
 
 const inputStyle = { width: '100%', padding: '11px 14px', borderRadius: '4px', border: '1px solid var(--gray-mid)', fontSize: '0.9rem', background: '#fff', boxSizing: 'border-box' } as const

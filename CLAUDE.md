@@ -16,6 +16,12 @@ im Nachgang, nicht nur beim ersten Anlegen.
 - **Yachtmodelle:** Texte-Änderung in `src/data/yachtModels.json` → `src/data/yachtModels.en.json` mitpflegen und
   `node scripts/check-yachtmodelle-en.cjs` laufen lassen (siehe `docs/yachtmodelle.md`).
 
+# Bildraster: keine leeren Plätze (verbindlich)
+
+Bei Bilder- und Kartenrastern (Galerien, Kachelreihen) darf kein Platz leer bleiben. Die Bildanzahl muss zur
+Spaltenzahl passen, und zwar **auf Desktop und mobil** (z. B. 6 Bilder bei 3 bzw. 2 Spalten). Beim Hinzufügen oder
+Entfernen eines Bildes die letzte Reihe prüfen und notfalls ein weiteres Bild ergänzen oder die Spaltenzahl anpassen.
+
 # SEO-Check bei neuen/geänderten Seiten
 
 Bei jeder neuen Seite und jeder inhaltlichen Änderung an einer bestehenden
