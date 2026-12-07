@@ -185,14 +185,15 @@ export default function KabinenPage() {
         description={lang === 'en'
           ? 'Book a single cabin on a shared yacht. Current cabin offers for the British Virgin Islands (Caribbean), Dubrovnik (Croatia) and Phuket (Thailand). Ideal for solo travellers and couples.'
           : 'Buchen Sie eine einzelne Kabine auf einer Gemeinschaftsyacht. Aktuelle Kabinen-Angebote für die British Virgin Islands (Karibik), Dubrovnik (Kroatien) und Phuket (Thailand). Ideal für Alleinreisende und Paare.'}
-        image="/images/packages/Kornaten/gallery/Telascica.webp"
+        image="/images/kabinen/kornaten-bucht-hd.jpg"
         schema={schema}
       />
 
       {/* Hero */}
       <div style={{ position: 'relative', height: '380px', overflow: 'hidden' }}>
-        <img src="/images/packages/Kornaten/gallery/Telascica.webp" alt={lang === 'en' ? 'Cabin offers aboard a sailing yacht in the Kornati islands' : 'Kabinen-Angebote auf einer Segelyacht in den Kornaten'}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        <img src="/images/kabinen/kornaten-bucht-hd.jpg" alt={lang === 'en' ? 'Aerial view of a bay in the Kornati islands with four sailing yachts at anchor – cabin offers' : 'Luftaufnahme einer Bucht in den Kornaten mit vier ankernden Segelyachten – Kabinen-Angebote'}
+          width={1920} height={1079} fetchPriority="high" decoding="async"
+          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 45%' }}
           onError={e => { (e.target as HTMLImageElement).src = '/images/yachten/katamaran.jpg' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(7,27,47,0.88) 0%, rgba(7,27,47,0.4) 60%, transparent 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>

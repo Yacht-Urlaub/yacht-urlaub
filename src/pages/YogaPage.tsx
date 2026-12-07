@@ -76,7 +76,7 @@ const yl = {
   },
 } as const
 
-const HERO = '/images/yoga/Yoga_in_der_Bucht.jpg'
+const HERO = '/images/yoga/Yoga_in_der_Bucht-hd.jpg'
 
 const gallery = [
   { src: '/images/yoga/Yoga_im_Schatten.jpg', de: 'Yoga im Schatten am Meer', en: 'Yoga in the shade by the sea' },
@@ -141,7 +141,7 @@ export default function YogaPage() {
 
       {/* Hero */}
       <div style={{ position: 'relative', height: '420px', overflow: 'hidden' }}>
-        <img src={HERO} alt={s.heroAlt} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <img src={HERO} alt={s.heroAlt} width={1280} height={960} fetchPriority="high" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 42%' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(7,27,47,0.9) 0%, rgba(7,27,47,0.45) 60%, transparent 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}

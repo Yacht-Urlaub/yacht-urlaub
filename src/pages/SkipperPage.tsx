@@ -117,6 +117,7 @@ const bordBilder = [
   { src: '/images/charter/essen-an-bord.png', de: 'Essen an Bord', en: 'Meal on board' },
   { src: '/images/charter/bordservice.jpg', de: 'Unser Bordservice', en: 'Our board service' },
   { src: '/images/charter/typisches-fruehstueck.jpg', de: 'Typisches Frühstück an Bord', en: 'Typical breakfast on board' },
+  { src: '/images/charter/hostess-an-bord.webp', de: 'Hostess serviert das Essen an Bord', en: 'Hostess serving a meal on board' },
 ]
 
 const inputStyle = { width: '100%', padding: '11px 14px', borderRadius: '4px', border: '1px solid var(--gray-mid)', fontSize: '0.9rem', background: '#fff', boxSizing: 'border-box' } as const
@@ -182,12 +183,12 @@ export default function SkipperPage() {
         description={en
           ? 'Professionally trained skippers, board service (chef, hostess), yoga and kite instructors, childcare on board — book crew for your yacht.'
           : 'Professionell ausgebildete Skipper, Bord-Service (Koch, Hostess), Yoga- und Kite-Instruktoren, Kinderbetreuung an Bord – buchen Sie Personal zu Ihrer Yacht.'}
-        image="/images/charter/skipper.jpg"
+        image="/images/charter/skipper-hd.jpg"
       />
 
       {/* Hero */}
       <div style={{ position: 'relative', height: '380px', overflow: 'hidden' }}>
-        <img src="/images/charter/skipper.jpg" alt={en ? 'Crew charter – skipper and board service' : 'Skipper- und Bord-Service'} style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        <img src="/images/charter/skipper-header.jpg" alt={en ? 'Crew on the foredeck of a sailing yacht heading for the coast – crew charter' : 'Crew auf dem Vorschiff einer Segelyacht auf Kurs zur Küste – Skipper- und Bord-Service'} width={1920} height={1205} fetchPriority="high" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 55%' }}
           onError={e => { (e.target as HTMLImageElement).src = '/images/Front.jpg' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(7,27,47,0.88) 0%, rgba(7,27,47,0.4) 60%, transparent 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -233,8 +234,8 @@ export default function SkipperPage() {
           </p>
           </>}
           <figure style={{ margin: '1.75rem 0' }}>
-            <img src="/images/charter/skipper.jpg" alt={en ? 'Professional Yacht-Urlaub skippers on board' : 'Professionelle Yacht-Urlaub Skipper'} loading="lazy"
-              style={{ width: '100%', borderRadius: '6px', boxShadow: '0 2px 16px rgba(0,0,0,0.1)' }}
+            <img src="/images/charter/skipper-hd.jpg" alt={en ? 'Yacht-Urlaub skipper at the helm of a sailing yacht off the Istrian coast' : 'Yacht-Urlaub-Skipper am Steuer einer Segelyacht vor der istrischen Küste'} width={2000} height={1125} loading="lazy" decoding="async"
+              style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '6px', boxShadow: '0 2px 16px rgba(0,0,0,0.1)' }}
               onError={e => { (e.target as HTMLImageElement).parentElement!.style.display = 'none' }} />
             <figcaption style={{ color: 'var(--gray)', fontSize: '0.78rem', marginTop: '0.45rem', fontStyle: 'italic' }}>{en ? 'Professional Yacht-Urlaub skippers' : 'Professionelle Yacht-Urlaub Skipper'}</figcaption>
           </figure>
