@@ -180,7 +180,7 @@ const pl = {
     steps: ['Yachtauswahl', 'Revierauswahl', 'Terminplanung', 'Crew & Kommunikation', 'Kontaktperson'],
     s1h: 'Yachtauswahl', s1sub: "Zuerst einmal zu Ihrem Schiffstyp: Was darf's denn sein?",
     yachts: ['Gemütliche Segelyacht', 'Geräumiger Katamaran', 'Luxuriöse Motoryacht'],
-    beraten: 'Beraten lassen', beratenSub: 'Wir helfen bei der Wahl',
+    beraten: 'Beraten lassen', beratenTag: 'Noch nicht sicher?', beratenSub: 'Wir helfen bei der Wahl',
     s2h: 'Wo wollen Sie den Urlaub verbringen?',
     s2sub: 'Haben Sie und Ihre Crew sich schon Gedanken über eine Urlaubsdestination gemacht? Es gibt viele schöne Yacht-Urlaubsreviere auf dieser Welt. Wenn Ihre Wunschdestination nicht dabei ist, einfach Ihre Gedanken unter Sonstiges eintragen.',
     multi: '(Mehrfachauswahl möglich)', other: 'Sonstiges:', otherPh: 'Ihre Wunschdestination oder Gedanken dazu …',
@@ -219,7 +219,7 @@ const pl = {
     steps: ['Choice of yacht', 'Sailing area', 'Schedule', 'Crew & communication', 'Contact person'],
     s1h: 'Choice of yacht', s1sub: 'First of all, your type of boat: what shall it be?',
     yachts: ['Comfortable sailing yacht', 'Spacious catamaran', 'Luxurious motor yacht'],
-    beraten: 'Get advice', beratenSub: "We'll help you choose",
+    beraten: 'Get advice', beratenTag: 'Not sure yet?', beratenSub: "We'll help you choose",
     s2h: 'Where do you want to spend your holiday?',
     s2sub: 'Have you and your crew already thought about a destination? There are many beautiful yacht sailing areas in this world. If your dream destination is not listed, just enter your thoughts under Other.',
     multi: '(multiple selection possible)', other: 'Other:', otherPh: 'Your dream destination or thoughts …',
@@ -567,9 +567,13 @@ export default function UrlaubsplanerPage() {
                         <circle cx="12" cy="13.9" r="0.6" fill="var(--blue-light)" stroke="none" />
                       </svg>
                     </span>
-                    <span className="yacht-beraten-text" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                      <span style={{ color: '#fff', fontWeight: 700, fontSize: '0.95rem', lineHeight: 1.2, fontFamily: 'inherit' }}>{s.beraten}</span>
-                      <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.78rem', lineHeight: 1.4 }}>{s.beratenSub}</span>
+                    <span className="yacht-beraten-text" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.45rem' }}>
+                      <span className="yacht-beraten-tag" style={{
+                        color: 'var(--blue-light)', border: '1px solid rgba(14,165,233,0.55)', borderRadius: '999px',
+                        padding: '0.15rem 0.7rem', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em', lineHeight: 1.4,
+                      }}>{s.beratenTag}</span>
+                      <span className="yacht-beraten-title" style={{ color: '#fff', fontWeight: 700, fontSize: '0.95rem', lineHeight: 1.2, fontFamily: 'inherit' }}>{s.beraten}</span>
+                      <span className="yacht-beraten-sub" style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.78rem', lineHeight: 1.4 }}>{s.beratenSub}</span>
                     </span>
                     {form.yacht === BERATEN_ID && (
                       <span style={{ position: 'absolute', top: '8px', right: '8px', background: 'var(--blue)', color: '#fff', borderRadius: '50%', width: '22px', height: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 700 }}>✓</span>
@@ -910,8 +914,9 @@ export default function UrlaubsplanerPage() {
           .yacht-card-beraten > span:first-child { width: 36px !important; height: 36px !important; }
           .yacht-card-beraten svg { width: 20px; height: 20px; }
           .yacht-beraten-text { gap: 0.15rem !important; }
-          .yacht-beraten-text > span:first-child { font-size: 0.88rem !important; }
-          .yacht-beraten-text > span:last-child { font-size: 0.7rem !important; line-height: 1.3 !important; }
+          .yacht-beraten-tag { font-size: 0.66rem !important; padding: 0.1rem 0.55rem !important; }
+          .yacht-beraten-title { font-size: 0.88rem !important; }
+          .yacht-beraten-sub { font-size: 0.7rem !important; line-height: 1.3 !important; }
           .planer-revier-grid { grid-template-columns: 1fr !important; }
           .form-grid-2 { grid-template-columns: 1fr !important; }
           .planer-connector { width: 14px !important; }
