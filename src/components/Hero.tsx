@@ -19,7 +19,8 @@ export default function Hero() {
     const wide = window.matchMedia('(min-width: 768px)').matches
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-    if (!wide || reduce || saveData) return
+    // Beim Prerender (Snapshot) kein Video: die <source>-Tags sollen nicht im statischen HTML stehen
+    if (!wide || reduce || saveData || window.__PRERENDER__) return
     const start = () => setVideoOn(true)
     if (document.readyState === 'complete') { start(); return }
     window.addEventListener('load', start, { once: true })
@@ -53,8 +54,7 @@ export default function Hero() {
         muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
       >
-        {videoOn && <source src="/header-opt.mp4" type="video/mp4" />}
-        {videoOn && <source src="/header.webm" type="video/webm" />}
+        {videoOn && <source src="/header-720.mp4" type="video/mp4" />}
       </video>
 
       {/* Overlay */}

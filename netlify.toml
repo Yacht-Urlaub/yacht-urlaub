@@ -976,12 +976,34 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 
+# Neu kodierte Dateien tragen Groesse/Aufloesung im Namen und werden bei Aenderung umbenannt -> unveraenderlich cachen.
+# Konvention: nie eine Datei mit so einem Namen unter gleichem Namen ersetzen (neuer Name, Verweis aendern).
 [[headers]]
-  for = "/header-opt.mp4"
+  for = "/header-720.mp4"
   [headers.values]
-    Cache-Control = "public, max-age=2592000"
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/header.webm"
+  for = "/images/*-800.webp"
   [headers.values]
-    Cache-Control = "public, max-age=2592000"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*-1140.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*-1200.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*-1300.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*-1600.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
