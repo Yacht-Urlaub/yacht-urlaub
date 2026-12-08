@@ -4,6 +4,7 @@ import { Link } from '../router'
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
+import HeroImage from '../components/HeroImage'
 import { MapPinIcon } from '../components/Icons'
 import { packages } from '../components/Packages'
 import { packagesEn } from '../data/packagesEn'
@@ -88,7 +89,7 @@ const h2Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'v
 
 // Sidebar-Bild + Partnerlogo pro Package (wie auf der Originalseite)
 const KROATIEN_EXTRA = {
-  img: '/images/packages/dalmatien/gallery/Kat-Bug.webp',
+  img: '/images/packages/dalmatien/gallery/kat-bug-1200.webp',
   alt: 'Sonnenuntergang am Segel-Katamaran',
   logo: '/images/partner/yacht-urlaub-partner-kroatien.jpg',
   logoAlt: 'Kroatien – Voller Leben',
@@ -269,10 +270,12 @@ export default function PackageDetailPage() {
 
       {/* Hero */}
       <div style={{ position: 'relative', height: '380px', overflow: 'hidden', background: 'var(--navy)' }}>
-        <img
-          src={pkg.heroImg}
+        <HeroImage
+          src={pkg.heroWebp ?? pkg.heroImg}
           alt={pkg.title}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+          width={1600}
+          height={900}
+          style={{ position: 'absolute', inset: 0 }}
           onError={e => { (e.target as HTMLImageElement).style.opacity = '0' }}
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(13,30,46,0.85) 0%, rgba(13,30,46,0.4) 60%, transparent 100%)' }} />

@@ -514,7 +514,7 @@ export default function PortoHeliPage() {
                     <p>{d.text}</p>
                     {d.photo && (
                       <figure>
-                        <img src={`/images/porto-heli/d-${d.photo}.${d.photo === 'mon3' ? 'webp' : 'jpg'}`} alt={d.alt} width={d.photo === 'mon3' ? 856 : 600} height={d.photo === 'mon3' ? 571 : 400} loading="lazy" decoding="async" />
+                        <img src={`/images/porto-heli/d-${d.photo}.webp`} alt={d.alt} width={d.photo === 'mon3' ? 856 : 600} height={d.photo === 'mon3' ? 571 : 400} loading="lazy" decoding="async" />
                         {PH_PHOTOS[d.photo] && <figcaption>{t.photoBy}: {PH_PHOTOS[d.photo].by}</figcaption>}
                       </figure>
                     )}
@@ -524,7 +524,7 @@ export default function PortoHeliPage() {
             </div>
           </div>
           <div className="ph-ext">
-            <img className="ph-extimg" src="/images/porto-heli/d-ela2.jpg" alt={t.extAlt} width={520} height={347} loading="lazy" />
+            <img className="ph-extimg" src="/images/porto-heli/d-ela2.webp" alt={t.extAlt} width={520} height={347} loading="lazy" />
             <div><p className="ph-kick gold">{t.extKick}</p><h3>{t.extTitle}</h3><p>{t.extText}</p></div>
             <a className="btn ph-ghost" href="#kontakt">{t.extCta}</a>
           </div>

@@ -15,7 +15,7 @@ const groupsEn = [
   {
     title: 'Sail with friends',
     text: 'Come aboard and embark on a unique holiday adventure with your friends - perfect for special occasions or as a refreshing break from the routine of everyday life.',
-    img: '/images/toerns/card-freunde.webp',
+    img: '/images/toerns/card-freunde-800.webp',
     cta: 'Learn more',
     href: '/en/cruises/for-friends',
   },
@@ -46,7 +46,7 @@ const groupsDe = [
   {
     title: 'Mit Freunden',
     text: 'Ob Action oder Chillen: Auf eurer Yacht erlebt ihr gemeinsam, was sonst nur in Filmen passiert. Ein Urlaub, der für immer verbindet.',
-    img: '/images/toerns/card-freunde.webp',
+    img: '/images/toerns/card-freunde-800.webp',
     cta: 'Freunde-Törns',
     href: '/toerns/freunde',
   },

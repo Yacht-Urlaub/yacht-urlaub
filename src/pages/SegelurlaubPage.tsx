@@ -44,7 +44,7 @@ const T = {
       ],
       linkLabel: 'Segelurlaub für Anfänger', linkTo: '/toerns/einsteiger',
       after: '. Wer schon Erfahrung hat, darf natürlich selbst ans Ruder.',
-      img: '/images/packages/dalmatien/gallery/WP_20150818_001.jpg',
+      img: '/images/packages/dalmatien/gallery/dalmatien-galerie-800.webp',
       imgAlt: 'Segelurlaub auf einer Yacht vor einer dalmatinischen Insel',
     },
     how: {
@@ -235,7 +235,7 @@ const T = {
       ],
       linkLabel: 'sailing holiday for beginners', linkTo: '/en/cruises/for-beginners',
       after: '. If you already have experience, you are of course welcome to take the helm.',
-      img: '/images/packages/dalmatien/gallery/WP_20150818_001.jpg',
+      img: '/images/packages/dalmatien/gallery/dalmatien-galerie-800.webp',
       imgAlt: 'Sailing holiday on a yacht off a Dalmatian island',
     },
     how: {
@@ -555,7 +555,7 @@ export default function SegelurlaubPage() {
                   {d && (
                     <div style={{ height: '190px', overflow: 'hidden' }}>
                       <img
-                        src={d.headerImg}
+                        src={d.headerWebp ?? d.headerImg}
                         alt={c.title}
                         loading="lazy"
                         decoding="async"

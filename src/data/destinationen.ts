@@ -3,6 +3,8 @@ export type DestBlock = { t: 'h' | 'p' | 'li' | 'i' | 'logo' | 'video'; x: strin
 export type Destination = {
   id: string; name: string; title: string; country: string
   headerImg: string; mapImg: string; bestTime: string
+  /** Optimierte WebP-Fassung des Headers (headerImg bleibt JPG fuer og:image/Schema) */
+  headerWebp?: string
   packageIds: string[]; blocks: DestBlock[]; info: string[]
 }
 
@@ -13,6 +15,7 @@ export const destinations: Destination[] = [
     title: "Kroatien",
     country: "🇭🇷",
     headerImg: "/images/destinationen/kroatien/header_panorma_makarska.jpg",
+    headerWebp: "/images/destinationen/kroatien/header-makarska.webp",
     mapImg: "/images/destinationen/kroatien/landkarte_europa_Kroatien_gross.jpg",
     bestTime: "Mai - Oktober",
     packageIds: ["dalmatien", "istrien", "kornaten"],
@@ -62,6 +65,7 @@ export const destinations: Destination[] = [
     title: "Griechenland",
     country: "🇬🇷",
     headerImg: "/images/destinationen/griechenland/header_header_greece.jpg",
+    headerWebp: "/images/destinationen/griechenland/header-griechenland.webp",
     mapImg: "",
     bestTime: "April - Oktober",
     packageIds: ["griechenland"],

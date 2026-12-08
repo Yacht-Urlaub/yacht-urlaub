@@ -338,6 +338,7 @@ export const packagesEn: Package[] = [
     subtitle: "Sailing into the Kornati islands",
     cardImg: "/images/packages/Kornaten/kornaten-bucht-card.webp",
     heroImg: "/images/kabinen/kornaten-bucht-hd.jpg",
+    heroWebp: "/images/kabinen/kornaten-bucht-1600.webp",
     price: "620",
     tags: ["Family", "Novices", "Explorer"],
     country: "Croatia",

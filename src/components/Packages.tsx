@@ -28,6 +28,8 @@ export type Package = {
   subtitle: string
   cardImg: string
   heroImg: string
+  /** Optimierte WebP-Fassung des Heros (…-1600.webp, kleine Fassung -800 wird abgeleitet); heroImg bleibt JPG fuer og:image/Schema */
+  heroWebp?: string
   heroIntro?: string
   price: string
   priceNote?: string
@@ -784,6 +786,7 @@ export const packages: Package[] = [
     subtitle: 'Segelurlaub ab Zadar, Biograd oder Šibenik in die traumhafte Inselwelt der Kornaten',
     cardImg: '/images/packages/Kornaten/kornaten-bucht-card.webp',
     heroImg: '/images/kabinen/kornaten-bucht-hd.jpg',
+    heroWebp: '/images/kabinen/kornaten-bucht-1600.webp',
     price: '620',
     tags: ['Familie', 'Einsteiger', 'Entdecker'],
     country: 'Kroatien',
@@ -801,7 +804,7 @@ export const packages: Package[] = [
     ],
     route:
       'Startmarina Zadar (o. Umgebung) – Murter – Kornaten – Dugi Otok – Žirje / Kaprije – Skradin (Nationalpark Krka) – Zielort Zadar (o. Umgebung)',
-    routeMaps: [{ src: '/images/packages/Kornaten/Kornaten mit Legende.png', caption: 'Kornaten-Route' }],
+    routeMaps: [{ src: '/images/packages/Kornaten/kornaten-karte-1300.webp', caption: 'Kornaten-Route' }],
     detailSections: [
       {
         heading: 'Details zu Ihrer Route',

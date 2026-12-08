@@ -17,7 +17,7 @@ const categories = [
     id: 'freunde',
     title: 'Mit Freunden',
     text: 'Auf eurer Yacht erlebt ihr gemeinsam, was sonst nur in Filmen passiert. Sonne, Meer, Freiheit — und das gemeinsam.',
-    img: '/images/toerns/card-freunde.webp',
+    img: '/images/toerns/card-freunde-800.webp',
     cta: 'Freunde-Törns',
   },
   {
