@@ -2,7 +2,7 @@ import { useState } from 'react'
 import SEO from '../../components/SEO'
 import { Link } from '../../router'
 import { useLang } from '../../i18n'
-import { type Model } from './data'
+import { byLen, type Model } from './data'
 import { BRAND_LOGO, BRANDS_L, UI, brandList, absUrl, basePath, modelsFor, pathFor, typLabel, typPlural, useEnglishTexts } from './lang'
 import { Pic } from './shared'
 
@@ -137,7 +137,7 @@ export default function YachtModelleOverviewPage() {
                 {BRAND_LOGO[b] && <img className="blogo" src={BRAND_LOGO[b]} alt={u.logoAlt(b)} loading="lazy" decoding="async" />}
               </div>
               <div className="grid">
-                {[...byBrand[b]].sort((a, c) => a.len - c.len).map(m => <Card key={m.id} m={m} />)}
+                {[...byBrand[b]].sort(byLen).map(m => <Card key={m.id} m={m} />)}
               </div>
             </section>
           ))

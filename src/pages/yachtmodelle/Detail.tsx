@@ -4,7 +4,7 @@ import SEO from '../../components/SEO'
 import { Link } from '../../router'
 import { MAIL, useLang, type Lang } from '../../i18n'
 import { sendForm } from '../../lib/sendForm'
-import { faqsFor, keyValue, modelDescription, modelTitle, similarModels, type Model } from './data'
+import { byLen, faqsFor, keyValue, modelDescription, modelTitle, similarModels, type Model } from './data'
 import { EQUIP_L, EXTRAS_L, UI, absUrl, basePath, modelsFor, pathFor, typLabel, typPlural, useEnglishTexts } from './lang'
 import { Embed, EmbedNote, Icon } from './shared'
 
@@ -118,7 +118,7 @@ export default function YachtModellDetailPage() {
   const typ = typLabel(m.typ, lang)
   const v0 = m.videos[0]
   const vMore = m.videos.slice(1)
-  const sib = MODELS.filter(x => x.brand === m.brand && x !== m).sort((a, b) => a.len - b.len)
+  const sib = MODELS.filter(x => x.brand === m.brand && x !== m).sort(byLen)
   const sim = similarModels(m, MODELS)
   const plans = m.plans ?? []
   const faqs = faqsFor(m, lang)

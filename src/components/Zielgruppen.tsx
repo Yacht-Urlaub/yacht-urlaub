@@ -97,7 +97,7 @@ function Card({ g, i }: { g: typeof groupsDe[0]; i: number }) {
         background: 'linear-gradient(to top, rgba(18,43,64,0.9) 0%, rgba(18,43,64,0.3) 50%, transparent 100%)',
       }} />
       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '1.75rem' }}>
-        <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: '#fff', fontSize: '1.4rem', marginBottom: '0.75rem', lineHeight: 1.25 }}>{g.title}</h3>
+        <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: '1.4rem', marginBottom: '0.75rem', lineHeight: 1.25 }}>{g.title}</h3>
         <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.82rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>{g.text}</p>
         <Link to={g.href} className="btn btn-outline" style={{ fontSize: '0.72rem', padding: '9px 18px' }}>{g.cta} →</Link>
       </div>
@@ -144,7 +144,7 @@ export default function Zielgruppen() {
           }}
         >
           <div>
-            <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: '#fff', fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.4rem' }}>
+            <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.4rem' }}>
               {lang === 'en' ? 'Bespoke Cruise with the YACHT-HOLIDAY planner' : 'Individueller Törn mit dem YACHT-URLAUB Urlaubsplaner'}
             </h3>
             <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem' }}>

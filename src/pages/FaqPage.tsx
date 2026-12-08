@@ -73,7 +73,7 @@ export default function FaqPage() {
           <p style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             {lang === 'en' ? 'Good to know' : 'Gut zu wissen'}
           </p>
-          <h1 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(2rem, 5vw, 3rem)', color: '#fff', marginBottom: '0.75rem' }}>FAQ</h1>
+          <h1 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 5vw, 3rem)', color: '#fff', marginBottom: '0.75rem' }}>FAQ</h1>
           <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.95rem', maxWidth: '480px', margin: '0 auto' }}>
             {lang === 'en' ? 'Frequently asked questions about your yacht holiday — and our answers.' : 'Häufig gestellte Fragen rund um Ihren Yacht-Urlaub — und unsere Antworten.'}
           </p>
@@ -92,7 +92,7 @@ export default function FaqPage() {
                     width: '100%', textAlign: 'left', padding: '1.15rem 1.5rem',
                     background: 'none', border: 'none', cursor: 'pointer',
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem',
-                    fontFamily: 'DM Sans, sans-serif',
+                    fontFamily: 'DM Sans, DM Sans Fallback, sans-serif',
                   }}
                 >
                   <span style={{ color: 'var(--navy)', fontWeight: 700, fontSize: '0.95rem', lineHeight: 1.45 }}>{f.q}</span>
@@ -114,7 +114,7 @@ export default function FaqPage() {
 
           {/* Noch Fragen? */}
           <div style={{ marginTop: '3rem', background: 'var(--navy)', borderRadius: '6px', padding: '2.5rem', textAlign: 'center' }}>
-            <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: '#fff', fontSize: '1.3rem', marginBottom: '0.5rem' }}>
+            <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: '1.3rem', marginBottom: '0.5rem' }}>
               {lang === 'en' ? 'Still have questions? We are happy to hear from you!' : 'Bei noch offenen Fragen freuen wir uns über Ihre Nachricht!'}
             </h2>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>

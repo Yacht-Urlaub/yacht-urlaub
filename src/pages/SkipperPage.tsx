@@ -126,10 +126,10 @@ const labelStyle = { fontSize: '0.78rem', fontWeight: 700, color: 'var(--navy)',
 function DoDont({ title, doTitle, doItems, dontTitle, dontItems }: { title: string; doTitle: string; doItems: string[]; dontTitle: string; dontItems: string[] }) {
   return (
     <div style={{ marginBottom: '3rem' }}>
-      <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.25rem', marginBottom: '1.25rem' }}>{title}</h3>
+      <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.25rem', marginBottom: '1.25rem' }}>{title}</h3>
       <div className="skipper-dodont" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
         <div style={{ background: '#ecfdf5', borderRadius: '6px', padding: '1.5rem' }}>
-          <h4 style={{ fontFamily: 'DM Sans, sans-serif', color: '#067647', fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.85rem' }}>{doTitle}</h4>
+          <h4 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#067647', fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.85rem' }}>{doTitle}</h4>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {doItems.map(i => (
               <li key={i} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', color: '#333', fontSize: '0.87rem', lineHeight: 1.6 }}>
@@ -139,7 +139,7 @@ function DoDont({ title, doTitle, doItems, dontTitle, dontItems }: { title: stri
           </ul>
         </div>
         <div style={{ background: '#fef2f2', borderRadius: '6px', padding: '1.5rem' }}>
-          <h4 style={{ fontFamily: 'DM Sans, sans-serif', color: '#b42318', fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.85rem' }}>{dontTitle}</h4>
+          <h4 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#b42318', fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.85rem' }}>{dontTitle}</h4>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {dontItems.map(i => (
               <li key={i} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', color: '#333', fontSize: '0.87rem', lineHeight: 1.6 }}>
@@ -193,7 +193,7 @@ export default function SkipperPage() {
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(7,27,47,0.88) 0%, rgba(7,27,47,0.4) 60%, transparent 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-            style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.9rem, 4.5vw, 3rem)', color: '#fff', marginBottom: '1rem' }}>
+            style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.9rem, 4.5vw, 3rem)', color: '#fff', marginBottom: '1rem' }}>
             {s.h1}
           </motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
@@ -220,7 +220,7 @@ export default function SkipperPage() {
       {/* Skipper */}
       <section className="section" style={{ background: '#fff' }}>
         <div className="container" style={{ maxWidth: '860px' }}>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.4rem, 2.8vw, 1.9rem)', marginBottom: '1.25rem' }}>{s.skipper}</h2>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.4rem, 2.8vw, 1.9rem)', marginBottom: '1.25rem' }}>{s.skipper}</h2>
           {en && skipperTextEn.map(p => (<p key={p} style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>{p}</p>))}
           {!en && <>
           <p style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>
@@ -262,7 +262,7 @@ export default function SkipperPage() {
       {/* Bordservice */}
       <section className="section" style={{ background: 'var(--gray-light)' }}>
         <div className="container" style={{ maxWidth: '860px' }}>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.4rem, 2.8vw, 1.9rem)', marginBottom: '1.25rem' }}>{s.board}</h2>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.4rem, 2.8vw, 1.9rem)', marginBottom: '1.25rem' }}>{s.board}</h2>
           {en && boardTextEn.map(p => (<p key={p} style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>{p}</p>))}
           {!en && <>
           <p style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>
@@ -290,7 +290,7 @@ export default function SkipperPage() {
       {/* Anfrageformular (wie Original am Seitenende) */}
       <section className="section" style={{ background: '#fff' }}>
         <div className="container" style={{ maxWidth: '640px' }}>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.4rem', marginBottom: '1.75rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.4rem', marginBottom: '1.75rem' }}>
             {s.form}
           </h2>
           {sent ? (

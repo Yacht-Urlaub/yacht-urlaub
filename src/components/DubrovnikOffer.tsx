@@ -184,7 +184,7 @@ const t = {
 const factStyle = { background: '#fff', padding: '1.25rem', display: 'flex', flexDirection: 'column' as const, gap: '0.35rem' }
 const factLabel = { fontSize: '0.72rem', color: 'var(--gray)', textTransform: 'uppercase' as const, letterSpacing: '0.06em' }
 const factValue = { fontSize: '1rem', fontWeight: 700, color: 'var(--navy)' }
-const h2Style = { fontFamily: 'DM Sans, sans-serif', fontSize: '1.4rem', fontWeight: 700, color: 'var(--navy)', margin: 0 }
+const h2Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.4rem', fontWeight: 700, color: 'var(--navy)', margin: 0 }
 
 const PLAETZE = 6 // Gästeplätze (Skipper hat eigene Kabine)
 const GEBUCHT = 3 // Buchungsstand: Anzahl gebuchter Plätze
@@ -229,7 +229,7 @@ export default function DubrovnikOffer({ onRequest }: { onRequest: () => void })
           <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--blue)' }}>
             {s.tag}
           </span>
-          <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.1rem, 2.4vw, 1.5rem)', lineHeight: 1.2, fontWeight: 800, color: 'var(--navy)' }}>
+          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.1rem, 2.4vw, 1.5rem)', lineHeight: 1.2, fontWeight: 800, color: 'var(--navy)' }}>
             {s.title}
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', fontSize: '0.82rem', fontWeight: 600, color: '#3d4a5c' }}>
@@ -252,7 +252,7 @@ export default function DubrovnikOffer({ onRequest }: { onRequest: () => void })
         </div>
         <div className="db-header-price" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', textAlign: 'right' }}>
           <span style={{ fontSize: '0.8rem', color: '#9aa1ac', textDecoration: 'line-through' }}>€ 1.980,–</span>
-          <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>€ 1.390,–</span>
+          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>€ 1.390,–</span>
           <span style={{ fontSize: '0.75rem', color: 'var(--gray)' }}>{s.perCabin}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--blue)' }}>
             {open ? s.close : s.show}
@@ -294,7 +294,7 @@ export default function DubrovnikOffer({ onRequest }: { onRequest: () => void })
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <span style={{ fontSize: '0.85rem', color: 'var(--gray)' }}>{s.priceLabel}</span>
                 <span style={{ fontSize: '1rem', color: '#9aa1ac', textDecoration: 'line-through' }}>{s.priceOld}</span>
-                <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>€ 1.390,–</span>
+                <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>€ 1.390,–</span>
                 <span style={{ fontSize: '0.88rem', color: '#3d4a5c' }}>{s.pricePP}</span>
               </div>
               <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', padding: '0.7rem 0.85rem', borderRadius: '6px', background: '#fbf4d6', fontSize: '0.85rem', lineHeight: 1.4, color: '#5a4a10' }}>
@@ -464,7 +464,7 @@ export default function DubrovnikOffer({ onRequest }: { onRequest: () => void })
           {/* CTA */}
           <section style={{ background: 'var(--navy)', color: '#fff', borderRadius: '8px', padding: '1.75rem 1.75rem', display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1.2rem', fontWeight: 800 }}>{s.ctaTitle}</span>
+              <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.2rem', fontWeight: 800 }}>{s.ctaTitle}</span>
               <span style={{ fontSize: '0.88rem', opacity: 0.85 }}>{s.ctaSub}</span>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>

@@ -50,13 +50,13 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
         <img src={dest.headerImg} alt={dest.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => { (e.target as HTMLImageElement).style.opacity = '0.3' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(18,43,64,0.4) 0%, rgba(18,43,64,0.72) 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', paddingBottom: '3rem' }}>
-          <button onClick={onBack} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.7)', fontSize: '0.82rem', cursor: 'pointer', padding: 0, marginBottom: '1rem', textAlign: 'left', fontFamily: 'DM Sans, sans-serif' }}>
+          <button onClick={onBack} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.7)', fontSize: '0.82rem', cursor: 'pointer', padding: 0, marginBottom: '1rem', textAlign: 'left', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}>
             {s.back}
           </button>
           <p style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.5rem', fontWeight: 600 }}>
             {dest.country} {s.dest}
           </p>
-          <h1 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#fff' }}>{dest.title}</h1>
+          <h1 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#fff' }}>{dest.title}</h1>
           <Link to={lang === 'en' ? '/en/sailing-holiday' : '/segelurlaub'} style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem', marginTop: '0.75rem', textDecoration: 'underline' }}>
             {s.sailing}
           </Link>
@@ -67,7 +67,7 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
       {teasers.length > 0 && (
         <section style={{ background: 'var(--gray-light)', padding: '3rem 0' }}>
           <div className="container">
-            <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.3rem', marginBottom: '1.5rem' }}>
+            <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.3rem', marginBottom: '1.5rem' }}>
               {s.pkgs} {dest.name}
             </h2>
             <div className="dest-teaser-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(teasers.length, 3)}, 1fr)`, gap: '1.5rem' }}>
@@ -78,7 +78,7 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
                       onError={e => { (e.target as HTMLImageElement).src = '/images/packages/default-header-image.jpg' }} />
                   </div>
                   <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                    <h3 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.85rem', fontWeight: 700, color: 'var(--blue)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.5rem' }}>
+                    <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '0.85rem', fontWeight: 700, color: 'var(--blue)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.5rem' }}>
                       {pkg.title}
                     </h3>
                     <p style={{ color: '#555', fontSize: '0.8rem', lineHeight: 1.55, flex: 1, marginBottom: '1rem' }}>{pkg.subtitle}</p>
@@ -101,7 +101,7 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
               const next = dest.blocks[gi + 1]
               if (b.t === 'h') {
                 return (
-                  <h2 key={gi} style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)', margin: gi === 0 ? '0 0 1.25rem' : '2.5rem 0 1.25rem', lineHeight: 1.3 }}>
+                  <h2 key={gi} style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)', margin: gi === 0 ? '0 0 1.25rem' : '2.5rem 0 1.25rem', lineHeight: 1.3 }}>
                     {b.x}
                   </h2>
                 )
@@ -142,7 +142,7 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
               }
               if (isSubheading(b, next)) {
                 return (
-                  <h3 key={gi} style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.05rem', fontWeight: 700, margin: '1.5rem 0 0.5rem' }}>
+                  <h3 key={gi} style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.05rem', fontWeight: 700, margin: '1.5rem 0 0.5rem' }}>
                     {b.x}
                   </h3>
                 )
@@ -158,7 +158,7 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
           {/* Sidebar */}
           <div>
             <div style={{ background: 'var(--navy)', color: '#fff', borderRadius: '4px', padding: '2rem', marginBottom: '1.5rem' }}>
-              <h3 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1.1rem', marginBottom: '1.25rem' }}>{s.travel}</h3>
+              <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.1rem', marginBottom: '1.25rem' }}>{s.travel}</h3>
               <div style={{ display: 'flex', gap: '0.75rem' }}>
                 <span style={{ color: 'var(--blue-light, #7fc4ff)', display: 'flex' }}><CalendarIcon size={20} /></span>
                 <div>
@@ -170,7 +170,7 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
 
             {dest.mapImg && (
               <div style={{ marginBottom: '1.5rem' }}>
-                <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.6rem' }}>{s.geo}</h3>
+                <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.6rem' }}>{s.geo}</h3>
                 <img src={dest.mapImg} alt={`${s.geo} ${dest.name}`} loading="lazy" style={{ width: '100%', borderRadius: '4px', cursor: 'zoom-in' }}
                   onClick={() => setLightbox(dest.mapImg)}
                   onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
@@ -179,7 +179,7 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
 
             {dest.info.length > 0 && (
               <div style={{ background: 'var(--gray-light)', borderRadius: '4px', padding: '1.5rem', marginBottom: '1.5rem' }}>
-                <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.85rem' }}>
+                <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.85rem' }}>
                   {s.info}
                 </h3>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>

@@ -123,12 +123,12 @@ export default function Footer() {
   const lang = useLang()
   const cols = lang === 'en' ? colsEn : colsDe
   return (
-    <footer style={{ background: '#0d1e2e', color: 'rgba(255,255,255,0.65)', fontFamily: 'DM Sans, sans-serif' }}>
+    <footer style={{ background: '#0d1e2e', color: 'rgba(255,255,255,0.65)', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}>
       {/* Newsletter bar */}
       <div style={{ background: 'var(--blue)', padding: '2.5rem 0' }}>
         <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '2rem', flexWrap: 'wrap' }}>
           <div>
-            <h3 style={{ color: '#fff', fontFamily: 'DM Sans, sans-serif', fontSize: '1.3rem', marginBottom: '0.3rem' }}>{lang === 'en' ? 'Newsletter — offers & news' : 'Newsletter — Angebote & Neuigkeiten'}</h3>
+            <h3 style={{ color: '#fff', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.3rem', marginBottom: '0.3rem' }}>{lang === 'en' ? 'Newsletter — offers & news' : 'Newsletter — Angebote & Neuigkeiten'}</h3>
             <p style={{ color: '#fff', fontSize: '0.85rem' }}>{lang === 'en' ? 'No spam. Just real sailing dreams.' : 'Kein Spam. Nur echte Segelträume.'}</p>
           </div>
           <form
@@ -145,7 +145,7 @@ export default function Footer() {
               id="mce-EMAIL"
               required
               placeholder={lang === 'en' ? 'Your e-mail address' : 'Ihre E-Mail-Adresse'}
-              style={{ padding: '10px 16px', borderRadius: '3px', border: 'none', fontSize: '0.85rem', flex: '1 1 180px', minWidth: 0, outline: 'none', fontFamily: 'DM Sans, sans-serif' }}
+              style={{ padding: '10px 16px', borderRadius: '3px', border: 'none', fontSize: '0.85rem', flex: '1 1 180px', minWidth: 0, outline: 'none', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}
             />
             {/* Honeypot gegen Formular-Bots — darf nicht ausgefüllt werden */}
             <div style={{ position: 'absolute', left: '-5000px' }} aria-hidden="true">

@@ -169,7 +169,7 @@ type FormData = {
 
 const inputStyle = {
   width: '100%', padding: '11px 14px', border: '1.5px solid var(--gray-mid)', borderRadius: '4px',
-  fontSize: '0.9rem', fontFamily: 'DM Sans, sans-serif', outline: 'none', boxSizing: 'border-box',
+  fontSize: '0.9rem', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', outline: 'none', boxSizing: 'border-box',
 } as const
 const labelStyle = { display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '6px' } as const
 
@@ -426,7 +426,7 @@ export default function UrlaubsplanerPage() {
           <p style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             {s.tag}
           </p>
-          <h1 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(2rem, 5vw, 3rem)', color: '#fff', marginBottom: '0.75rem' }}>
+          <h1 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 5vw, 3rem)', color: '#fff', marginBottom: '0.75rem' }}>
             {s.h1}
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.95rem', maxWidth: '560px', margin: '0 auto' }}>
@@ -438,7 +438,7 @@ export default function UrlaubsplanerPage() {
       {sent ? (
         <div className="container" style={{ maxWidth: '640px', padding: '5rem 1.5rem', textAlign: 'center' }}>
           <div style={{ marginBottom: '1.5rem', color: 'var(--blue)', display: 'flex', justifyContent: 'center' }}><AnchorIcon size={56} /></div>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '2rem', marginBottom: '1rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '2rem', marginBottom: '1rem' }}>
             {s.thanks(form.vorname)}
           </h2>
           <p style={{ color: 'var(--gray)', fontSize: '1rem', lineHeight: 1.8, marginBottom: '2rem' }}>
@@ -500,7 +500,7 @@ export default function UrlaubsplanerPage() {
             {/* Schritt 1: Yachtauswahl */}
             {step === 0 && (
               <motion.div key="step0" {...fadeIn}>
-                <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
+                <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
                   {s.s1h}
                 </h2>
                 <p style={{ color: 'var(--gray)', textAlign: 'center', marginBottom: '2rem', fontSize: '0.9rem' }}>
@@ -586,7 +586,7 @@ export default function UrlaubsplanerPage() {
             {/* Schritt 2: Revierauswahl */}
             {step === 1 && (
               <motion.div key="step1" {...fadeIn}>
-                <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
+                <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
                   {s.s2h}
                 </h2>
                 <p style={{ color: 'var(--gray)', textAlign: 'center', marginBottom: '2rem', fontSize: '0.9rem', maxWidth: '620px', marginLeft: 'auto', marginRight: 'auto' }}>
@@ -601,7 +601,7 @@ export default function UrlaubsplanerPage() {
                         background: form.reviere.includes(r) ? 'var(--blue-pale)' : '#fff',
                         color: form.reviere.includes(r) ? 'var(--blue)' : 'var(--text)',
                         fontSize: '0.85rem', fontWeight: form.reviere.includes(r) ? 700 : 400,
-                        cursor: 'pointer', fontFamily: 'DM Sans, sans-serif',
+                        cursor: 'pointer', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif',
                         transition: 'all 0.15s',
                       }}>
                         {form.reviere.includes(r) ? '✓ ' : ''}{loc('reviere', r)}
@@ -618,7 +618,7 @@ export default function UrlaubsplanerPage() {
             {/* Schritt 3: Terminplanung */}
             {step === 2 && (
               <motion.div key="step2" {...fadeIn}>
-                <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
+                <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
                   {s.s3h}
                 </h2>
                 <p style={{ color: 'var(--gray)', textAlign: 'center', marginBottom: '2rem', fontSize: '0.9rem', maxWidth: '620px', marginLeft: 'auto', marginRight: 'auto' }}>
@@ -668,7 +668,7 @@ export default function UrlaubsplanerPage() {
             {/* Schritt 4: Crew & Kommunikation */}
             {step === 3 && (
               <motion.div key="step3" {...fadeIn}>
-                <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
+                <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
                   {s.s4h}
                 </h2>
                 <p style={{ color: 'var(--gray)', textAlign: 'center', marginBottom: '2rem', fontSize: '0.9rem', maxWidth: '620px', marginLeft: 'auto', marginRight: 'auto' }}>
@@ -705,7 +705,7 @@ export default function UrlaubsplanerPage() {
             {/* Schritt 5: Kontaktperson */}
             {step === 4 && (
               <motion.div key="step4" {...fadeIn}>
-                <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
+                <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
                   {s.s5h}
                 </h2>
                 <p style={{ color: 'var(--gray)', textAlign: 'center', marginBottom: '2rem', fontSize: '0.9rem', maxWidth: '620px', marginLeft: 'auto', marginRight: 'auto' }}>
@@ -819,7 +819,7 @@ export default function UrlaubsplanerPage() {
                 style={{
                   background: 'none', border: '1.5px solid var(--gray-mid)', color: 'var(--gray)',
                   padding: '11px 24px', borderRadius: '4px', cursor: step === 0 ? 'not-allowed' : 'pointer',
-                  opacity: step === 0 ? 0.4 : 1, fontFamily: 'DM Sans, sans-serif', fontSize: '0.85rem',
+                  opacity: step === 0 ? 0.4 : 1, fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '0.85rem',
                   transition: 'all 0.2s',
                 }}
               >
@@ -844,7 +844,7 @@ export default function UrlaubsplanerPage() {
                 style={{
                   background: 'none', border: '1.5px solid var(--gray-mid)', color: 'var(--gray)',
                   padding: '11px 24px', borderRadius: '4px', cursor: 'pointer',
-                  fontFamily: 'DM Sans, sans-serif', fontSize: '0.85rem',
+                  fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '0.85rem',
                 }}
               >
                 {s.back}
@@ -859,7 +859,7 @@ export default function UrlaubsplanerPage() {
           FAQPage-Schema sonst in den Folgeschritten keinen sichtbaren Inhalt haette. */}
             {step === 0 && (
               <section aria-labelledby="urp-typen" style={{ marginTop: '3rem' }}>
-                <h2 id="urp-typen" style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.2rem', marginBottom: '1rem', textAlign: 'center' }}>{info.guideH}</h2>
+                <h2 id="urp-typen" style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.2rem', marginBottom: '1rem', textAlign: 'center' }}>{info.guideH}</h2>
                 <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', margin: 0 }}>
                   {info.guide.map(([term, text]) => (
                     <div key={term} style={{ background: '#fff', borderRadius: '6px', padding: '1.1rem 1.25rem', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
@@ -873,7 +873,7 @@ export default function UrlaubsplanerPage() {
             )}
 
             <section aria-labelledby="urp-faq" style={{ marginTop: step === 0 ? '2.5rem' : '3rem' }}>
-              <h2 id="urp-faq" style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.2rem', marginBottom: '1rem', textAlign: 'center' }}>{info.faqH}</h2>
+              <h2 id="urp-faq" style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.2rem', marginBottom: '1rem', textAlign: 'center' }}>{info.faqH}</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', maxWidth: '760px', margin: '0 auto' }}>
                 {info.faq.map(f => (
                   <details key={f.q} style={{ background: '#fff', border: '1px solid var(--gray-mid)', borderRadius: '6px', padding: '0.9rem 1.1rem' }}>

@@ -66,7 +66,7 @@ export default function Yachten() {
           <p style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             {lang === 'en' ? 'Yacht categories' : 'Yacht-Kategorien'}
           </p>
-          <h1 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.9rem, 4.5vw, 2.9rem)', color: '#fff', marginBottom: '0.75rem' }}>
+          <h1 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.9rem, 4.5vw, 2.9rem)', color: '#fff', marginBottom: '0.75rem' }}>
             {lang === 'en' ? 'Our yachts - the right one for everybody' : 'Unsere Yachten - für jeden das Richtige'}
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.95rem', maxWidth: '560px', margin: '0 auto' }}>
@@ -92,7 +92,7 @@ export default function Yachten() {
                     onError={e => { (e.target as HTMLImageElement).src = '/images/yachten/Header_Yacht.jpg' }} />
                 </div>
                 <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                  <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.95rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '0.75rem' }}>{card.title}</h2>
+                  <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '0.95rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '0.75rem' }}>{card.title}</h2>
                   <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.35rem', flex: 1, marginBottom: '1rem' }}>
                     {card.specs.map(s => {
                       const ci = s.indexOf(':')
@@ -117,7 +117,7 @@ export default function Yachten() {
             padding: '1.25rem 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1.25rem', flexWrap: 'wrap',
           }}>
             <div style={{ flex: '1 1 380px' }}>
-              <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1.05rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '0.3rem' }}>
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.05rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '0.3rem' }}>
                 {lang === 'en' ? 'Looking for a specific model?' : 'Sie suchen ein bestimmtes Modell?'}
               </h2>
               <p style={{ fontSize: '0.9rem', color: '#555', lineHeight: 1.6 }}>
@@ -142,7 +142,7 @@ export default function Yachten() {
               {/* Kopf */}
               <div className="yacht-head-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '3rem', alignItems: 'center', marginBottom: '3rem' }}>
                 <div>
-                  <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', marginBottom: '0.15rem' }}>{cat.name}</h2>
+                  <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', marginBottom: '0.15rem' }}>{cat.name}</h2>
                   {cat.sub && <p style={{ color: 'var(--blue)', fontSize: '0.9rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1.25rem' }}>{cat.sub}</p>}
                   <p style={{ color: '#444', fontSize: '0.97rem', lineHeight: 1.85, whiteSpace: 'pre-line' }}>{cat.intro}</p>
                 </div>
@@ -159,11 +159,11 @@ export default function Yachten() {
               {/* Varianten (Original-Kategorielogik statt Einzelmodelle) */}
               {cat.variants.length > 0 && (
                 <>
-                  <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.4rem', marginBottom: '1.5rem' }}>{lang === 'en' ? 'Types' : 'Varianten'}</h3>
+                  <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.4rem', marginBottom: '1.5rem' }}>{lang === 'en' ? 'Types' : 'Varianten'}</h3>
                   <div className="yacht-variant-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(cat.variants.length, 4)}, 1fr)`, gap: '1.5rem', marginBottom: '3.5rem' }}>
                     {cat.variants.map(v => (
                       <div key={v.title} style={{ background: 'var(--gray-light)', borderRadius: '6px', padding: '1.5rem', display: 'flex', flexDirection: 'column' }}>
-                        <h4 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--blue)', fontSize: '1.05rem', fontWeight: 700, marginBottom: '1rem' }}>{v.title}</h4>
+                        <h4 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--blue)', fontSize: '1.05rem', fontWeight: 700, marginBottom: '1rem' }}>{v.title}</h4>
                         {v.img && (
                           <figure style={{ marginBottom: '1rem' }}>
                             <img src={v.img} alt={v.caption || v.title} loading="lazy"
@@ -190,7 +190,7 @@ export default function Yachten() {
               {/* Eindrücke */}
               {cat.eindruecke.length > 0 && (
                 <>
-                  <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.4rem', marginBottom: '1.5rem' }}>{lang === 'en' ? 'Impressions' : 'Eindrücke'}</h3>
+                  <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.4rem', marginBottom: '1.5rem' }}>{lang === 'en' ? 'Impressions' : 'Eindrücke'}</h3>
                   <div className="yacht-gallery-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', marginBottom: '3.5rem' }}>
                     {cat.eindruecke.map(img => (
                       <div key={img} onClick={() => setLightbox(img)} style={{ aspectRatio: '4/3', overflow: 'hidden', cursor: 'zoom-in', borderRadius: '3px', background: '#eee' }}>

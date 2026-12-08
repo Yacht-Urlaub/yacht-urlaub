@@ -143,7 +143,7 @@ export default function CharterPage() {
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(7,27,47,0.88) 0%, rgba(7,27,47,0.4) 60%, transparent 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-            style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#fff', marginBottom: '0.75rem' }}>
+            style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#fff', marginBottom: '0.75rem' }}>
             {s.h1}
           </motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
@@ -167,11 +167,11 @@ export default function CharterPage() {
         <div className="container">
           <div className="charter-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: '3rem' }}>
             <div>
-              <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '1.5rem' }}>{s.start}</h2>
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '1.5rem' }}>{s.start}</h2>
               {sent ? (
                 <div style={{ background: '#ecfdf5', border: '1px solid #10b981', borderRadius: '6px', padding: '2rem', textAlign: 'center' }}>
                   <p style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>✅</p>
-                  <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', marginBottom: '0.5rem' }}>{s.thanks}</h3>
+                  <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', marginBottom: '0.5rem' }}>{s.thanks}</h3>
                   <p style={{ color: 'var(--gray)', fontSize: '0.92rem' }}>{s.thanksSub}</p>
                 </div>
               ) : (
@@ -222,7 +222,7 @@ export default function CharterPage() {
                     </div>
                   </div>
 
-                  <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.05rem', fontWeight: 700, margin: '1.5rem 0 1rem' }}>{s.kontakt}</h3>
+                  <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.05rem', fontWeight: 700, margin: '1.5rem 0 1rem' }}>{s.kontakt}</h3>
 
                   <div className="charter-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
                     <div>
@@ -278,7 +278,7 @@ export default function CharterPage() {
                 </figure>
               ))}
               <div style={{ background: 'var(--navy)', color: '#fff', borderRadius: '6px', padding: '1.5rem', textAlign: 'center' }}>
-                <h3 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1rem', marginBottom: '0.5rem' }}>{s.sidebar}</h3>
+                <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1rem', marginBottom: '0.5rem' }}>{s.sidebar}</h3>
                 <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.75)' }}>
                   {s.sidebarSub}<br />
                   <a href="mailto:charter@yacht-urlaub.net" style={{ color: 'var(--gold)', fontWeight: 700 }}>charter@yacht-urlaub.net</a>
@@ -292,13 +292,13 @@ export default function CharterPage() {
       {/* Warum bei uns chartern */}
       <section className="section" style={{ background: '#fff' }}>
         <div className="container" style={{ maxWidth: '860px' }}>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.4rem, 2.8vw, 1.9rem)', marginBottom: '2rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.4rem, 2.8vw, 1.9rem)', marginBottom: '2rem' }}>
             {s.why}
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             {(lang === 'en' ? warumEn : warum).map((w, i) => (
               <div key={w.title}>
-                <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--blue)', fontSize: '1.02rem', fontWeight: 700, marginBottom: '0.4rem' }}>
+                <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--blue)', fontSize: '1.02rem', fontWeight: 700, marginBottom: '0.4rem' }}>
                   {i + 1}. {w.title}
                 </h3>
                 <p style={{ color: '#444', fontSize: '0.93rem', lineHeight: 1.8 }}>{w.text}</p>
@@ -311,7 +311,7 @@ export default function CharterPage() {
       {/* Partner */}
       <section style={{ background: 'var(--gray-light)', padding: '3.5rem 0' }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.3rem', marginBottom: '2rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.3rem', marginBottom: '2rem' }}>
             {s.partner}
           </h2>
           <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '2.5rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>

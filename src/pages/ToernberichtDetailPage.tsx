@@ -79,7 +79,7 @@ export default function ToernberichtDetailPage() {
             <Link to={s.base} style={{ color: 'rgba(255,255,255,0.6)' }}>{s.list}</Link>
           </nav>
           <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
-            style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', color: '#fff', marginBottom: '0.4rem', lineHeight: 1.2 }}>
+            style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', color: '#fff', marginBottom: '0.4rem', lineHeight: 1.2 }}>
             {tb.title}
           </motion.h1>
           <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.95rem' }}>{tb.teaser}</p>
@@ -114,7 +114,7 @@ export default function ToernberichtDetailPage() {
           {tb.blocks.map((b, i) => {
             if (b.t === 'h') {
               return (
-                <h2 key={i} style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.25rem, 2.5vw, 1.6rem)', margin: '2.5rem 0 1rem', lineHeight: 1.3 }}>
+                <h2 key={i} style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.25rem, 2.5vw, 1.6rem)', margin: '2.5rem 0 1rem', lineHeight: 1.3 }}>
                   {b.x}
                 </h2>
               )
@@ -150,7 +150,7 @@ export default function ToernberichtDetailPage() {
       {/* CTA */}
       <section style={{ background: 'var(--gray-light)', padding: '4rem 0', textAlign: 'center' }}>
         <div className="container">
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '0.75rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '0.75rem' }}>
             {s.ctaHeading}
           </h2>
           <p style={{ color: 'var(--gray)', marginBottom: '1.75rem', fontSize: '0.95rem' }}>

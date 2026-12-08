@@ -10,7 +10,7 @@ const inputStyle = (error?: boolean): React.CSSProperties => ({
   width: '100%', padding: '11px 14px',
   border: `1.5px solid ${error ? '#e53e3e' : '#e2e8f0'}`,
   borderRadius: '4px', fontSize: '0.9rem', outline: 'none',
-  fontFamily: 'DM Sans, sans-serif', background: '#fff',
+  fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', background: '#fff',
   color: 'var(--text)', transition: 'border-color 0.2s',
 })
 
@@ -256,7 +256,7 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
                   transition={{ type: 'spring', delay: 0.2 }}
                   style={{ marginBottom: '1rem', color: 'var(--blue)', display: 'flex', justifyContent: 'center' }}
                 ><SailboatIcon size={56} /></motion.div>
-                <h3 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1.5rem', color: 'var(--navy)', marginBottom: '0.75rem' }}>{kt.sentH}</h3>
+                <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.5rem', color: 'var(--navy)', marginBottom: '0.75rem' }}>{kt.sentH}</h3>
                 <p style={{ color: 'var(--gray)', lineHeight: 1.75, marginBottom: '1.5rem' }}>
                   {kt.thanksPre}<strong>{form.name}</strong>{kt.thanksMid}<strong>{form.email}</strong>{kt.thanksPost}
                 </p>
@@ -291,7 +291,7 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
                   {/* Step 0: Reisedaten */}
                   {step === 0 && (
                     <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }}>
-                      <h3 tabIndex={-1} style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.15rem', marginBottom: '1.5rem', outline: 'none' }}>
+                      <h3 tabIndex={-1} style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.15rem', marginBottom: '1.5rem', outline: 'none' }}>
                         {kfm.whither}
                       </h3>
 
@@ -396,7 +396,7 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
                   {/* Step 1: Kontaktdaten */}
                   {step === 1 && (
                     <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }}>
-                      <h3 tabIndex={-1} style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.15rem', marginBottom: '1.5rem', outline: 'none' }}>
+                      <h3 tabIndex={-1} style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.15rem', marginBottom: '1.5rem', outline: 'none' }}>
                         {kfm.reach}
                       </h3>
 

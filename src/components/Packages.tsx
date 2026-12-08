@@ -1013,7 +1013,7 @@ export default function Packages() {
           <p style={{ color: 'var(--blue)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.6rem' }}>
             {lang === 'en' ? 'Book directly' : 'Direkt buchbar'}
           </p>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: 'var(--navy)', marginBottom: '0.75rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: 'var(--navy)', marginBottom: '0.75rem' }}>
             {lang === 'en' ? 'All packages at a glance' : 'Alle Packages auf einen Blick'}
           </h2>
           <p style={{ color: 'var(--gray)', fontSize: '1rem', maxWidth: '560px', margin: '0 auto' }}>
@@ -1059,7 +1059,7 @@ export default function Packages() {
               {/* Content */}
               <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
                 <h3 style={{
-                  fontFamily: 'DM Sans, sans-serif', fontSize: '1rem', fontWeight: 700,
+                  fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1rem', fontWeight: 700,
                   color: 'var(--blue)', fontStyle: 'italic', marginBottom: '0.6rem', lineHeight: 1.3,
                 }}>
                   {pkg.title.toUpperCase()}

@@ -136,7 +136,7 @@ export default function SailAwayPage() {
             7 Tage – du und deine Freunde – auf eurer Yacht
           </motion.p>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
-            style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.9rem, 4.5vw, 3rem)', color: '#fff', marginBottom: '1rem', maxWidth: '700px', lineHeight: 1.2 }}>
+            style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.9rem, 4.5vw, 3rem)', color: '#fff', marginBottom: '1rem', maxWidth: '700px', lineHeight: 1.2 }}>
             sail away – die Party-Flottille für alle zw. 21 und 35
           </motion.h1>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
@@ -148,7 +148,7 @@ export default function SailAwayPage() {
       {/* Intro */}
       <section className="section" style={{ background: '#fff' }}>
         <div className="container" style={{ maxWidth: '860px' }}>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1.5rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1.5rem' }}>
             mit Gleichgesinnten Urlaub und Party in einer Flottille
           </h2>
           <p style={{ color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.85, marginBottom: '1rem' }}>
@@ -183,13 +183,13 @@ export default function SailAwayPage() {
       {/* Fakten */}
       <section className="section" style={{ background: '#fff' }}>
         <div className="container">
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '2.5rem', textAlign: 'center' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '2.5rem', textAlign: 'center' }}>
             Alle Fakten im Überblick
           </h2>
           <div className="sa-facts" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.5rem' }}>
             {fakten.map(f => (
               <div key={f.title} style={{ background: 'var(--gray-light)', borderRadius: '6px', padding: '1.75rem' }}>
-                <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.05rem', fontWeight: 700, marginBottom: '1rem' }}>{f.title}</h3>
+                <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.05rem', fontWeight: 700, marginBottom: '1rem' }}>{f.title}</h3>
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                   {f.items.map(item => (
                     <li key={item} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', color: '#444', fontSize: '0.84rem', lineHeight: 1.55 }}>
@@ -206,15 +206,15 @@ export default function SailAwayPage() {
       {/* Leistungen */}
       <section className="section" style={{ background: 'var(--navy)' }}>
         <div className="container">
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: '#fff', marginBottom: '0.5rem', textAlign: 'center' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: '#fff', marginBottom: '0.5rem', textAlign: 'center' }}>
             Leistungen
           </h2>
-          <p style={{ color: 'var(--gold)', fontSize: '1.4rem', fontWeight: 700, textAlign: 'center', marginBottom: '2.5rem', fontFamily: 'DM Sans, sans-serif' }}>
+          <p style={{ color: 'var(--gold)', fontSize: '1.4rem', fontWeight: 700, textAlign: 'center', marginBottom: '2.5rem', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}>
             Preis: € 690,- / Person <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', fontWeight: 400 }}>· Termine auf Anfrage</span>
           </p>
           <div className="sa-leistungen" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', maxWidth: '860px', margin: '0 auto' }}>
             <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '6px', padding: '1.75rem' }}>
-              <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: '#fff', fontSize: '1rem', fontWeight: 700, marginBottom: '1rem' }}>Im Preis enthalten:</h3>
+              <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: '1rem', fontWeight: 700, marginBottom: '1rem' }}>Im Preis enthalten:</h3>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {imPreis.map(i => (
                   <li key={i} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', color: 'rgba(255,255,255,0.85)', fontSize: '0.86rem', lineHeight: 1.55 }}>
@@ -224,7 +224,7 @@ export default function SailAwayPage() {
               </ul>
             </div>
             <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '6px', padding: '1.75rem' }}>
-              <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: '#fff', fontSize: '1rem', fontWeight: 700, marginBottom: '1rem' }}>Eigenleistung:</h3>
+              <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: '1rem', fontWeight: 700, marginBottom: '1rem' }}>Eigenleistung:</h3>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {eigenleistung.map(i => (
                   <li key={i} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', color: 'rgba(255,255,255,0.85)', fontSize: '0.86rem', lineHeight: 1.55 }}>
@@ -240,7 +240,7 @@ export default function SailAwayPage() {
       {/* Eure Yacht */}
       <section className="section" style={{ background: '#fff' }}>
         <div className="container">
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '2rem', textAlign: 'center' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '2rem', textAlign: 'center' }}>
             Eure Yacht
           </h2>
           <div className="sa-yacht" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem' }}>
@@ -257,10 +257,10 @@ export default function SailAwayPage() {
       {/* Route */}
       <section className="section" style={{ background: 'var(--gray-light)' }}>
         <div className="container" style={{ maxWidth: '860px' }}>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1rem' }}>
             Die Route
           </h2>
-          <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--blue)', fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.75rem' }}>
+          <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--blue)', fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.75rem' }}>
             Die Kroatien-Route
           </h3>
           <p style={{ color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.85 }}>
@@ -272,14 +272,14 @@ export default function SailAwayPage() {
       {/* Buchungsanfrage */}
       <section id="anfrage" className="section" style={{ background: '#fff' }}>
         <div className="container" style={{ maxWidth: '720px' }}>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)', color: 'var(--navy)', marginBottom: '2rem', fontWeight: 700 }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)', color: 'var(--navy)', marginBottom: '2rem', fontWeight: 700 }}>
             Buchungsanfrage senden
           </h2>
 
           {sent ? (
             <div style={{ background: '#ecfdf5', border: '1px solid #10b981', borderRadius: '6px', padding: '2rem', textAlign: 'center' }}>
               <p aria-hidden="true" style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>✅</p>
-              <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', marginBottom: '0.5rem' }}>Vielen Dank!</h3>
+              <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', marginBottom: '0.5rem' }}>Vielen Dank!</h3>
               <p style={{ color: 'var(--gray)', fontSize: '0.92rem' }}>Deine Anfrage wurde erfolgreich übermittelt. Wir melden uns schnellstmöglich!</p>
             </div>
           ) : (

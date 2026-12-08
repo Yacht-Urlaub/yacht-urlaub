@@ -89,7 +89,7 @@ export default function SektionTeaser() {
           gap: 0;
         }
         .teaser-circle-heading {
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
           font-size: clamp(1.1rem, 1.8vw, 1.45rem);
           font-weight: 700;
           letter-spacing: 0.08em;
@@ -122,14 +122,14 @@ export default function SektionTeaser() {
         .teaser-circle-link:hover .teaser-circle-img img { transform: scale(1.08); }
         .teaser-circle-link:hover .teaser-circle-heading { color: var(--navy); }
         .teaser-circle-title {
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
           font-size: 1rem;
           font-weight: 700;
           color: var(--blue);
           margin-bottom: 0.4rem;
         }
         .teaser-circle-text {
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
           font-size: 0.85rem;
           font-style: italic;
           color: var(--gray);

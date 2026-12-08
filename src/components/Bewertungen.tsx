@@ -82,7 +82,7 @@ export default function Bewertungen() {
         >
           <img src="/images/Bewertungen/Google5star.webp" alt={lang === 'en' ? '5 stars on Google' : '5 Sterne auf Google'} width={432} height={216} loading="lazy" style={{ height: 'clamp(72px, 9vw, 104px)', width: 'auto', margin: '0 auto 1.25rem' }}
             onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: 'var(--navy)', marginBottom: '0.5rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: 'var(--navy)', marginBottom: '0.5rem' }}>
             {lang === 'en' ? 'What our guests say ...' : 'Das sagen unsere Gäste ...'}
           </h2>
           <p style={{ color: 'var(--gray)', fontSize: '0.9rem' }}>{lang === 'en' ? 'Real Google reviews — translated from the German originals.' : 'Echte Google-Rezensionen — im Original-Wortlaut.'}</p>
@@ -121,10 +121,10 @@ export default function Bewertungen() {
                     width: '52px', height: '52px', borderRadius: '50%', flexShrink: 0,
                     background: r.color, color: '#fff',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontFamily: 'DM Sans, sans-serif', fontWeight: 700, fontSize: '1.15rem',
+                    fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontWeight: 700, fontSize: '1.15rem',
                   }}>{initials}</span>
                   <span>
-                    <span style={{ display: 'block', fontFamily: 'DM Sans, sans-serif', fontWeight: 700, color: 'var(--navy)', fontSize: '1rem' }}>{lang === 'en' ? (r.nameEn ?? r.name) : r.name}</span>
+                    <span style={{ display: 'block', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontWeight: 700, color: 'var(--navy)', fontSize: '1rem' }}>{lang === 'en' ? (r.nameEn ?? r.name) : r.name}</span>
                     <Stars />
                   </span>
                   <svg aria-label="Google" width="22" height="22" viewBox="0 0 24 24" style={{ marginLeft: 'auto', flexShrink: 0, opacity: 0.85 }}>

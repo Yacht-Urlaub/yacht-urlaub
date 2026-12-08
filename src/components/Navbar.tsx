@@ -167,7 +167,7 @@ export default function Navbar() {
                 background: 'none', border: 'none', color: 'rgba(255,255,255,0.88)',
                 padding: '8px 14px', fontSize: '0.82rem', fontWeight: 600,
                 letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer',
-                fontFamily: 'DM Sans, sans-serif',
+                fontFamily: 'DM Sans, DM Sans Fallback, sans-serif',
                 transition: 'color 0.2s',
               }}
                 onMouseEnter={e => (e.currentTarget.style.color = '#fff')}
@@ -248,7 +248,7 @@ export default function Navbar() {
               <button
                 onClick={() => setMobileCat(expanded ? null : item.label)}
                 aria-expanded={expanded}
-                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'none', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '14px 20px', color: 'rgba(255,255,255,0.75)', fontSize: '0.72rem', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 700, cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}
+                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'none', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '14px 20px', color: 'rgba(255,255,255,0.75)', fontSize: '0.72rem', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 700, cursor: 'pointer', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}
               >
                 {item.label}
                 <span style={{ fontSize: '0.7rem', display: 'inline-block', transition: 'transform 0.2s', transform: expanded ? 'rotate(180deg)' : 'none' }}>▾</span>
