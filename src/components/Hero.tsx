@@ -54,7 +54,7 @@ export default function Hero() {
         muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
       >
-        {videoOn && <source src="/header-720.mp4" type="video/mp4" />}
+        {videoOn && <source src="/header-hq-720.mp4" type="video/mp4" />}
       </video>
 
       {/* Overlay */}

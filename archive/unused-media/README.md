@@ -1,7 +1,7 @@
 # Archiv: nicht ausgelieferte Medien
 
 Hier liegen Dateien aus `public/`, die im Code nirgends referenziert sind (alte WebM/MP4-Varianten, Originalfotos in
-Kamera-Auflösung, Messe-Bilder, das frühere Header-Video `header-opt.mp4`/`header.webm`). Sie wurden am 08.12.2026 aus
+Kamera-Auflösung, Messe-Bilder, die nie geladene `header.webm` (ein anderes Video als das der Startseite)). Sie wurden am 08.12.2026 aus
 `public/` hierher verschoben (Pfad unterhalb bleibt gleich), damit sie nicht mehr nach `dist/` kopiert und ausgeliefert
 werden (rund 400 MB weniger pro Deploy). Der Ordner liegt außerhalb von `public/`, wird also nicht veröffentlicht.
 

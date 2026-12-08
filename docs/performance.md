@@ -19,7 +19,7 @@ Anteil fehlt dann in der Messung. Die Werte schwanken um ±5 Punkte, bei LCP bis
   feste Maße). Pro Seite genau **ein** Bild mit `priority`, das LCP-Bild nie `loading="lazy"`. `og:image` und Schema bleiben
   JPG (`heroImg`/`headerImg`/`ogImg`), WebP nur für die Anzeige (`heroWebp`/`headerWebp`/`heroSet`).
 - **Caching:** Nur in `netlify.toml` (`public/_headers` enthält nur Sicherheits-Header). Dateien mit Größe im Namen
-  (`*-800/1140/1200/1300/1600.webp`, `header-720.mp4`) sind `immutable` (ein Jahr): **nie unter gleichem Namen ersetzen**,
+  (`*-800/1140/1200/1300/1600.webp`, `header-hq-720.mp4`) sind `immutable` (ein Jahr): **nie unter gleichem Namen ersetzen**,
   immer neuer Name und Verweis ändern.
 - **Schrift:** `DM Sans Fallback` (Arial mit angepassten Metriken, `src/index.css`) steht in jeder `font-family`-Angabe hinter
   DM Sans. Neue Schriftangaben immer `'DM Sans', 'DM Sans Fallback', sans-serif`.
