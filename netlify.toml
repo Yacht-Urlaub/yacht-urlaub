@@ -485,6 +485,15 @@
   status = 301
   force = true
 
+# Alte TYPO3-Sitemap-Adressen (/?eID=dd_googlesitemap&...) werden von Google weiter gecrawlt und landen unter
+# "Alternative Seite mit richtigem kanonischen Tag". 410 = Seite ist endgueltig weg. Query-Match: nur Anfragen mit eID.
+[[redirects]]
+  from = "/"
+  query = {eID = ":eid"}
+  to = "/404.html"
+  status = 410
+  force = true
+
 [[redirects]]
   from = "/newsbeitrag/covid19-news/"
   to = "/404.html"

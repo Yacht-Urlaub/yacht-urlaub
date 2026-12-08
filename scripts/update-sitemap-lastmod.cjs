@@ -69,6 +69,7 @@ function normalise(html) {
   // und reine Bildmasse (width/height) sind nie Seiteninhalt.
   html = html
     .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/\sdata-static-seo="1"/g, '')
     .replace(/<script type="text\/javascript">[\s\S]*?<\/script>/g, '')
     .replace(/<img\b[^>]*>/g, t => t.replace(/\s(?:width|height)="\d+"/g, ''))
     // SVG-Beschriftungen (Tuerkei-Karte): Positionen werden zur Laufzeit aus der Textbreite berechnet und haengen vom Schriftzustand ab

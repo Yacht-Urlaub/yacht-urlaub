@@ -149,6 +149,12 @@ async function main() {
     let html = await page.evaluate(() => {
       const titles = [...document.head.querySelectorAll('title')]
       titles.slice(1).forEach(t => t.remove())
+      // Vorgerenderte SEO-Tags kennzeichnen: React 19 setzt die Tags der SEO-Komponente selbst in den <head> und kennt die
+      // statischen nicht — ohne Kennung stuenden nach dem Mount alle doppelt im Head (Canonical, Description, OG, hreflang, Titel).
+      // SEO.tsx entfernt die gekennzeichneten, sobald die eigenen Tags da sind.
+      document.head.querySelectorAll(
+        'title, meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[rel="alternate"][hreflang], meta[name="facebook-domain-verification"]'
+      ).forEach(e => e.setAttribute('data-static-seo', '1'))
       return '<!doctype html>\n' + document.documentElement.outerHTML
     })
     // Das vom Loader in index.html eingefuegte Trusted-Shops-Skript nicht als

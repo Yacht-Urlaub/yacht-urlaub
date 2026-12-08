@@ -27,6 +27,12 @@ const DEFAULT_IMAGE = '/images/Destinationsbilder/Header/seychelles1.jpg'
 export default function SEO({ title, description, image, schema, brandSuffix = true }: Props) {
   const lang = useLang()
   const { pathname } = useLocation()
+  // Vorgerenderte SEO-Tags aus dem Snapshot (scripts/prerender.cjs markiert sie mit data-static-seo) entfernen, sobald die
+  // eigenen Tags dieser Komponente im <head> stehen. Sonst gaebe es nach dem Mount jeden Tag doppelt, und document.title
+  // bliebe nach einem Seitenwechsel beim alten (statischen) Titel haengen.
+  useEffect(() => {
+    document.head.querySelectorAll('[data-static-seo]').forEach(el => el.remove())
+  }, [])
   const base = isEnHost() ? BASE_EN : BASE_DE
 
   const brand = lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'
