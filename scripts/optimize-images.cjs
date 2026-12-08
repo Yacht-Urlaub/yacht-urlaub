@@ -51,6 +51,24 @@ const JOBS = [
     { name: 'packages/dalmatien/gallery/dalmatien-galerie-800.webp', w: 800, q: 72, maxKB: 70, minQ: 58 } ] },
   { src: 'toerns/card-freunde.webp', out: [
     { name: 'toerns/card-freunde-800.webp', w: 800, q: 68, maxKB: 50, minQ: 56 } ] },
+  // Paket-Karten (Startseite, Uebersichten) und Paket-Heros
+  { src: 'packages/dalmatien/gallery/Segeln in Dalmatien.png', out: [
+    { name: 'packages/dalmatien/gallery/segeln-in-dalmatien-800.webp', w: 800, q: 72, maxKB: 70, minQ: 58 } ] },
+  { src: 'packages/Griechenland/gallery/Navajo Bucht - Griechenland.jpg', out: [
+    { name: 'packages/Griechenland/gallery/navajo-bucht-800.webp', w: 800, q: 72, maxKB: 70, minQ: 58 } ] },
+  { src: 'packages/Karibik-BVI/gallery/Sandy Cay.jpg', out: [
+    { name: 'packages/Karibik-BVI/gallery/sandy-cay-800.webp', w: 800, q: 72, maxKB: 70, minQ: 58 } ] },
+  { src: 'packages/Istrien/gallery/Istrien.webp', out: [
+    { name: 'packages/Istrien/gallery/istrien-karte-800.webp', w: 800, q: 72, maxKB: 70, minQ: 58 } ] },
+  { src: 'packages/Karibik-Grenadinen/gallery/Tobago.webp', out: [
+    { name: 'packages/Karibik-Grenadinen/gallery/tobago-1600.webp', w: 1600, q: 72, maxKB: 150, minQ: 60 },
+    { name: 'packages/Karibik-Grenadinen/gallery/tobago-800.webp', w: 800, q: 70, maxKB: 70, minQ: 56 } ] },
+  // Sehr breite Streifen-Heros (3628x516, 2160x400): bei object-fit: cover bestimmt die Hoehe die Darstellung -> Originalgroesse
+  // behalten, nur WebP (ohne -1600/-800-Paar, daher kein srcset in HeroImage)
+  { src: 'packages/Istrien/20190502_091737.jpg', out: [
+    { name: 'packages/Istrien/istrien-hero.webp', w: 3628, q: 66, maxKB: 160, minQ: 52 } ] },
+  { src: 'packages/dalmatien/split.jpg', out: [
+    { name: 'packages/dalmatien/split.webp', w: 2160, q: 66, maxKB: 160, minQ: 52 } ] },
   // Porto Heli (Tagesbilder und Yachten, Anzeige hoechstens ca. 600 px breit)
   ...['ela2', 'leo2', 'naf3', 'ph1', 'spe1'].map(k => ({ src: `porto-heli/d-${k}.jpg`, out: [
     { name: `porto-heli/d-${k}.webp`, w: 900, q: 72, maxKB: 70, minQ: 58 } ] })),
