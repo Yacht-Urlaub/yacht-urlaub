@@ -443,7 +443,7 @@ export default function PortoHeliPage() {
 
       {/* Hero */}
       <section className="ph-hero" id="top">
-        <img className="ph-scene" src="/images/porto-heli/hero-mon.webp" alt={t.heroAlt} fetchPriority="high" width={1800} height={1014} />
+        <img className="ph-scene" src="/images/porto-heli/hero-mon-1600.webp" srcSet="/images/porto-heli/hero-mon-800.webp 800w, /images/porto-heli/hero-mon-1600.webp 1600w" sizes="100vw" alt={t.heroAlt} fetchPriority="high" width={1600} height={901} />
         <div className="container ph-hero-in">
           <p className="ph-crumbs">
             <Link to={t.destPath}>{t.crumbDest}</Link> › <Link to={t.grPath}>{t.crumbGr}</Link> › {t.crumbHere}
@@ -494,7 +494,7 @@ export default function PortoHeliPage() {
           <p className="ph-intro">{t.routeIntro}</p>
           <div className="ph-route">
             <figure className="ph-map">
-              <img src={`/images/porto-heli/route-map-${lang}.svg`} alt={t.mapAlt} width={840} height={1620} loading="lazy" />
+              <img src={`/images/porto-heli/route-map-${lang}.webp`} alt={t.mapAlt} width={840} height={1620} loading="lazy" />
             </figure>
             <div>
               <p className="ph-rt">{t.routeDetails}</p>
