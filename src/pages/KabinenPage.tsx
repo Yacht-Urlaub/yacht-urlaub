@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Link } from '../router'
 import SEO from '../components/SEO'
 import HeroImage from '../components/HeroImage'
@@ -196,18 +196,18 @@ export default function KabinenPage() {
           onError={e => { (e.target as HTMLImageElement).src = '/images/yachten/katamaran.jpg' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(7,27,47,0.88) 0%, rgba(7,27,47,0.4) 60%, transparent 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+          <m.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
             style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             {s.tag}
-          </motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
+          </m.p>
+          <m.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
             style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#fff', marginBottom: '1rem', fontWeight: 700 }}>
             {s.h1}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
+          </m.h1>
+          <m.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
             style={{ color: 'rgba(255,255,255,0.82)', fontSize: '1rem', maxWidth: '480px', lineHeight: 1.8 }}>
             {s.sub}
-          </motion.p>
+          </m.p>
         </div>
       </div>
 
@@ -255,7 +255,7 @@ export default function KabinenPage() {
           )}
 
           {!SHOW_OFFERS && (
-            <motion.p
+            <m.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
@@ -264,13 +264,13 @@ export default function KabinenPage() {
             >
               {s.altHint}{' '}
               <Link to={s.packagesHref} style={{ color: 'var(--blue)', fontWeight: 600 }}>{s.noOffersCta}</Link>
-            </motion.p>
+            </m.p>
           )}
 
           {SHOW_OFFERS && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '2rem' }}>
             {list.map((a, i) => (
-              <motion.div
+              <m.div
                 key={a.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -314,7 +314,7 @@ export default function KabinenPage() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
           )}
@@ -450,7 +450,7 @@ export default function KabinenPage() {
       {/* CTA */}
       <section style={{ background: 'var(--navy)', padding: '5rem 0', textAlign: 'center' }}>
         <div className="container">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+          <m.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: 'clamp(1.4rem, 3vw, 2rem)', marginBottom: '1rem', fontWeight: 700 }}>
               {s.interest}
             </h2>
@@ -461,7 +461,7 @@ export default function KabinenPage() {
               <a href="tel:+43199715820" className="btn btn-outline">+43 1 997 15 82</a>
               <a href="#buchungsformular" className="btn btn-primary">{s.start}</a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

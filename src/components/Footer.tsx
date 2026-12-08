@@ -183,7 +183,7 @@ export default function Footer() {
         {/* Bottom */}
         <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '1.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-            <Link to={lang === 'en' ? '/en' : '/'}><img src={lang === 'en' ? '/logo-en.webp' : '/logo.webp'} width={lang === 'en' ? 490 : 481} height={136} loading="lazy" alt={lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'} style={{ height: '32px', width: 'auto', filter: 'brightness(0) invert(1) opacity(0.7)' }} /></Link>
+            <Link to={lang === 'en' ? '/en' : '/'} style={{ flexShrink: 0, display: 'inline-block' }}><img src={lang === 'en' ? '/logo-en.webp' : '/logo.webp'} width={lang === 'en' ? 490 : 481} height={136} loading="lazy" alt={lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'} style={{ height: '32px', width: 'auto', flexShrink: 0, objectFit: 'contain', filter: 'brightness(0) invert(1) opacity(0.7)' }} /></Link>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', flexWrap: 'wrap' }}>
               <p style={{ fontSize: '0.78rem' }}>© YACHT-URLAUB Ing. Manuel Göschl, MBA</p>
               <button
@@ -225,6 +225,8 @@ export default function Footer() {
           <div style={{ display: 'flex', gap: '1.1rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <img
               src="/images/logos/trusted-shops.png"
+              width={225}
+              height={224}
               alt={lang === 'en' ? 'Trusted Shops certified' : 'Trusted Shops zertifiziert'}
               title={lang === 'en' ? 'Trusted Shops certified' : 'Trusted Shops zertifiziert'}
               loading="lazy"
@@ -234,6 +236,8 @@ export default function Footer() {
               <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.62)' }}>{lang === 'en' ? 'Payment:' : 'Zahlung:'}</span>
               <img
                 src="/images/logos/payment-methods.png"
+                width={1165}
+                height={260}
                 alt="Mastercard, Visa, American Express, giropay"
                 loading="lazy"
                 style={{ height: '42px', width: 'auto', background: '#fff', borderRadius: '6px', padding: '7px 12px' }}

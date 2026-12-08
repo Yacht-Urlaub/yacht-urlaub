@@ -1,5 +1,5 @@
 import { Link } from '../router'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { toernberichte } from '../data/toernberichte'
 import { toernberichteEn } from '../data/toernberichteEn'
@@ -58,7 +58,7 @@ export default function ToernberichtePage() {
         <div className="container">
           <div className="tb-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }}>
             {list.map((tb, i) => (
-              <motion.div
+              <m.div
                 key={tb.slug}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -92,7 +92,7 @@ export default function ToernberichtePage() {
                     {s.more}
                   </Link>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>

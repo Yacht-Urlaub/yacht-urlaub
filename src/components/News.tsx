@@ -1,5 +1,5 @@
 import { useLang } from '../i18n'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 import { Link } from '../router'
@@ -87,7 +87,7 @@ export default function News() {
   return (
     <section id="news" className="section" style={{ background: '#fff' }}>
       <div className="container">
-        <motion.div
+        <m.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -100,13 +100,13 @@ export default function News() {
             </p>
             <h2 className="section-title">{lang === 'en' ? 'News & offers' : 'Top-News & Angebote'}</h2>
           </div>
-        </motion.div>
+        </m.div>
 
         <div className="news-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(offers.length, 3)}, 1fr)`, gap: '2rem' }}>
           {offers.map((o, i) => {
             const external = !!o.href && o.href.startsWith('http')
             return (
-            <motion.article
+            <m.article
               key={o.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -153,7 +153,7 @@ export default function News() {
                   <Link to={o.href} style={{ color: 'var(--blue)', fontSize: '0.82rem', fontWeight: 600 }}>{o.cta} →</Link>
                 ))}
               </div>
-            </motion.article>
+            </m.article>
           )})}
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Link } from '../router'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { yachtCards, yachtCategories } from '../data/yachten'
 import { yachtCardsEn, yachtCategoriesEn } from '../data/yachtenEn'
 import { useLang, yachtModelsOverviewPath } from '../i18n'
@@ -137,7 +137,7 @@ export default function Yachten() {
       <section id="yacht-detail" style={{ background: '#fff', padding: '4rem 0' }}>
         <div className="container">
           <AnimatePresence mode="wait">
-            <motion.div key={cat.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+            <m.div key={cat.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
 
               {/* Kopf */}
               <div className="yacht-head-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '3rem', alignItems: 'center', marginBottom: '3rem' }}>
@@ -231,7 +231,7 @@ export default function Yachten() {
                   {lang === 'en' ? 'Yacht charter — GET A QUOTE' : 'Yacht-Charter — ANFRAGE STARTEN'}
                 </Link>
               </div>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
       </section>
@@ -239,13 +239,13 @@ export default function Yachten() {
       {/* Lightbox */}
       <AnimatePresence>
         {lightbox && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={() => setLightbox(null)}
             style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(0,0,0,0.95)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-out' }}>
-            <motion.img initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} src={lightbox} alt=""
+            <m.img initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} src={lightbox} alt=""
               style={{ maxWidth: '92vw', maxHeight: '88vh', objectFit: 'contain', borderRadius: '3px' }} />
             <button onClick={() => setLightbox(null)} style={{ position: 'absolute', top: '1.5rem', right: '1.5rem', background: 'none', border: 'none', color: '#fff', fontSize: '2rem', cursor: 'pointer' }}>✕</button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

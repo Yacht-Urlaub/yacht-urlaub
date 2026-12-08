@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom'
 import { trackEvent } from '../analytics'
 import { Link } from '../router'
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
 import HeroImage from '../components/HeroImage'
 import { MapPinIcon } from '../components/Icons'
@@ -44,12 +44,12 @@ function BookingModal({ url, onClose }: { url: string | null; onClose: () => voi
   return (
     <AnimatePresence>
       {url && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onClick={onClose}
           style={{ position: 'fixed', inset: 0, background: 'rgba(7,27,47,0.75)', backdropFilter: 'blur(2px)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2vh 2vw' }}
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.96, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 20 }}
             transition={{ duration: 0.25 }}
             onClick={e => e.stopPropagation()}
@@ -63,8 +63,8 @@ function BookingModal({ url, onClose }: { url: string | null; onClose: () => voi
                 style={{ background: 'transparent', border: 'none', color: '#fff', fontSize: '1.6rem', lineHeight: 1, cursor: 'pointer', padding: '0 0.25rem' }}>×</button>
             </div>
             <iframe src={url} title={lang === 'en' ? 'Booking' : 'Buchung'} style={{ flex: 1, width: '100%', border: 'none' }} />
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   )
@@ -533,7 +533,7 @@ export default function PackageDetailPage() {
         <h2 style={h2Style}>{s.impressions}</h2>
         <div className="pkg-gallery-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '4rem' }}>
           {pkg.gallery.map((img, i) => (
-            <motion.button
+            <m.button
               key={img.src}
               type="button"
               initial={{ opacity: 0 }}
@@ -555,7 +555,7 @@ export default function PackageDetailPage() {
                 onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
                 onError={e => { (e.target as HTMLImageElement).parentElement!.style.display = 'none' }}
               />
-            </motion.button>
+            </m.button>
           ))}
         </div>
 
@@ -584,7 +584,7 @@ export default function PackageDetailPage() {
       {/* Lightbox */}
       <AnimatePresence>
         {lightbox !== null && (
-          <motion.div
+          <m.div
             role="dialog" aria-modal="true" aria-label={s.impressions}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={() => setLightbox(null)}
@@ -593,7 +593,7 @@ export default function PackageDetailPage() {
             <button onClick={e => { e.stopPropagation(); setLightbox(i => (i! - 1 + pkg.gallery.length) % pkg.gallery.length) }}
               aria-label={lang === 'en' ? 'Previous image' : 'Vorheriges Bild'}
               style={{ position: 'absolute', left: '1.5rem', top: '50%', transform: 'translateY(-50%)', background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', fontSize: '2.5rem', cursor: 'pointer', padding: '8px 16px', borderRadius: '4px', zIndex: 1 }}>‹</button>
-            <motion.img
+            <m.img
               key={lightbox}
               initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.2 }}
               src={pkg.gallery[lightbox].src} alt={pkg.gallery[lightbox].alt}
@@ -609,7 +609,7 @@ export default function PackageDetailPage() {
             <p style={{ position: 'absolute', bottom: '1.5rem', color: 'rgba(255,255,255,0.6)', fontSize: '0.85rem', textAlign: 'center', width: '100%' }}>
               {pkg.gallery[lightbox].alt} &nbsp;·&nbsp; {lightbox + 1} / {pkg.gallery.length}
             </p>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

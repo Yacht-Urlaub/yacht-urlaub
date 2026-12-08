@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { motion, AnimatePresence, useInView } from 'framer-motion'
+import { m, AnimatePresence, useInView } from 'framer-motion'
 import { useLang } from '../i18n'
 
 // Google-Rezensionen — die deutschen Texte sind wortgenau von den Original-
@@ -73,7 +73,7 @@ export default function Bewertungen() {
   return (
     <section className="section" style={{ background: '#fff' }}>
       <div className="container" style={{ maxWidth: '920px' }}>
-        <motion.div
+        <m.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -86,7 +86,7 @@ export default function Bewertungen() {
             {lang === 'en' ? 'What our guests say ...' : 'Das sagen unsere Gäste ...'}
           </h2>
           <p style={{ color: 'var(--gray)', fontSize: '0.9rem' }}>{lang === 'en' ? 'Real Google reviews — translated from the German originals.' : 'Echte Google-Rezensionen — im Original-Wortlaut.'}</p>
-        </motion.div>
+        </m.div>
 
         <div
           onMouseEnter={() => setPaused(true)}
@@ -103,7 +103,7 @@ export default function Bewertungen() {
           {/* Card */}
           <div style={{ flex: 1, minWidth: 0 }}>
             <AnimatePresence mode="wait">
-              <motion.figure
+              <m.figure
                 key={active}
                 initial={{ opacity: 0, x: 24 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -137,7 +137,7 @@ export default function Bewertungen() {
                 <blockquote lang={lang === 'en' ? 'en' : 'de'} style={{ margin: 0, color: '#444', fontSize: '0.95rem', lineHeight: 1.85 }}>
                   {lang === 'en' ? r.textEn : r.text}
                 </blockquote>
-              </motion.figure>
+              </m.figure>
             </AnimatePresence>
           </div>
 
@@ -184,6 +184,8 @@ export default function Bewertungen() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.9rem', marginTop: '2.75rem' }}>
           <img
             src="/images/logos/trusted-shops.png"
+            width={225}
+            height={224}
             alt={lang === 'en' ? 'Trusted Shops certified' : 'Trusted Shops zertifiziert'}
             loading="lazy"
             style={{ height: '60px', width: 'auto', flexShrink: 0 }}

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
 import { PhoneIcon, MailIcon, WhatsAppIcon, MapPinIcon, CalendarIcon, SailboatIcon } from './Icons'
@@ -201,7 +201,7 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'start' }}>
 
           {/* Left — Info */}
-          <motion.div
+          <m.div
             ref={ref}
             initial={{ opacity: 0, x: -30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -236,26 +236,26 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
                 <p key={t} style={{ fontSize: '0.82rem', color: 'var(--text)', marginBottom: '0.4rem' }}>{t}</p>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Right — Form */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
             {sent ? (
-              <motion.div
+              <m.div
                 ref={sentRef}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 style={{ background: '#fff', borderRadius: '8px', padding: '3rem', textAlign: 'center', boxShadow: '0 4px 32px rgba(0,0,0,0.08)' }}
               >
-                <motion.div
+                <m.div
                   initial={{ scale: 0 }} animate={{ scale: 1 }}
                   transition={{ type: 'spring', delay: 0.2 }}
                   style={{ marginBottom: '1rem', color: 'var(--blue)', display: 'flex', justifyContent: 'center' }}
-                ><SailboatIcon size={56} /></motion.div>
+                ><SailboatIcon size={56} /></m.div>
                 <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.5rem', color: 'var(--navy)', marginBottom: '0.75rem' }}>{kt.sentH}</h3>
                 <p style={{ color: 'var(--gray)', lineHeight: 1.75, marginBottom: '1.5rem' }}>
                   {kt.thanksPre}<strong>{form.name}</strong>{kt.thanksMid}<strong>{form.email}</strong>{kt.thanksPost}
@@ -263,7 +263,7 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
                 <button onClick={() => { setSent(false); setStep(0); setForm(initial) }} className="btn btn-primary" style={{ fontSize: '0.8rem' }}>
                   {kt.new}
                 </button>
-              </motion.div>
+              </m.div>
             ) : (
               <div ref={cardRef} style={{ background: '#fff', borderRadius: '8px', boxShadow: '0 4px 32px rgba(0,0,0,0.08)', overflow: 'hidden', scrollMarginTop: '84px' }}>
 
@@ -290,7 +290,7 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
 
                   {/* Step 0: Reisedaten */}
                   {step === 0 && (
-                    <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }}>
+                    <m.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }}>
                       <h3 tabIndex={-1} style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.15rem', marginBottom: '1.5rem', outline: 'none' }}>
                         {kfm.whither}
                       </h3>
@@ -390,12 +390,12 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
                       <button type="button" onClick={next} className="btn btn-primary" style={{ width: '100%' }}>
                         {kfm.weiter}
                       </button>
-                    </motion.div>
+                    </m.div>
                   )}
 
                   {/* Step 1: Kontaktdaten */}
                   {step === 1 && (
-                    <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }}>
+                    <m.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }}>
                       <h3 tabIndex={-1} style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.15rem', marginBottom: '1.5rem', outline: 'none' }}>
                         {kfm.reach}
                       </h3>
@@ -484,12 +484,12 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
                         <button type="submit" className="btn btn-navy" style={{ flex: 2 }} disabled={sending}>{sending ? '…' : kfm.absenden}</button>
                       </div>
                       <RecaptchaHinweis />
-                    </motion.div>
+                    </m.div>
                   )}
                 </form>
               </div>
             )}
-          </motion.div>
+          </m.div>
         </div>
       </div>
 

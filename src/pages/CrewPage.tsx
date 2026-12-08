@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { useLang, MAIL } from '../i18n'
 import { sendForm } from '../lib/sendForm'
@@ -123,7 +123,7 @@ const labelStyle = { fontSize: '0.78rem', fontWeight: 700, color: 'var(--navy)',
 function CrewCard({ p, i }: { p: typeof skipper[number] & { motto?: string }; i: number }) {
   const en = useLang() === 'en'
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -152,7 +152,7 @@ function CrewCard({ p, i }: { p: typeof skipper[number] & { motto?: string }; i:
         {p.motto && <p style={{ color: 'var(--navy)', fontSize: '0.95rem', fontWeight: 700, fontStyle: 'italic', marginBottom: '0.75rem' }}>{p.motto}</p>}
         {p.bio && <p style={{ color: '#444', fontSize: '0.87rem', lineHeight: 1.75, whiteSpace: 'pre-line' }}>{p.bio}</p>}
       </div>}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -209,10 +209,10 @@ export default function CrewPage() {
           onError={e => { (e.target as HTMLImageElement).src = '/images/Front.jpg' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(7,27,47,0.9) 0%, rgba(7,27,47,0.35) 60%, rgba(7,27,47,0.25) 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', paddingBottom: '2.5rem' }}>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+          <m.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#fff', marginBottom: '0.75rem' }}>
             Crew
-          </motion.h1>
+          </m.h1>
           <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: '0.97rem', maxWidth: '620px', lineHeight: 1.7 }}>
             {s.sub}
           </p>

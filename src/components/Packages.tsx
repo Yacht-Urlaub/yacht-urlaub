@@ -1,5 +1,5 @@
 import { Link } from '../router'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useLang, enPkgSlugs } from '../i18n'
 import { packagesEn } from '../data/packagesEn'
 
@@ -1026,7 +1026,7 @@ export default function Packages() {
 
         <div className="packages-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }}>
           {list.map((pkg, i) => (
-            <motion.div
+            <m.div
               key={pkg.id}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -1078,7 +1078,7 @@ export default function Packages() {
                   {lang === 'en' ? '▶ TO THE OFFER' : '▶ ZUM ANGEBOT'}
                 </Link>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

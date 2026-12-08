@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { BASE_DE, yachtModelPath } from '../i18n'
 import { Link } from '../router'
 import SEO from '../components/SEO'
@@ -145,18 +145,18 @@ export default function NewsSailIntoTheSeasons2026Page() {
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(15,35,56,0.9) 0%, rgba(15,35,56,0.55) 60%, rgba(15,35,56,0.15) 100%)' }} />
         <div className="container" style={{ position: 'relative', padding: '4rem 0' }}>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+          <m.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
             style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             Rückblick · Vienna Edition
-          </motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
+          </m.p>
+          <m.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
             style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.8rem, 4.4vw, 3rem)', lineHeight: 1.12, color: '#fff', maxWidth: '17em', marginBottom: '1rem', fontWeight: 700 }}>
             {h1}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
+          </m.h1>
+          <m.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
             style={{ color: 'rgba(255,255,255,0.88)', fontSize: '1.05rem', maxWidth: '36em' }}>
             {lead}
-          </motion.p>
+          </m.p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '1.25rem' }}>
             {['14.11.2026', 'Wien · Donau City', 'BVI & Dubrovnik'].map(m => (
               <span key={m} style={{ fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#fff', border: '1px solid rgba(255,255,255,0.4)', borderRadius: '2px', padding: '4px 10px' }}>{m}</span>
@@ -175,14 +175,14 @@ export default function NewsSailIntoTheSeasons2026Page() {
           </p>
           <div className="sits-prog-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '1.25rem' }}>
             {programm.map((p, i) => (
-              <motion.div key={p.time}
+              <m.div key={p.time}
                 initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
                 style={{ ...card, padding: '1.4rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 <span style={{ alignSelf: 'flex-start', fontSize: '0.78rem', fontWeight: 700, color: 'var(--navy)', background: 'var(--blue-pale, #e0f2fe)', borderRadius: '20px', padding: '2px 10px' }}>{p.time.startsWith('ab') ? p.time : `${p.time} Uhr`}</span>
                 <b style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.05rem', lineHeight: 1.3 }}>{p.title}</b>
                 <p style={{ fontSize: '0.9rem', color: 'var(--gray)', lineHeight: 1.6 }}>{p.text}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -231,7 +231,7 @@ export default function NewsSailIntoTheSeasons2026Page() {
           </p>
           <div className="sits-offer-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1.5rem' }}>
             {angebote.map((a, i) => (
-              <motion.article key={a.title}
+              <m.article key={a.title}
                 initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 style={{ ...card, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
@@ -257,7 +257,7 @@ export default function NewsSailIntoTheSeasons2026Page() {
                   </div>
                   <Link to={a.href} className="btn btn-primary" style={{ marginTop: 'auto', textAlign: 'center' }}>Details & Koje anfragen →</Link>
                 </div>
-              </motion.article>
+              </m.article>
             ))}
           </div>
           <p style={{ fontSize: '0.8rem', color: 'var(--gray)', marginTop: '1.5rem' }}>

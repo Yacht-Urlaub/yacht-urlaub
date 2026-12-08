@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { faqsEn } from '../data/faqEn'
 import { useLang } from '../i18n'
@@ -98,7 +98,7 @@ export default function FaqPage() {
                   <span style={{ color: 'var(--navy)', fontWeight: 700, fontSize: '0.95rem', lineHeight: 1.45 }}>{f.q}</span>
                   <span style={{ color: 'var(--blue)', fontSize: '1.2rem', flexShrink: 0, transform: open === i ? 'rotate(45deg)' : 'none', transition: 'transform 0.2s' }}>+</span>
                 </button>
-                <motion.div
+                <m.div
                   initial={false}
                   animate={{ height: open === i ? 'auto' : 0, opacity: open === i ? 1 : 0 }}
                   transition={{ duration: 0.25 }}
@@ -107,7 +107,7 @@ export default function FaqPage() {
                   <p style={{ padding: '0 1.5rem 1.35rem', color: '#444', fontSize: '0.9rem', lineHeight: 1.8, whiteSpace: 'pre-line' }}>
                     {f.a}
                   </p>
-                </motion.div>
+                </m.div>
               </div>
             ))}
           </div>

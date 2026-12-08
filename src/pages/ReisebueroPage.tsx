@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { useLang, MAIL } from '../i18n'
 import { sendForm } from '../lib/sendForm'
@@ -69,7 +69,7 @@ export default function ReisebueroPage() {
       {/* Inhalt + Formular */}
       <section style={{ background: 'var(--gray-light)', padding: '4rem 0' }}>
         <div className="container" style={{ maxWidth: '640px' }}>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+          <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.4rem', marginBottom: '1rem' }}>{s.h2}</h2>
             <p style={{ color: '#444', fontSize: '0.97rem', lineHeight: 1.85, marginBottom: '2.5rem' }}>
               {s.text}
@@ -124,7 +124,7 @@ export default function ReisebueroPage() {
                 <a href="mailto:info@yacht-urlaub.net" style={{ color: 'var(--blue)', fontWeight: 600 }}>info@yacht-urlaub.net</a>
               </p>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

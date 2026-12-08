@@ -1,5 +1,5 @@
 import { useLang } from '../i18n'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Link } from '../router'
 import { useRef, useEffect, useState } from 'react'
 import { hadPrerender } from '../prerendered'
@@ -69,34 +69,34 @@ export default function Hero() {
         display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',
         textAlign: 'center', color: '#fff',
       }}>
-        <motion.p
+        <m.p
           initial={enter({ opacity: 0, y: 20 })}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           style={{ fontSize: '0.8rem', letterSpacing: '0.3em', textTransform: 'uppercase', marginBottom: '1.2rem', opacity: 0.8 }}
         >
           {lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'}
-        </motion.p>
+        </m.p>
 
-        <motion.h1
+        <m.h1
           initial={enter({ opacity: 0, y: 30 })}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.4 }}
           style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 5rem)', fontWeight: 700, lineHeight: 1.15, marginBottom: '0.5rem' }}
         >
           {lang === 'en' ? 'Sailing holidays & yacht trips with\u00a0skipper' : 'Segelurlaub & Yachtreisen mit\u00a0Skipper'}
-        </motion.h1>
+        </m.h1>
 
-        <motion.p
+        <m.p
           initial={enter({ opacity: 0, y: 20 })}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.6 }}
           style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.1rem, 3vw, 1.8rem)', fontStyle: 'italic', marginBottom: '2.5rem', opacity: 0.9 }}
         >
           A Taste of Paradise
-        </motion.p>
+        </m.p>
 
-        <motion.p
+        <m.p
           initial={enter({ opacity: 0 })}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.8 }}
@@ -105,9 +105,9 @@ export default function Hero() {
           {lang === 'en'
             ? <>For more than 10 years: high-quality <Link to="/en/sailing-holiday" style={{ color: '#fff', textDecoration: 'underline' }}>sailing holidays</Link> with skipper — from Croatia to the Caribbean, for beginners to luxury.</>
             : <>Seit über 10 Jahren <Link to="/segelurlaub" style={{ color: '#fff', textDecoration: 'underline' }}>Segelurlaub</Link> und Yachtreisen mit Qualität — von Kroatien bis Karibik, für Einsteiger bis Luxury.</>}
-        </motion.p>
+        </m.p>
 
-        <motion.div
+        <m.div
           initial={enter({ opacity: 0, y: 20 })}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 1.0 }}
@@ -119,22 +119,22 @@ export default function Hero() {
           <a href="#toerns" className="btn btn-outline" style={{ fontSize: '0.82rem', padding: '14px 32px' }}>
             {lang === 'en' ? 'Our trips' : 'Törns entdecken'}
           </a>
-        </motion.div>
+        </m.div>
 
         {/* Scroll indicator */}
-        <motion.div
+        <m.div
           initial={enter({ opacity: 0 })}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5 }}
           style={{ position: 'absolute', bottom: '2.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', opacity: 0.6 }}
         >
           <span style={{ fontSize: '0.7rem', letterSpacing: '0.15em', textTransform: 'uppercase' }}>{lang === 'en' ? 'Discover' : 'Entdecken'}</span>
-          <motion.div
+          <m.div
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity }}
             style={{ width: '1px', height: '40px', background: 'rgba(255,255,255,0.5)' }}
           />
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

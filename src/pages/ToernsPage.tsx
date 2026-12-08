@@ -1,5 +1,5 @@
 import { Link } from '../router'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { AnchorIcon, WavesIcon, ShieldIcon, SparklesIcon } from '../components/Icons'
 import { useLang, isEnHost, BASE_DE, BASE_EN } from '../i18n'
@@ -182,18 +182,18 @@ export default function ToernsPage() {
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(15,35,56,0.85) 0%, rgba(15,35,56,0.4) 60%, transparent 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+          <m.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
             style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             {s.tag}
-          </motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
+          </m.p>
+          <m.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
             style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#fff', marginBottom: '1rem' }}>
             {s.h1}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
+          </m.h1>
+          <m.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
             style={{ color: 'rgba(255,255,255,0.85)', fontSize: '1.05rem', maxWidth: '520px', lineHeight: 1.7 }}>
             {s.sub}
-          </motion.p>
+          </m.p>
         </div>
       </div>
 
@@ -235,7 +235,7 @@ export default function ToernsPage() {
 
           <div className="toerns-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.5rem' }}>
             {categories.map((cat, i) => (
-              <motion.div
+              <m.div
                 key={cat.id}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -268,7 +268,7 @@ export default function ToernsPage() {
                     {en ? catTitlesEn[cat.id].cta : cat.cta} →
                   </Link>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -313,7 +313,7 @@ export default function ToernsPage() {
       {/* CTA */}
       <section className="section" style={{ background: 'var(--navy)', textAlign: 'center' }}>
         <div className="container" style={{ maxWidth: '700px' }}>
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
+          <m.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
             <p style={{ color: 'var(--gold)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '1rem', fontWeight: 600 }}>
               {en ? 'No suitable cruise for you?' : 'Kein passender Törn dabei?'}
             </p>
@@ -324,7 +324,7 @@ export default function ToernsPage() {
               {en ? 'We plan your dream cruise entirely to your wishes — travel time, destination, yacht and crew. Contact us for a personal quote.' : 'Wir planen Ihren Traumtörn ganz nach Ihren Wünschen — Reisezeit, Zielgebiet, Yacht und Crew. Kontaktieren Sie uns für ein persönliches Angebot.'}
             </p>
             <a href="#kontakt" className="btn btn-primary">{en ? 'Get a quote' : 'Jetzt anfragen'}</a>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -334,7 +334,7 @@ export default function ToernsPage() {
           zwischen den vier Zielgruppen-Kacheln und den Packages auffaellt. */}
       <section className="section" style={{ background: '#fff' }}>
         <div className="container">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
@@ -366,7 +366,7 @@ export default function ToernsPage() {
                 {en ? 'To the yoga retreat →' : 'Zum Yoga-Retreat →'}
               </Link>
             </div>
-          </motion.div>
+          </m.div>
         </div>
         <style>{`
           @media (max-width: 760px) {

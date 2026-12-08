@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 import { Link } from '../router'
@@ -55,7 +55,7 @@ export default function Team() {
   return (
     <section className="section" style={{ background: '#fff' }}>
       <div className="container">
-        <motion.div
+        <m.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -67,12 +67,12 @@ export default function Team() {
           </p>
           <h2 className="section-title">Menschen hinter dem Törn</h2>
           <p className="section-subtitle">Wir sind leidenschaftliche Segler mit jahrelanger Erfahrung — und freuen uns darauf, Sie an Bord zu begrüßen.</p>
-        </motion.div>
+        </m.div>
 
         {/* Team members */}
         <div className="team-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem', marginBottom: '4rem' }}>
           {team.map((t, i) => (
-            <motion.div
+            <m.div
               key={t.name}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -92,14 +92,14 @@ export default function Team() {
               <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.1rem', color: 'var(--navy)', marginBottom: '0.3rem' }}>{t.name}</h3>
               <p style={{ color: 'var(--blue)', fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.75rem' }}>{t.role}</p>
               <p style={{ color: 'var(--gray)', fontSize: '0.85rem', lineHeight: 1.75 }}>{t.text}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
         {/* Info cards */}
         <div className="team-cards-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem' }}>
           {cards.map((c, i) => (
-            <motion.div
+            <m.div
               key={c.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -125,7 +125,7 @@ export default function Team() {
                 <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.8rem', lineHeight: 1.6, marginBottom: '1rem' }}>{c.text}</p>
                 <Link to={c.href} style={{ color: 'var(--blue-light)', fontSize: '0.78rem', fontWeight: 600 }}>{c.cta} →</Link>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

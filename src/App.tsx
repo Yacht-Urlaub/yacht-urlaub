@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation, useParams } from 'react-router-dom'
 import { LanguageContext, langFromPath, canonicalPath, isEnHost, toInternal, toHref, enPkgSlugs } from './i18n'
 import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Kontakt from './components/Kontakt'
@@ -123,7 +123,7 @@ function AnimatedRoutes() {
   const hideKontakt = ['/urlaubsplaner', '/en/holiday-planner', '/kontakt', '/en/contact'].includes(internal)
   const isYogaPage = internal === '/yoga' || internal === '/en/yoga'
   return (
-    // Suspense bewusst AUSSERHALB von AnimatePresence/motion.div: haengt es
+    // Suspense bewusst AUSSERHALB von AnimatePresence/m.div: haengt es
     // innen (pro Seite neu gemountet), spielt beim Seitenwechsel zuerst die
     // Exit-Animation der ALTEN Seite ab, bevor der Fallback ueberhaupt
     // erscheint — man sieht kurz noch die alte Seite, dann erst das
@@ -131,7 +131,7 @@ function AnimatedRoutes() {
     // Baum durch den Fallback, ohne Zwischenzustand.
     <Suspense fallback={<PageLoader />}>
     <AnimatePresence mode="wait">
-      <motion.div key={canonicalPath(internal)} variants={pageVariants} initial="initial" animate="animate" exit="exit">
+      <m.div key={canonicalPath(internal)} variants={pageVariants} initial="initial" animate="animate" exit="exit">
         <Routes location={location}>
           {/* Deutsche Routen gibt es nur auf der deutschen Domain */}
           {!enHost && <>
@@ -202,7 +202,7 @@ function AnimatedRoutes() {
         </Routes>
         {!hideKontakt && <Kontakt showYoga={isYogaPage} />}
         <Footer />
-      </motion.div>
+      </m.div>
     </AnimatePresence>
     </Suspense>
   )

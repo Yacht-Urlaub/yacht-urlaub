@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { useState } from 'react'
 import DestinationDetail, { destinations } from './DestinationDetail'
 
@@ -21,7 +21,7 @@ export default function Destinationen() {
         {dest ? (
           <DestinationDetail key={dest.id} dest={dest} onBack={() => setSelected(null)} />
         ) : (
-          <motion.div
+          <m.div
             key="overview"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -29,7 +29,7 @@ export default function Destinationen() {
             className="section"
           >
             <div className="container">
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -45,14 +45,14 @@ export default function Destinationen() {
                 <p style={{ color: 'rgba(255,255,255,0.6)', maxWidth: '560px', margin: '0 auto', fontSize: '0.92rem', lineHeight: 1.8 }}>
                   Von der kroatischen Küste bis zu den paradiesischen Seychellen — klicken Sie auf eine Destination für mehr Details.
                 </p>
-              </motion.div>
+              </m.div>
 
               {/* Mosaic grid */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gridTemplateRows: 'auto', gap: '8px' }}>
                 {grid.map((item, i) => {
                   const d = destinations.find(x => x.id === item.id)!
                   return (
-                    <motion.div
+                    <m.div
                       key={item.id}
                       initial={{ opacity: 0, y: 30 }}
                       whileInView={{ opacity: 1, y: 0 }}
@@ -88,7 +88,7 @@ export default function Destinationen() {
                         <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.72rem' }}>{d.country} · {d.bestTime}</p>
                         <span style={{ display: 'inline-block', marginTop: '0.5rem', color: 'var(--blue-light)', fontSize: '0.72rem', fontWeight: 600 }}>Mehr erfahren →</span>
                       </div>
-                    </motion.div>
+                    </m.div>
                   )
                 })}
               </div>
@@ -113,7 +113,7 @@ export default function Destinationen() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

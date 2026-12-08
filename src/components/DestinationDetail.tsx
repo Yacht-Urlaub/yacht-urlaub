@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { useState, useEffect } from 'react'
 import { Link } from '../router'
 import { destinations } from '../data/destinationen'
@@ -44,7 +44,7 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
   }, [lightbox])
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* Hero */}
       <div style={{ position: 'relative', height: '440px', overflow: 'hidden', background: 'var(--navy)' }}>
         <img src={dest.headerWebp ?? dest.headerImg} alt={dest.name} fetchPriority="high" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => { (e.target as HTMLImageElement).style.opacity = '0.3' }} />
@@ -208,18 +208,18 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
 
       <AnimatePresence>
         {lightbox && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={() => setLightbox(null)}
             style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(0,0,0,0.95)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-out' }}
           >
-            <motion.img initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} src={lightbox} alt=""
+            <m.img initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} src={lightbox} alt=""
               style={{ maxWidth: '92vw', maxHeight: '88vh', objectFit: 'contain', borderRadius: '2px' }} />
             <button onClick={() => setLightbox(null)} style={{ position: 'absolute', top: '1.5rem', right: '1.5rem', background: 'none', border: 'none', color: '#fff', fontSize: '2rem', cursor: 'pointer' }}>✕</button>
             <p style={{ position: 'absolute', bottom: '1.25rem', color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', width: '100%', textAlign: 'center' }}>
               {images.find(im => im.x === lightbox)?.c || ''}
             </p>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -230,6 +230,6 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
           .dest-img-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
-    </motion.div>
+    </m.div>
   )
 }

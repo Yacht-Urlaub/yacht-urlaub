@@ -1,5 +1,5 @@
 import { Link } from '../router'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useLang } from '../i18n'
 import { AnchorIcon } from './Icons'
 
@@ -98,7 +98,7 @@ export default function PackagesGrid() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem' }} className="pkg-grid">
           {pkgList.map((pkg, i) => (
-            <motion.div
+            <m.div
               key={pkg.title}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -149,7 +149,7 @@ export default function PackagesGrid() {
                   <AnchorIcon size={14} style={{ verticalAlign: '-2px', marginRight: '5px' }} />{lang === 'en' ? 'To the offer' : 'Zum Angebot'}
                 </Link>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

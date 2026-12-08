@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Link } from '../router'
 import { useLang } from '../i18n'
 import { BF_END, BF_CODE, bfText } from '../blackFriday'
@@ -39,7 +39,7 @@ export default function BlackFridayNewsCard({ index = 0 }: { index?: number }) {
   }
 
   return (
-    <motion.article
+    <m.article
       aria-labelledby="bfn-title"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -96,6 +96,6 @@ export default function BlackFridayNewsCard({ index = 0 }: { index?: number }) {
         .bfn-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
         @media (prefers-reduced-motion:reduce){.bfn-dot{animation:none}}
       `}</style>
-    </motion.article>
+    </m.article>
   )
 }

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 
 export type LightboxImage = { src: string; alt: string }
 export type LightboxState = { images: LightboxImage[]; index: number }
@@ -34,7 +34,7 @@ export default function Lightbox({
   return (
     <AnimatePresence>
       {state && (
-        <motion.div
+        <m.div
           role="dialog" aria-modal="true" aria-label={label}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onClick={onClose}
@@ -45,7 +45,7 @@ export default function Lightbox({
               aria-label="Vorheriges Bild"
               style={{ position: 'absolute', left: '1.5rem', top: '50%', transform: 'translateY(-50%)', background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', fontSize: '2.5rem', cursor: 'pointer', padding: '8px 16px', borderRadius: '4px', zIndex: 1 }}>‹</button>
           )}
-          <motion.img
+          <m.img
             key={state.index}
             initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.2 }}
             src={state.images[state.index].src} alt={state.images[state.index].alt}
@@ -64,7 +64,7 @@ export default function Lightbox({
               {state.images[state.index].alt} &nbsp;·&nbsp; {state.index + 1} / {state.images.length}
             </p>
           )}
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useNavigate } from '../navigate'
 import { destinations } from './DestinationDetail'
 import { destinationsEn } from '../data/destinationenEn'
@@ -33,7 +33,7 @@ export default function DestinationenOverview({ standalone = false }: { standalo
   return (
     <section id="destinationen" style={{ background: 'var(--navy)', padding: standalone ? '80px 0' : '80px 0' }}>
       <div className="container">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -49,7 +49,7 @@ export default function DestinationenOverview({ standalone = false }: { standalo
           <p style={{ color: 'rgba(255,255,255,0.6)', maxWidth: '560px', margin: '0 auto', fontSize: '0.92rem', lineHeight: 1.8 }}>
             {lang === 'en' ? 'From the Croatian coast to the paradise of the Seychelles — click a destination for all details.' : 'Von der kroatischen Küste bis zu den paradiesischen Seychellen — klicken Sie auf eine Destination für alle Details.'}
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Einheitliches Raster */}
         <div className="dest-grid">
@@ -57,7 +57,7 @@ export default function DestinationenOverview({ standalone = false }: { standalo
             const d = list.find(x => x.id === item.id)
             if (!d) return null
             return (
-              <motion.button
+              <m.button
                 key={item.id}
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -77,7 +77,7 @@ export default function DestinationenOverview({ standalone = false }: { standalo
                   <span className="dest-card-name">{d.name}</span>
                   <span className="dest-card-cta">{lang === 'en' ? 'Learn more' : 'Mehr erfahren'} <span className="dest-card-arrow">→</span></span>
                 </span>
-              </motion.button>
+              </m.button>
             )
           })}
         </div>

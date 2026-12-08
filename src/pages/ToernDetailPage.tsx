@@ -1,6 +1,6 @@
 import { useParams, useLocation } from 'react-router-dom'
 import { Link, Navigate } from '../router'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { packages } from '../components/Packages'
 import { packagesEn } from '../data/packagesEn'
@@ -467,18 +467,18 @@ export default function ToernDetailPage() {
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(15,35,56,0.88) 0%, rgba(15,35,56,0.45) 60%, transparent 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <motion.nav initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '1rem', fontSize: '0.78rem', color: 'rgba(255,255,255,0.6)' }}>
+          <m.nav initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '1rem', fontSize: '0.78rem', color: 'rgba(255,255,255,0.6)' }}>
             <Link to={lang === 'en' ? '/en' : '/'} style={{ color: 'rgba(255,255,255,0.6)' }}>{s.home}</Link>
             <span>›</span>
             <Link to={s.toernsHref} style={{ color: 'rgba(255,255,255,0.6)' }}>{s.toerns}</Link>
             <span>›</span>
             <span style={{ color: '#fff' }}>{data.breadcrumb}</span>
-          </motion.nav>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
+          </m.nav>
+          <m.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
             style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#fff', marginBottom: '1.5rem', maxWidth: '650px', lineHeight: 1.25 }}>
             {data.h1}
-          </motion.h1>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
+          </m.h1>
+          <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
             {data.luxury ? (
               <Link to={s.planHref} className="btn btn-primary" style={{ marginRight: '1rem' }}>{s.planer}</Link>
             ) : (
@@ -487,7 +487,7 @@ export default function ToernDetailPage() {
               <a href="#kontakt" className="btn btn-primary" style={{ marginRight: '1rem' }}>{s.book}</a>
             )}
             <Link to={s.toernsHref} style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.85rem' }}>{s.all}</Link>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 

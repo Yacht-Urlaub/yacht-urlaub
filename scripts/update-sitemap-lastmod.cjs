@@ -65,6 +65,14 @@ function normalise(html) {
   // damit weder Text- noch Struktur-Aenderungen des Banners ein neues lastmod fuer alle Seiten ausloesen.
   html = removeDiv(html, /<div\b[^>]*class="cookie-banner[^"]*"[^>]*>/)
   html = removeDiv(html, /<div\b[^>]*style="[^"]*z-index: 9000[^"]*"[^>]*>/)
+  // HTML-Kommentare (index.html-Hinweise), der Trusted-Shops-Ladecode (type="text/javascript", Boilerplate aus index.html)
+  // und reine Bildmasse (width/height) sind nie Seiteninhalt.
+  html = html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script type="text\/javascript">[\s\S]*?<\/script>/g, '')
+    .replace(/<img\b[^>]*>/g, t => t.replace(/\s(?:width|height)="\d+"/g, ''))
+    // SVG-Beschriftungen (Tuerkei-Karte): Positionen werden zur Laufzeit aus der Textbreite berechnet und haengen vom Schriftzustand ab
+    .replace(/<text\b[^>]*>/g, '<text>')
   return html
     // Google-Tag-Block aus index.html steht in jedem Snapshot, ist aber kein Seiteninhalt
     .replace(/<script\b[^>]*data-yu="ga"[^>]*>[\s\S]*?<\/script>/g, '')

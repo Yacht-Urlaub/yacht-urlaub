@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Link } from '../router'
 import { useLang } from '../i18n'
 
@@ -52,7 +52,7 @@ export default function SektionTeaser() {
       <div className="container">
         <div className="teaser-circle-grid" style={{ ['--cols']: teasers.length } as React.CSSProperties}>
           {teasers.map((t, i) => (
-            <motion.div
+            <m.div
               key={t.id}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -69,7 +69,7 @@ export default function SektionTeaser() {
                 <span className="teaser-circle-title">{t.title}</span>
                 <span className="teaser-circle-text">{t.text}</span>
               </Link>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

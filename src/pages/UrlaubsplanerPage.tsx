@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
 import { AnchorIcon } from '../components/Icons'
 import { useLang, MAIL, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
@@ -499,7 +499,7 @@ export default function UrlaubsplanerPage() {
 
             {/* Schritt 1: Yachtauswahl */}
             {step === 0 && (
-              <motion.div key="step0" {...fadeIn}>
+              <m.div key="step0" {...fadeIn}>
                 <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
                   {s.s1h}
                 </h2>
@@ -580,12 +580,12 @@ export default function UrlaubsplanerPage() {
                     )}
                   </button>
                 </div>
-              </motion.div>
+              </m.div>
             )}
 
             {/* Schritt 2: Revierauswahl */}
             {step === 1 && (
-              <motion.div key="step1" {...fadeIn}>
+              <m.div key="step1" {...fadeIn}>
                 <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
                   {s.s2h}
                 </h2>
@@ -612,12 +612,12 @@ export default function UrlaubsplanerPage() {
                   <input id="urp-revierSonstiges" type="text" value={form.revierSonstiges} onChange={e => update('revierSonstiges', e.target.value)}
                     placeholder={s.otherPh} style={inputStyle} />
                 </div>
-              </motion.div>
+              </m.div>
             )}
 
             {/* Schritt 3: Terminplanung */}
             {step === 2 && (
-              <motion.div key="step2" {...fadeIn}>
+              <m.div key="step2" {...fadeIn}>
                 <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
                   {s.s3h}
                 </h2>
@@ -662,12 +662,12 @@ export default function UrlaubsplanerPage() {
                       style={{ ...inputStyle, resize: 'vertical' }} />
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             )}
 
             {/* Schritt 4: Crew & Kommunikation */}
             {step === 3 && (
-              <motion.div key="step3" {...fadeIn}>
+              <m.div key="step3" {...fadeIn}>
                 <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
                   {s.s4h}
                 </h2>
@@ -699,12 +699,12 @@ export default function UrlaubsplanerPage() {
  <label htmlFor="urp-kommunikationSonstiges" style={labelStyle}>{s.other}</label>
                   <input id="urp-kommunikationSonstiges" type="text" value={form.kommunikationSonstiges} onChange={e => update('kommunikationSonstiges', e.target.value)} style={inputStyle} />
                 </div>
-              </motion.div>
+              </m.div>
             )}
 
             {/* Schritt 5: Kontaktperson */}
             {step === 4 && (
-              <motion.div key="step4" {...fadeIn}>
+              <m.div key="step4" {...fadeIn}>
                 <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.6rem', marginBottom: '0.5rem', textAlign: 'center' }}>
                   {s.s5h}
                 </h2>
@@ -804,7 +804,7 @@ export default function UrlaubsplanerPage() {
                     {s.nospam}
                   </p>
                 </form>
-              </motion.div>
+              </m.div>
             )}
 
           </AnimatePresence>

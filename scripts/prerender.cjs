@@ -156,6 +156,9 @@ async function main() {
     // sofort beim Parsen, obwohl der Loader es absichtlich erst nach dem
     // Laden/im Leerlauf nachlaedt.
     html = html.replace(/<script[^>]*src="https:\/\/widgets\.trustedshops\.com\/[^"]*"[^>]*><\/script>/g, '')
+    // Dasselbe fuer gtag.js: der Loader in index.html fuegt es erst nach dem Laden (Leerlauf/Interaktion) ein;
+    // als festes <script async src> im Snapshot wuerde es wieder sofort beim Parsen laden.
+    html = html.replace(/<script[^>]*src="https:\/\/www\.googletagmanager\.com\/gtag\/js[^"]*"[^>]*><\/script>/g, '')
     await page.close()
     await mkdir(path.dirname(outPath), { recursive: true })
     await writeFile(outPath, html, 'utf-8')
