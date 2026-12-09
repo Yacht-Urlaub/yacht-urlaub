@@ -221,6 +221,8 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
 
   // Kalender laden
   const kalLaden = () => {
+    // Beim Vorrendern (Snapshot) kein Planyo-Aufruf: Crawler sehen „Termine werden geladen“ statt einer Fehlermeldung
+    if (typeof window !== 'undefined' && window.__PRERENDER__) return
     setKalFehler(null)
     ladeKalender(pkg, lang).then(setKal).catch((e) => setKalFehler(e instanceof PlanyoError ? e.message : 'Fehler'))
   }

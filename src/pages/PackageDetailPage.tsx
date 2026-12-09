@@ -225,7 +225,7 @@ export default function PackageDetailPage() {
   // Bis er da ist (und im Snapshot) steht der gepflegte Wert aus den Package-Daten.
   const [planyoAbRoh, setPlanyoAbRoh] = useState<{ id: string; wert: number | null } | null>(null)
   useEffect(() => {
-    if (!pkg || !DIREKTBUCHUNG.has(pkg.id)) return
+    if (!pkg || !DIREKTBUCHUNG.has(pkg.id) || window.__PRERENDER__) return
     let aktiv = true
     const id = pkg.id
     ladeKalender(id, lang).then((k) => { if (aktiv) setPlanyoAbRoh({ id, wert: berechneAbPreis(k) }) }).catch(() => {})
