@@ -500,7 +500,7 @@ export default function PortoHeliPage() {
           <p className="ph-intro">{t.routeIntro}</p>
           <div className="ph-route">
             <figure className="ph-map">
-              <img src={`/images/porto-heli/route-map-${lang}.webp`} alt={t.mapAlt} width={840} height={1620} loading="lazy" />
+              <img src={`/images/porto-heli/route-map-${lang}.webp`} srcSet={`/images/porto-heli/route-map-${lang}-700.webp 700w, /images/porto-heli/route-map-${lang}.webp 1050w`} sizes="(max-width: 760px) 100vw, 680px" alt={t.mapAlt} width={840} height={1620} loading="lazy" />
             </figure>
             <div>
               <p className="ph-rt">{t.routeDetails}</p>

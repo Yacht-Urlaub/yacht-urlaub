@@ -25,6 +25,18 @@
   src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'), local('Helvetica-Bold');
   size-adjust: 102%; ascent-override: 97.3%; descent-override: 30.4%; line-gap-override: 0%; }
 
+/* Nachmessung 09.12.2026: Die Breite von DM Sans haengt von der Schriftgroesse ab (optische Groessenachse). Verhaeltnis zu Arial
+   (gemessen mit echten Texten): Fliesstext 400 ca. 1,03, 600/700 bei 16 px ca. 1,0-1,02, grosse Ueberschriften 700 bei 34 px 0,96,
+   bei 56 px 0,93. Fuer H1 deshalb eine eigene, schmalere Ersatzschrift (sonst bricht die Ueberschrift mit der Ersatzschrift in
+   3 statt 2 Zeilen um und verschiebt beim Font-Swap den Hero), dazu die kursive Variante (Arial Italic, ca. 1,04). */
+@font-face { font-family: 'DM Sans Fallback'; font-style: italic; font-weight: 300 700;
+  src: local('Arial Italic'), local('Arial-ItalicMT'), local('Liberation Sans Italic'), local('Helvetica Oblique'), local('Helvetica-Oblique');
+  size-adjust: 104%; ascent-override: 95.4%; descent-override: 29.8%; line-gap-override: 0%; }
+@font-face { font-family: 'DM Sans Display Fallback'; font-style: normal; font-weight: 600 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'), local('Helvetica-Bold');
+  size-adjust: 95%; ascent-override: 104.4%; descent-override: 32.6%; line-gap-override: 0%; }
+h1 { font-family: 'DM Sans', 'DM Sans Display Fallback', 'DM Sans Fallback', sans-serif !important; }
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 button, input, select, textarea { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; }
 
@@ -303,8 +315,17 @@ img {
   box-shadow: 0 -8px 40px rgba(0,0,0,0.3);
   transform: translateY(100%); opacity: 0;
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .25s ease;
+  /* feste Mindesthoehe je Breite (kleinste Hoehe von DE/EN) + contain: Font-Swap darf Hoehe/Position nicht aendern */
+  contain: layout style; min-height: 331px;
 }
+@media (min-width: 360px) { .cookie-banner { min-height: 290px; } }
+@media (min-width: 420px) { .cookie-banner { min-height: 269px; } }
+@media (min-width: 520px) { .cookie-banner { min-height: 249px; } }
+@media (min-width: 700px) { .cookie-banner { min-height: 208px; } }
+@media (min-width: 900px) { .cookie-banner { min-height: 159px; } }
+@media (min-width: 1200px) { .cookie-banner { min-height: 138px; } }
 .cookie-banner.is-in { transform: none; opacity: 1; }
+.yu-consented .cookie-banner { display: none; }
 .cookie-details { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
   transition: grid-template-rows .3s ease, opacity .3s ease, visibility 0s linear .3s; }
 .cookie-details.open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s; }
