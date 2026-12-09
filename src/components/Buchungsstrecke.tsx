@@ -18,6 +18,7 @@ import {
   ladeKalender, ladePreis, buche, abPreis, PlanyoError,
   type Auswahl, type Buchung, type Dauer, type Kalender, type Kontakt, type Preis,
 } from '../lib/planyo'
+import { STAND_EVENT, type BuchungsStand } from '../lib/direktbuchung'
 
 /* ------------------------------------------------------------------ Texte */
 
@@ -261,6 +262,16 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
   const anzahlungText = String(kal?.anzahlung || '')
   const anteil = /^\s*\d+(?:[.,]\d+)?\s*%\s*$/.test(anzahlungText) ? Number(anzahlungText.replace('%', '').replace(',', '.')) / 100 : null
   const anzahlung = gesamt !== null && anteil !== null ? Math.round(gesamt * anteil * 100) / 100 : null
+
+  // Stand für Buchungskarte (Desktop) und Preisleiste (Handy) der Package-Seite
+  const terminOk = !!a.start && buchbar(a.start, a.dauer)
+  useEffect(() => {
+    const stand: BuchungsStand = {
+      pkg, schritt: z.schritt, start: terminOk ? a.start : null, ende: terminOk ? plusTage(a.start, a.dauer) : null,
+      dauer: a.dauer, personen: a.personen, gesamt, anzahlung,
+    }
+    window.dispatchEvent(new CustomEvent(STAND_EVENT, { detail: stand }))
+  }, [pkg, z.schritt, terminOk, a.start, a.dauer, a.personen, gesamt, anzahlung])
 
   const starte = () => {
     if (gestartet.current) return

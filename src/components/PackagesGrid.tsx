@@ -3,6 +3,7 @@ import { m } from 'framer-motion'
 import { useLang, enPkgSlugs } from '../i18n'
 import { selectItemAttrs, pkgCategory } from '../engagement'
 import { AnchorIcon } from './Icons'
+import { DIREKTBUCHUNG } from '../lib/direktbuchung'
 
 // Ursprünglich nur auf /buchen, jetzt zusätzlich auf /toerns (bzw.
 // /en/cruises) eingesetzt — bewusst derselbe Block, nicht neu gestaltet.
@@ -140,6 +141,9 @@ export default function PackagesGrid() {
                     {pkg.title}
                   </h3>
                 </div>
+                {DIREKTBUCHUNG.has(pkgId(pkg.href, lang)) && (
+                  <span className="pv-badge">{lang === 'en' ? 'Book online instantly' : 'Direkt online buchbar'}</span>
+                )}
               </div>
               <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
                 <p style={{ color: 'var(--blue)', fontSize: '0.72rem', fontWeight: 600, marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
@@ -153,7 +157,9 @@ export default function PackagesGrid() {
                   fontSize: '0.75rem', fontWeight: 600,
                   alignSelf: 'flex-start',
                 }}>
-                  <AnchorIcon size={14} style={{ verticalAlign: '-2px', marginRight: '5px' }} />{lang === 'en' ? 'To the offer' : 'Zum Angebot'}
+                  <AnchorIcon size={14} style={{ verticalAlign: '-2px', marginRight: '5px' }} />{DIREKTBUCHUNG.has(pkgId(pkg.href, lang))
+                    ? (lang === 'en' ? 'Dates & prices' : 'Termine & Preise')
+                    : (lang === 'en' ? 'To the offer' : 'Zum Angebot')}
                 </Link>
               </div>
             </m.div>

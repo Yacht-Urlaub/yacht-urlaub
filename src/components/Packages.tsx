@@ -3,6 +3,7 @@ import { m } from 'framer-motion'
 import { useLang, enPkgSlugs } from '../i18n'
 import { packagesEn } from '../data/packagesEn'
 import { selectItemAttrs, pkgCategory } from '../engagement'
+import { DIREKTBUCHUNG } from '../lib/direktbuchung'
 
 export type Stop = { name: string; text: string }
 export type DetailSection = { heading?: string; intro?: string; stops: Stop[] }
@@ -1061,6 +1062,9 @@ export default function Packages() {
                   <span style={{ fontSize: '0.9rem' }}>€ {pkg.price}</span>
                   <span style={{ fontSize: '0.56rem' }}>{lang === 'en' ? 'p. pers.' : 'pro Pers.'}</span>
                 </div>
+                {DIREKTBUCHUNG.has(pkg.id) && (
+                  <span className="pv-badge">{lang === 'en' ? 'Book online instantly' : 'Direkt online buchbar'}</span>
+                )}
               </div>
 
               {/* Content */}
@@ -1080,7 +1084,9 @@ export default function Packages() {
                   className="btn btn-primary"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', alignSelf: 'flex-start' }}
                 >
-                  {lang === 'en' ? '▶ TO THE OFFER' : '▶ ZUM ANGEBOT'}
+                  {DIREKTBUCHUNG.has(pkg.id)
+                    ? (lang === 'en' ? '▶ DATES & PRICES' : '▶ TERMINE & PREISE')
+                    : (lang === 'en' ? '▶ TO THE OFFER' : '▶ ZUM ANGEBOT')}
                 </Link>
               </div>
             </m.div>

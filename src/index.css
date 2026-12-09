@@ -451,3 +451,74 @@ img {
 @media (max-width: 900px) {
   body.bs-aktiv .side-contact, body.bs-aktiv [id^="trustbadge-container"], body.bs-aktiv trstd-login, body.bs-aktiv .whatsapp-fab { display: none !important; }
 }
+
+/* Package-Vorlage mit Direktbuchung (Konzept Block 1, Pos. 2.1) */
+.pv-hero-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1rem; }
+.pv-hero-preis { color: #fff; font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; margin: 0; }
+.pv-hero-preis small { font-size: 0.85rem; font-weight: 500; opacity: 0.85; }
+.pv-hero .btn-gold { font-size: 0.9rem; }
+.pv-fakten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0 0 2rem; border: 1px solid var(--gray-mid); border-radius: 10px; background: #fff; overflow: hidden; }
+.pv-fakten > div { padding: 0.9rem 1.1rem; border-right: 1px solid var(--gray-mid); }
+.pv-fakten > div:last-child { border-right: 0; }
+.pv-fakten dt { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); font-weight: 700; margin-bottom: 0.2rem; }
+.pv-fakten dd { margin: 0; color: var(--navy); font-weight: 600; font-size: 0.9rem; line-height: 1.4; }
+.pv-vertrauen { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.pv-vertrauen li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.pv-vertrauen strong { display: block; color: var(--navy); font-size: 0.88rem; }
+.pv-vertrauen small { display: block; color: var(--gray); font-size: 0.78rem; line-height: 1.4; }
+.pv-haken { flex-shrink: 0; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--blue-pale); color: var(--blue); display: inline-flex; align-items: center; justify-content: center; }
+.pv-haken svg { width: 0.95rem; height: 0.95rem; }
+.pv-vertrauen.leiste { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 2rem; }
+.pv-rechts { position: relative; }
+.pv-karte { position: sticky; top: 100px; border: 1px solid var(--gray-mid); border-radius: 12px; background: #fff; box-shadow: 0 6px 24px rgba(7, 27, 47, 0.1); overflow: hidden; }
+.pv-karte-kopf { background: var(--navy); color: #fff; padding: 1.25rem; }
+.pv-karte-termin { font-size: 0.78rem; color: #b8cbe0; margin: 0 0 0.5rem; letter-spacing: 0.04em; }
+.pv-karte-ab { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 2rem; font-weight: 700; margin: 0; line-height: 1.1; }
+.pv-karte-ab small { font-size: 0.85rem; font-weight: 500; color: #cfe4ff; }
+.pv-karte-hinweis { font-size: 0.78rem; color: #cfe4ff; margin: 0.4rem 0 0; line-height: 1.45; }
+.pv-karte-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.pv-karte-zeile strong { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 1.6rem; }
+.pv-karte-zeile.klein { font-size: 0.85rem; color: #cfe4ff; margin-top: 0.2rem; }
+.pv-karte-knopf { width: 100%; margin-top: 1rem; }
+.pv-karte .pv-vertrauen { padding: 1.1rem 1.25rem 0.5rem; }
+.pv-kontakt { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; padding: 0.6rem 1.25rem 1.1rem; font-size: 0.82rem; }
+.pv-kontakt a { color: var(--blue); font-weight: 600; }
+.pv-bewertungen { margin: 0 -20px 3rem; }
+.pv-leiste { display: none; }
+@media (max-width: 1100px) {
+  .pv-vertrauen.leiste { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .pv-hero { height: 420px !important; }
+  .pv-fakten { grid-template-columns: 1fr 1fr; }
+  .pv-fakten > div:nth-child(2) { border-right: 0; }
+  .pv-fakten > div:nth-child(-n+2) { border-bottom: 1px solid var(--gray-mid); }
+  .pv-karte { display: none; }
+  .pv-leiste { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; align-items: center; justify-content: space-between; gap: 1rem;
+    background: var(--navy); color: #fff; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgba(7, 27, 47, 0.25);
+    transform: translateY(110%); transition: transform 0.25s ease; }
+  .pv-leiste.an { transform: none; }
+  .pv-leiste small { display: block; font-size: 0.72rem; color: #cfe4ff; }
+  .pv-leiste strong { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 1.25rem; }
+  .pv-leiste strong small { display: inline; }
+  .pv-leiste .btn { padding: 0.65rem 1rem; font-size: 0.85rem; white-space: nowrap; }
+  body.pv-leiste-an .side-contact, body.pv-leiste-an [id^="trustbadge-container"], body.pv-leiste-an trstd-login, body.pv-leiste-an .whatsapp-fab { display: none !important; }
+}
+@media (max-width: 560px) {
+  .pv-vertrauen.leiste { grid-template-columns: 1fr 1fr; gap: 0.6rem 0.75rem; margin-bottom: 1.5rem; }
+  .pv-vertrauen.leiste small { display: none; }
+  .pv-vertrauen.leiste strong { font-size: 0.8rem; line-height: 1.3; }
+  .pv-vertrauen.leiste .pv-haken { width: 1.3rem; height: 1.3rem; }
+  .pv-fakten { margin-bottom: 1.25rem; }
+  .pv-fakten > div { padding: 0.7rem 0.8rem; }
+  .pv-fakten dd { font-size: 0.82rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pv-leiste { transition: none; } }
+.pv-badge { position: absolute; top: 0.75rem; left: 0.75rem; background: var(--gold); color: var(--navy); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+.pv-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 3rem; align-items: stretch; }
+.pv-layout .pkg-gallery-grid { grid-template-columns: repeat(3, 1fr); }
+.pv-route { margin-top: 2rem; }
+@media (max-width: 900px) {
+  .pv-layout { display: block; }
+  .pv-layout > .pv-rechts { display: none; }
+}
