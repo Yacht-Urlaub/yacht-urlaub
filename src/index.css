@@ -339,7 +339,7 @@ img {
    ========================================================================== */
 .bs { scroll-margin-top: 90px; background: var(--gray-light); border-radius: 12px; padding: clamp(1.25rem, 3vw, 2.25rem); margin: 0 0 4rem; }
 .bs-eyebrow { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); font-weight: 700; margin-bottom: 0.3rem; }
-.bs-titel { font-family: 'DM Sans', sans-serif; color: var(--navy); font-size: clamp(1.3rem, 2.5vw, 1.7rem); margin-bottom: 1.1rem; }
+.bs-titel { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: var(--navy); font-size: clamp(1.3rem, 2.5vw, 1.7rem); margin-bottom: 1.1rem; }
 .bs-schritte { list-style: none; display: flex; gap: 0.4rem; margin: 0 0 1.5rem; padding: 0; flex-wrap: wrap; }
 .bs-schritte button { display: flex; align-items: center; gap: 0.45rem; background: #fff; border: 1px solid var(--gray-mid); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem; font: inherit; font-size: 0.82rem; color: var(--gray); cursor: pointer; }
 .bs-schritte button:disabled { cursor: default; opacity: 0.55; }
@@ -413,7 +413,7 @@ img {
 .bs-summe { position: sticky; top: 100px; background: var(--navy); color: #fff; border-radius: 10px; padding: 1.25rem; }
 .bs-summe-termin { font-size: 0.8rem; color: #b8cbe0; margin-bottom: 0.75rem; min-height: 1.2em; }
 .bs-summe-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
-.bs-summe-zeile strong { font-family: 'DM Sans', sans-serif; font-size: 1.6rem; }
+.bs-summe-zeile strong { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 1.6rem; }
 .bs-summe-zeile.klein { font-size: 0.85rem; color: #cfe4ff; margin-top: 0.2rem; }
 .bs-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .bs-weiter { flex: 1 1 12rem; min-width: 0; white-space: normal; padding-left: 1rem; padding-right: 1rem; }
@@ -423,7 +423,7 @@ img {
 .bs-teilen { margin-top: 0.75rem; background: none; border: 0; color: #cfe4ff; font: inherit; font-size: 0.8rem; text-decoration: underline; cursor: pointer; padding: 0; }
 .bs-fehler { margin-top: 0.75rem; background: #fee2e2; color: #7f1d1d; border-radius: 6px; padding: 0.55rem 0.7rem; font-size: 0.82rem; }
 .bs-fertig { text-align: center; max-width: 560px; margin: 0 auto; }
-.bs-fertig h3 { font-family: 'DM Sans', sans-serif; color: var(--navy); font-size: 1.3rem; margin: 0.5rem 0; }
+.bs-fertig h3 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: var(--navy); font-size: 1.3rem; margin: 0.5rem 0; }
 .bs-fertig .bs-pruefen { text-align: left; margin: 1.25rem 0; }
 .bs-haken { width: 3.2rem; height: 3.2rem; border-radius: 50%; background: #dcfce7; color: #166534; font-size: 1.6rem; display: inline-flex; align-items: center; justify-content: center; }
 .bs-zahlen { display: inline-block; font-size: 1rem; margin: 0.5rem 0; }
