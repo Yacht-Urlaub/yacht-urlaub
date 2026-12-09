@@ -44,7 +44,7 @@ const T = {
       ],
       linkLabel: 'Segelurlaub für Anfänger', linkTo: '/toerns/einsteiger',
       after: '. Wer schon Erfahrung hat, darf natürlich selbst ans Ruder.',
-      img: '/images/packages/dalmatien/gallery/WP_20150818_001.jpg',
+      img: '/images/packages/dalmatien/gallery/dalmatien-galerie-800.webp',
       imgAlt: 'Segelurlaub auf einer Yacht vor einer dalmatinischen Insel',
     },
     how: {
@@ -235,7 +235,7 @@ const T = {
       ],
       linkLabel: 'sailing holiday for beginners', linkTo: '/en/cruises/for-beginners',
       after: '. If you already have experience, you are of course welcome to take the helm.',
-      img: '/images/packages/dalmatien/gallery/WP_20150818_001.jpg',
+      img: '/images/packages/dalmatien/gallery/dalmatien-galerie-800.webp',
       imgAlt: 'Sailing holiday on a yacht off a Dalmatian island',
     },
     how: {
@@ -408,11 +408,11 @@ const T = {
   },
 }
 
-const h2: CSSProperties = { fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1.1rem', lineHeight: 1.3 }
+const h2: CSSProperties = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1.1rem', lineHeight: 1.3 }
 const lead: CSSProperties = { color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.85, marginBottom: '1.5rem', maxWidth: '760px' }
 const pStyle: CSSProperties = { color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.85, marginBottom: '0.9rem' }
 const card: CSSProperties = { background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 2px 14px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column' }
-const h3: CSSProperties = { fontFamily: 'DM Sans, sans-serif', fontSize: '1.05rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '0.5rem', lineHeight: 1.35 }
+const h3: CSSProperties = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.05rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '0.5rem', lineHeight: 1.35 }
 const small: CSSProperties = { color: '#555', fontSize: '0.88rem', lineHeight: 1.65 }
 const linkStyle: CSSProperties = { color: 'var(--blue)', fontWeight: 700, fontSize: '0.85rem' }
 
@@ -496,7 +496,7 @@ export default function SegelurlaubPage() {
             <span>›</span>
             <span style={{ color: '#fff' }}>{s.crumb}</span>
           </nav>
-          <h1 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#fff', marginBottom: '1rem', maxWidth: '680px', lineHeight: 1.25 }}>
+          <h1 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#fff', marginBottom: '1rem', maxWidth: '680px', lineHeight: 1.25 }}>
             {s.h1}
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '1.02rem', lineHeight: 1.7, maxWidth: '620px', marginBottom: '1.5rem' }}>{s.intro}</p>
@@ -555,7 +555,7 @@ export default function SegelurlaubPage() {
                   {d && (
                     <div style={{ height: '190px', overflow: 'hidden' }}>
                       <img
-                        src={d.headerImg}
+                        src={d.headerWebp ?? d.headerImg}
                         alt={c.title}
                         loading="lazy"
                         decoding="async"
@@ -637,7 +637,7 @@ export default function SegelurlaubPage() {
             {priced.map(p => (
               <div key={p.id} style={{ ...card, padding: '1.25rem' }}>
                 <h3 style={{ ...h3, fontSize: '0.95rem' }}>{p.title}</h3>
-                <p style={{ color: 'var(--blue)', fontFamily: 'DM Sans, sans-serif', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.1rem' }}>
+                <p style={{ color: 'var(--blue)', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.1rem' }}>
                   <span style={{ fontSize: '0.8rem', fontWeight: 400 }}>{s.cost.from} </span>€ {p.price},-
                 </p>
                 <p style={{ ...small, fontSize: '0.78rem', marginBottom: '0.9rem', flex: 1 }}>{s.cost.per}{p.note ? `, ${p.note}` : ''}</p>
@@ -689,7 +689,7 @@ export default function SegelurlaubPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
             {s.faq.items.map(f => (
               <div key={f.q} style={{ background: '#fff', borderRadius: '6px', padding: '1.25rem 1.5rem' }}>
-                <h3 style={{ color: 'var(--navy)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.35rem', fontFamily: 'DM Sans, sans-serif' }}>{f.q}</h3>
+                <h3 style={{ color: 'var(--navy)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.35rem', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}>{f.q}</h3>
                 <p style={{ color: 'var(--gray)', fontSize: '0.9rem', lineHeight: 1.6 }}>{f.a}</p>
               </div>
             ))}

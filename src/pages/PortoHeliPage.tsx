@@ -443,7 +443,7 @@ export default function PortoHeliPage() {
 
       {/* Hero */}
       <section className="ph-hero" id="top">
-        <img className="ph-scene" src="/images/porto-heli/hero-mon.webp" alt={t.heroAlt} fetchPriority="high" width={1800} height={1014} />
+        <img className="ph-scene" src="/images/porto-heli/hero-mon-1600.webp" srcSet="/images/porto-heli/hero-mon-800.webp 800w, /images/porto-heli/hero-mon-1600.webp 1600w" sizes="100vw" alt={t.heroAlt} fetchPriority="high" width={1600} height={901} />
         <div className="container ph-hero-in">
           <p className="ph-crumbs">
             <Link to={t.destPath}>{t.crumbDest}</Link> › <Link to={t.grPath}>{t.crumbGr}</Link> › {t.crumbHere}
@@ -494,7 +494,7 @@ export default function PortoHeliPage() {
           <p className="ph-intro">{t.routeIntro}</p>
           <div className="ph-route">
             <figure className="ph-map">
-              <img src={`/images/porto-heli/route-map-${lang}.svg`} alt={t.mapAlt} width={840} height={1620} loading="lazy" />
+              <img src={`/images/porto-heli/route-map-${lang}.webp`} alt={t.mapAlt} width={840} height={1620} loading="lazy" />
             </figure>
             <div>
               <p className="ph-rt">{t.routeDetails}</p>
@@ -514,7 +514,7 @@ export default function PortoHeliPage() {
                     <p>{d.text}</p>
                     {d.photo && (
                       <figure>
-                        <img src={`/images/porto-heli/d-${d.photo}.${d.photo === 'mon3' ? 'webp' : 'jpg'}`} alt={d.alt} width={d.photo === 'mon3' ? 856 : 600} height={d.photo === 'mon3' ? 571 : 400} loading="lazy" decoding="async" />
+                        <img src={`/images/porto-heli/d-${d.photo}.webp`} alt={d.alt} width={d.photo === 'mon3' ? 856 : 600} height={d.photo === 'mon3' ? 571 : 400} loading="lazy" decoding="async" />
                         {PH_PHOTOS[d.photo] && <figcaption>{t.photoBy}: {PH_PHOTOS[d.photo].by}</figcaption>}
                       </figure>
                     )}
@@ -524,7 +524,7 @@ export default function PortoHeliPage() {
             </div>
           </div>
           <div className="ph-ext">
-            <img className="ph-extimg" src="/images/porto-heli/d-ela2.jpg" alt={t.extAlt} width={520} height={347} loading="lazy" />
+            <img className="ph-extimg" src="/images/porto-heli/d-ela2.webp" alt={t.extAlt} width={520} height={347} loading="lazy" />
             <div><p className="ph-kick gold">{t.extKick}</p><h3>{t.extTitle}</h3><p>{t.extText}</p></div>
             <a className="btn ph-ghost" href="#kontakt">{t.extCta}</a>
           </div>
@@ -755,7 +755,7 @@ const CSS = `
 .ph-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:3px;background:var(--gold);color:var(--navy)}
 .ph-badge.dk{background:rgba(255,255,255,.16);color:#fff}
 .ph-eyebrow{font-size:.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--blue-pale);text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.ph-hero h1{font-family:'DM Sans',sans-serif;font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.05;margin:10px 0 14px;max-width:820px;text-wrap:balance;color:#fff}
+.ph-hero h1{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.05;margin:10px 0 14px;max-width:820px;text-wrap:balance;color:#fff}
 .ph-lead{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:660px;color:rgba(255,255,255,.92)}
 .ph-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .ph .btn.ph-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
@@ -767,7 +767,7 @@ const CSS = `
 .ph-band.gray{background:var(--gray-light)}
 .ph-kick{font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);margin-bottom:6px!important}
 .ph-kick.gold{color:var(--gold-light)}
-.ph h2{font-family:'DM Sans',sans-serif;font-size:clamp(1.5rem,2.6vw,1.9rem);line-height:1.2;color:var(--navy);margin-bottom:10px!important;text-wrap:balance}
+.ph h2{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:clamp(1.5rem,2.6vw,1.9rem);line-height:1.2;color:var(--navy);margin-bottom:10px!important;text-wrap:balance}
 .ph-intro{max-width:720px;margin-bottom:28px!important;color:#334155}
 .ph-two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
 @media(max-width:960px){.ph-two{grid-template-columns:minmax(0,1fr)}}
@@ -803,7 +803,7 @@ const CSS = `
 .ph-days li::before{content:"";position:absolute;left:-10px;top:3px;width:12px;height:12px;border-radius:50%;background:#0b5ea8;border:3px solid #fff;box-shadow:0 0 0 1px #0b5ea8}
 .ph-days .d{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .ph-days .d span{color:var(--gray);font-weight:600;letter-spacing:0;text-transform:none;margin-left:8px}
-.ph-days h3{font-family:'DM Sans',sans-serif;font-size:1.05rem;color:var(--navy);margin:2px 0 4px!important}
+.ph-days h3{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:1.05rem;color:var(--navy);margin:2px 0 4px!important}
 .ph-days h3 em{font-style:normal;margin-left:8px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px;background:var(--gold);color:var(--navy);vertical-align:2px}
 .ph-days p{font-size:.93rem;line-height:1.75;color:#444}
 .ph-days figure{margin:10px 0 0;position:relative;max-width:520px}
@@ -812,7 +812,7 @@ const CSS = `
 .ph-ext{margin-top:28px;background:var(--navy);color:#fff;border-radius:3px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 .ph-ext>div{flex:1 1 360px}
 .ph-extimg{width:260px;max-width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;flex:0 1 260px}
-.ph-ext h3{font-family:'DM Sans',sans-serif;font-size:1.3rem;margin:4px 0 6px!important;color:#fff}
+.ph-ext h3{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:1.3rem;margin:4px 0 6px!important;color:#fff}
 .ph-ext p{color:rgba(255,255,255,.9)}
 .ph-yachts{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:20px}
 .ph-yc{background:#fff;border:1px solid var(--gray-mid);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
@@ -821,7 +821,7 @@ const CSS = `
 .ph-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph-ph .ph-badge{position:absolute;top:12px;left:12px;z-index:2}
 .ph-yc .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.ph-yc h3{font-family:'DM Sans',sans-serif;font-size:1.25rem;color:var(--navy);line-height:1.25}
+.ph-yc h3{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:1.25rem;color:var(--navy);line-height:1.25}
 .ph-yc .sub{font-size:.88rem;color:var(--gray)}
 .ph-yc .ml{font-size:.9rem;font-weight:600;color:var(--blue);text-decoration:none}
 .ph-yc .ml:hover,.ph-yc .ml:focus-visible{text-decoration:underline}
@@ -835,7 +835,7 @@ const CSS = `
 .ph-book{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
 @media(max-width:960px){.ph-book{grid-template-columns:minmax(0,1fr)}}
 .ph-card{background:#fff;border:1px solid var(--gray-mid);border-radius:3px;padding:22px;margin-bottom:18px}
-.ph-card h3{font-family:'DM Sans',sans-serif;font-size:1.05rem;color:var(--navy);margin-bottom:12px!important;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ph-card h3{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:1.05rem;color:var(--navy);margin-bottom:12px!important;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
 .ph-card h3 small{font-size:.82rem;font-weight:400;color:var(--gray)}
 .ph-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .ph-pill{font:inherit;text-align:left;padding:12px 14px;border-radius:3px;border:2px solid var(--gray-mid);background:#fff;color:var(--navy);cursor:pointer;min-height:44px}
@@ -863,7 +863,7 @@ const CSS = `
 .ph-err{font-size:.85rem;color:#fecaca;font-weight:600;background:rgba(220,38,38,.18);padding:8px 10px;border-radius:3px}
 .ph-sum{position:sticky;top:96px;background:var(--navy);color:#fff;border-radius:3px;padding:24px;display:flex;flex-direction:column;gap:14px}
 @media(max-width:960px){.ph-sum{position:static}}
-.ph-sum h3{font-family:'DM Sans',sans-serif;font-size:1.2rem;color:#fff}
+.ph-sum h3{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:1.2rem;color:#fff}
 .ph-sum .pic{margin:-24px -24px 0;aspect-ratio:3/2;overflow:hidden;border-radius:3px 3px 0 0;position:relative}
 .ph-sum .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .ph-sum .pic span{position:absolute;left:12px;bottom:10px;background:rgba(7,27,47,.78);color:#fff;font-size:.82rem;font-weight:700;padding:4px 10px;border-radius:3px}
@@ -879,16 +879,16 @@ const CSS = `
 .ph-done{background:#fff;border:2px solid var(--navy);border-radius:3px;padding:32px;display:flex;flex-direction:column;gap:14px;max-width:820px}
 .ph-done img{width:100%;max-height:280px;object-fit:cover;border-radius:3px}
 .ph-done .ph-badge{align-self:flex-start}
-.ph-done h3{font-family:'DM Sans',sans-serif;font-size:1.6rem;color:var(--navy)}
+.ph-done h3{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:1.6rem;color:var(--navy)}
 .ph-row{display:flex;gap:12px;flex-wrap:wrap}
 .ph-fly{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--blue-pale);border-left:4px solid var(--gold);border-radius:3px;padding:20px 24px;margin-bottom:20px}
 .ph-fly>div{flex:1 1 420px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.ph-fly h3{font-family:'DM Sans',sans-serif;font-size:1.15rem;color:var(--navy)}
+.ph-fly h3{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:1.15rem;color:var(--navy)}
 .ph-fly small{font-size:.78rem;color:var(--gray)}
 .ph-trav{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
 .ph-trav>div{background:#fff;border:1px solid var(--gray-mid);border-radius:3px;padding:22px;display:flex;flex-direction:column;gap:8px}
 .ph-trav>div.top{border:2px solid var(--blue)}
-.ph-trav h3{font-family:'DM Sans',sans-serif;font-size:1.15rem;color:var(--navy)}
+.ph-trav h3{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:1.15rem;color:var(--navy)}
 .ph-trav small{font-size:.82rem;color:var(--gray)}
 .ph-trav .ph-badge{align-self:flex-start}
 .ph details{background:#fff;border:1px solid var(--gray-mid);border-radius:3px;padding:16px 20px;margin-bottom:10px}

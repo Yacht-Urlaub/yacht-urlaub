@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Link } from '../router'
 import SEO from '../components/SEO'
+import HeroImage from '../components/HeroImage'
 import { useLang, MAIL, isEnHost, BASE_DE, BASE_EN } from '../i18n'
 import { sendForm } from '../lib/sendForm'
 import { SparklesIcon } from '../components/Icons'
@@ -191,24 +192,22 @@ export default function KabinenPage() {
 
       {/* Hero */}
       <div style={{ position: 'relative', height: '380px', overflow: 'hidden' }}>
-        <img src="/images/kabinen/kornaten-bucht-hd.jpg" alt={lang === 'en' ? 'Aerial view of a bay in the Kornati islands with four sailing yachts at anchor – cabin offers' : 'Luftaufnahme einer Bucht in den Kornaten mit vier ankernden Segelyachten – Kabinen-Angebote'}
-          width={1920} height={1079} fetchPriority="high" decoding="async"
-          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 45%' }}
+        <HeroImage src="/images/kabinen/kornaten-bucht-1600.webp" width={1600} height={899} objectPosition="50% 45%" alt={lang === 'en' ? 'Aerial view of a bay in the Kornati islands with four sailing yachts at anchor – cabin offers' : 'Luftaufnahme einer Bucht in den Kornaten mit vier ankernden Segelyachten – Kabinen-Angebote'}
           onError={e => { (e.target as HTMLImageElement).src = '/images/yachten/katamaran.jpg' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(7,27,47,0.88) 0%, rgba(7,27,47,0.4) 60%, transparent 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+          <m.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
             style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             {s.tag}
-          </motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
-            style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#fff', marginBottom: '1rem', fontWeight: 700 }}>
+          </m.p>
+          <m.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
+            style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#fff', marginBottom: '1rem', fontWeight: 700 }}>
             {s.h1}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
+          </m.h1>
+          <m.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
             style={{ color: 'rgba(255,255,255,0.82)', fontSize: '1rem', maxWidth: '480px', lineHeight: 1.8 }}>
             {s.sub}
-          </motion.p>
+          </m.p>
         </div>
       </div>
 
@@ -249,14 +248,14 @@ export default function KabinenPage() {
             <p style={{ color: 'var(--blue)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.5rem', textAlign: 'center' }}>
               {s.current}
             </p>
-            <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)', color: 'var(--navy)', marginBottom: '3rem', textAlign: 'center', fontWeight: 700 }}>
+            <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)', color: 'var(--navy)', marginBottom: '3rem', textAlign: 'center', fontWeight: 700 }}>
               {s.avail}
             </h2>
           </>
           )}
 
           {!SHOW_OFFERS && (
-            <motion.p
+            <m.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
@@ -265,13 +264,13 @@ export default function KabinenPage() {
             >
               {s.altHint}{' '}
               <Link to={s.packagesHref} style={{ color: 'var(--blue)', fontWeight: 600 }}>{s.noOffersCta}</Link>
-            </motion.p>
+            </m.p>
           )}
 
           {SHOW_OFFERS && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '2rem' }}>
             {list.map((a, i) => (
-              <motion.div
+              <m.div
                 key={a.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -297,7 +296,7 @@ export default function KabinenPage() {
                   <p style={{ color: 'var(--blue)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
                     {s.dep}: {a.abfahrt}
                   </p>
-                  <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.2rem', marginBottom: '0.75rem', fontWeight: 700 }}>{a.title}</h3>
+                  <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.2rem', marginBottom: '0.75rem', fontWeight: 700 }}>{a.title}</h3>
                   <p style={{ color: 'var(--gray)', fontSize: '0.88rem', lineHeight: 1.75, marginBottom: '1.25rem' }}>{a.desc}</p>
 
                   {/* Price + Availability */}
@@ -315,7 +314,7 @@ export default function KabinenPage() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
           )}
@@ -325,14 +324,14 @@ export default function KabinenPage() {
       {/* Buchungsformular (wie auf der Originalseite) */}
       <section id="buchungsformular" style={{ background: '#fff', padding: '4.5rem 0' }}>
         <div className="container" style={{ maxWidth: '720px' }}>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)', color: 'var(--navy)', marginBottom: '2rem', fontWeight: 700 }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)', color: 'var(--navy)', marginBottom: '2rem', fontWeight: 700 }}>
             {s.formH}
           </h2>
 
           {sent ? (
             <div style={{ background: '#ecfdf5', border: '1px solid #10b981', borderRadius: '6px', padding: '2rem', textAlign: 'center' }}>
               <p style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>✅</p>
-              <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', marginBottom: '0.5rem' }}>{s.thanks}</h3>
+              <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', marginBottom: '0.5rem' }}>{s.thanks}</h3>
               <p style={{ color: 'var(--gray)', fontSize: '0.92rem' }}>
                 Ihre {form.modus === 'buchen' ? 'Buchung' : 'Anfrage'} wurde erfolgreich übermittelt. Wir melden uns schnellstmöglich bei Ihnen.
               </p>
@@ -357,7 +356,7 @@ export default function KabinenPage() {
                 </div>
               </div>
 
-              <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.05rem', fontWeight: 700, margin: '1.5rem 0 1rem' }}>{s.contact}</h3>
+              <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.05rem', fontWeight: 700, margin: '1.5rem 0 1rem' }}>{s.contact}</h3>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
                 <div>
@@ -451,8 +450,8 @@ export default function KabinenPage() {
       {/* CTA */}
       <section style={{ background: 'var(--navy)', padding: '5rem 0', textAlign: 'center' }}>
         <div className="container">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: '#fff', fontSize: 'clamp(1.4rem, 3vw, 2rem)', marginBottom: '1rem', fontWeight: 700 }}>
+          <m.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: 'clamp(1.4rem, 3vw, 2rem)', marginBottom: '1rem', fontWeight: 700 }}>
               {s.interest}
             </h2>
             <p style={{ color: 'rgba(255,255,255,0.65)', marginBottom: '2rem', fontSize: '0.95rem' }}>
@@ -462,7 +461,7 @@ export default function KabinenPage() {
               <a href="tel:+43199715820" className="btn btn-outline">+43 1 997 15 82</a>
               <a href="#buchungsformular" className="btn btn-primary">{s.start}</a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

@@ -1,5 +1,5 @@
 import { Link } from '../router'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useLang, enPkgSlugs } from '../i18n'
 import { packagesEn } from '../data/packagesEn'
 
@@ -28,6 +28,8 @@ export type Package = {
   subtitle: string
   cardImg: string
   heroImg: string
+  /** Optimierte WebP-Fassung des Heros (…-1600.webp, kleine Fassung -800 wird abgeleitet); heroImg bleibt JPG fuer og:image/Schema */
+  heroWebp?: string
   heroIntro?: string
   price: string
   priceNote?: string
@@ -93,8 +95,9 @@ export const packages: Package[] = [
     id: 'dalmatien',
     title: 'Segeln in Dalmatien ab Split',
     subtitle: 'Segelurlaub in Dalmatien ab Split oder Trogir zu den Inseln Hvar, Vis, Korčula, Brač und Šolta',
-    cardImg: '/images/packages/dalmatien/gallery/Segeln in Dalmatien.png',
+    cardImg: '/images/packages/dalmatien/gallery/segeln-in-dalmatien-800.webp',
     heroImg: '/images/packages/dalmatien/split.jpg',
+    heroWebp: '/images/packages/dalmatien/split.webp',
     price: '620',
     priceNote: '7 Tage',
     tags: ['Freunde', 'Einsteiger', 'Entdecker'],
@@ -198,7 +201,7 @@ export const packages: Package[] = [
     id: 'karibik-bvi',
     title: 'Karibik-Package (BVI)',
     subtitle: 'Segelurlaub in der Karibik auf einer Segelyacht oder einem Katamaran in den britischen Jungferninseln',
-    cardImg: '/images/packages/Karibik-BVI/gallery/Sandy Cay.jpg',
+    cardImg: '/images/packages/Karibik-BVI/gallery/sandy-cay-800.webp',
     heroImg: '/images/packages/Karibik-BVI/karibik_header.webp',
     heroIntro:
       'Stellen Sie sich vor: Sie stehen barfuß am Deck einer Segelyacht, der warme Passatwind streicht durch Ihr Haar, während die Sonne langsam hinter den palmengesäumten Inseln untergeht. Der Duft von frisch gegrilltem Hummer liegt in der Luft, und das türkisfarbene Wasser glitzert im letzten Licht des Tages. Willkommen in Ihrem Karibik-Abenteuer!',
@@ -366,7 +369,7 @@ export const packages: Package[] = [
     id: 'griechenland',
     title: 'Segeln in Griechenland',
     subtitle: 'Auswahl aus 4 Routen für einen Segelurlaub in der Ägäis oder im Ionischen Meer',
-    cardImg: '/images/packages/Griechenland/gallery/Navajo Bucht - Griechenland.jpg',
+    cardImg: '/images/packages/Griechenland/gallery/navajo-bucht-800.webp',
     heroImg: '/images/packages/Griechenland/gallery/Greece_Sunset_header.webp',
     price: '690',
     tags: ['Freunde', 'Familie', 'Entdecker'],
@@ -617,8 +620,9 @@ export const packages: Package[] = [
     id: 'karibik-grenadinen',
     title: 'Grenadinen-Package',
     subtitle: 'Segelurlaub auf einer Segelyacht oder einem Katamaran in die Grenadinen',
-    cardImg: '/images/packages/Karibik-Grenadinen/gallery/Tobago.webp',
+    cardImg: '/images/packages/Karibik-Grenadinen/gallery/tobago-800.webp',
     heroImg: '/images/packages/Karibik-Grenadinen/gallery/Tobago.webp',
+    heroWebp: '/images/packages/Karibik-Grenadinen/gallery/tobago-1600.webp',
     price: '900',
     priceNote: '7 Tage',
     tags: ['Freunde', 'Entdecker'],
@@ -784,6 +788,7 @@ export const packages: Package[] = [
     subtitle: 'Segelurlaub ab Zadar, Biograd oder Šibenik in die traumhafte Inselwelt der Kornaten',
     cardImg: '/images/packages/Kornaten/kornaten-bucht-card.webp',
     heroImg: '/images/kabinen/kornaten-bucht-hd.jpg',
+    heroWebp: '/images/kabinen/kornaten-bucht-1600.webp',
     price: '620',
     tags: ['Familie', 'Einsteiger', 'Entdecker'],
     country: 'Kroatien',
@@ -801,7 +806,7 @@ export const packages: Package[] = [
     ],
     route:
       'Startmarina Zadar (o. Umgebung) – Murter – Kornaten – Dugi Otok – Žirje / Kaprije – Skradin (Nationalpark Krka) – Zielort Zadar (o. Umgebung)',
-    routeMaps: [{ src: '/images/packages/Kornaten/Kornaten mit Legende.png', caption: 'Kornaten-Route' }],
+    routeMaps: [{ src: '/images/packages/Kornaten/kornaten-karte-1300.webp', caption: 'Kornaten-Route' }],
     detailSections: [
       {
         heading: 'Details zu Ihrer Route',
@@ -892,8 +897,9 @@ export const packages: Package[] = [
     id: 'istrien',
     title: 'Segeln ab Pula oder Krk',
     subtitle: 'Segelurlaub in Istrien und in der Kvarner Bucht ab Pula oder Punat auf Krk',
-    cardImg: '/images/packages/Istrien/gallery/Istrien.webp',
+    cardImg: '/images/packages/Istrien/gallery/istrien-karte-800.webp',
     heroImg: '/images/packages/Istrien/20190502_091737.jpg',
+    heroWebp: '/images/packages/Istrien/istrien-hero.webp',
     price: '620',
     tags: ['Familie', 'Einsteiger'],
     country: 'Kroatien',
@@ -1013,7 +1019,7 @@ export default function Packages() {
           <p style={{ color: 'var(--blue)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.6rem' }}>
             {lang === 'en' ? 'Book directly' : 'Direkt buchbar'}
           </p>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: 'var(--navy)', marginBottom: '0.75rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: 'var(--navy)', marginBottom: '0.75rem' }}>
             {lang === 'en' ? 'All packages at a glance' : 'Alle Packages auf einen Blick'}
           </h2>
           <p style={{ color: 'var(--gray)', fontSize: '1rem', maxWidth: '560px', margin: '0 auto' }}>
@@ -1023,7 +1029,7 @@ export default function Packages() {
 
         <div className="packages-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }}>
           {list.map((pkg, i) => (
-            <motion.div
+            <m.div
               key={pkg.id}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -1059,7 +1065,7 @@ export default function Packages() {
               {/* Content */}
               <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
                 <h3 style={{
-                  fontFamily: 'DM Sans, sans-serif', fontSize: '1rem', fontWeight: 700,
+                  fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1rem', fontWeight: 700,
                   color: 'var(--blue)', fontStyle: 'italic', marginBottom: '0.6rem', lineHeight: 1.3,
                 }}>
                   {pkg.title.toUpperCase()}
@@ -1075,7 +1081,7 @@ export default function Packages() {
                   {lang === 'en' ? '▶ TO THE OFFER' : '▶ ZUM ANGEBOT'}
                 </Link>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

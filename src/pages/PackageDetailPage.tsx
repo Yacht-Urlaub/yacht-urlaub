@@ -2,8 +2,9 @@ import { useParams } from 'react-router-dom'
 import { trackEvent } from '../analytics'
 import { Link } from '../router'
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
+import HeroImage from '../components/HeroImage'
 import { MapPinIcon } from '../components/Icons'
 import { packages } from '../components/Packages'
 import { packagesEn } from '../data/packagesEn'
@@ -43,12 +44,12 @@ function BookingModal({ url, onClose }: { url: string | null; onClose: () => voi
   return (
     <AnimatePresence>
       {url && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onClick={onClose}
           style={{ position: 'fixed', inset: 0, background: 'rgba(7,27,47,0.75)', backdropFilter: 'blur(2px)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2vh 2vw' }}
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.96, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 20 }}
             transition={{ duration: 0.25 }}
             onClick={e => e.stopPropagation()}
@@ -62,8 +63,8 @@ function BookingModal({ url, onClose }: { url: string | null; onClose: () => voi
                 style={{ background: 'transparent', border: 'none', color: '#fff', fontSize: '1.6rem', lineHeight: 1, cursor: 'pointer', padding: '0 0.25rem' }}>×</button>
             </div>
             <iframe src={url} title={lang === 'en' ? 'Booking' : 'Buchung'} style={{ flex: 1, width: '100%', border: 'none' }} />
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   )
@@ -84,11 +85,11 @@ function BookNowButton({ bookingUrl, fallbackTo, label, className, style, track 
   )
 }
 
-const h2Style = { fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)', marginBottom: '1.25rem' } as const
+const h2Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)', marginBottom: '1.25rem' } as const
 
 // Sidebar-Bild + Partnerlogo pro Package (wie auf der Originalseite)
 const KROATIEN_EXTRA = {
-  img: '/images/packages/dalmatien/gallery/Kat-Bug.webp',
+  img: '/images/packages/dalmatien/gallery/kat-bug-1200.webp',
   alt: 'Sonnenuntergang am Segel-Katamaran',
   logo: '/images/partner/yacht-urlaub-partner-kroatien.jpg',
   logoAlt: 'Kroatien – Voller Leben',
@@ -104,7 +105,7 @@ const sidebarExtras: Record<string, { img: string; alt: string; logo: string; lo
     logoAlt: "The British Virgin Islands – Nature's little secrets",
   },
 }
-const h3Style = { fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.5rem' } as const
+const h3Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.5rem' } as const
 const pStyle = { color: '#444', fontSize: '0.93rem', lineHeight: 1.75, whiteSpace: 'pre-line' } as const
 
 function AddonCard({ addon }: { addon: Addon }) {
@@ -112,8 +113,8 @@ function AddonCard({ addon }: { addon: Addon }) {
   const s = L[lang]
   return (
     <div style={{ background: '#fff', borderRadius: '6px', padding: '1.5rem', textAlign: 'center', boxShadow: '0 2px 10px rgba(0,0,0,0.07)', display: 'flex', flexDirection: 'column' }}>
-      <h4 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.4rem' }}>{addon.name}</h4>
-      <p style={{ color: 'var(--blue)', fontFamily: 'DM Sans, sans-serif', fontSize: '1.45rem', fontWeight: 700, marginBottom: '0.15rem' }}>{s.plus} € {addon.price},-</p>
+      <h4 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.4rem' }}>{addon.name}</h4>
+      <p style={{ color: 'var(--blue)', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.45rem', fontWeight: 700, marginBottom: '0.15rem' }}>{s.plus} € {addon.price},-</p>
       <p style={{ color: 'var(--gray)', fontSize: '0.75rem', marginBottom: '0.85rem' }}>{s.pp}</p>
       <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.3rem', marginTop: 'auto' }}>
         {addon.details.map(d => (
@@ -136,7 +137,7 @@ function PriceBlockSection({ block, bookingUrl, track }: { block: PriceBlock; bo
       <div style={{ background: 'var(--navy)', color: '#fff', borderRadius: '6px', padding: '2rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2rem', marginTop: '1rem', marginBottom: '1rem' }}>
         <div>
           <p style={{ fontSize: '0.8rem', letterSpacing: '0.12em', textTransform: 'uppercase', opacity: 0.8, marginBottom: '0.2rem' }}>{s.base}</p>
-          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '2.6rem', fontWeight: 700, lineHeight: 1 }}>{s.from} € {block.base},-</p>
+          <p style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.6rem', fontWeight: 700, lineHeight: 1 }}>{s.from} € {block.base},-</p>
           <p style={{ fontSize: '0.85rem', opacity: 0.85, marginTop: '0.3rem' }}>{s.pp}*</p>
         </div>
         <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
@@ -269,10 +270,12 @@ export default function PackageDetailPage() {
 
       {/* Hero */}
       <div style={{ position: 'relative', height: '380px', overflow: 'hidden', background: 'var(--navy)' }}>
-        <img
-          src={pkg.heroImg}
+        <HeroImage
+          src={pkg.heroWebp ?? pkg.heroImg}
           alt={pkg.title}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+          width={1600}
+          height={900}
+          style={{ position: 'absolute', inset: 0 }}
           onError={e => { (e.target as HTMLImageElement).style.opacity = '0' }}
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(13,30,46,0.85) 0%, rgba(13,30,46,0.4) 60%, transparent 100%)' }} />
@@ -287,7 +290,7 @@ export default function PackageDetailPage() {
               <MapPinIcon size={12} style={{ verticalAlign: '-2px', marginRight: '4px' }} />{pkg.country}
             </span>
           </div>
-          <h1 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.6rem, 4vw, 2.8rem)', color: '#fff', marginBottom: '0' }}>
+          <h1 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.6rem, 4vw, 2.8rem)', color: '#fff', marginBottom: '0' }}>
             {pkg.title}
           </h1>
         </div>
@@ -312,7 +315,7 @@ export default function PackageDetailPage() {
 
             {/* Inkludiert */}
             <div style={{ marginBottom: '2rem' }}>
-              <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1.1rem', color: 'var(--navy)', fontStyle: 'italic', marginBottom: '1rem' }}>{s.included}</h2>
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.1rem', color: 'var(--navy)', fontStyle: 'italic', marginBottom: '1rem' }}>{s.included}</h2>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
                 {pkg.included.map(item => (
                   <li key={item} style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', color: '#444', fontSize: '0.9rem', lineHeight: 1.5 }}>
@@ -325,7 +328,7 @@ export default function PackageDetailPage() {
 
             {/* Reise-Facts */}
             <div style={{ marginBottom: '2.5rem' }}>
-              <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1.1rem', color: 'var(--navy)', fontStyle: 'italic', marginBottom: '1rem' }}>{s.facts}</h2>
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.1rem', color: 'var(--navy)', fontStyle: 'italic', marginBottom: '1rem' }}>{s.facts}</h2>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
                 {pkg.facts.map(fact => (
                   <li key={fact} style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', color: '#444', fontSize: '0.9rem', lineHeight: 1.5 }}>
@@ -363,7 +366,7 @@ export default function PackageDetailPage() {
                         boxShadow: '0 6px 20px rgba(2,132,199,0.4)', textAlign: 'center', lineHeight: 1.15,
                       }}>
                         <span style={{ fontSize: '0.72rem', opacity: 0.9 }}>{s.from}</span>
-                        <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1.55rem', fontWeight: 700 }}>€ {pkg.price},-</span>
+                        <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.55rem', fontWeight: 700 }}>€ {pkg.price},-</span>
                         <span style={{ fontSize: '0.7rem', opacity: 0.9 }}>{s.pp}</span>
                       </div>
                     </div>
@@ -387,7 +390,7 @@ export default function PackageDetailPage() {
                   padding: '2rem', textAlign: 'center', marginBottom: '1.5rem',
                 }}>
                   <p style={{ fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.3rem', opacity: 0.85 }}>{s.from}</p>
-                  <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '3rem', fontWeight: 700, lineHeight: 1, marginBottom: '0.3rem' }}>
+                  <p style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '3rem', fontWeight: 700, lineHeight: 1, marginBottom: '0.3rem' }}>
                     € {pkg.price},-
                   </p>
                   <p style={{ fontSize: '0.85rem', opacity: 0.85 }}>{s.pp}{pkg.priceNote ? ` (${pkg.priceNote})` : ''}</p>
@@ -396,7 +399,7 @@ export default function PackageDetailPage() {
             })()}
 
             <div style={{ background: 'var(--gray-light)', borderRadius: '6px', padding: '1.5rem' }}>
-              <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '0.9rem', fontWeight: 700, marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '0.9rem', fontWeight: 700, marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 {s.detail}
               </h3>
               <p style={{ fontSize: '0.8rem', color: 'var(--gray)', fontWeight: 600, fontStyle: 'italic', marginBottom: '0.4rem' }}>{s.route}</p>
@@ -530,7 +533,7 @@ export default function PackageDetailPage() {
         <h2 style={h2Style}>{s.impressions}</h2>
         <div className="pkg-gallery-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '4rem' }}>
           {pkg.gallery.map((img, i) => (
-            <motion.button
+            <m.button
               key={img.src}
               type="button"
               initial={{ opacity: 0 }}
@@ -552,7 +555,7 @@ export default function PackageDetailPage() {
                 onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
                 onError={e => { (e.target as HTMLImageElement).parentElement!.style.display = 'none' }}
               />
-            </motion.button>
+            </m.button>
           ))}
         </div>
 
@@ -563,7 +566,7 @@ export default function PackageDetailPage() {
 
         {/* CTA */}
         <div style={{ textAlign: 'center', background: 'var(--gray-light)', borderRadius: '6px', padding: '3rem 2rem' }}>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '0.75rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '0.75rem' }}>
             {s.indiv}
           </h2>
           <p style={{ color: 'var(--gray)', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
@@ -581,7 +584,7 @@ export default function PackageDetailPage() {
       {/* Lightbox */}
       <AnimatePresence>
         {lightbox !== null && (
-          <motion.div
+          <m.div
             role="dialog" aria-modal="true" aria-label={s.impressions}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={() => setLightbox(null)}
@@ -590,7 +593,7 @@ export default function PackageDetailPage() {
             <button onClick={e => { e.stopPropagation(); setLightbox(i => (i! - 1 + pkg.gallery.length) % pkg.gallery.length) }}
               aria-label={lang === 'en' ? 'Previous image' : 'Vorheriges Bild'}
               style={{ position: 'absolute', left: '1.5rem', top: '50%', transform: 'translateY(-50%)', background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', fontSize: '2.5rem', cursor: 'pointer', padding: '8px 16px', borderRadius: '4px', zIndex: 1 }}>‹</button>
-            <motion.img
+            <m.img
               key={lightbox}
               initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.2 }}
               src={pkg.gallery[lightbox].src} alt={pkg.gallery[lightbox].alt}
@@ -606,7 +609,7 @@ export default function PackageDetailPage() {
             <p style={{ position: 'absolute', bottom: '1.5rem', color: 'rgba(255,255,255,0.6)', fontSize: '0.85rem', textAlign: 'center', width: '100%' }}>
               {pkg.gallery[lightbox].alt} &nbsp;·&nbsp; {lightbox + 1} / {pkg.gallery.length}
             </p>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

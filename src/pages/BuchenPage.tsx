@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from '../router'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { useLang } from '../i18n'
 import PackagesGrid from '../components/PackagesGrid'
@@ -51,30 +51,30 @@ export default function BuchenPage() {
       {/* Hero */}
       <div style={{ background: 'var(--navy)', padding: '3rem 0 3.5rem' }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
             style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}
           >
             {s.tag}
-          </motion.p>
-          <motion.h1
+          </m.p>
+          <m.h1
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
-            style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#fff', marginBottom: '1rem' }}
+            style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#fff', marginBottom: '1rem' }}
           >
             {s.h1}
-          </motion.h1>
-          <motion.p
+          </m.h1>
+          <m.p
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
             style={{ color: 'rgba(255,255,255,0.75)', fontSize: '1rem', maxWidth: '540px', margin: '0 auto' }}
           >
             {s.sub}
-          </motion.p>
+          </m.p>
         </div>
       </div>
 
       {/* Planyo Widget via iframe */}
       <div className="container" style={{ maxWidth: '960px', padding: '2.5rem 1.5rem 0' }}>
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
           style={{
             background: '#fff',
@@ -94,10 +94,10 @@ export default function BuchenPage() {
               transition: 'height 0.35s ease',
             }}
           />
-        </motion.div>
+        </m.div>
 
         {/* Kabinen-Angebote Banner */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
           style={{
             margin: '1.5rem 0',
@@ -125,7 +125,7 @@ export default function BuchenPage() {
           }}>
             {lang === 'en' ? 'Browse now →' : 'Jetzt stöbern →'}
           </Link>
-        </motion.div>
+        </m.div>
       </div>
 
       <PackagesGrid />

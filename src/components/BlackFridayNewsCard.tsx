@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Link } from '../router'
 import { useLang } from '../i18n'
 import { BF_END, BF_CODE, bfText } from '../blackFriday'
@@ -39,7 +39,7 @@ export default function BlackFridayNewsCard({ index = 0 }: { index?: number }) {
   }
 
   return (
-    <motion.article
+    <m.article
       aria-labelledby="bfn-title"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -80,14 +80,14 @@ export default function BlackFridayNewsCard({ index = 0 }: { index?: number }) {
         .bfn-badge b{font-size:27px;line-height:1;font-weight:900}
         .bfn-badge small{font-size:9.5px;font-weight:700;letter-spacing:.08em}
         .bfn-cap{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;color:#fff}
-        .bfn-cap h3{margin:0;font-family:'DM Sans',sans-serif;font-size:clamp(1.45rem,6vw,1.75rem);line-height:1;font-weight:900;letter-spacing:.01em;color:#fff}
+        .bfn-cap h3{margin:0;font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:clamp(1.45rem,6vw,1.75rem);line-height:1;font-weight:900;letter-spacing:.01em;color:#fff}
         .bfn-cap p{margin:5px 0 0;color:#a9d4f3;font-weight:700;font-size:.88rem}
         .bfn-body{padding:16px 18px 16px;display:flex;flex-direction:column;flex:1}
         .bfn-txt{margin:0 0 12px;color:#4b5b70;font-size:.88rem;line-height:1.55;flex:1}
         .bfn-code{display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px dashed #3061AC;background:#eef6fc;border-radius:10px;padding:8px 12px;margin-bottom:12px}
         .bfn-code span{display:block;color:#5b6b80;font-size:12px}
         .bfn-code b{color:#3061AC;font-size:1.1rem;letter-spacing:.12em}
-        .bfn-copy{border:0;background:#3061AC;color:#fff;font:700 13px 'DM Sans',sans-serif;padding:9px 13px;border-radius:7px;cursor:pointer;min-height:36px}
+        .bfn-copy{border:0;background:#3061AC;color:#fff;font:700 13px 'DM Sans','DM Sans Fallback',sans-serif;padding:9px 13px;border-radius:7px;cursor:pointer;min-height:36px}
         .bfn-copy:hover{filter:brightness(1.1)}
         .bfn-copy:focus-visible,.bfn-cta:focus-visible,.bfn-sec:focus-visible{outline:3px solid #77B7E5;outline-offset:2px}
         .bfn-cta{display:block;text-align:center;background:#3061AC;color:#fff;font-weight:700;font-size:.95rem;padding:12px;border-radius:10px;box-shadow:0 6px 16px rgba(48,97,172,.35);transition:filter .15s}
@@ -96,6 +96,6 @@ export default function BlackFridayNewsCard({ index = 0 }: { index?: number }) {
         .bfn-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
         @media (prefers-reduced-motion:reduce){.bfn-dot{animation:none}}
       `}</style>
-    </motion.article>
+    </m.article>
   )
 }

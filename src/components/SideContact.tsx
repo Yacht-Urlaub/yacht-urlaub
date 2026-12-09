@@ -132,7 +132,7 @@ export default function SideContact() {
           flex-shrink: 0;
         }
         .side-contact-label {
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
           font-size: 0.78rem;
           font-weight: 600;
           letter-spacing: 0.02em;

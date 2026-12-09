@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { useLang, MAIL } from '../i18n'
 import { sendForm } from '../lib/sendForm'
@@ -123,7 +123,7 @@ const labelStyle = { fontSize: '0.78rem', fontWeight: 700, color: 'var(--navy)',
 function CrewCard({ p, i }: { p: typeof skipper[number] & { motto?: string }; i: number }) {
   const en = useLang() === 'en'
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -141,7 +141,7 @@ function CrewCard({ p, i }: { p: typeof skipper[number] & { motto?: string }; i:
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 18%' }}
             onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
         </div>
-        <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.25rem' }}>{p.name}</h3>
+        <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.25rem' }}>{p.name}</h3>
         <p style={{ color: 'var(--blue)', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.65rem' }}>{p.role}</p>
         {p.adresse && <p style={{ color: 'var(--gray)', fontSize: '0.78rem' }}>{en ? 'Address' : 'Adresse'}: {p.adresse}</p>}
         <p style={{ color: 'var(--gray)', fontSize: '0.78rem' }}>
@@ -152,7 +152,7 @@ function CrewCard({ p, i }: { p: typeof skipper[number] & { motto?: string }; i:
         {p.motto && <p style={{ color: 'var(--navy)', fontSize: '0.95rem', fontWeight: 700, fontStyle: 'italic', marginBottom: '0.75rem' }}>{p.motto}</p>}
         {p.bio && <p style={{ color: '#444', fontSize: '0.87rem', lineHeight: 1.75, whiteSpace: 'pre-line' }}>{p.bio}</p>}
       </div>}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -209,10 +209,10 @@ export default function CrewPage() {
           onError={e => { (e.target as HTMLImageElement).src = '/images/Front.jpg' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(7,27,47,0.9) 0%, rgba(7,27,47,0.35) 60%, rgba(7,27,47,0.25) 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', paddingBottom: '2.5rem' }}>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-            style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#fff', marginBottom: '0.75rem' }}>
+          <m.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+            style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#fff', marginBottom: '0.75rem' }}>
             Crew
-          </motion.h1>
+          </m.h1>
           <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: '0.97rem', maxWidth: '620px', lineHeight: 1.7 }}>
             {s.sub}
           </p>
@@ -222,7 +222,7 @@ export default function CrewPage() {
       {/* Stamm-Skipper */}
       <section style={{ background: 'var(--gray-light)', padding: '4rem 0' }}>
         <div className="container">
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.4rem, 2.8vw, 1.9rem)', marginBottom: '2rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.4rem, 2.8vw, 1.9rem)', marginBottom: '2rem' }}>
             {s.h2}
           </h2>
           <div className="crew-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginBottom: '2.5rem' }}>
@@ -239,7 +239,7 @@ export default function CrewPage() {
       {/* Stamm-Personal */}
       <section style={{ background: '#fff', padding: '4rem 0' }}>
         <div className="container">
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.4rem, 2.8vw, 1.9rem)', marginBottom: '2rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.4rem, 2.8vw, 1.9rem)', marginBottom: '2rem' }}>
             {s.staff}
           </h2>
           <div className="crew-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
@@ -251,7 +251,7 @@ export default function CrewPage() {
       {/* Personal gesucht? */}
       <section style={{ background: 'var(--gray-light)', padding: '4rem 0' }}>
         <div className="container" style={{ maxWidth: '640px' }}>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.4rem', marginBottom: '0.75rem' }}>{s.need}</h2>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.4rem', marginBottom: '0.75rem' }}>{s.need}</h2>
           <p style={{ color: '#444', fontSize: '0.93rem', lineHeight: 1.75, marginBottom: '1.75rem' }}>
             {s.needSub}
           </p>

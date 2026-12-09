@@ -159,6 +159,12 @@ Consent Mode v2, Meta nur nach „Alle akzeptieren“).
 
 ## Testen
 
+- **Ladezeitpunkt (seit 08.12.2026):** Das Skript `gtag.js` wird nicht mehr per `<script async>` im Head geladen, sondern
+  nach dem `load`-Ereignis im Leerlauf (spätestens nach 3 s) oder bei der ersten Interaktion (Klick, Tastatur, Scroll,
+  Touch), je nachdem was zuerst eintritt. Consent Mode (`default`/`update`), `config` und die `dataLayer`-Initialisierung
+  stehen unverändert im Head; was bis dahin ins `dataLayer` gelegt wird, verarbeitet `gtag.js` nach dem Nachladen.
+  Beim Testen daher einen Moment warten, bevor in DebugView Ereignisse erscheinen. Trusted Shops lädt erst bei der
+  ersten Interaktion oder 5 s nach dem Laden.
 - URL mit `?ga_debug=1` öffnen, im Banner „Alle akzeptieren“ klicken →
   Ereignisse erscheinen in GA4 → Verwaltung → DebugView.
 - Lokal im Browser: `window.dataLayer` in der Konsole ansehen

@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { useState } from 'react'
 import DestinationDetail, { destinations } from './DestinationDetail'
 
@@ -21,7 +21,7 @@ export default function Destinationen() {
         {dest ? (
           <DestinationDetail key={dest.id} dest={dest} onBack={() => setSelected(null)} />
         ) : (
-          <motion.div
+          <m.div
             key="overview"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -29,7 +29,7 @@ export default function Destinationen() {
             className="section"
           >
             <div className="container">
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -39,20 +39,20 @@ export default function Destinationen() {
                 <p style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
                   Unsere Segelgebiete
                 </p>
-                <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', color: '#fff', marginBottom: '1rem' }}>
+                <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', color: '#fff', marginBottom: '1rem' }}>
                   Destinationen
                 </h2>
                 <p style={{ color: 'rgba(255,255,255,0.6)', maxWidth: '560px', margin: '0 auto', fontSize: '0.92rem', lineHeight: 1.8 }}>
                   Von der kroatischen Küste bis zu den paradiesischen Seychellen — klicken Sie auf eine Destination für mehr Details.
                 </p>
-              </motion.div>
+              </m.div>
 
               {/* Mosaic grid */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gridTemplateRows: 'auto', gap: '8px' }}>
                 {grid.map((item, i) => {
                   const d = destinations.find(x => x.id === item.id)!
                   return (
-                    <motion.div
+                    <m.div
                       key={item.id}
                       initial={{ opacity: 0, y: 30 }}
                       whileInView={{ opacity: 1, y: 0 }}
@@ -84,11 +84,11 @@ export default function Destinationen() {
                         onMouseLeave={e => (e.currentTarget.style.background = 'linear-gradient(to top, rgba(18,43,64,0.85) 0%, rgba(18,43,64,0.1) 55%, transparent 100%)')}
                       />
                       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '1.25rem' }}>
-                        <h3 style={{ color: '#fff', fontSize: item.wide ? '1.3rem' : '1rem', fontWeight: 700, marginBottom: '2px', fontFamily: 'DM Sans, sans-serif' }}>{d.name}</h3>
+                        <h3 style={{ color: '#fff', fontSize: item.wide ? '1.3rem' : '1rem', fontWeight: 700, marginBottom: '2px', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}>{d.name}</h3>
                         <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.72rem' }}>{d.country} · {d.bestTime}</p>
                         <span style={{ display: 'inline-block', marginTop: '0.5rem', color: 'var(--blue-light)', fontSize: '0.72rem', fontWeight: 600 }}>Mehr erfahren →</span>
                       </div>
-                    </motion.div>
+                    </m.div>
                   )
                 })}
               </div>
@@ -113,7 +113,7 @@ export default function Destinationen() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { useLang, MAIL } from '../i18n'
 import { sendForm } from '../lib/sendForm'
@@ -60,7 +60,7 @@ export default function ReisebueroPage() {
           <p style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             {s.tag}
           </p>
-          <h1 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.8rem, 4.5vw, 2.8rem)', color: '#fff', marginBottom: '1rem' }}>
+          <h1 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.8rem, 4.5vw, 2.8rem)', color: '#fff', marginBottom: '1rem' }}>
             {s.h1}
           </h1>
         </div>
@@ -69,13 +69,13 @@ export default function ReisebueroPage() {
       {/* Inhalt + Formular */}
       <section style={{ background: 'var(--gray-light)', padding: '4rem 0' }}>
         <div className="container" style={{ maxWidth: '640px' }}>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.4rem', marginBottom: '1rem' }}>{s.h2}</h2>
+          <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+            <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.4rem', marginBottom: '1rem' }}>{s.h2}</h2>
             <p style={{ color: '#444', fontSize: '0.97rem', lineHeight: 1.85, marginBottom: '2.5rem' }}>
               {s.text}
             </p>
 
-            <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.25rem', marginBottom: '1.5rem' }}>{s.contact}</h2>
+            <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.25rem', marginBottom: '1.5rem' }}>{s.contact}</h2>
             {sent ? (
               <div style={{ background: '#ecfdf5', border: '1px solid #10b981', borderRadius: '6px', padding: '2rem', textAlign: 'center' }}>
                 <p style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>✅</p>
@@ -124,7 +124,7 @@ export default function ReisebueroPage() {
                 <a href="mailto:info@yacht-urlaub.net" style={{ color: 'var(--blue)', fontWeight: 600 }}>info@yacht-urlaub.net</a>
               </p>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { useLang, isEnHost, BASE_DE, BASE_EN } from '../i18n'
 
@@ -93,7 +93,7 @@ const foodImgs = [
 ]
 
 const sectionTitle: React.CSSProperties = {
-  fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.35rem, 2.6vw, 1.9rem)',
+  fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.35rem, 2.6vw, 1.9rem)',
   color: 'var(--navy)', marginBottom: '1rem',
 }
 const bodyText: React.CSSProperties = { color: '#444', fontSize: '0.97rem', lineHeight: 1.85 }
@@ -144,18 +144,18 @@ export default function YogaPage() {
         <img src={HERO} alt={s.heroAlt} width={1280} height={960} fetchPriority="high" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 42%' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(7,27,47,0.9) 0%, rgba(7,27,47,0.45) 60%, transparent 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+          <m.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}
             style={{ color: 'var(--gold)', fontSize: '0.72rem', letterSpacing: '0.25em', textTransform: 'uppercase', fontWeight: 600, marginBottom: '0.75rem' }}>
             {s.label}
-          </motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
-            style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.9rem, 4.5vw, 3rem)', color: '#fff', marginBottom: '1rem' }}>
+          </m.p>
+          <m.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
+            style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.9rem, 4.5vw, 3rem)', color: '#fff', marginBottom: '1rem' }}>
             {s.h1}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
+          </m.h1>
+          <m.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
             style={{ color: 'rgba(255,255,255,0.85)', fontSize: '1rem', maxWidth: '560px', lineHeight: 1.8 }}>
             {s.sub}
-          </motion.p>
+          </m.p>
         </div>
       </div>
 
@@ -244,7 +244,7 @@ export default function YogaPage() {
               <div key={p.name} style={{ border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden', background: '#fff' }}>
                 <img src={p.img} alt={p.name} loading="lazy" style={{ width: '100%', height: '220px', objectFit: 'cover' }} />
                 <div style={{ padding: '1.75rem' }}>
-                  <h3 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1.15rem', color: 'var(--navy)', marginBottom: '0.35rem' }}>{p.name}</h3>
+                  <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.15rem', color: 'var(--navy)', marginBottom: '0.35rem' }}>{p.name}</h3>
                   <p style={{ color: 'var(--gold)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '1.25rem' }}>
                     {p.preis}<span style={{ fontSize: '0.85rem', color: 'var(--gray)', fontWeight: 500 }}>{s.perPerson}</span>
                   </p>
@@ -267,7 +267,7 @@ export default function YogaPage() {
       {/* Abschluss */}
       <section className="section" style={{ background: 'var(--navy)', color: '#fff', textAlign: 'center' }}>
         <div className="container" style={{ maxWidth: '640px' }}>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.4rem, 3vw, 2rem)', marginBottom: '1rem' }}>{s.ctaH}</h2>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.4rem, 3vw, 2rem)', marginBottom: '1rem' }}>{s.ctaH}</h2>
           <p style={{ color: 'rgba(255,255,255,0.78)', fontSize: '0.97rem', lineHeight: 1.8, marginBottom: '2rem' }}>{s.ctaP}</p>
           <button type="button" onClick={() => document.getElementById('kontakt')?.scrollIntoView({ behavior: 'smooth' })}
             className="btn btn-primary" style={{ fontSize: '0.82rem' }}>

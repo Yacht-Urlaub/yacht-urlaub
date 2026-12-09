@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom'
 import { Link, Navigate } from '../router'
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
 import { toernberichte } from '../data/toernberichte'
 import { toernberichteEn } from '../data/toernberichteEn'
@@ -78,10 +78,10 @@ export default function ToernberichtDetailPage() {
             <span>›</span>
             <Link to={s.base} style={{ color: 'rgba(255,255,255,0.6)' }}>{s.list}</Link>
           </nav>
-          <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
-            style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', color: '#fff', marginBottom: '0.4rem', lineHeight: 1.2 }}>
+          <m.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
+            style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', color: '#fff', marginBottom: '0.4rem', lineHeight: 1.2 }}>
             {tb.title}
-          </motion.h1>
+          </m.h1>
           <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.95rem' }}>{tb.teaser}</p>
           {(slug === 'segelurlaub-in-der-karibik-a-taste-of-paradise' || slug === 'caribbean-a-taste-of-paradise') && (
             <Link to={lang === 'en' ? '/en/sailing-holiday' : '/segelurlaub'} style={{ color: '#fff', fontSize: '0.88rem', marginTop: '0.75rem', textDecoration: 'underline' }}>
@@ -114,7 +114,7 @@ export default function ToernberichtDetailPage() {
           {tb.blocks.map((b, i) => {
             if (b.t === 'h') {
               return (
-                <h2 key={i} style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.25rem, 2.5vw, 1.6rem)', margin: '2.5rem 0 1rem', lineHeight: 1.3 }}>
+                <h2 key={i} style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.25rem, 2.5vw, 1.6rem)', margin: '2.5rem 0 1rem', lineHeight: 1.3 }}>
                   {b.x}
                 </h2>
               )
@@ -150,7 +150,7 @@ export default function ToernberichtDetailPage() {
       {/* CTA */}
       <section style={{ background: 'var(--gray-light)', padding: '4rem 0', textAlign: 'center' }}>
         <div className="container">
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '0.75rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '0.75rem' }}>
             {s.ctaHeading}
           </h2>
           <p style={{ color: 'var(--gray)', marginBottom: '1.75rem', fontSize: '0.95rem' }}>
@@ -170,12 +170,12 @@ export default function ToernberichtDetailPage() {
       {/* Lightbox */}
       <AnimatePresence>
         {lightbox && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={() => setLightbox(null)}
             style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(0,0,0,0.95)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-out' }}
           >
-            <motion.img
+            <m.img
               initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.2 }}
               src={lightbox} alt=""
               style={{ maxWidth: '92vw', maxHeight: '88vh', objectFit: 'contain', borderRadius: '3px' }}
@@ -185,7 +185,7 @@ export default function ToernberichtDetailPage() {
             <p style={{ position: 'absolute', bottom: '1.25rem', color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', width: '100%', textAlign: 'center' }}>
               {images.find(im => im.x === lightbox)?.c || ''}
             </p>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </main>

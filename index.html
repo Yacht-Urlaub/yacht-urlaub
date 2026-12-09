@@ -26,7 +26,6 @@
          statisches HTML eingefroren (public/<pfad>/index.html). -->
 
     <!-- Google-Tag (GA4), Consent Mode v2 "Advanced": Erklaerung in docs/analytics.md und src/analytics.ts -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CRH1CYGY1C" data-yu="ga"></script>
     <script data-yu="ga">
       window.dataLayer = window.dataLayer || [];
       function gtag() { window.dataLayer.push(arguments); }
@@ -49,6 +48,31 @@
         debug_mode: /[?&]ga_debug=1\b/.test(location.search) || undefined
       });
     </script>
+    <!-- Das gtag.js-Skript selbst (182 KiB) erst nach dem Laden im Leerlauf nachladen oder bei der ersten Interaktion
+         (was zuerst eintritt): consent default/update, config und dataLayer-Initialisierung oben bleiben im Head, bereits
+         ins dataLayer gelegte Ereignisse (page_view, generate_lead ...) werden nach dem Nachladen verarbeitet. -->
+    <script data-yu="ga">
+      (function () {
+        var loaded = false, evs = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function loadGa() {
+          if (loaded) return;
+          loaded = true;
+          evs.forEach(function (e) { removeEventListener(e, loadGa); });
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CRH1CYGY1C';
+          s.setAttribute('data-yu', 'ga');
+          document.head.appendChild(s);
+        }
+        evs.forEach(function (e) { addEventListener(e, loadGa, { once: true, passive: true }); });
+        function schedule() {
+          if (window.requestIdleCallback) window.requestIdleCallback(loadGa, { timeout: 3000 });
+          else setTimeout(loadGa, 2000);
+        }
+        if (document.readyState === 'complete') schedule();
+        else addEventListener('load', schedule);
+      })();
+    </script>
 
     <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   </head>
@@ -61,7 +85,7 @@
     <script type="text/javascript">
       (function () {
         var _tsid = 'X8C58FF076608DD16CD36F796D67C0862';
-        // Erst nach dem Laden der Seite und im Leerlauf nachladen: das
+        // Erst nach dem Laden der Seite nachladen: das
         // Drittanbieter-Skript konkurriert sonst mit LCP und dem eigenen JS
         // (Lighthouse: Drittanbieter-Code + Main-Thread-Arbeit). Das Badge
         // erscheint dadurch einen Moment spaeter, funktional aendert sich nichts.
@@ -85,10 +109,14 @@
         var __ts = document.getElementsByTagName('script')[0];
         __ts.parentNode.insertBefore(_ts, __ts);
         }
-        function schedule() {
-          if (window.requestIdleCallback) window.requestIdleCallback(loadTrustedShops, { timeout: 4000 });
-          else setTimeout(loadTrustedShops, 2000);
+        // Erst bei der ersten Interaktion oder 5 s nach dem Laden (was zuerst eintritt).
+        var tsEvs = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function tsGo() {
+          tsEvs.forEach(function (ev) { window.removeEventListener(ev, tsGo); });
+          loadTrustedShops();
         }
+        tsEvs.forEach(function (ev) { window.addEventListener(ev, tsGo, { once: true, passive: true }); });
+        function schedule() { setTimeout(tsGo, 5000); }
         if (document.readyState === 'complete') schedule();
         else window.addEventListener('load', schedule);
       })();

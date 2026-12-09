@@ -1,26 +1,5 @@
-# Cache static assets aggressively
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/*.webm
-  Cache-Control: public, max-age=86400
-
-/*.mp4
-  Cache-Control: public, max-age=86400
-
-/*.png
-  Cache-Control: public, max-age=86400
-
-/*.jpg
-  Cache-Control: public, max-age=86400
-
-/*.svg
-  Cache-Control: public, max-age=86400
-
-/*.webp
-  Cache-Control: public, max-age=86400
-
-# Security headers
+# Nur Sicherheits-Header. Das Caching der Dateien steht ausschliesslich in netlify.toml ([[headers]]):
+# zwei Quellen fuer dieselben Pfade (hier 1 Tag, dort 30 Tage) widersprachen sich.
 /*
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff

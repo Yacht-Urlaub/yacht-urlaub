@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HelmetProvider } from 'react-helmet-async'
+import { LazyMotion, domAnimation } from 'framer-motion'
 import './prerendered'
 import './index.css'
 import App from './App.tsx'
@@ -25,7 +26,11 @@ window.addEventListener('load', () => {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HelmetProvider>
-      <App />
+      {/* LazyMotion + domAnimation: nur Animationen/Gesten/Exit (kein drag/layout), `m` statt `motion` in den Komponenten.
+          strict = Fehler, falls versehentlich wieder `motion` importiert wird (wuerde das ganze Paket laden). */}
+      <LazyMotion features={domAnimation} strict>
+        <App />
+      </LazyMotion>
     </HelmetProvider>
   </StrictMode>,
 )

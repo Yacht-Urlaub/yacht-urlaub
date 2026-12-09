@@ -1,6 +1,6 @@
 import { useParams, useLocation } from 'react-router-dom'
 import { Link, Navigate } from '../router'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { packages } from '../components/Packages'
 import { packagesEn } from '../data/packagesEn'
@@ -47,7 +47,9 @@ const toernData: Record<string, ToernPage> = {
     id: 'einsteiger',
     breadcrumb: 'für Einsteiger',
     h1: 'Segeltörn für Einsteiger',
-    heroImg: '/images/Zielgruppen/beach-blue-sky-cheerful.jpg',
+    heroImg: '/images/Zielgruppen/beach-blue-sky-1140.webp',
+    heroSet: '/images/Zielgruppen/beach-blue-sky-800.webp 800w, /images/Zielgruppen/beach-blue-sky-1140.webp 1140w',
+    ogImg: '/images/Zielgruppen/beach-blue-sky-cheerful.jpg',
     seoTitle: 'Segeltörn für Einsteiger – entspannt, sicher & ohne Vorkenntnisse | Yacht-Urlaub',
     seoDesc: 'Segelurlaub für Einsteiger mit erfahrenem Skipper: Keine Vorkenntnisse nötig. Traumhafte Buchten, türkisblaues Meer, Baden und Schnorcheln – wir kümmern uns um den Rest.',
     packageTeasers: ['dalmatien', 'kornaten', 'istrien'],
@@ -79,7 +81,7 @@ const toernData: Record<string, ToernPage> = {
           'Auf Wunsch erklärt der Skipper gerne die Grundlagen des Segelns – ganz ohne Druck. So können Sie erste Erfahrungen sammeln oder einfach nur entspannen und genießen.',
           'Ein Segelurlaub für Einsteiger ist damit eine der komfortabelsten und abwechslungsreichsten Urlaubsformen, die es gibt – egal ob in Kroatien, Griechenland oder anderen Segelrevieren.',
         ],
-        img: '/images/packages/dalmatien/gallery/WP_20150818_001.jpg',
+        img: '/images/packages/dalmatien/gallery/dalmatien-galerie-800.webp',
         imgAlt: 'Segelurlaub mit Skipper',
         reverse: true,
       },
@@ -426,7 +428,7 @@ export default function ToernDetailPage() {
   const faqBlock = data.faq && (
         <section className="section" style={{ background: 'var(--gray-light)' }}>
           <div className="container" style={{ maxWidth: '760px' }}>
-            <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1.4rem', color: 'var(--navy)', marginBottom: '1.5rem' }}>
+            <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.4rem', color: 'var(--navy)', marginBottom: '1.5rem' }}>
               {data.faqHeading ?? s.faqH}
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
@@ -465,18 +467,18 @@ export default function ToernDetailPage() {
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(15,35,56,0.88) 0%, rgba(15,35,56,0.45) 60%, transparent 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <motion.nav initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '1rem', fontSize: '0.78rem', color: 'rgba(255,255,255,0.6)' }}>
+          <m.nav initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '1rem', fontSize: '0.78rem', color: 'rgba(255,255,255,0.6)' }}>
             <Link to={lang === 'en' ? '/en' : '/'} style={{ color: 'rgba(255,255,255,0.6)' }}>{s.home}</Link>
             <span>›</span>
             <Link to={s.toernsHref} style={{ color: 'rgba(255,255,255,0.6)' }}>{s.toerns}</Link>
             <span>›</span>
             <span style={{ color: '#fff' }}>{data.breadcrumb}</span>
-          </motion.nav>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
-            style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#fff', marginBottom: '1.5rem', maxWidth: '650px', lineHeight: 1.25 }}>
+          </m.nav>
+          <m.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
+            style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#fff', marginBottom: '1.5rem', maxWidth: '650px', lineHeight: 1.25 }}>
             {data.h1}
-          </motion.h1>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
+          </m.h1>
+          <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
             {data.luxury ? (
               <Link to={s.planHref} className="btn btn-primary" style={{ marginRight: '1rem' }}>{s.planer}</Link>
             ) : (
@@ -485,7 +487,7 @@ export default function ToernDetailPage() {
               <a href="#kontakt" className="btn btn-primary" style={{ marginRight: '1rem' }}>{s.book}</a>
             )}
             <Link to={s.toernsHref} style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.85rem' }}>{s.all}</Link>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 
@@ -501,7 +503,7 @@ export default function ToernDetailPage() {
                       onError={e => { (e.target as HTMLImageElement).src = '/images/packages/default-header-image.jpg' }} />
                   </div>
                   <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                    <h3 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.85rem', fontWeight: 700, color: 'var(--blue)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.5rem' }}>
+                    <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '0.85rem', fontWeight: 700, color: 'var(--blue)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.5rem' }}>
                       {pkg.title}
                     </h3>
                     <p style={{ color: '#555', fontSize: '0.8rem', lineHeight: 1.55, flex: 1, marginBottom: '1rem' }}>{pkg.subtitle}</p>
@@ -518,7 +520,7 @@ export default function ToernDetailPage() {
                       onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
                   </div>
                   <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                    <h3 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.95rem', fontWeight: 700, color: '#fff', marginBottom: '0.5rem' }}>
+                    <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '0.95rem', fontWeight: 700, color: '#fff', marginBottom: '0.5rem' }}>
                       {data.extraTeaser.title}
                     </h3>
                     <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.8rem', lineHeight: 1.55, flex: 1, marginBottom: '1rem' }}>
@@ -543,7 +545,7 @@ export default function ToernDetailPage() {
               <img src={data.banner.img} alt="Club der 15 %" loading="lazy" style={{ width: '100%', borderRadius: '4px' }}
                 onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
               <div>
-                <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.15rem', fontWeight: 700, marginBottom: '0.6rem' }}>{data.banner.title}</h2>
+                <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.15rem', fontWeight: 700, marginBottom: '0.6rem' }}>{data.banner.title}</h2>
                 <p style={{ color: '#444', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '0.6rem' }}>{data.banner.text}</p>
                 <p style={{ color: 'var(--blue)', fontSize: '0.9rem', fontWeight: 700 }}>{data.banner.footer}</p>
               </div>
@@ -566,7 +568,7 @@ export default function ToernDetailPage() {
             }} className="content-grid">
               <div style={{ direction: 'ltr' }}>
                 {section.heading && (
-                  <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: section.small ? '1.3rem' : 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1.25rem', lineHeight: 1.3 }}>
+                  <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: section.small ? '1.3rem' : 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1.25rem', lineHeight: 1.3 }}>
                     {section.heading}
                   </h2>
                 )}
@@ -621,7 +623,7 @@ export default function ToernDetailPage() {
         <>
           <section className="section" style={{ background: 'var(--gray-light)' }}>
             <div className="container">
-              <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '2rem', textAlign: 'center' }}>
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '2rem', textAlign: 'center' }}>
                 {s.highlights}
               </h2>
               <div className="luxury-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.25rem' }}>
@@ -637,7 +639,7 @@ export default function ToernDetailPage() {
 
           <section className="section" style={{ background: 'var(--navy)' }}>
             <div className="container" style={{ textAlign: 'center' }}>
-              <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', marginBottom: '0.25rem', letterSpacing: '0.05em' }}>
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', marginBottom: '0.25rem', letterSpacing: '0.05em' }}>
                 «NIKITA»
               </h2>
               <p style={{ color: 'var(--gold)', fontSize: '1.1rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '2.5rem' }}>
@@ -646,7 +648,7 @@ export default function ToernDetailPage() {
               <img src="/images/luxury/bilder_nikita.webp" alt={LUX_ALT[lang]['/images/luxury/bilder_nikita.webp']} width={1140} height={528} loading="lazy" decoding="async"
                 style={{ maxWidth: '100%', height: 'auto', borderRadius: '6px', marginBottom: '1.5rem' }}
                 onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
-              <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: '#fff', fontSize: '1.5rem', marginBottom: '1.5rem' }}>{s.specs}</h3>
+              <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: '1.5rem', marginBottom: '1.5rem' }}>{s.specs}</h3>
               <dl className="luxury-facts" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.75rem 2rem', textAlign: 'left', maxWidth: '980px', margin: '0 auto 2rem' }}>
                 {LUX_SPECS[lang].map(([k, v]) => (
                   <div key={k} style={{ borderBottom: '1px solid rgba(255,255,255,0.12)', paddingBottom: '0.6rem' }}>
@@ -662,17 +664,17 @@ export default function ToernDetailPage() {
                 </ul>
               </div>
 
-              <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: '#fff', fontSize: '1.5rem', marginBottom: '1.5rem' }}>{s.prices}</h3>
+              <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: '1.5rem', marginBottom: '1.5rem' }}>{s.prices}</h3>
               <div className="luxury-prices" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', maxWidth: '720px', margin: '0 auto' }}>
                 <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '6px', padding: '1.75rem' }}>
                   <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.75rem', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 700, marginBottom: '0.5rem' }}>{s.off}</p>
                   <p style={{ color: '#fff', fontSize: '0.82rem', marginBottom: '0.75rem' }}>01.06. – 22.06. &amp; 07.09. – 21.09.</p>
-                  <p style={{ color: 'var(--gold)', fontFamily: 'DM Sans, sans-serif', fontSize: '1.8rem', fontWeight: 700 }}>€ 100 000,-</p>
+                  <p style={{ color: 'var(--gold)', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.8rem', fontWeight: 700 }}>€ 100 000,-</p>
                 </div>
                 <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '6px', padding: '1.75rem' }}>
                   <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.75rem', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 700, marginBottom: '0.5rem' }}>{s.peak}</p>
                   <p style={{ color: '#fff', fontSize: '0.82rem', marginBottom: '0.75rem' }}>22.06. – 07.09.</p>
-                  <p style={{ color: 'var(--gold)', fontFamily: 'DM Sans, sans-serif', fontSize: '1.8rem', fontWeight: 700 }}>€ 110 000,-</p>
+                  <p style={{ color: 'var(--gold)', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.8rem', fontWeight: 700 }}>€ 110 000,-</p>
                 </div>
               </div>
             </div>
@@ -680,7 +682,7 @@ export default function ToernDetailPage() {
 
           <section className="section" style={{ background: '#fff' }}>
             <div className="container">
-              <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '2rem', textAlign: 'center' }}>
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '2rem', textAlign: 'center' }}>
                 {s.impr}
               </h2>
               <div className="luxury-impressionen" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>

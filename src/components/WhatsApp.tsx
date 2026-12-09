@@ -1,11 +1,11 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useLang } from '../i18n'
 import { WhatsAppIcon } from './Icons'
 
 export default function WhatsApp() {
   const lang = useLang()
   return (
-    <motion.a
+    <m.a
       href="https://wa.me/436602652481"
       target="_blank"
       rel="noopener noreferrer"
@@ -31,6 +31,6 @@ export default function WhatsApp() {
           .whatsapp-fab { display: none !important; }
         }
       `}</style>
-    </motion.a>
+    </m.a>
   )
 }

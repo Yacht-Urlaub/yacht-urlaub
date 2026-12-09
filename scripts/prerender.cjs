@@ -149,6 +149,12 @@ async function main() {
     let html = await page.evaluate(() => {
       const titles = [...document.head.querySelectorAll('title')]
       titles.slice(1).forEach(t => t.remove())
+      // Vorgerenderte SEO-Tags kennzeichnen: React 19 setzt die Tags der SEO-Komponente selbst in den <head> und kennt die
+      // statischen nicht — ohne Kennung stuenden nach dem Mount alle doppelt im Head (Canonical, Description, OG, hreflang, Titel).
+      // SEO.tsx entfernt die gekennzeichneten, sobald die eigenen Tags da sind.
+      document.head.querySelectorAll(
+        'title, meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[rel="alternate"][hreflang], meta[name="facebook-domain-verification"]'
+      ).forEach(e => e.setAttribute('data-static-seo', '1'))
       return '<!doctype html>\n' + document.documentElement.outerHTML
     })
     // Das vom Loader in index.html eingefuegte Trusted-Shops-Skript nicht als
@@ -156,6 +162,9 @@ async function main() {
     // sofort beim Parsen, obwohl der Loader es absichtlich erst nach dem
     // Laden/im Leerlauf nachlaedt.
     html = html.replace(/<script[^>]*src="https:\/\/widgets\.trustedshops\.com\/[^"]*"[^>]*><\/script>/g, '')
+    // Dasselbe fuer gtag.js: der Loader in index.html fuegt es erst nach dem Laden (Leerlauf/Interaktion) ein;
+    // als festes <script async src> im Snapshot wuerde es wieder sofort beim Parsen laden.
+    html = html.replace(/<script[^>]*src="https:\/\/www\.googletagmanager\.com\/gtag\/js[^"]*"[^>]*><\/script>/g, '')
     await page.close()
     await mkdir(path.dirname(outPath), { recursive: true })
     await writeFile(outPath, html, 'utf-8')

@@ -127,3 +127,7 @@ beim Artefakt-Ersteller). Ein neues Modell: weiteres Objekt in `yachtModels.json
 `sendForm('yachtmodell-anfrage', …)` an `netlify/functions/contact.mjs` (Felder `name`, `email`, `zeitraum`,
 `personen`, `revier`, `skipperWunsch`, `nachricht`, `modell`, `werft`, `seite`). GA4 `generate_lead` mit
 `form_name: yachtmodell-anfrage` und Meta `Lead` kommen automatisch aus `sendForm`.
+
+## Reihenfolge in der Übersicht
+
+Jede Werft ist aufsteigend nach `len` (Länge) sortiert. Um die Reihenfolge gezielt zu ändern, ohne die echte Länge zu verfälschen, steht im Modell optional `sort` (Zahl, ersetzt `len` nur fürs Sortieren; Übersicht und „Weitere Modelle“ nutzen `byLen` in `data.ts`). Aktuell: Lagoon 46 hat `sort: 13.95`, damit sie vor der Lagoon 47 steht (Stand 08.12.2026).

@@ -35,7 +35,7 @@ export function Illu({ m }: { m: Model }) {
           <path d="M140 296h320c-20 22-60 30-140 30s-150-10-180-30z" fill="#0d1e2e" /><path d="M230 296l14-14h110l14 14z" fill="#e2e8f0" />
         </>
       )}
-      <text x="300" y="370" textAnchor="middle" fill="#fff" fontFamily="DM Sans,sans-serif" fontSize="22" fontWeight="700" opacity=".85">{m.name}</text>
+      <text x="300" y="370" textAnchor="middle" fill="#fff" fontFamily="DM Sans,DM Sans Fallback,sans-serif" fontSize="22" fontWeight="700" opacity=".85">{m.name}</text>
     </svg>
   )
 }

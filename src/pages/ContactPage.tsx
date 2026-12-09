@@ -29,7 +29,7 @@ const L = {
 
 const inputStyle: React.CSSProperties = {
   width: '100%', padding: '12px 14px', borderRadius: '4px', border: '1px solid var(--gray-mid)',
-  fontSize: '0.9rem', background: '#fff', boxSizing: 'border-box', fontFamily: 'DM Sans, sans-serif',
+  fontSize: '0.9rem', background: '#fff', boxSizing: 'border-box', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif',
 }
 const labelStyle: React.CSSProperties = {
   display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '0.4rem', letterSpacing: '0.02em',
@@ -61,7 +61,7 @@ export default function ContactPage() {
       <section style={{ background: 'var(--navy)', color: '#fff', padding: '3.5rem 0 3rem' }}>
         <div className="container">
           <p style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>{s.label}</p>
-          <h1 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(2rem, 4.5vw, 3rem)', marginBottom: '1rem' }}>{s.title}</h1>
+          <h1 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 4.5vw, 3rem)', marginBottom: '1rem' }}>{s.title}</h1>
           <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '1rem', lineHeight: 1.7, maxWidth: '640px' }}>{s.intro}</p>
         </div>
       </section>
@@ -74,7 +74,7 @@ export default function ContactPage() {
               {status === 'ok' ? (
                 <div style={{ textAlign: 'center', padding: '2rem 0' }}>
                   <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>✅</div>
-                  <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '0.5rem' }}>{s.okH}</h2>
+                  <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '0.5rem' }}>{s.okH}</h2>
                   <p style={{ color: 'var(--gray)', marginBottom: '1.5rem' }}>{s.okT}</p>
                   <button onClick={() => { setForm({ name: '', email: '', phone: '', message: '' }); setStatus('idle') }} className="btn btn-ghost" style={{ fontSize: '0.82rem' }}>{s.newReq}</button>
                 </div>
@@ -111,7 +111,7 @@ export default function ContactPage() {
 
             {/* Direkter Kontakt */}
             <div style={{ background: 'var(--navy)', color: '#fff', borderRadius: '8px', padding: '2rem' }}>
-              <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1.15rem', marginBottom: '1.25rem' }}>{s.infoH}</h2>
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.15rem', marginBottom: '1.25rem' }}>{s.infoH}</h2>
               <p style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.2rem' }}>{s.phoneL}</p>
               <p style={{ marginBottom: '1.25rem' }}><a href="tel:+43199715820" style={{ color: '#fff', fontWeight: 600 }}>+43 1 997 15 82</a></p>
               <p style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.2rem' }}>{s.mailL}</p>

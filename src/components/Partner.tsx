@@ -1,16 +1,16 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useLang } from '../i18n'
 
 // Partner-Logos 1:1 von der Originalseite (yacht-urlaub.net)
 const partner = [
-  { id: 'bvi', img: '/images/partner/bvi.webp', alt: 'The British Virgin Islands – Nature\'s little secrets' },
-  { id: 'jam', img: '/images/partner/jamyachtsupply.png', alt: 'JAM Yacht Supply – Supplies & Provisions for Yacht in Croatia', href: 'http://www.jamyachtsupply.com/?af=YachtUrlaub' },
-  { id: 'rumzentrum', img: '/images/partner/rumzentrum.png', alt: 'Rumzentrum.at', href: 'https://rumzentrum.at/' },
-  { id: 'italia', img: '/images/partner/italia.png', alt: 'Italia' },
-  { id: 'spanien', img: '/images/partner/spanien.gif', alt: 'España – I need Spain' },
-  { id: 'kroatien', img: '/images/partner/yacht-urlaub-partner-kroatien.jpg', alt: 'Kroatien – Voller Leben' },
-  { id: 'greece', img: '/images/partner/greece.jpg', alt: 'Griechenland' },
-  { id: 'skyscanner', img: '/images/partner/skyscanner.jpg', alt: 'Skyscanner', href: 'https://skyscanner.pxf.io/c/2944578/1027991/13416?associateid=AFF_TRA_19354_00001' },
+  { id: 'bvi', img: '/images/partner/bvi.webp', w: 600, h: 327, alt: 'The British Virgin Islands – Nature\'s little secrets' },
+  { id: 'jam', img: '/images/partner/jamyachtsupply.png', w: 213, h: 213, alt: 'JAM Yacht Supply – Supplies & Provisions for Yacht in Croatia', href: 'http://www.jamyachtsupply.com/?af=YachtUrlaub' },
+  { id: 'rumzentrum', img: '/images/partner/rumzentrum.png', w: 213, h: 152, alt: 'Rumzentrum.at', href: 'https://rumzentrum.at/' },
+  { id: 'italia', img: '/images/partner/italia.png', w: 213, h: 124, alt: 'Italia' },
+  { id: 'spanien', img: '/images/partner/spanien.gif', w: 600, h: 267, alt: 'España – I need Spain' },
+  { id: 'kroatien', img: '/images/partner/yacht-urlaub-partner-kroatien.jpg', w: 940, h: 940, alt: 'Kroatien – Voller Leben' },
+  { id: 'greece', img: '/images/partner/greece.jpg', w: 250, h: 250, alt: 'Griechenland' },
+  { id: 'skyscanner', img: '/images/partner/skyscanner.jpg', w: 250, h: 250, alt: 'Skyscanner', href: 'https://skyscanner.pxf.io/c/2944578/1027991/13416?associateid=AFF_TRA_19354_00001' },
 ]
 
 export default function Partner() {
@@ -18,7 +18,7 @@ export default function Partner() {
   return (
     <section style={{ background: '#fff', padding: '4.5rem 0' }}>
       <div className="container">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -28,20 +28,22 @@ export default function Partner() {
           <p style={{ color: 'var(--blue)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             {lang === 'en' ? 'Strong together' : 'Gemeinsam stark'}
           </p>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.5rem, 2.8vw, 2.1rem)', color: 'var(--navy)' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 2.8vw, 2.1rem)', color: 'var(--navy)' }}>
             {lang === 'en' ? 'Our partners' : 'Unsere Partner'}
           </h2>
-        </motion.div>
+        </m.div>
 
         <div className="partner-logo-row">
           {partner.map((p, i) => {
             const img = (
-              <motion.img
+              <m.img
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: i * 0.06 }}
                 src={p.img}
+                width={p.w}
+                height={p.h}
                 alt={p.alt}
                 title={p.alt}
                 loading="lazy"

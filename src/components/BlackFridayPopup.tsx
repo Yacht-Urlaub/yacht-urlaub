@@ -123,7 +123,7 @@ export default function BlackFridayPopup() {
       </div>
 
       <style>{`
-        #bf26-overlay{position:fixed;inset:0;z-index:99999;background:rgba(5,14,28,.72);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',sans-serif}
+        #bf26-overlay{position:fixed;inset:0;z-index:99999;background:rgba(5,14,28,.72);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans','DM Sans Fallback',sans-serif}
         #bf26-box{position:relative;width:100%;max-width:480px;max-height:calc(100vh - 32px);overflow:auto;border-radius:14px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45);animation:bf26in .35s ease-out}
         @keyframes bf26in{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
         #bf26-close{position:absolute;top:8px;right:10px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:26px;line-height:1;cursor:pointer;font-family:inherit}

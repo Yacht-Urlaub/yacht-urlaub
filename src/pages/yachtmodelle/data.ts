@@ -11,6 +11,8 @@ export interface Model {
   brand: string
   typ: 'Katamaran' | 'Segelyacht'
   len: number
+  /** Optional: Sortierwert fuer Uebersicht/Weitere-Modelle (statt `len`), um die Reihenfolge gezielt zu steuern, ohne die echte Laenge zu veraendern. */
+  sort?: number
   year: string
   badges: string[]
   src: string
@@ -40,6 +42,9 @@ export interface Model {
   /** true = Modell ist ausgeblendet (keine Seite, nicht in Übersicht/Sitemap/Schema). Daten und Übersetzung bleiben erhalten. */
   hidden?: boolean
 }
+
+/** Sortierung innerhalb einer Werft: aufsteigend nach `sort`, sonst nach Laenge. */
+export const byLen = (a: Model, b: Model) => (a.sort ?? a.len) - (b.sort ?? b.len)
 
 /** Alle Modelle inkl. ausgeblendeter (nur fuer Pruefskripte/Daten; die Seiten nutzen MODELS). */
 export const ALL_MODELS: Model[] = raw as unknown as Model[]

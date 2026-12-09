@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Link } from '../router'
 import { useLang } from '../i18n'
 
@@ -52,7 +52,7 @@ export default function SektionTeaser() {
       <div className="container">
         <div className="teaser-circle-grid" style={{ ['--cols']: teasers.length } as React.CSSProperties}>
           {teasers.map((t, i) => (
-            <motion.div
+            <m.div
               key={t.id}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -69,7 +69,7 @@ export default function SektionTeaser() {
                 <span className="teaser-circle-title">{t.title}</span>
                 <span className="teaser-circle-text">{t.text}</span>
               </Link>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
@@ -89,7 +89,7 @@ export default function SektionTeaser() {
           gap: 0;
         }
         .teaser-circle-heading {
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
           font-size: clamp(1.1rem, 1.8vw, 1.45rem);
           font-weight: 700;
           letter-spacing: 0.08em;
@@ -122,14 +122,14 @@ export default function SektionTeaser() {
         .teaser-circle-link:hover .teaser-circle-img img { transform: scale(1.08); }
         .teaser-circle-link:hover .teaser-circle-heading { color: var(--navy); }
         .teaser-circle-title {
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
           font-size: 1rem;
           font-weight: 700;
           color: var(--blue);
           margin-bottom: 0.4rem;
         }
         .teaser-circle-text {
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
           font-size: 0.85rem;
           font-style: italic;
           color: var(--gray);

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useNavigate } from '../navigate'
 
 const types = [
@@ -14,7 +14,7 @@ export default function YachtenOverview() {
   return (
     <section className="section" style={{ background: '#fff' }}>
       <div className="container">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -29,11 +29,11 @@ export default function YachtenOverview() {
           <button onClick={() => navigate('/yachten')} className="btn btn-ghost" style={{ flexShrink: 0 }}>
             Alle Yachten ansehen →
           </button>
-        </motion.div>
+        </m.div>
 
         <div className="yachten-overview-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.25rem' }}>
           {types.map((t, i) => (
-            <motion.div
+            <m.div
               key={t.label}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -57,10 +57,10 @@ export default function YachtenOverview() {
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(15,35,56,0.9) 0%, rgba(15,35,56,0.2) 50%, transparent 100%)' }} />
               <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '1.5rem' }}>
                 <p style={{ color: 'var(--blue-light)', fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.3rem' }}>{t.sub}</p>
-                <h3 style={{ color: '#fff', fontFamily: 'DM Sans, sans-serif', fontSize: '1.1rem', marginBottom: '0.75rem' }}>{t.label}</h3>
+                <h3 style={{ color: '#fff', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.1rem', marginBottom: '0.75rem' }}>{t.label}</h3>
                 <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.72rem', fontWeight: 600 }}>Details ansehen →</span>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

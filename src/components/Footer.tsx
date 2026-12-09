@@ -123,12 +123,12 @@ export default function Footer() {
   const lang = useLang()
   const cols = lang === 'en' ? colsEn : colsDe
   return (
-    <footer style={{ background: '#0d1e2e', color: 'rgba(255,255,255,0.65)', fontFamily: 'DM Sans, sans-serif' }}>
+    <footer style={{ background: '#0d1e2e', color: 'rgba(255,255,255,0.65)', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}>
       {/* Newsletter bar */}
       <div style={{ background: 'var(--blue)', padding: '2.5rem 0' }}>
         <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '2rem', flexWrap: 'wrap' }}>
           <div>
-            <h3 style={{ color: '#fff', fontFamily: 'DM Sans, sans-serif', fontSize: '1.3rem', marginBottom: '0.3rem' }}>{lang === 'en' ? 'Newsletter — offers & news' : 'Newsletter — Angebote & Neuigkeiten'}</h3>
+            <h3 style={{ color: '#fff', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.3rem', marginBottom: '0.3rem' }}>{lang === 'en' ? 'Newsletter — offers & news' : 'Newsletter — Angebote & Neuigkeiten'}</h3>
             <p style={{ color: '#fff', fontSize: '0.85rem' }}>{lang === 'en' ? 'No spam. Just real sailing dreams.' : 'Kein Spam. Nur echte Segelträume.'}</p>
           </div>
           <form
@@ -145,7 +145,7 @@ export default function Footer() {
               id="mce-EMAIL"
               required
               placeholder={lang === 'en' ? 'Your e-mail address' : 'Ihre E-Mail-Adresse'}
-              style={{ padding: '10px 16px', borderRadius: '3px', border: 'none', fontSize: '0.85rem', flex: '1 1 180px', minWidth: 0, outline: 'none', fontFamily: 'DM Sans, sans-serif' }}
+              style={{ padding: '10px 16px', borderRadius: '3px', border: 'none', fontSize: '0.85rem', flex: '1 1 180px', minWidth: 0, outline: 'none', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}
             />
             {/* Honeypot gegen Formular-Bots — darf nicht ausgefüllt werden */}
             <div style={{ position: 'absolute', left: '-5000px' }} aria-hidden="true">
@@ -183,7 +183,7 @@ export default function Footer() {
         {/* Bottom */}
         <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '1.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-            <Link to={lang === 'en' ? '/en' : '/'}><img src={lang === 'en' ? '/logo-en.webp' : '/logo.webp'} width={lang === 'en' ? 490 : 481} height={136} loading="lazy" alt={lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'} style={{ height: '32px', width: 'auto', filter: 'brightness(0) invert(1) opacity(0.7)' }} /></Link>
+            <Link to={lang === 'en' ? '/en' : '/'} style={{ flexShrink: 0, display: 'inline-block' }}><img src={lang === 'en' ? '/logo-en.webp' : '/logo.webp'} width={lang === 'en' ? 490 : 481} height={136} loading="lazy" alt={lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'} style={{ height: '32px', width: 'auto', flexShrink: 0, objectFit: 'contain', filter: 'brightness(0) invert(1) opacity(0.7)' }} /></Link>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', flexWrap: 'wrap' }}>
               <p style={{ fontSize: '0.78rem' }}>© YACHT-URLAUB Ing. Manuel Göschl, MBA</p>
               <button
@@ -225,6 +225,8 @@ export default function Footer() {
           <div style={{ display: 'flex', gap: '1.1rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <img
               src="/images/logos/trusted-shops.png"
+              width={225}
+              height={224}
               alt={lang === 'en' ? 'Trusted Shops certified' : 'Trusted Shops zertifiziert'}
               title={lang === 'en' ? 'Trusted Shops certified' : 'Trusted Shops zertifiziert'}
               loading="lazy"
@@ -234,6 +236,8 @@ export default function Footer() {
               <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.62)' }}>{lang === 'en' ? 'Payment:' : 'Zahlung:'}</span>
               <img
                 src="/images/logos/payment-methods.png"
+                width={1165}
+                height={260}
                 alt="Mastercard, Visa, American Express, giropay"
                 loading="lazy"
                 style={{ height: '42px', width: 'auto', background: '#fff', borderRadius: '6px', padding: '7px 12px' }}

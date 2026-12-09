@@ -30,10 +30,10 @@ export const PH_CONFIG = {
 }
 
 export const PH_YACHTS: PhYacht[] = [
-  { id: 'L38', bmId: '8040812180000105853', name: 'AYAYU 1', model: 'Lagoon 38', year: 2026, star: true, guests: 6, fee: 434, img: '/images/porto-heli/y-l38.jpg' },
-  { id: 'L42', bmId: '3480301438005853', name: 'AURA', model: 'Lagoon 42', year: 2024, star: false, guests: 8, fee: 434, img: '/images/porto-heli/y-l42.jpg' },
-  { id: 'L43', bmId: '4743671596705853', name: 'SERENITY', model: 'Lagoon 43', year: 2026, star: true, guests: 6, fee: 496, img: '/images/porto-heli/y-l43.jpg' },
-  { id: 'L46', bmId: '4211621438005853', name: 'WINDEA', model: 'Lagoon 46', year: 2025, star: false, guests: 8, fee: 496, img: '/images/porto-heli/y-l46.jpg' },
+  { id: 'L38', bmId: '8040812180000105853', name: 'AYAYU 1', model: 'Lagoon 38', year: 2026, star: true, guests: 6, fee: 434, img: '/images/porto-heli/y-l38.webp' },
+  { id: 'L42', bmId: '3480301438005853', name: 'AURA', model: 'Lagoon 42', year: 2024, star: false, guests: 8, fee: 434, img: '/images/porto-heli/y-l42.webp' },
+  { id: 'L43', bmId: '4743671596705853', name: 'SERENITY', model: 'Lagoon 43', year: 2026, star: true, guests: 6, fee: 496, img: '/images/porto-heli/y-l43.webp' },
+  { id: 'L46', bmId: '4211621438005853', name: 'WINDEA', model: 'Lagoon 46', year: 2025, star: false, guests: 8, fee: 496, img: '/images/porto-heli/y-l46.webp' },
 ]
 
 /** Erste und letzte Anreise der Saison (Rueckgabe spaetestens 29.10.) */

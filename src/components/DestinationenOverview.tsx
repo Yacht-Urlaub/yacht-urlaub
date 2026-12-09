@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useNavigate } from '../navigate'
 import { destinations } from './DestinationDetail'
 import { destinationsEn } from '../data/destinationenEn'
@@ -33,7 +33,7 @@ export default function DestinationenOverview({ standalone = false }: { standalo
   return (
     <section id="destinationen" style={{ background: 'var(--navy)', padding: standalone ? '80px 0' : '80px 0' }}>
       <div className="container">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -43,13 +43,13 @@ export default function DestinationenOverview({ standalone = false }: { standalo
           <p style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             {lang === 'en' ? 'Our sailing areas' : 'Unsere Segelgebiete'}
           </p>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', color: '#fff', marginBottom: '1rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', color: '#fff', marginBottom: '1rem' }}>
             {lang === 'en' ? 'Destinations' : 'Destinationen'}
           </h2>
           <p style={{ color: 'rgba(255,255,255,0.6)', maxWidth: '560px', margin: '0 auto', fontSize: '0.92rem', lineHeight: 1.8 }}>
             {lang === 'en' ? 'From the Croatian coast to the paradise of the Seychelles — click a destination for all details.' : 'Von der kroatischen Küste bis zu den paradiesischen Seychellen — klicken Sie auf eine Destination für alle Details.'}
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Einheitliches Raster */}
         <div className="dest-grid">
@@ -57,7 +57,7 @@ export default function DestinationenOverview({ standalone = false }: { standalo
             const d = list.find(x => x.id === item.id)
             if (!d) return null
             return (
-              <motion.button
+              <m.button
                 key={item.id}
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -77,7 +77,7 @@ export default function DestinationenOverview({ standalone = false }: { standalo
                   <span className="dest-card-name">{d.name}</span>
                   <span className="dest-card-cta">{lang === 'en' ? 'Learn more' : 'Mehr erfahren'} <span className="dest-card-arrow">→</span></span>
                 </span>
-              </motion.button>
+              </m.button>
             )
           })}
         </div>
@@ -160,7 +160,7 @@ export default function DestinationenOverview({ standalone = false }: { standalo
           -webkit-backdrop-filter: blur(8px);
           border: 1px solid rgba(255,255,255,0.14);
           color: rgba(255,255,255,0.9);
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
           font-size: 0.68rem;
           font-weight: 600;
           letter-spacing: 0.04em;
@@ -180,7 +180,7 @@ export default function DestinationenOverview({ standalone = false }: { standalo
         }
         .dest-card-name {
           color: #fff;
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
           font-size: 1.18rem;
           font-weight: 700;
           line-height: 1.25;
@@ -188,7 +188,7 @@ export default function DestinationenOverview({ standalone = false }: { standalo
         }
         .dest-card-cta {
           color: var(--blue-light, #7fc4ff);
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
           font-size: 0.75rem;
           font-weight: 600;
           opacity: 0;

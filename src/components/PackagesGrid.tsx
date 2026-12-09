@@ -1,5 +1,5 @@
 import { Link } from '../router'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useLang } from '../i18n'
 import { AnchorIcon } from './Icons'
 
@@ -98,7 +98,7 @@ export default function PackagesGrid() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem' }} className="pkg-grid">
           {pkgList.map((pkg, i) => (
-            <motion.div
+            <m.div
               key={pkg.title}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -129,7 +129,7 @@ export default function PackagesGrid() {
                   background: 'linear-gradient(to top, rgba(18,43,64,0.85) 0%, transparent 55%)',
                   display: 'flex', alignItems: 'flex-end', padding: '1rem',
                 }}>
-                  <h3 style={{ fontFamily: 'DM Sans, sans-serif', color: '#fff', fontSize: '1.1rem', lineHeight: 1.3, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: '1.1rem', lineHeight: 1.3, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     {pkg.title}
                   </h3>
                 </div>
@@ -149,7 +149,7 @@ export default function PackagesGrid() {
                   <AnchorIcon size={14} style={{ verticalAlign: '-2px', marginRight: '5px' }} />{lang === 'en' ? 'To the offer' : 'Zum Angebot'}
                 </Link>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

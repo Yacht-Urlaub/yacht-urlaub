@@ -44,8 +44,36 @@ function snapshotFile(host, urlPath) {
   return path.join(ROOT, dir, 'index.html')
 }
 
+// Entfernt ein <div ...> samt Inhalt (verschachtelte divs werden mitgezaehlt). openRe findet das oeffnende Tag.
+function removeDiv(html, openRe) {
+  const m = openRe.exec(html)
+  if (!m) return html
+  const tag = /<div\b|<\/div>/g
+  tag.lastIndex = m.index
+  let depth = 0
+  let t
+  while ((t = tag.exec(html))) {
+    depth += t[0] === '</div>' ? -1 : 1
+    if (depth === 0) return removeDiv(html.slice(0, m.index) + html.slice(t.index + t[0].length), openRe)
+  }
+  return html
+}
+
 // Nur das behalten, was sich bei einer echten Inhaltsaenderung aendert.
 function normalise(html) {
+  // Cookie-Banner komplett entfernen (neue Fassung: class="cookie-banner", alte Fassung: framer-motion-Div mit z-index 9000),
+  // damit weder Text- noch Struktur-Aenderungen des Banners ein neues lastmod fuer alle Seiten ausloesen.
+  html = removeDiv(html, /<div\b[^>]*class="cookie-banner[^"]*"[^>]*>/)
+  html = removeDiv(html, /<div\b[^>]*style="[^"]*z-index: 9000[^"]*"[^>]*>/)
+  // HTML-Kommentare (index.html-Hinweise), der Trusted-Shops-Ladecode (type="text/javascript", Boilerplate aus index.html)
+  // und reine Bildmasse (width/height) sind nie Seiteninhalt.
+  html = html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/\sdata-static-seo="1"/g, '')
+    .replace(/<script type="text\/javascript">[\s\S]*?<\/script>/g, '')
+    .replace(/<img\b[^>]*>/g, t => t.replace(/\s(?:width|height)="\d+"/g, ''))
+    // SVG-Beschriftungen (Tuerkei-Karte): Positionen werden zur Laufzeit aus der Textbreite berechnet und haengen vom Schriftzustand ab
+    .replace(/<text\b[^>]*>/g, '<text>')
   return html
     // Google-Tag-Block aus index.html steht in jedem Snapshot, ist aber kein Seiteninhalt
     .replace(/<script\b[^>]*data-yu="ga"[^>]*>[\s\S]*?<\/script>/g, '')

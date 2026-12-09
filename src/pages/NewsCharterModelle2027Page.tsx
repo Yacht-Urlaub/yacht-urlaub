@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useLang, isEnHost, BASE_DE, BASE_EN } from '../i18n'
 import SEO from '../components/SEO'
 
@@ -181,18 +181,18 @@ export default function NewsCharterModelle2027Page() {
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(15,35,56,0.9) 0%, rgba(15,35,56,0.55) 60%, rgba(15,35,56,0.15) 100%)' }} />
         <div className="container" style={{ position: 'relative', padding: '4rem 0' }}>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+          <m.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
             style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             {s.kicker}
-          </motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
-            style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.8rem, 4.4vw, 3rem)', lineHeight: 1.12, color: '#fff', maxWidth: '17em', marginBottom: '1rem', fontWeight: 700 }}>
+          </m.p>
+          <m.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
+            style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.8rem, 4.4vw, 3rem)', lineHeight: 1.12, color: '#fff', maxWidth: '17em', marginBottom: '1rem', fontWeight: 700 }}>
             {s.h1}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
+          </m.h1>
+          <m.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
             style={{ color: 'rgba(255,255,255,0.88)', fontSize: '1.05rem', maxWidth: '36em' }}>
             {s.lead}
-          </motion.p>
+          </m.p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '1.25rem' }}>
             {s.meta.map(m => (
               <span key={m} style={{ fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#fff', border: '1px solid rgba(255,255,255,0.4)', borderRadius: '2px', padding: '4px 10px' }}>
@@ -209,7 +209,7 @@ export default function NewsCharterModelle2027Page() {
           <p style={{ color: 'var(--blue)', fontSize: '0.72rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 600, marginBottom: '0.4rem' }}>
             {s.overviewKicker}
           </p>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.4rem, 2.6vw, 1.75rem)', color: 'var(--navy)', lineHeight: 1.25, marginBottom: '0.6rem', fontWeight: 700 }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.4rem, 2.6vw, 1.75rem)', color: 'var(--navy)', lineHeight: 1.25, marginBottom: '0.6rem', fontWeight: 700 }}>
             {s.overviewH2}
           </h2>
           <p style={{ maxWidth: '64ch', color: 'var(--text)', marginBottom: '2rem' }}>{s.overviewIntro}</p>
@@ -251,9 +251,9 @@ export default function NewsCharterModelle2027Page() {
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1.5rem' }} className="charter-models-grid">
-            {s.models.map((m, i) => (
-              <motion.article
-                key={m.title}
+            {s.models.map((mod, i) => (
+              <m.article
+                key={mod.title}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
@@ -265,12 +265,12 @@ export default function NewsCharterModelle2027Page() {
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--blue)' }}>{m.days}</span>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--navy)', background: 'var(--blue-pale, #e0f2fe)', borderRadius: '20px', padding: '2px 10px', whiteSpace: 'nowrap' }}>{m.nights}</span>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--blue)' }}>{mod.days}</span>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--navy)', background: 'var(--blue-pale, #e0f2fe)', borderRadius: '20px', padding: '2px 10px', whiteSpace: 'nowrap' }}>{mod.nights}</span>
                 </div>
-                <h3 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1.2rem', color: 'var(--navy)', lineHeight: 1.3, fontWeight: 700 }}>
-                  {m.title}
-                  {m.neu && (
+                <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.2rem', color: 'var(--navy)', lineHeight: 1.3, fontWeight: 700 }}>
+                  {mod.title}
+                  {mod.neu && (
                     <span style={{ fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'var(--gold)', color: 'var(--navy)', borderRadius: '2px', padding: '2px 8px', marginLeft: '8px', verticalAlign: '3px' }}>
                       {s.neuTag}
                     </span>
@@ -278,13 +278,13 @@ export default function NewsCharterModelle2027Page() {
                 </h3>
                 <dl style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '4px 14px', margin: 0, padding: '0.8rem 0', borderTop: '1px solid #eee', borderBottom: '1px solid #eee', fontSize: '0.92rem' }}>
                   <dt style={{ fontWeight: 600, color: 'var(--navy)' }}>{s.checkinLabel}</dt>
-                  <dd style={{ margin: 0 }}>{m.checkin}</dd>
+                  <dd style={{ margin: 0 }}>{mod.checkin}</dd>
                   <dt style={{ fontWeight: 600, color: 'var(--navy)' }}>{s.rueckkehrLabel}</dt>
-                  <dd style={{ margin: 0 }}>{m.rueckkehr}</dd>
+                  <dd style={{ margin: 0 }}>{mod.rueckkehr}</dd>
                 </dl>
-                <p style={{ fontSize: '0.95rem', color: 'var(--text)' }}>{m.text}</p>
+                <p style={{ fontSize: '0.95rem', color: 'var(--text)' }}>{mod.text}</p>
                 <a href="#kontakt" style={{ color: 'var(--blue)', fontSize: '0.85rem', fontWeight: 600, marginTop: 'auto', textDecoration: 'none' }}>{s.modelCta}</a>
-              </motion.article>
+              </m.article>
             ))}
           </div>
           <p style={{ fontSize: '0.8rem', color: 'var(--gray)', marginTop: '1.75rem', marginBottom: '2.5rem' }}>{s.modelNote}</p>
@@ -294,7 +294,7 @@ export default function NewsCharterModelle2027Page() {
             <p style={{ color: 'var(--blue)', fontSize: '0.72rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 600, marginBottom: '0.4rem' }}>
               {s.midweekKicker}
             </p>
-            <h3 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '1.2rem', color: 'var(--navy)', lineHeight: 1.3, marginBottom: '0.5rem', fontWeight: 700 }}>
+            <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.2rem', color: 'var(--navy)', lineHeight: 1.3, marginBottom: '0.5rem', fontWeight: 700 }}>
               {s.midweekH2}
             </h3>
             <p style={{ maxWidth: '64ch', color: 'var(--text)', fontSize: '0.92rem', marginBottom: '1.5rem' }}>{s.midweekIntro}</p>
@@ -323,13 +323,13 @@ export default function NewsCharterModelle2027Page() {
           <p style={{ color: 'var(--blue)', fontSize: '0.72rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 600, marginBottom: '0.4rem' }}>
             {s.whyKicker}
           </p>
-          <h2 style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 'clamp(1.4rem, 2.6vw, 1.75rem)', color: 'var(--navy)', lineHeight: 1.25, marginBottom: '0.6rem', fontWeight: 700 }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.4rem, 2.6vw, 1.75rem)', color: 'var(--navy)', lineHeight: 1.25, marginBottom: '0.6rem', fontWeight: 700 }}>
             {s.whyH2}
           </h2>
           <p style={{ maxWidth: '64ch', color: 'var(--text)', marginBottom: '2.5rem' }}>{s.whyIntro}</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '1.5rem' }} className="charter-why-grid">
             {s.why.map((w, i) => (
-              <motion.div
+              <m.div
                 key={w.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -337,12 +337,12 @@ export default function NewsCharterModelle2027Page() {
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}
               >
-                <span style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'var(--navy)', color: 'var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'DM Sans, sans-serif', fontWeight: 700 }}>
+                <span style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'var(--navy)', color: 'var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontWeight: 700 }}>
                   {i + 1}
                 </span>
                 <b style={{ color: 'var(--navy)', fontSize: '1rem' }}>{w.title}</b>
                 <p style={{ fontSize: '0.9rem', color: 'var(--gray)', lineHeight: 1.65 }}>{w.text}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -356,7 +356,7 @@ export default function NewsCharterModelle2027Page() {
             display: 'flex', flexWrap: 'wrap', gap: '2rem', alignItems: 'center', justifyContent: 'space-between',
           }}>
             <div>
-              <h2 style={{ fontFamily: 'DM Sans, sans-serif', color: '#fff', fontSize: '1.4rem', fontWeight: 700, marginBottom: '0.5rem' }}>{s.ctaH2}</h2>
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: '1.4rem', fontWeight: 700, marginBottom: '0.5rem' }}>{s.ctaH2}</h2>
               <p style={{ color: 'rgba(255,255,255,0.85)', maxWidth: '52ch' }}>{s.ctaText}</p>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: '240px' }}>
