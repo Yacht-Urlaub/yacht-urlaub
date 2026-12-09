@@ -283,7 +283,7 @@ export default function SailAwayPage() {
               <p style={{ color: 'var(--gray)', fontSize: '0.92rem' }}>Deine Anfrage wurde erfolgreich übermittelt. Wir melden uns schnellstmöglich!</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} data-form-name="sailaway-anfrage">
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
                 <div>

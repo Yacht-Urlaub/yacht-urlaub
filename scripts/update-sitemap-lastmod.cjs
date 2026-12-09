@@ -83,6 +83,8 @@ function normalise(html) {
     .replace(/<style\b[\s\S]*?<\/style>/g, '')
     .replace(/\/assets\/[\w.-]*?-[A-Za-z0-9_-]{8}\.(js|css)/g, '/assets/x.$1')
     .replace(/\sdata-rh="true"/g, '')
+    // Mess-Attribute (docs/analytics.md, src/engagement.ts) sind kein Seiteninhalt
+    .replace(/\sdata-(?:track-visible|form-name|select-item|item-(?:list|id|name|category))="[^"]*"/g, '')
     // Domain-Bestaetigung (Meta) steht auf jeder Seite, ist aber kein Seiteninhalt.
     .replace(/<meta name="facebook-domain-verification"[^>]*>/g, '')
     // Cookie-Banner (Titel + Text) steht in jedem Snapshot, ist aber Boilerplate:

@@ -76,10 +76,10 @@ function BookNowButton({ bookingUrl, fallbackTo, label, className, style, track 
   track?: Record<string, unknown>
 }) {
   const [open, setOpen] = useState(false)
-  if (!bookingUrl) return <Link to={fallbackTo} className={className} style={style}>{label}</Link>
+  if (!bookingUrl) return <Link to={fallbackTo} data-track-visible="book_button" className={className} style={style}>{label}</Link>
   return (
     <>
-      <button type="button" onClick={() => { trackEvent('booking_start', track); setOpen(true) }} className={className} style={style}>{label}</button>
+      <button type="button" data-track-visible="book_button" onClick={() => { trackEvent('booking_start', track); setOpen(true) }} className={className} style={style}>{label}</button>
       <BookingModal url={open ? bookingUrl : null} onClose={() => setOpen(false)} />
     </>
   )
@@ -129,7 +129,7 @@ function PriceBlockSection({ block, bookingUrl, track }: { block: PriceBlock; bo
   const lang = useLang()
   const s = L[lang]
   return (
-    <div style={{ marginBottom: '3rem' }}>
+    <div data-track-visible="price_table" style={{ marginBottom: '3rem' }}>
       <h2 style={{ ...h2Style, marginBottom: '0.25rem' }}>{s.prices}</h2>
       {block.label && <p style={{ color: 'var(--gray)', fontSize: '0.95rem', fontWeight: 600, marginBottom: '1.25rem' }}>{block.label}</p>}
 
@@ -471,7 +471,9 @@ export default function PackageDetailPage() {
               </div>
             </div>
           ))}
-          <BookNowButton track={bookingTrack} bookingUrl={bookingUrl} fallbackTo={s.buchen} className="btn btn-primary" style={{ fontSize: '0.85rem' }} label={s.dates} />
+          <div data-track-visible="dates">
+            <BookNowButton track={bookingTrack} bookingUrl={bookingUrl} fallbackTo={s.buchen} className="btn btn-primary" style={{ fontSize: '0.85rem' }} label={s.dates} />
+          </div>
         </div>
 
         {/* Unterkunft */}

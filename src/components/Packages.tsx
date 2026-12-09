@@ -2,6 +2,7 @@ import { Link } from '../router'
 import { m } from 'framer-motion'
 import { useLang, enPkgSlugs } from '../i18n'
 import { packagesEn } from '../data/packagesEn'
+import { selectItemAttrs, pkgCategory } from '../engagement'
 
 export type Stop = { name: string; text: string }
 export type DetailSection = { heading?: string; intro?: string; stops: Stop[] }
@@ -1075,6 +1076,7 @@ export default function Packages() {
                 </p>
                 <Link
                   to={pkgHref(pkg.id)}
+                  {...selectItemAttrs('home_packages', pkg.id, pkg.title, pkgCategory(pkg.id))}
                   className="btn btn-primary"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', alignSelf: 'flex-start' }}
                 >

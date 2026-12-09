@@ -8,6 +8,7 @@ import Kontakt from './components/Kontakt'
 import WhatsApp from './components/WhatsApp'
 import CookieBanner from './components/CookieBanner'
 import { initAnalytics, trackContactClick } from './analytics'
+import { initEngagement } from './engagement'
 import BlackFridayPopup from './components/BlackFridayPopup'
 import SideContact from './components/SideContact'
 import PageLoader from './components/PageLoader'
@@ -68,7 +69,11 @@ function Analytics() {
   useEffect(() => {
     initAnalytics()
     document.addEventListener('click', trackContactClick)
-    return () => document.removeEventListener('click', trackContactClick)
+    const stopEngagement = initEngagement()
+    return () => {
+      document.removeEventListener('click', trackContactClick)
+      stopEngagement()
+    }
   }, [])
   return null
 }

@@ -5,6 +5,7 @@ import SEO from '../components/SEO'
 import { packages } from '../components/Packages'
 import { packagesEn } from '../data/packagesEn'
 import { cruisesEn } from '../data/cruisesEn'
+import { selectItemAttrs, pkgCategory } from '../engagement'
 import { useLang, enPkgSlugs, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
 
 const enPkgPath: Record<string, string> = Object.fromEntries(Object.entries(enPkgSlugs).map(([slug, id]) => [id, slug]))
@@ -507,7 +508,7 @@ export default function ToernDetailPage() {
                       {pkg.title}
                     </h3>
                     <p style={{ color: '#555', fontSize: '0.8rem', lineHeight: 1.55, flex: 1, marginBottom: '1rem' }}>{pkg.subtitle}</p>
-                    <Link to={pkgHref(pkg.id)} className="btn btn-primary" style={{ fontSize: '0.72rem', padding: '9px 16px', alignSelf: 'flex-start' }}>
+                    <Link to={pkgHref(pkg.id)} {...selectItemAttrs('toern_packages', pkg.id, pkg.title, pkgCategory(pkg.id))} className="btn btn-primary" style={{ fontSize: '0.72rem', padding: '9px 16px', alignSelf: 'flex-start' }}>
                       {s.offer}
                     </Link>
                   </div>

@@ -4,6 +4,7 @@ import SEO from '../components/SEO'
 import { AnchorIcon, WavesIcon, ShieldIcon, SparklesIcon } from '../components/Icons'
 import { useLang, isEnHost, BASE_DE, BASE_EN } from '../i18n'
 import PackagesGrid from '../components/PackagesGrid'
+import { selectItemAttrs } from '../engagement'
 
 const categories = [
   {
@@ -264,7 +265,7 @@ export default function ToernsPage() {
                 <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '1.75rem' }}>
                   <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: '1.4rem', marginBottom: '0.75rem', lineHeight: 1.25 }}>{en ? catTitlesEn[cat.id].title : cat.title}</h3>
                   <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.82rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>{en ? catTitlesEn[cat.id].text : cat.text}</p>
-                  <Link to={en ? `/en/cruises/${enCruiseIds[cat.id]}` : `/toerns/${cat.id}`} className="btn btn-outline" style={{ fontSize: '0.72rem', padding: '9px 18px' }}>
+                  <Link to={en ? `/en/cruises/${enCruiseIds[cat.id]}` : `/toerns/${cat.id}`} {...selectItemAttrs('toern_categories', cat.id, en ? catTitlesEn[cat.id].title : cat.title, 'zielgruppe')} className="btn btn-outline" style={{ fontSize: '0.72rem', padding: '9px 18px' }}>
                     {en ? catTitlesEn[cat.id].cta : cat.cta} →
                   </Link>
                 </div>

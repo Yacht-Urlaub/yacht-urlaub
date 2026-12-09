@@ -1,6 +1,7 @@
 import { Link } from '../router'
 import { m } from 'framer-motion'
-import { useLang } from '../i18n'
+import { useLang, enPkgSlugs } from '../i18n'
+import { selectItemAttrs, pkgCategory } from '../engagement'
 import { AnchorIcon } from './Icons'
 
 // Ursprünglich nur auf /buchen, jetzt zusätzlich auf /toerns (bzw.
@@ -83,6 +84,12 @@ const packagesListDe = [
   },
 ]
 
+// Package-ID (sprachunabhaengig) aus der Kachel-Adresse
+function pkgId(href: string, lang: string): string {
+  const slug = href.split('/').pop() ?? ''
+  return lang === 'en' ? (enPkgSlugs[slug] ?? slug) : slug
+}
+
 export default function PackagesGrid() {
   const lang = useLang()
   const pkgList = lang === 'en' ? packagesListEn : packagesListDe
@@ -139,7 +146,7 @@ export default function PackagesGrid() {
                   {pkg.region}
                 </p>
                 <p style={{ color: 'var(--gray)', fontSize: '0.85rem', lineHeight: 1.7, flex: 1, marginBottom: '1rem' }}>{pkg.text}</p>
-                <Link to={pkg.href} style={{
+                <Link to={pkg.href} {...selectItemAttrs('packages_grid', pkgId(pkg.href, lang), pkg.title, pkgCategory(pkgId(pkg.href, lang)))} style={{
                   display: 'inline-flex', alignItems: 'center', gap: '4px',
                   background: 'var(--blue)', color: '#fff',
                   padding: '7px 16px', borderRadius: '3px',

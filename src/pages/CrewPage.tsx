@@ -261,7 +261,7 @@ export default function CrewPage() {
               <p style={{ color: 'var(--gray)', fontSize: '0.92rem' }}>{s.thanks}</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} data-form-name="crew-anfrage">
               <div className="crew-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
                 <div>
                   <label htmlFor="crw-name" style={labelStyle}>{s.name}</label>
