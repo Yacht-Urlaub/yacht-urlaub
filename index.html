@@ -35,6 +35,8 @@
       });
       gtag('set', 'ads_data_redaction', true);
       try {
+        // Schon gewaehlt (Zustimmung oder Ablehnung): das im vorgerenderten HTML stehende Cookie-Banner ausblenden (CSS .yu-consented)
+        if (localStorage.getItem('yu_cookie_consent')) document.documentElement.classList.add('yu-consented');
         if (localStorage.getItem('yu_cookie_consent') === 'accepted') {
           gtag('consent', 'update', {
             analytics_storage: 'granted', ad_storage: 'granted',

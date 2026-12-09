@@ -69,6 +69,9 @@ const JOBS = [
     { name: 'packages/Istrien/istrien-hero.webp', w: 3628, q: 66, maxKB: 160, minQ: 52 } ] },
   { src: 'packages/dalmatien/split.jpg', out: [
     { name: 'packages/dalmatien/split.webp', w: 2160, q: 66, maxKB: 160, minQ: 52 } ] },
+  // Porto-Heli-Routenkarte: Anzeige hoechstens ca. 680 px breit -> 700er-Variante fuer srcset (1050 px bleibt fuer 2x/Retina)
+  ...['de', 'en'].map(l => ({ src: `porto-heli/route-map-${l}.webp`, out: [
+    { name: `porto-heli/route-map-${l}-700.webp`, w: 700, q: 82, maxKB: 70, minQ: 70 } ] })),
   // Porto Heli (Tagesbilder und Yachten, Anzeige hoechstens ca. 600 px breit)
   ...['ela2', 'leo2', 'naf3', 'ph1', 'spe1'].map(k => ({ src: `porto-heli/d-${k}.jpg`, out: [
     { name: `porto-heli/d-${k}.webp`, w: 900, q: 72, maxKB: 70, minQ: 58 } ] })),

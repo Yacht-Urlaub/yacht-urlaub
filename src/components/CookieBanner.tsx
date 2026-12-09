@@ -44,13 +44,17 @@ const cb = {
 export default function CookieBanner() {
   const lang = useLang()
   const c = cb[lang]
-  // mounted = im DOM, shown = eingeblendet (CSS-Transition statt framer-motion, siehe .cookie-banner in index.css)
-  const [mounted, setMounted] = useState(false)
-  const [shown, setShown] = useState(false)
+  // mounted = im DOM, shown = eingeblendet (CSS-Transition statt framer-motion, siehe .cookie-banner in index.css).
+  // Beim ersten Laden ohne gespeicherte Wahl sofort im ersten Render und ohne Einblend-Animation: der Banner steht so auch im
+  // vorgerenderten HTML und wird mit dem ersten Paint gezeichnet (fruehes LCP-Element, feste Hoehe per CSS, kein Verschieben).
+  // Hat jemand schon gewaehlt, blendet ein Klassen-Schalter im <head> (yu-consented, index.html) das statische HTML aus.
+  const [mounted, setMounted] = useState(() => getConsent() === null)
+  const [shown, setShown] = useState(() => getConsent() === null)
   const [showDetails, setShowDetails] = useState(false)
   const timers = useRef<number[]>([])
 
   const open = () => {
+    document.documentElement.classList.remove('yu-consented')
     setMounted(true)
     // zwei Frames warten, damit die Start-Position gezeichnet ist und die Transition laeuft
     requestAnimationFrame(() => requestAnimationFrame(() => setShown(true)))
@@ -62,19 +66,10 @@ export default function CookieBanner() {
   }
 
   useEffect(() => {
-    // Erst nach dem load-Ereignis einblenden: Schriften sind dann geladen (kein Umbruch-Sprung durch den
-    // Font-Swap) und der Banner-Text konkurriert nicht mit Hero-Bild/Ueberschrift um das LCP-Element.
-    const later = () => { timers.current.push(window.setTimeout(open, 300)) }
-    let onLoad: (() => void) | null = null
-    if (getConsent() === null) {
-      if (document.readyState === 'complete') later()
-      else { onLoad = later; window.addEventListener('load', onLoad, { once: true }) }
-    }
     // Footer-Link "Cookie-Einstellungen": Banner erneut zeigen (Widerruf/Aenderung)
     const off = onOpenCookieSettings(() => { setShowDetails(false); open() })
     return () => {
       off()
-      if (onLoad) window.removeEventListener('load', onLoad)
       timers.current.forEach(t => window.clearTimeout(t))
     }
   }, [])

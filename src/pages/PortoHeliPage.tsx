@@ -52,6 +52,9 @@ const highest = Math.max(...PH_YACHTS.flatMap(y => dates.map(d => priceOf(y, d))
 
 const eur = (n: number, lang: Lang) =>
   lang === 'en' ? `€${n.toLocaleString('en-GB', { maximumFractionDigits: 0 })}` : `${n.toLocaleString('de-DE', { maximumFractionDigits: 0 })} €`
+// Ungefaehrer US-Dollar-Betrag (nur EN-Seite), auf 10 USD gerundet, Kurs: PH_CONFIG.usdRate. Verbindlich ist immer der Euro-Preis.
+const usdN = (n: number) => `$${(Math.round((n * PH_CONFIG.usdRate) / 10) * 10).toLocaleString('en-US')}`
+const usd = (n: number) => `≈ ${usdN(n)}`
 const MONTHS: Record<Lang, string[]> = {
   de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -145,6 +148,7 @@ const T = {
     sumPick: (p: string) => `Ab ${p} pro Woche. Wählen Sie eine freie Woche, dann sehen Sie hier Ihren Endpreis.`,
     sumTotal: 'Gesamtpreis für die Yacht, alles inklusive',
     sumPp: (p: string, g: number) => `${p} p. P. bei ${g} Gästen`,
+    usdNote: '',
     incl: [
       'Inklusive: Yacht-Urlaub-Skipper, alle Charter-Nebenkosten, Dinghy mit Außenborder, Bettwäsche, Handtücher, Welcome Pack',
       'Bordkasse für Treibstoff, Häfen und Verpflegung (auch für den Skipper)',
@@ -260,6 +264,7 @@ const T = {
     sumPick: (p: string) => `From ${p} per week. Choose a free week and your final price appears here.`,
     sumTotal: 'Total price for the yacht, everything included',
     sumPp: (p: string, g: number) => `${p} p. p. with ${g} guests`,
+    usdNote: 'US$ amounts are approximate (€1 = US$1.10). Prices and payments are in euros; your bank’s or card’s exchange rate applies.',
     incl: [
       'Included: Yacht-Urlaub skipper, all charter extras, dinghy with outboard, bed linen, towels, welcome pack',
       'Kitty for fuel, harbour fees and provisions (also for the skipper)',
@@ -291,7 +296,7 @@ const T = {
       ['What is included in the price?', 'One price for everything around the yacht: catamaran for 7 nights, Yacht-Urlaub skipper, all charter extras, dinghy with outboard, bed linen, towels and welcome pack. On site you only pay the kitty (fuel, harbour fees, provisions incl. the skipper) and leave the deposit.'],
       ['Where does the skipper sleep?', 'In the crew cabin. The guest cabins stay yours, which is why we state the number of guests without skipper for each yacht.'],
       ['How windy is it in the Argolic Gulf?', 'The gulf is well sheltered and usually calmer than the Cyclades. In high summer a fresh breeze often blows in the afternoon, ideal for sailing.'],
-      ['How do I pay?', 'Payment is made in two instalments: 50% on booking, with the booking confirmation that you receive from us shortly after your booking request, and the remaining 50% six weeks before the start of your trip. Nothing is paid when you book on this page.'],
+      ['How do I pay?', 'Payment is made in two instalments: 50% on booking, with the booking confirmation that you receive from us shortly after your booking request, and the remaining 50% six weeks before the start of your trip. Nothing is paid when you book on this page. All prices and payments are in euros. The US-dollar amounts shown on this page are approximate (€1 = US$1.10); the exact amount depends on the exchange rate of your bank or card at the time of payment.'],
     ] as [string, string][],
     ctaKick: 'New in the fleet', ctaH2: 'Brand-new Lagoon 43: the first weeks are already taken',
     ctaText: 'Our 2026 newcomer is in demand. Secure your preferred week before word gets around about the area. Questions? We advise you free of charge and without obligation.',
@@ -435,6 +440,7 @@ export default function PortoHeliPage() {
   }
 
   const sideFromPrice = eur(lowest, lang)
+  const usdOn = lang === 'en' // US-Dollar-Richtwert nur auf der EN-Seite (yacht-holiday.net)
   const waHref = `https://wa.me/436602652481?text=${encodeURIComponent(t.waText)}`
 
   return (
@@ -480,7 +486,7 @@ export default function PortoHeliPage() {
           <aside className="ph-side" aria-label={t.sideH}>
             <h3>{t.sideH}</h3>
             <table><tbody>{t.side.map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>)}</tbody></table>
-            <p className="from">{t.sideFrom}<b>{sideFromPrice}</b></p>
+            <p className="from">{t.sideFrom}<b>{sideFromPrice}</b>{usdOn && <small className="ph-usd">{usd(lowest)}</small>}</p>
             <a className="btn btn-gold" href="#buchen">{t.sideCta}</a>
           </aside>
         </div>
@@ -494,7 +500,7 @@ export default function PortoHeliPage() {
           <p className="ph-intro">{t.routeIntro}</p>
           <div className="ph-route">
             <figure className="ph-map">
-              <img src={`/images/porto-heli/route-map-${lang}.webp`} alt={t.mapAlt} width={840} height={1620} loading="lazy" />
+              <img src={`/images/porto-heli/route-map-${lang}.webp`} srcSet={`/images/porto-heli/route-map-${lang}-700.webp 700w, /images/porto-heli/route-map-${lang}.webp 1050w`} sizes="(max-width: 760px) 100vw, 680px" alt={t.mapAlt} width={840} height={1620} loading="lazy" />
             </figure>
             <div>
               <p className="ph-rt">{t.routeDetails}</p>
@@ -558,7 +564,7 @@ export default function PortoHeliPage() {
                     {/* Neuer Tab: wer in der Buchung steckt, soll Auswahl und Wunschwoche nicht verlieren */}
                     <Link className="ml" to={yachtModelPath(y.model.toLowerCase().replace(/\s+/g, '-'), lang)} target="_blank" rel="noopener">{t.modelLink(y.model)} →</Link>
                     <div className="pz">
-                      <div><small>{t.weekFrom}</small><strong>{t.from} {eur(p, lang)}</strong><small>{t.pp(eur(ppOf(y, p), lang))}</small></div>
+                      <div><small>{t.weekFrom}</small><strong>{t.from} {eur(p, lang)}</strong><small>{t.pp(eur(ppOf(y, p), lang))}</small>{usdOn && <small className="ph-usd">{usd(p)} · {usdN(ppOf(y, p))} p. p.</small>}</div>
                       <button type="button" className="btn btn-navy" onClick={() => pickYacht(y.id, true)}>{t.dates}</button>
                     </div>
                   </div>
@@ -654,7 +660,7 @@ export default function PortoHeliPage() {
                 <div><p className="who">{yacht.model} {t.withSkipper}</p>
                   <p className="when">{week && price ? `${lang === 'en' ? 'Fri' : 'Fr'} ${dm(week, lang)} – ${lang === 'en' ? 'Fri' : 'Fr'} ${dmy(plus7(week), lang)} · ${t.nights}` : t.noWeek}</p></div>
                 {week && price ? (
-                  <div className="price">{eur(price, lang)}<small>{t.sumTotal} · {t.sumPp(eur(ppOf(yacht, price), lang), yacht.guests)}</small></div>
+                  <div className="price">{eur(price, lang)}<small>{t.sumTotal} · {t.sumPp(eur(ppOf(yacht, price), lang), yacht.guests)}</small>{usdOn && <small className="ph-usd">{usd(price)} · {usdN(ppOf(yacht, price))} p. p.</small>}{usdOn && <small className="ph-usd-note">{t.usdNote}</small>}</div>
                 ) : (
                   <p style={{ fontSize: '0.95rem', color: 'rgba(255,255,255,.75)' }}>{t.sumPick(eur(minPrice(yacht), lang))}</p>
                 )}
@@ -785,6 +791,7 @@ const CSS = `
 .ph-side .btn{width:100%;margin-top:18px}
 .ph-side .from{margin-top:16px!important;font-size:.82rem;color:rgba(255,255,255,.8)}
 .ph-side .from b{display:block;font-size:1.65rem;color:#fff;line-height:1.2}
+.ph-side .from .ph-usd{display:block;font-size:.85rem;font-weight:400;color:rgba(255,255,255,.8);margin-top:2px}
 .ph-route{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:start}
 @media(max-width:900px){.ph-route{grid-template-columns:minmax(0,1fr)}}
 .ph-map{margin:0;position:sticky;top:88px;display:flex;flex-direction:column;align-items:center}
@@ -831,6 +838,8 @@ const CSS = `
 .ph-yc .pz{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .ph-yc .pz small{display:block;font-size:.8rem;color:var(--gray)}
 .ph-yc .pz strong{font-size:1.4rem;color:var(--navy);white-space:nowrap}
+.ph-yc .pz .ph-usd{margin-top:2px}
+.ph-sum .price .ph-usd-note{font-size:.72rem;color:rgba(255,255,255,.65);margin-top:6px;line-height:1.4}
 .ph-yc .btn{padding:12px 16px}
 .ph-book{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
 @media(max-width:960px){.ph-book{grid-template-columns:minmax(0,1fr)}}
