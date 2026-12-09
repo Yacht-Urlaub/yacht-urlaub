@@ -175,7 +175,7 @@ export default function CharterPage() {
                   <p style={{ color: 'var(--gray)', fontSize: '0.92rem' }}>{s.thanksSub}</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit}
+                <form onSubmit={handleSubmit} data-form-name="charter-anfrage"
                   style={{ background: '#fff', borderRadius: '8px', padding: '2rem', boxShadow: '0 2px 16px rgba(0,0,0,0.07)' }}>
 
                   <div className="charter-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>

@@ -337,7 +337,7 @@ export default function KabinenPage() {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} data-form-name="kabinen-buchung">
 
               {/* Reise + Personen */}
               <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem', marginBottom: '1rem' }}>

@@ -48,7 +48,7 @@ function RequestForm({ m, lang }: { m: Model; lang: Lang }) {
     )
   }
   return (
-    <form className="form" noValidate onSubmit={submit}>
+    <form className="form" data-form-name="yachtmodell-anfrage" noValidate onSubmit={submit}>
       <label className="f">{u.fName}<input className="inp" name="name" autoComplete="name" value={form.name} onChange={set('name')} aria-invalid={badName} /></label>
       <label className="f">{u.fMail}<input className="inp" name="email" type="email" autoComplete="email" value={form.email} onChange={set('email')} aria-invalid={badMail} /></label>
       <label className="f">{u.fPeriod}<input className="inp" name="zeitraum" placeholder={u.fPeriodPh} value={form.zeitraum} onChange={set('zeitraum')} /></label>

@@ -135,6 +135,7 @@ export default function Footer() {
             action="https://yacht-urlaub.us10.list-manage.com/subscribe/post?u=cefebb6fcf8136469892f293c&amp;id=13f58451c3"
             method="post"
             id="mc-embedded-subscribe-form"
+            data-form-name="newsletter"
             name="mc-embedded-subscribe-form"
             target="_blank"
             style={{ display: 'flex', gap: '0.75rem', flex: '1 1 280px', maxWidth: '420px', flexWrap: 'wrap' }}
