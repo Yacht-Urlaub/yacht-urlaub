@@ -38,9 +38,9 @@ export default function Hero() {
     <section id="home" style={{ position: 'relative', height: '100vh', minHeight: '600px', overflow: 'hidden' }}>
       {/* Hintergrund: Poster-Bild (LCP, frueh geladen) + Video darueber */}
       <picture>
-        <source media="(max-width: 767px)" srcSet="/images/hero/hero-poster-mobile.webp" />
+        <source media="(max-width: 767px)" srcSet="/images/hero/hero-karibik-mobile.webp" />
         <img
-          src="/images/hero/hero-poster-1600.webp"
+          src="/images/hero/hero-karibik-1600.webp"
           alt=""
           width={1600}
           height={900}
@@ -54,7 +54,7 @@ export default function Hero() {
         muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
       >
-        {videoOn && <source src="/header-hq-720.mp4" type="video/mp4" />}
+        {videoOn && <source src="/header-1080.mp4" type="video/mp4" />}
       </video>
 
       {/* Overlay */}
