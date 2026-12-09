@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLang, type Lang } from '../i18n'
-import { STAND_EVENT, zurStrecke, type BuchungsStand } from '../lib/direktbuchung'
+import { STAND_EVENT, WAHL_EVENT, zurStrecke, type BuchungsStand, type TerminWahl } from '../lib/direktbuchung'
+import { ladeKalender, type Kalender } from '../lib/planyo'
 
 // Bausteine der Package-Vorlage mit Direktbuchung (Konzept Block 1, Pos. 2.1):
 // Vertrauensleiste, Buchungskarte (Desktop, läuft rechts mit) und Preisleiste (Handy, unten).
@@ -19,6 +20,7 @@ const T = {
       ['Persönliche Beratung', 'Mo–Fr 10–19 Uhr, Sa 13–17 Uhr'],
     ],
     tel: 'Anrufen', wa: 'WhatsApp',
+    naechste: 'Nächste freie Termine', woche: '7 Tage', alle: 'Alle Termine', laedt: 'Termine werden geladen …', plaetze: (n: number) => `noch ${n} Plätze`,
   },
   en: {
     ab: 'from', pp: 'p. p.', tage: 'days', personen: 'people', gesamt: 'Total', anzahlung: 'Deposit',
@@ -31,6 +33,7 @@ const T = {
       ['Personal advice', 'Mon–Fri 10am–7pm, Sat 1–5pm (CET)'],
     ],
     tel: 'Call', wa: 'WhatsApp',
+    naechste: 'Next available dates', woche: '7 days', alle: 'All dates', laedt: 'Loading dates …', plaetze: (n: number) => `${n} places left`,
   },
 }
 
@@ -140,6 +143,50 @@ export function BuchungsLeiste({ pkg, ab }: { pkg: string; ab: string }) {
         )}
       </div>
       <button type="button" className="btn btn-gold" tabIndex={sichtbar ? 0 : -1} onClick={zurStrecke}>{gewaehlt ? t.weiter : t.termine}</button>
+    </div>
+  )
+}
+
+const wt = (s: string, lang: Lang) =>
+  new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'de-AT', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(s + 'T00:00:00Z'))
+
+/** Oben auf der Seite: die nächsten buchbaren 7-Tage-Termine mit Preis aus Planyo. Klick übernimmt den Termin in die Strecke. */
+export function NaechsteTermine({ pkg }: { pkg: string }) {
+  const lang = useLang()
+  const t = T[lang]
+  const [kal, setKal] = useState<Kalender | null>(null)
+  useEffect(() => {
+    if (window.__PRERENDER__) return
+    let aktiv = true
+    ladeKalender(pkg, lang).then((k) => { if (aktiv) setKal(k) }).catch(() => {})
+    return () => { aktiv = false }
+  }, [pkg, lang])
+  const heute = new Date().toISOString().slice(0, 10)
+  const termine = kal
+    ? Object.keys(kal.tage).sort().filter((d) => d > heute && (kal.tage[d][7]?.frei ?? 0) > 0).slice(0, 4)
+    : []
+  const waehle = (start: string) => {
+    window.dispatchEvent(new CustomEvent<TerminWahl>(WAHL_EVENT, { detail: { pkg, start, dauer: 7 } }))
+    requestAnimationFrame(zurStrecke)
+  }
+  if (kal && termine.length === 0) return null
+  return (
+    <div className="pv-termine" data-track-visible="next_dates">
+      <p className="pv-termine-titel">{t.naechste} <span>· {t.woche}, {t.pp}</span></p>
+      <div className="pv-termine-liste">
+        {!kal && <span className="pv-termine-laedt">{t.laedt}</span>}
+        {termine.map((d) => {
+          const k = kal!.tage[d][7]!
+          return (
+            <button key={d} type="button" className="pv-termin" onClick={() => waehle(d)}>
+              <strong>{wt(d, lang)}</strong>
+              <span>{eur(k.preis, lang)}</span>
+              {k.frei <= 4 && <em>{t.plaetze(k.frei)}</em>}
+            </button>
+          )
+        })}
+        {kal && <button type="button" className="pv-termin alle" onClick={zurStrecke}>{t.alle} →</button>}
+      </div>
     </div>
   )
 }

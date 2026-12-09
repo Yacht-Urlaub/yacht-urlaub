@@ -522,3 +522,19 @@ img {
   .pv-layout { display: block; }
   .pv-layout > .pv-rechts { display: none; }
 }
+.pv-termine { margin: 0 0 2rem; }
+.pv-termine-titel { font-weight: 700; color: var(--navy); font-size: 0.95rem; margin: 0 0 0.6rem; }
+.pv-termine-titel span { font-weight: 400; color: var(--gray); font-size: 0.85rem; }
+.pv-termine-liste { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.pv-termin { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; min-width: 9.5rem; padding: 0.65rem 0.9rem; border: 1px solid #bfe3f9; border-radius: 10px; background: var(--blue-pale); font: inherit; color: var(--navy); cursor: pointer; text-align: left; transition: border-color 0.15s, box-shadow 0.15s; }
+.pv-termin:hover, .pv-termin:focus-visible { border-color: var(--blue); box-shadow: 0 2px 10px rgba(2, 117, 178, 0.15); }
+.pv-termin strong { font-size: 0.9rem; }
+.pv-termin span { color: var(--blue); font-weight: 700; font-size: 1rem; }
+.pv-termin em { font-style: normal; font-size: 0.7rem; color: #b45309; font-weight: 700; }
+.pv-termin.alle { justify-content: center; background: #fff; border-style: dashed; border-color: #c3ccd6; color: var(--blue); font-weight: 700; font-size: 0.88rem; }
+.pv-termine-laedt { color: var(--gray); font-size: 0.88rem; padding: 0.6rem 0; }
+@media (max-width: 560px) {
+  .pv-termine-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pv-termin { min-width: 0; padding: 0.55rem 0.7rem; }
+  .pv-termin.alle { grid-column: 1 / -1; align-items: center; }
+}

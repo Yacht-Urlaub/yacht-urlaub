@@ -18,7 +18,7 @@ import {
   ladeKalender, ladePreis, buche, abPreis, PlanyoError,
   type Auswahl, type Buchung, type Dauer, type Kalender, type Kontakt, type Preis,
 } from '../lib/planyo'
-import { STAND_EVENT, type BuchungsStand } from '../lib/direktbuchung'
+import { STAND_EVENT, WAHL_EVENT, type BuchungsStand, type TerminWahl } from '../lib/direktbuchung'
 
 /* ------------------------------------------------------------------ Texte */
 
@@ -262,6 +262,18 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
   const anzahlungText = String(kal?.anzahlung || '')
   const anteil = /^\s*\d+(?:[.,]\d+)?\s*%\s*$/.test(anzahlungText) ? Number(anzahlungText.replace('%', '').replace(',', '.')) / 100 : null
   const anzahlung = gesamt !== null && anteil !== null ? Math.round(gesamt * anteil * 100) / 100 : null
+
+  // Termin aus der Leiste „Nächste freie Termine“ übernehmen (zurück auf Schritt 1)
+  useEffect(() => {
+    const on = (e: Event) => {
+      const w = (e as CustomEvent<TerminWahl>).detail
+      if (!w || w.pkg !== pkg) return
+      setHinweisTag(null)
+      setZ((v) => v.schritt === 5 ? v : ({ ...v, schritt: 1, monat: w.start.slice(0, 7), kennung: null, auswahl: { ...v.auswahl, start: w.start, dauer: w.dauer } }))
+    }
+    window.addEventListener(WAHL_EVENT, on)
+    return () => window.removeEventListener(WAHL_EVENT, on)
+  }, [pkg])
 
   // Stand für Buchungskarte (Desktop) und Preisleiste (Handy) der Package-Seite
   const terminOk = !!a.start && buchbar(a.start, a.dauer)

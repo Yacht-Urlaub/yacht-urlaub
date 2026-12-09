@@ -12,7 +12,7 @@ import { useLang, enPkgSlugs, enPkgPath, isEnHost, BASE_DE, BASE_EN } from '../i
 import type { PriceBlock, Addon } from '../components/Packages'
 import Buchungsstrecke from '../components/Buchungsstrecke'
 import Bewertungen from '../components/Bewertungen'
-import { BuchungsKarte, BuchungsLeiste, Vertrauen } from '../components/PackageBuchungsbox'
+import { BuchungsKarte, BuchungsLeiste, NaechsteTermine, Vertrauen } from '../components/PackageBuchungsbox'
 import { ladeKalender, abPreis as berechneAbPreis } from '../lib/planyo'
 import { DIREKTBUCHUNG, DIREKT_ANKER, DIREKT_ECKDATEN, zurStrecke } from '../lib/direktbuchung'
 
@@ -199,7 +199,7 @@ const L = {
     indivSub: 'Sie möchten lieber eine eigene Route, andere Termine oder ein individuelles Angebot?',
     start: 'ANFRAGE STARTEN', notFound: 'Package nicht gefunden', home: 'Zur Startseite',
     buchen: '/buchen', planer: '/urlaubsplaner', faq: '/faq',
-    termine: 'Termine & Preise', dauer: 'Reisedauer', dauerW: '7, 10 oder 14 Tage', gruppe: 'Gruppe', gruppeW: 'Personen',
+    termine: 'Termine & Preise', dauer: 'Reisedauer', dauerW: '7, 10 oder 14 Tage', gruppe: 'Gruppe',
     checkin: 'Start', anz: 'Anzahlung', anzW: 'Rest 4 Wochen vor Reisebeginn', tage: 'Tage' },
   en: { included: 'included:', facts: 'Facts:', route: 'The route', detail: 'Your journey details',
     map: 'Route map', maps: 'Route maps', impressions: 'Gallery', prices: 'Prices', base: 'Base price',
@@ -210,7 +210,7 @@ const L = {
     indivSub: 'Prefer your own route, different dates or an individual quote?',
     start: 'GET A QUOTE', notFound: 'Package not found', home: 'Back to homepage',
     buchen: '/en/book-now', planer: '/en/holiday-planner', faq: '/en/faq',
-    termine: 'Dates & prices', dauer: 'Duration', dauerW: '7, 10 or 14 days', gruppe: 'Group', gruppeW: 'people',
+    termine: 'Dates & prices', dauer: 'Duration', dauerW: '7, 10 or 14 days', gruppe: 'Group',
     checkin: 'Check-in', anz: 'Deposit', anzW: 'balance 4 weeks before departure', tage: 'days' },
 }
 
@@ -339,7 +339,7 @@ export default function PackageDetailPage() {
         {direkt && eck && (
           <dl className="pv-fakten">
             <div><dt>{s.dauer}</dt><dd>{s.dauerW}</dd></div>
-            <div><dt>{s.gruppe}</dt><dd>{eck.personen} {s.gruppeW}</dd></div>
+            <div><dt>{s.gruppe}</dt><dd>{eck.personen[lang]}</dd></div>
             <div><dt>{s.checkin}</dt><dd>{eck.start[lang]}</dd></div>
             <div><dt>{s.anz}</dt><dd>25 % · {s.anzW}</dd></div>
           </dl>
@@ -347,8 +347,8 @@ export default function PackageDetailPage() {
         {pkg.heroIntro && (
           <p style={{ ...pStyle, fontSize: '1.02rem', marginBottom: '2.5rem', maxWidth: '860px' }}>{pkg.heroIntro}</p>
         )}
+        {direkt && <NaechsteTermine pkg={pkg.id} />}
         {direkt && <Vertrauen />}
-        {direkt && <Buchungsstrecke key={pkg.id} pkg={pkg.id} titel={pkg.title} />}
 
         <div className={direkt ? 'pv-layout' : undefined}>
         <div className="pv-links">
@@ -508,6 +508,15 @@ export default function PackageDetailPage() {
           )}
         </div>
 
+        </div>
+        {direkt && <div className="pv-rechts"><BuchungsKarte pkg={pkg.id} ab={abAnzeige} /></div>}
+        </div>
+
+        {/* Buchung nach Route, Leistungen und Karte (erst überzeugen, dann buchen) */}
+        {direkt && <Buchungsstrecke key={pkg.id} pkg={pkg.id} titel={pkg.title} />}
+
+        <div className={direkt ? 'pv-layout' : undefined}>
+        <div className="pv-links">
         {/* {s.detail} */}
         <div style={{ marginBottom: '4rem', maxWidth: '860px' }}>
           <h2 style={h2Style}>{s.detail}</h2>
