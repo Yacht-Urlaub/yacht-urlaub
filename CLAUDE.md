@@ -184,6 +184,9 @@ wenn hoechstens 100 EUR darunter oder 150 EUR darueber, sonst aufrunden auf
 dem Artefakt "Segeln ab Porto Heli" und muessen mit ihm uebereinstimmen. Die Buchung geht als
 Formular `porto-heli-buchung` ueber `sendForm` an `CONTACT_TO`; die Mail
 enthaelt die interne Kalkulation und die Booking-Manager-Yacht-ID.
+Auf der **EN-Seite** steht neben den Euro-Preisen ein ungefaehrer US-Dollar-Betrag (Seitenleiste, Yacht-Karten, Buchungs-Zusammenfassung, Zahlungs-FAQ):
+Kurs `PH_CONFIG.usdRate` in `src/data/portoHeli.ts` (1 EUR = 1,10 USD, Durchschnitt der letzten Monate; gelegentlich pruefen), auf 10 USD gerundet.
+Verbindlich bleibt der Euro-Preis; Schema und Buchungsmail bleiben in EUR.
 
 ## SEO-, AEO- und GEO-Standard (verbindlich, alle 14 Tage prüfen)
 

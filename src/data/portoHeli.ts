@@ -27,6 +27,7 @@ export const PH_CONFIG = {
   stand: '2026-12-06', // Stand Booking Manager (ISO)
   skipper: 1950, // Yacht-Urlaub-Skipper, fix inklusive (EUR)
   deposit: 4000, // Kaution (EUR)
+  usdRate: 1.10, // Richtkurs 1 EUR = 1,10 USD (Durchschnitt der letzten Monate, Stand 09.12.2026); nur fuer die ungefaehre USD-Anzeige auf der EN-Seite
 }
 
 export const PH_YACHTS: PhYacht[] = [
