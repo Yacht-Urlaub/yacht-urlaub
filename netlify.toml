@@ -984,6 +984,11 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
   for = "/images/*-800.webp"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"

@@ -4,6 +4,7 @@ import { useLang, enPkgSlugs } from '../i18n'
 import { packagesEn } from '../data/packagesEn'
 import { selectItemAttrs, pkgCategory } from '../engagement'
 import { DIREKTBUCHUNG } from '../lib/direktbuchung'
+import { NaechsterTermin } from './PackageBuchungsbox'
 
 export type Stop = { name: string; text: string }
 export type DetailSection = { heading?: string; intro?: string; stops: Stop[] }
@@ -1078,6 +1079,7 @@ export default function Packages() {
                 <p style={{ color: '#555', fontSize: '0.85rem', lineHeight: 1.6, flex: 1, marginBottom: '1.25rem' }}>
                   {pkg.subtitle}
                 </p>
+                {DIREKTBUCHUNG.has(pkg.id) && <NaechsterTermin pkg={pkg.id} />}
                 <Link
                   to={pkgHref(pkg.id)}
                   {...selectItemAttrs('home_packages', pkg.id, pkg.title, pkgCategory(pkg.id))}

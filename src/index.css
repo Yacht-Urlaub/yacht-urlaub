@@ -538,3 +538,46 @@ img {
   .pv-termin { min-width: 0; padding: 0.55rem 0.7rem; }
   .pv-termin.alle { grid-column: 1 / -1; align-items: center; }
 }
+
+/* Startseite: nächster freier Termin auf Package-Karten */
+.pv-naechster { margin: -0.5rem 0 1rem; font-size: 0.8rem; color: var(--navy); min-height: 1.3em; }
+.pv-naechster span { color: var(--gray); }
+.pv-naechster strong { color: var(--blue); }
+
+/* Startseite: Vertrauensleiste im Hero */
+.hero-vertrauen { position: absolute; bottom: 2rem; left: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.6rem; list-style: none; margin: 0; padding: 0 1rem; font-size: 0.78rem; letter-spacing: 0.04em; color: rgba(255,255,255,0.9); }
+.hero-vertrauen li + li::before { content: '·'; margin-right: 1.6rem; opacity: 0.6; }
+@media (max-width: 767px) { .hero-vertrauen { position: static; margin-top: 1.75rem; gap: 0.3rem 0.9rem; font-size: 0.72rem; max-width: 320px; } .hero-vertrauen li + li::before { margin-right: 0.9rem; } }
+
+/* Startseite: Wonach sehnen Sie sich? */
+.se-sektion { background: var(--gray-light); }
+.se-kicker { color: var(--blue); font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 0.75rem; font-weight: 600; }
+.se-raster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.se-karte { position: relative; overflow: hidden; border-radius: 6px; aspect-ratio: 3 / 4; box-shadow: 0 4px 24px rgba(0,0,0,0.12); background: var(--navy); }
+.se-karte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.se-karte:hover img { transform: scale(1.05); }
+.se-karte::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,27,47,0.92) 0%, rgba(7,27,47,0.45) 50%, rgba(7,27,47,0.05) 100%); }
+.se-inhalt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 1.5rem; color: #fff; }
+.se-zeile { font-size: 0.78rem; font-style: italic; opacity: 0.85; margin-bottom: 0.35rem; }
+.se-inhalt h3 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 1.35rem; line-height: 1.25; margin-bottom: 0.6rem; color: #fff; }
+.se-text { font-size: 0.82rem; line-height: 1.65; color: rgba(255,255,255,0.82); margin-bottom: 1rem; }
+.se-ziele { display: flex; flex-direction: column; gap: 0.35rem; }
+.se-ziele a { color: var(--gold); font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+.se-ziele a:hover { text-decoration: underline; }
+.se-fuer { margin-top: 2rem; text-align: center; font-size: 0.88rem; color: var(--gray); }
+.se-fuer a { color: var(--blue); font-weight: 600; text-decoration: none; }
+@media (max-width: 1100px) { .se-raster { grid-template-columns: repeat(2, 1fr); } .se-karte { aspect-ratio: 4 / 5; } }
+@media (max-width: 560px) { .se-raster { grid-template-columns: 1fr; } .se-karte { aspect-ratio: 4 / 5; } }
+
+/* Startseite: Ein Tag an Bord – Desktop 5 in einer Reihe, darunter waagerecht wischbar (keine leeren Plätze) */
+.tag-sektion { background: #fff; }
+.tag-reihe { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.tag-bild img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 6px; display: block; }
+.tag-bild p { margin-top: 0.75rem; font-size: 0.88rem; line-height: 1.55; color: var(--navy); }
+.tag-bild strong { display: block; color: var(--blue); font-size: 0.78rem; letter-spacing: 0.08em; margin-bottom: 0.2rem; }
+.tag-cta { text-align: center; margin-top: 2.5rem; }
+@media (max-width: 900px) {
+  .tag-reihe { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.9rem; padding-bottom: 0.75rem; margin-right: -1.25rem; padding-right: 1.25rem; }
+  .tag-bild { flex: 0 0 72%; scroll-snap-align: start; }
+}
+@media (min-width: 561px) and (max-width: 900px) { .tag-bild { flex-basis: 42%; } }

@@ -190,3 +190,36 @@ export function NaechsteTermine({ pkg }: { pkg: string }) {
     </div>
   )
 }
+
+/** Kleiner Hinweis „Nächster freier Termin“ für Package-Karten (Startseite). Lädt den Kalender erst, wenn die Karte ins Bild kommt. */
+export function NaechsterTermin({ pkg }: { pkg: string }) {
+  const lang = useLang()
+  const [an, setAn] = useState(false)
+  const [kal, setKal] = useState<Kalender | null>(null)
+  const [el, setEl] = useState<HTMLElement | null>(null)
+  useEffect(() => {
+    if (!el || window.__PRERENDER__) return
+    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { setAn(true); io.disconnect() } }, { rootMargin: '200px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [el])
+  useEffect(() => {
+    if (!an) return
+    let aktiv = true
+    ladeKalender(pkg, lang).then((k) => { if (aktiv) setKal(k) }).catch(() => {})
+    return () => { aktiv = false }
+  }, [an, pkg, lang])
+  const heute = new Date().toISOString().slice(0, 10)
+  const d = kal ? Object.keys(kal.tage).sort().find((x) => x > heute && (kal.tage[x][7]?.frei ?? 0) > 0) : undefined
+  const k = d ? kal!.tage[d][7]! : null
+  return (
+    <p ref={setEl} className="pv-naechster" aria-live="polite">
+      {k && d ? (
+        <>
+          <span>{lang === 'en' ? 'Next available' : 'Nächster freier Termin'}</span>{' '}
+          <strong>{kurz(d, lang)}</strong> · {T[lang].ab} {eur(k.preis, lang)} {T[lang].pp}
+        </>
+      ) : ' '}
+    </p>
+  )
+}

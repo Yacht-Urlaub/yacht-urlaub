@@ -10,37 +10,42 @@ const enter = <T extends object>(from: T): T | false => (hadPrerender ? false : 
 export default function Hero() {
   const lang = useLang()
   const videoRef = useRef<HTMLVideoElement>(null)
-  // Das Hintergrundvideo (~3 MB) nur auf breiten Bildschirmen, ohne
-  // Datensparmodus/reduzierte Bewegung und erst nach dem Laden der Seite —
-  // sonst konkurriert es auf Mobilgeraeten mit allem anderen um die
-  // Bandbreite. Bis dahin (und dauerhaft auf Mobil) steht das Poster-Bild.
-  const [videoOn, setVideoOn] = useState(false)
+  // Kurzer Stimmungs-Loop statt des alten 12-MB-Films: Desktop 720p (~2,2 MB, 15 s),
+  // Handy hochkant (~0,5 MB, 6,6 s) nur ohne Datensparmodus und nicht bei 2G/3G.
+  // Geladen wird erst nach dem Seitenaufbau; bis dahin (und bei reduzierter Bewegung)
+  // steht das Poster-Bild, das zugleich das LCP-Element ist.
+  const [video, setVideo] = useState<string | null>(null)
   useEffect(() => {
     const wide = window.matchMedia('(min-width: 768px)').matches
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    const langsam = conn?.saveData || /2g|3g/.test(conn?.effectiveType ?? '')
     // Beim Prerender (Snapshot) kein Video: die <source>-Tags sollen nicht im statischen HTML stehen
-    if (!wide || reduce || saveData || window.__PRERENDER__) return
-    const start = () => setVideoOn(true)
+    if (reduce || langsam || window.__PRERENDER__) return
+    const start = () => setVideo(wide ? '/video/startseite-720.mp4' : '/video/startseite-mobil.mp4')
     if (document.readyState === 'complete') { start(); return }
     window.addEventListener('load', start, { once: true })
     return () => window.removeEventListener('load', start)
   }, [])
   useEffect(() => {
-    if (!videoOn) return
+    if (!video) return
     const v = videoRef.current
     if (!v) return
     v.muted = true
     v.load()
     v.play().catch(() => {})
-  }, [videoOn])
+  }, [video])
+  const en = lang === 'en'
+  const vertrauen = en
+    ? ['★ 5.0 on Google', 'Trusted Shops 5.00', 'Skipper included', '10+ years of experience']
+    : ['★ 5,0 bei Google', 'Trusted Shops 5,00', 'Skipper inklusive', 'Über 10 Jahre Erfahrung']
   return (
     <section id="home" style={{ position: 'relative', height: '100vh', minHeight: '600px', overflow: 'hidden' }}>
       {/* Hintergrund: Poster-Bild (LCP, frueh geladen) + Video darueber */}
       <picture>
-        <source media="(max-width: 767px)" srcSet="/images/hero/hero-karibik-mobile.webp" />
+        <source media="(max-width: 767px)" srcSet="/video/startseite-mobil-poster.webp" />
         <img
-          src="/images/hero/hero-karibik-1600.webp"
+          src="/video/startseite-poster.webp"
           alt=""
           width={1600}
           height={900}
@@ -54,13 +59,13 @@ export default function Hero() {
         muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
       >
-        {videoOn && <source src="/header-1080.mp4" type="video/mp4" />}
+        {video && <source src={video} type="video/mp4" />}
       </video>
 
       {/* Overlay */}
       <div style={{
         position: 'absolute', inset: 0,
-        background: 'linear-gradient(to bottom, rgba(7,27,47,0.65) 0%, rgba(7,27,47,0.25) 45%, rgba(7,27,47,0.78) 100%)',
+        background: 'linear-gradient(to bottom, rgba(7,27,47,0.62) 0%, rgba(7,27,47,0.42) 45%, rgba(7,27,47,0.8) 100%)',
       }} />
 
       {/* Content */}
@@ -75,26 +80,17 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.2 }}
           style={{ fontSize: '0.8rem', letterSpacing: '0.3em', textTransform: 'uppercase', marginBottom: '1.2rem', opacity: 0.8 }}
         >
-          {lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'}
+          {en ? 'Sailing holidays & yacht trips with skipper' : 'Segelurlaub & Yachtreisen mit Skipper'}
         </m.p>
 
         <m.h1
           initial={enter({ opacity: 0, y: 30 })}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.4 }}
-          style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 5rem)', fontWeight: 700, lineHeight: 1.15, marginBottom: '0.5rem' }}
+          style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 5rem)', fontWeight: 700, lineHeight: 1.15, marginBottom: '1.25rem' }}
         >
-          {lang === 'en' ? 'Sailing holidays & yacht trips with\u00a0skipper' : 'Segelurlaub & Yachtreisen mit\u00a0Skipper'}
+          {en ? 'A holiday that stays with you for\u00a0life.' : 'Urlaub, der ein Leben lang\u00a0bleibt.'}
         </m.h1>
-
-        <m.p
-          initial={enter({ opacity: 0, y: 20 })}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.6 }}
-          style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.1rem, 3vw, 1.8rem)', fontStyle: 'italic', marginBottom: '2.5rem', opacity: 0.9 }}
-        >
-          A Taste of Paradise
-        </m.p>
 
         <m.p
           initial={enter({ opacity: 0 })}
@@ -102,9 +98,9 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.8 }}
           style={{ fontSize: '0.95rem', maxWidth: '520px', lineHeight: 1.9, opacity: 0.85, marginBottom: '2.5rem' }}
         >
-          {lang === 'en'
-            ? <>For more than 10 years: high-quality <Link to="/en/sailing-holiday" style={{ color: '#fff', textDecoration: 'underline' }}>sailing holidays</Link> with skipper — from Croatia to the Caribbean, for beginners to luxury.</>
-            : <>Seit über 10 Jahren <Link to="/segelurlaub" style={{ color: '#fff', textDecoration: 'underline' }}>Segelurlaub</Link> und Yachtreisen mit Qualität — von Kroatien bis Karibik, für Einsteiger bis Luxury.</>}
+          {en
+            ? <>Turquoise bays, time with the people you love and a skipper who takes care of everything. <Link to="/en/sailing-holiday" style={{ color: '#fff', textDecoration: 'underline' }}>Sailing holidays</Link> from Croatia to the Caribbean – no experience needed.</>
+            : <>Türkisblaue Buchten, Zeit mit Ihren Liebsten und ein Skipper, der sich um alles kümmert. <Link to="/segelurlaub" style={{ color: '#fff', textDecoration: 'underline' }}>Segelurlaub</Link> von Kroatien bis Karibik – auch ganz ohne Vorkenntnisse.</>}
         </m.p>
 
         <m.div
@@ -113,28 +109,23 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 1.0 }}
           style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}
         >
-          <Link to={lang === 'en' ? '/en/holiday-planner' : '/urlaubsplaner'} className="btn btn-gold" style={{ fontSize: '0.82rem', padding: '14px 32px' }}>
-            {lang === 'en' ? 'Plan your holiday →' : 'Urlaub planen →'}
-          </Link>
-          <a href="#toerns" className="btn btn-outline" style={{ fontSize: '0.82rem', padding: '14px 32px' }}>
-            {lang === 'en' ? 'Our trips' : 'Törns entdecken'}
+          <a href="#sehnsucht" className="btn btn-gold" style={{ fontSize: '0.82rem', padding: '14px 32px' }}>
+            {en ? 'Find your trip ↓' : 'Ihren Törn finden ↓'}
           </a>
+          <Link to={en ? '/en/cruises/dalmatia-croatia' : '/packages/dalmatien'} className="btn btn-outline" style={{ fontSize: '0.82rem', padding: '14px 32px' }}>
+            {en ? 'See available dates' : 'Freie Termine ansehen'}
+          </Link>
         </m.div>
 
-        {/* Scroll indicator */}
-        <m.div
+        {/* Vertrauensleiste statt Scroll-Hinweis */}
+        <m.ul
+          className="hero-vertrauen"
           initial={enter({ opacity: 0 })}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          style={{ position: 'absolute', bottom: '2.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', opacity: 0.6 }}
+          transition={{ delay: 1.3 }}
         >
-          <span style={{ fontSize: '0.7rem', letterSpacing: '0.15em', textTransform: 'uppercase' }}>{lang === 'en' ? 'Discover' : 'Entdecken'}</span>
-          <m.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            style={{ width: '1px', height: '40px', background: 'rgba(255,255,255,0.5)' }}
-          />
-        </m.div>
+          {vertrauen.map((v) => <li key={v}>{v}</li>)}
+        </m.ul>
       </div>
     </section>
   )
