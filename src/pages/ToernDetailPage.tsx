@@ -62,8 +62,8 @@ const toernData: Record<string, ToernPage> = {
           'Tatsächlich besteht ein Segelurlaub nur zu etwa 5 % aus echtem "Segeln". Die restliche Zeit genießen Sie entspannte Tage an Bord, schwimmen in kristallklarem Wasser, gehen an Land essen oder erkunden charmante Hafenstädte. Gesegelt wird, wenn Wind und Route es zulassen – ganz entspannt und immer sicher begleitet.',
           'Gerade für Einsteiger ist ein Segelurlaub die ideale Art zu reisen: jeden Tag ein neuer Ort, kein Kofferpacken, kein Hotelwechsel – und dennoch maximaler Komfort und Erholung.',
         ],
-        img: '/images/packages/Einsteiger/gallery/IMG_7874.jpg',
-        imgAlt: 'Segelurlaub für Einsteiger',
+        img: '/images/Zielgruppen/einsteiger-rovinj-1000.webp',
+        imgAlt: 'Gast fotografiert vom Vordeck einer Segelyacht die Altstadt von Rovinj in Istrien',
       },
       {
         heading: 'Segelurlaub mit Skipper – perfekt für Anfänger',

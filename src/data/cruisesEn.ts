@@ -45,8 +45,8 @@ export const cruisesEn: Record<string, CruisePage> = {
           'Then join us on one of our sailing trips all over the world! Stern or bow, starboard or port? Whether or not these terms make sense for you, our experienced skippers will give you a warm welcome and introduce you to the tongue of the sailors. You will experience and learn everything there is to know about sailing - and if you fancy it: You can be the captain of the yacht!',
           'So jump on deck and embark on a journey by Yacht-Urlaub, because with us you will have the unique combination of holidays, freedom on a yacht, joy and new experiences. Learn what sailing is all about and acquire the needed skills from our seasoned, experienced skippers. We are happy to welcome you on board and provide you with the little oomph, because on a sailing trip with Yacht-Urlaub you will get to see the most beautiful beaches with waters as clear as the blue sky, lovely harbor towns and extraordinary places to remember. We cast anchor whenever or wherever you want to be. Enjoy an unforgettable holiday experience!',
         ],
-        img: '/images/packages/Einsteiger/gallery/IMG_7874.jpg',
-        imgAlt: 'Sailing holiday for beginners',
+        img: '/images/Zielgruppen/einsteiger-rovinj-1000.webp',
+        imgAlt: 'Guest taking a photo of the old town of Rovinj in Istria from the foredeck of a sailing yacht',
       },
       {
         heading: 'Set the sails with YACHT-HOLIDAY into a new experience!',
