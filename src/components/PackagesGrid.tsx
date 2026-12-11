@@ -78,8 +78,8 @@ const packagesListDe = [
     title: 'Segeln ab Pula oder Krk',
     region: 'Kroatien · Istrien',
     text: 'Segelurlaub in Istrien und in der Marina Punat ab Pula oder Punat auf Krk.',
-    img: '/images/packages-grid/istrien.webp',
-    alt: 'Badespaß im tiefblauen Meer vor Istrien',
+    img: '/images/packages-grid/istrien-rab.webp',
+    alt: 'Luftaufnahme einer türkisen Bucht mit grünen Inseln und Segelyachten vor Anker bei Rab in der Kvarner Bucht',
     href: '/packages/istrien',
   },
 ]
