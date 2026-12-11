@@ -265,3 +265,23 @@ gesperrt. Deshalb gilt verbindlich:
 
 Gesammeltes Wissen zur Planyo-Einrichtung (Ressourcen, Formularfelder,
 Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
+
+# Zusammenarbeit und Arbeitsweise (verbindlich)
+
+- **Sprache im Chat:** Antworten an den Betreiber immer auf Deutsch, knapp, ohne ständige Zwischenmeldungen.
+  Am Ende benennen, was geändert wurde, was geprüft wurde und was noch offen ist (ehrlich, inkl. Grenzen).
+- **Mergen nur auf ausdrückliches Go.** Pull Request anlegen, PR-Link und Netlify-Preview-Link im Chat nennen,
+  dann warten. Ein Go zu einem PR gilt nur für diesen PR. Gemergt wird per Squash.
+- **Branch:** nur auf dem in der Sitzung vorgegebenen Branch entwickeln. Nach einem Merge den Branch frisch von
+  `origin/main` neu aufsetzen, nie auf den alten, bereits gesquashten Stand aufbauen.
+- **Snapshots:** nach jeder Änderung an Code oder Inhalt die Schritte aus „Snapshot nach jeder Content-Änderung
+  neu erzeugen“ komplett durchlaufen lassen (nie mittendrin abbrechen), prüfen und mit committen.
+- **Messung (GA4/Meta):** neue Ereignisse nur nach Einwilligung, nie Feldinhalte oder personenbezogene Daten
+  senden, in `docs/analytics.md` dokumentieren und die in GA4 anzulegenden Dimensionen nennen.
+- **Retuschen/Bildbearbeitung:** vorher/nachher kontrollieren (Zoom und normale Anzeigegröße) und im Chat
+  ehrlich nennen, was bleibt oder sichtbar ist.
+- **Diese Datei pflegen:** Wesentlicher Kontext und allgemeine Regeln, die auch künftig gelten sollen, gehören in
+  diese Datei (oder in `docs/…`) und nicht nur in den Chat, damit sie auch nach einer Kontextkürzung
+  (Autocompact) und in anderen Chats gelten. Ist unklar, ob eine Anweisung des Betreibers auch in Zukunft
+  gelten soll oder nur für den Einzelfall, **kurz per Auswahlfrage (`AskUserQuestion`, Checkbox) nachfragen**
+  und die Antwort hier festhalten.

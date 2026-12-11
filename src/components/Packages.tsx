@@ -900,7 +900,7 @@ export const packages: Package[] = [
     id: 'istrien',
     title: 'Segeln ab Pula oder Krk',
     subtitle: 'Segelurlaub in Istrien und in der Kvarner Bucht ab Pula oder Punat auf Krk',
-    cardImg: '/images/packages/Istrien/gallery/istrien-karte-800.webp',
+    cardImg: '/images/packages/Istrien/gallery/istrien-rab-card-800.webp',
     heroImg: '/images/packages/Istrien/20190502_091737.jpg',
     heroWebp: '/images/packages/Istrien/istrien-hero.webp',
     price: '620',
@@ -1041,7 +1041,7 @@ export default function Packages() {
               style={{ background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 2px 16px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column' }}
             >
               {/* Image */}
-              <div style={{ height: '200px', overflow: 'hidden', position: 'relative' }}>
+              <div style={{ aspectRatio: '3 / 2', overflow: 'hidden', position: 'relative' }}>
                 <img
                   src={pkg.cardImg}
                   alt={pkg.title}

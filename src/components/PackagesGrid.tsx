@@ -79,8 +79,8 @@ const packagesListDe = [
     title: 'Segeln ab Pula oder Krk',
     region: 'Kroatien · Istrien',
     text: 'Segelurlaub in Istrien und in der Marina Punat ab Pula oder Punat auf Krk.',
-    img: '/images/packages-grid/istrien.webp',
-    alt: 'Badespaß im tiefblauen Meer vor Istrien',
+    img: '/images/packages-grid/istrien-rab.webp',
+    alt: 'Luftaufnahme einer türkisen Bucht mit grünen Inseln und Segelyachten vor Anker bei Rab in der Kvarner Bucht',
     href: '/packages/istrien',
   },
 ]
@@ -121,7 +121,7 @@ export default function PackagesGrid() {
                 flexDirection: 'column',
               }}
             >
-              <div style={{ position: 'relative', height: '180px', overflow: 'hidden' }}>
+              <div style={{ position: 'relative', aspectRatio: '3 / 2', overflow: 'hidden' }}>
                 <img
                   src={pkg.img}
                   alt={pkg.alt}

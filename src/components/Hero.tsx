@@ -43,7 +43,7 @@ export default function Hero() {
     <section id="home" style={{ position: 'relative', height: '100vh', minHeight: '600px', overflow: 'hidden' }}>
       {/* Hintergrund: Poster-Bild (LCP, frueh geladen) + Video darueber */}
       <picture>
-        <source media="(max-width: 767px)" srcSet="/video/startseite-mobil-poster.webp" />
+        <source media="(max-width: 767px)" srcSet="/images/hero/hero-kat-mobile-632.webp" />
         <img
           src="/video/startseite-poster.webp"
           alt=""

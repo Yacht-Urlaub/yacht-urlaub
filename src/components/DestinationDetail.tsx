@@ -74,7 +74,7 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
             <div className="dest-teaser-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(teasers.length, 3)}, 1fr)`, gap: '1.5rem' }}>
               {teasers.map(pkg => (
                 <div key={pkg.id} style={{ background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 2px 14px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ height: '150px', overflow: 'hidden' }}>
+                  <div style={{ aspectRatio: '3 / 2', overflow: 'hidden' }}>
                     <img src={pkg.cardImg} alt={pkg.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       onError={e => { (e.target as HTMLImageElement).src = '/images/packages/default-header-image.jpg' }} />
                   </div>
