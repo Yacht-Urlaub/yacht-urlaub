@@ -1,7 +1,7 @@
 import SEO from '../components/SEO'
 import { useLang, isEnHost, BASE_DE, BASE_EN, MAIL } from '../i18n'
 import Hero from '../components/Hero'
-import Zielgruppen from '../components/Zielgruppen'
+import { Sehnsucht, EinTagAnBord } from '../components/StartEmotion'
 import Packages from '../components/Packages'
 import News from '../components/News'
 import Bewertungen from '../components/Bewertungen'
@@ -34,12 +34,13 @@ export default function HomePage() {
       <SEO
         title={lang === 'en' ? "Sailing Holidays & Yacht Trips with Skipper | Yacht-Holiday" : "Segelurlaub & Yachtreisen mit Skipper | Yacht-Urlaub"}
         description={lang === 'en'
-          ? 'Yacht-Holiday: over 10 years of quality sailing and yacht trips. From Croatia to the Caribbean, Seychelles and Thailand — for beginners, families and luxury travellers.'
-          : 'Yacht-Urlaub: Seit über 10 Jahren Segel- und Yachtreisen mit Qualität. Von Kroatien bis Karibik, Seychellen und Thailand – für Einsteiger, Familien und Luxury-Reisende.'}
+          ? 'Sailing holidays with skipper that stay with you: quiet bays, time with friends, a touch of luxury. 10+ years, from Croatia to the Caribbean – no experience needed.'
+          : 'Segelurlaub mit Skipper, der bleibt: stille Buchten, Zeit mit Freunden, ein Hauch Luxus. Seit über 10 Jahren, von Kroatien bis Karibik – auch ohne Vorkenntnisse.'}
         schema={homeSchema}
       />
       <Hero />
-      <Zielgruppen />
+      <Sehnsucht />
+      <EinTagAnBord />
       <Bewertungen />
       <Packages />
       <News />

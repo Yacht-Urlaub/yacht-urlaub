@@ -595,7 +595,7 @@ export default function PortoHeliPage() {
               </div>
             </div>
           ) : (
-            <form className="ph-book" id="ph-form" noValidate onSubmit={submit}>
+            <form className="ph-book" id="ph-form" data-form-name="porto-heli-buchung" data-track-visible="contact_form" noValidate onSubmit={submit}>
               <div>
                 <div className="ph-card"><h3>{t.step1}</h3>
                   <div className="ph-pills">
@@ -606,7 +606,7 @@ export default function PortoHeliPage() {
                     ))}
                   </div>
                 </div>
-                <div className="ph-card"><h3>{t.step2} <small>{t.freeWeeks(freeCount)}</small></h3>
+                <div className="ph-card" data-track-visible="dates"><h3>{t.step2} <small>{t.freeWeeks(freeCount)}</small></h3>
                   <div className="ph-months">
                     {Object.keys(groups).map(m => (
                       <div className="mo" key={m}>
@@ -669,7 +669,7 @@ export default function PortoHeliPage() {
                   <span>{t.termsA} <Link to={t.termsPath}>{t.terms}</Link> {t.termsAnd} <Link to={t.privacyPath}>{t.privacy}</Link>.</span>
                 </label>
                 {msg && <p className="ph-err" role="alert">{msg}</p>}
-                <button className="btn btn-gold" type="submit" disabled={!price || sending}>{sending ? t.sending : t.submit}</button>
+                <button className="btn btn-gold" type="submit" data-track-visible="book_button" disabled={!price || sending}>{sending ? t.sending : t.submit}</button>
                 <p className="note">{t.noPay}</p>
               </aside>
             </form>

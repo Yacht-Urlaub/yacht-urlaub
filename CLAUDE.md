@@ -214,3 +214,74 @@ direkt im Chat mitteilen — ebenso den Netlify-Deploy-Preview-Link,
 sobald er verfügbar ist (Status-Check `netlify/.../deploy-preview` am
 PR, braucht nach dem Erstellen ein paar Minuten). Nichts als "live"
 bezeichnen, solange es nicht tatsächlich nach `main` gemergt ist.
+
+# Planyo: Änderungen nur mit größter Sorgfalt
+
+Planyo (Buchungssystem, Site-ID 46954) ist mächtig, aber komplex. Ein
+unbedachter API-Aufruf kann Kalender, Preise oder Buchungen für alle
+Packages lahmlegen. Das ist schon passiert: Ein „harmloser“ Test, der
+alle API-Methoden ohne Parameter aufrief, um die Rechte eines Keys zu
+ermitteln, hat per `set_weekly_schedule` den gesamten Sandbox-Kalender
+gesperrt. Deshalb gilt verbindlich:
+
+- **Erst Sandbox, dann Live.** Alles wird zuerst gegen
+  `sandbox.planyo.com` gebaut und getestet (Kopie der Echtdaten, wird
+  jede Nacht überschrieben). Live (`www.planyo.com`) erst, wenn es dort
+  nachweislich funktioniert und der User zugestimmt hat.
+- **Keine „ich probier mal“-Aufrufe.** Schreibende Methoden (`set_*`,
+  `add_*`, `modify_*`, `remove_*`, `delete_*`, `make_reservation`,
+  `do_reservation_action`, …) nur gezielt aufrufen: vorher die Doku der
+  Methode lesen (`https://www.planyo.com/api.php?topic=<methode>`),
+  alle Parameter vollständig und bewusst setzen, Wirkung vorher dem
+  User beschreiben. Nie Methoden „durchprobieren“, nie mit Platzhalter-
+  IDs wie 0 (manche Methoden gelten dann für die ganze Site).
+- **Rechte eines Keys nur mit lesenden Methoden prüfen**, oder den User
+  fragen.
+- **Kein `admin_mode=true`** bei Buchungen: Er umgeht Verfügbarkeit und
+  Regeln und erzeugt Konflikt-Buchungen.
+- **Testbuchungen** nur in der Sandbox, mit erkennbarem Testnamen,
+  `@example.com`-Adresse und `send_notifications=false`, danach sofort
+  stornieren (`do_reservation_action`, `action=Cancel`, `is_quiet=true`).
+- **Rate-Limits:** max. 30 Aufrufe in 3 s, 300/min, 3600/h, 12000/Tag
+  (sonst Fehlercode 5). Massenabfragen bündeln, z. B. `get_rental_price`
+  mit `start_time_2…_50`.
+- **Nach jedem schreibenden Test** lesend prüfen, dass nichts anderes
+  verändert wurde (Verfügbarkeit, Preise), und Auffälligkeiten sofort
+  melden statt weiter zu probieren.
+- **Keys nie ins Repo.** Sie gehören in Netlify-Umgebungsvariablen
+  (`PLANYO_API_KEY`, ggf. `PLANYO_SANDBOX=1`) bzw. in die Einstellungen
+  der Cloud-Umgebung.
+- **Keine eigenen Preisregeln außerhalb von Planyo.** Preise, Abzüge
+  und Rabatte kommen ausschließlich aus Planyo (Preis-Manager,
+  Gutscheine); die Website rechnet nichts Eigenes und übersteuert keinen
+  Preis (`custom_price` nicht verwenden). Zeigt das Modul einen anderen
+  Preis als das Planyo-Formular, ist das ein Fehler im Modul: Ursache
+  suchen (z. B. fehlender Parameter wie `rental_duration_text`), nicht
+  beim User nachfragen, ob die Planyo-Regel „gewollt“ ist.
+- Die öffentliche Netlify-Function `netlify/functions/planyo.mjs` lässt
+  nur die Methoden der Buchungsstrecke durch (Freigabeliste). Verwaltungs-
+  Methoden wie `list_reservations` würden Kundendaten öffentlich machen
+  und kommen dort nie hinein.
+
+Gesammeltes Wissen zur Planyo-Einrichtung (Ressourcen, Formularfelder,
+Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
+
+# Zusammenarbeit und Arbeitsweise (verbindlich)
+
+- **Sprache im Chat:** Antworten an den Betreiber immer auf Deutsch, knapp, ohne ständige Zwischenmeldungen.
+  Am Ende benennen, was geändert wurde, was geprüft wurde und was noch offen ist (ehrlich, inkl. Grenzen).
+- **Mergen nur auf ausdrückliches Go.** Pull Request anlegen, PR-Link und Netlify-Preview-Link im Chat nennen,
+  dann warten. Ein Go zu einem PR gilt nur für diesen PR. Gemergt wird per Squash.
+- **Branch:** nur auf dem in der Sitzung vorgegebenen Branch entwickeln. Nach einem Merge den Branch frisch von
+  `origin/main` neu aufsetzen, nie auf den alten, bereits gesquashten Stand aufbauen.
+- **Snapshots:** nach jeder Änderung an Code oder Inhalt die Schritte aus „Snapshot nach jeder Content-Änderung
+  neu erzeugen“ komplett durchlaufen lassen (nie mittendrin abbrechen), prüfen und mit committen.
+- **Messung (GA4/Meta):** neue Ereignisse nur nach Einwilligung, nie Feldinhalte oder personenbezogene Daten
+  senden, in `docs/analytics.md` dokumentieren und die in GA4 anzulegenden Dimensionen nennen.
+- **Retuschen/Bildbearbeitung:** vorher/nachher kontrollieren (Zoom und normale Anzeigegröße) und im Chat
+  ehrlich nennen, was bleibt oder sichtbar ist.
+- **Diese Datei pflegen:** Wesentlicher Kontext und allgemeine Regeln, die auch künftig gelten sollen, gehören in
+  diese Datei (oder in `docs/…`) und nicht nur in den Chat, damit sie auch nach einer Kontextkürzung
+  (Autocompact) und in anderen Chats gelten. Ist unklar, ob eine Anweisung des Betreibers auch in Zukunft
+  gelten soll oder nur für den Einzelfall, **kurz per Auswahlfrage (`AskUserQuestion`, Checkbox) nachfragen**
+  und die Antwort hier festhalten.

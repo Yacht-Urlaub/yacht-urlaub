@@ -2,6 +2,9 @@ import { Link } from '../router'
 import { m } from 'framer-motion'
 import { useLang, enPkgSlugs } from '../i18n'
 import { packagesEn } from '../data/packagesEn'
+import { selectItemAttrs, pkgCategory } from '../engagement'
+import { DIREKTBUCHUNG } from '../lib/direktbuchung'
+import { NaechsterTermin } from './PackageBuchungsbox'
 
 export type Stop = { name: string; text: string }
 export type DetailSection = { heading?: string; intro?: string; stops: Stop[] }
@@ -897,7 +900,7 @@ export const packages: Package[] = [
     id: 'istrien',
     title: 'Segeln ab Pula oder Krk',
     subtitle: 'Segelurlaub in Istrien und in der Kvarner Bucht ab Pula oder Punat auf Krk',
-    cardImg: '/images/packages/Istrien/gallery/istrien-karte-800.webp',
+    cardImg: '/images/packages/Istrien/gallery/istrien-rab-card-800.webp',
     heroImg: '/images/packages/Istrien/20190502_091737.jpg',
     heroWebp: '/images/packages/Istrien/istrien-hero.webp',
     price: '620',
@@ -1038,7 +1041,7 @@ export default function Packages() {
               style={{ background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 2px 16px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column' }}
             >
               {/* Image */}
-              <div style={{ height: '200px', overflow: 'hidden', position: 'relative' }}>
+              <div style={{ aspectRatio: '3 / 2', overflow: 'hidden', position: 'relative' }}>
                 <img
                   src={pkg.cardImg}
                   alt={pkg.title}
@@ -1060,6 +1063,9 @@ export default function Packages() {
                   <span style={{ fontSize: '0.9rem' }}>€ {pkg.price}</span>
                   <span style={{ fontSize: '0.56rem' }}>{lang === 'en' ? 'p. pers.' : 'pro Pers.'}</span>
                 </div>
+                {DIREKTBUCHUNG.has(pkg.id) && (
+                  <span className="pv-badge">{lang === 'en' ? 'Book online instantly' : 'Direkt online buchbar'}</span>
+                )}
               </div>
 
               {/* Content */}
@@ -1073,12 +1079,16 @@ export default function Packages() {
                 <p style={{ color: '#555', fontSize: '0.85rem', lineHeight: 1.6, flex: 1, marginBottom: '1.25rem' }}>
                   {pkg.subtitle}
                 </p>
+                {DIREKTBUCHUNG.has(pkg.id) && <NaechsterTermin pkg={pkg.id} />}
                 <Link
                   to={pkgHref(pkg.id)}
+                  {...selectItemAttrs('home_packages', pkg.id, pkg.title, pkgCategory(pkg.id))}
                   className="btn btn-primary"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', alignSelf: 'flex-start' }}
                 >
-                  {lang === 'en' ? '▶ TO THE OFFER' : '▶ ZUM ANGEBOT'}
+                  {DIREKTBUCHUNG.has(pkg.id)
+                    ? (lang === 'en' ? '▶ DATES & PRICES' : '▶ TERMINE & PREISE')
+                    : (lang === 'en' ? '▶ TO THE OFFER' : '▶ ZUM ANGEBOT')}
                 </Link>
               </div>
             </m.div>

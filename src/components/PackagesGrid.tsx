@@ -1,7 +1,9 @@
 import { Link } from '../router'
 import { m } from 'framer-motion'
-import { useLang } from '../i18n'
+import { useLang, enPkgSlugs } from '../i18n'
+import { selectItemAttrs, pkgCategory } from '../engagement'
 import { AnchorIcon } from './Icons'
+import { DIREKTBUCHUNG } from '../lib/direktbuchung'
 
 // Ursprünglich nur auf /buchen, jetzt zusätzlich auf /toerns (bzw.
 // /en/cruises) eingesetzt — bewusst derselbe Block, nicht neu gestaltet.
@@ -77,11 +79,17 @@ const packagesListDe = [
     title: 'Segeln ab Pula oder Krk',
     region: 'Kroatien · Istrien',
     text: 'Segelurlaub in Istrien und in der Marina Punat ab Pula oder Punat auf Krk.',
-    img: '/images/packages-grid/istrien.webp',
-    alt: 'Badespaß im tiefblauen Meer vor Istrien',
+    img: '/images/packages-grid/istrien-rab.webp',
+    alt: 'Luftaufnahme einer türkisen Bucht mit grünen Inseln und Segelyachten vor Anker bei Rab in der Kvarner Bucht',
     href: '/packages/istrien',
   },
 ]
+
+// Package-ID (sprachunabhaengig) aus der Kachel-Adresse
+function pkgId(href: string, lang: string): string {
+  const slug = href.split('/').pop() ?? ''
+  return lang === 'en' ? (enPkgSlugs[slug] ?? slug) : slug
+}
 
 export default function PackagesGrid() {
   const lang = useLang()
@@ -113,7 +121,7 @@ export default function PackagesGrid() {
                 flexDirection: 'column',
               }}
             >
-              <div style={{ position: 'relative', height: '180px', overflow: 'hidden' }}>
+              <div style={{ position: 'relative', aspectRatio: '3 / 2', overflow: 'hidden' }}>
                 <img
                   src={pkg.img}
                   alt={pkg.alt}
@@ -133,20 +141,25 @@ export default function PackagesGrid() {
                     {pkg.title}
                   </h3>
                 </div>
+                {DIREKTBUCHUNG.has(pkgId(pkg.href, lang)) && (
+                  <span className="pv-badge">{lang === 'en' ? 'Book online instantly' : 'Direkt online buchbar'}</span>
+                )}
               </div>
               <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
                 <p style={{ color: 'var(--blue)', fontSize: '0.72rem', fontWeight: 600, marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                   {pkg.region}
                 </p>
                 <p style={{ color: 'var(--gray)', fontSize: '0.85rem', lineHeight: 1.7, flex: 1, marginBottom: '1rem' }}>{pkg.text}</p>
-                <Link to={pkg.href} style={{
+                <Link to={pkg.href} {...selectItemAttrs('packages_grid', pkgId(pkg.href, lang), pkg.title, pkgCategory(pkgId(pkg.href, lang)))} style={{
                   display: 'inline-flex', alignItems: 'center', gap: '4px',
                   background: 'var(--blue)', color: '#fff',
                   padding: '7px 16px', borderRadius: '3px',
                   fontSize: '0.75rem', fontWeight: 600,
                   alignSelf: 'flex-start',
                 }}>
-                  <AnchorIcon size={14} style={{ verticalAlign: '-2px', marginRight: '5px' }} />{lang === 'en' ? 'To the offer' : 'Zum Angebot'}
+                  <AnchorIcon size={14} style={{ verticalAlign: '-2px', marginRight: '5px' }} />{DIREKTBUCHUNG.has(pkgId(pkg.href, lang))
+                    ? (lang === 'en' ? 'Dates & prices' : 'Termine & Preise')
+                    : (lang === 'en' ? 'To the offer' : 'Zum Angebot')}
                 </Link>
               </div>
             </m.div>

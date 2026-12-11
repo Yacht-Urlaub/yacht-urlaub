@@ -71,7 +71,7 @@ export default function Bewertungen() {
   const initials = r.name.split(/\s+und\s+|\s+/).map(n => n[0]).slice(0, 2).join('')
 
   return (
-    <section className="section" style={{ background: '#fff' }}>
+    <section className="section" data-track-visible="reviews" style={{ background: '#fff' }}>
       <div className="container" style={{ maxWidth: '920px' }}>
         <m.div
           ref={ref}

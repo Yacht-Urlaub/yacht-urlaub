@@ -79,7 +79,7 @@ export default function ContactPage() {
                   <button onClick={() => { setForm({ name: '', email: '', phone: '', message: '' }); setStatus('idle') }} className="btn btn-ghost" style={{ fontSize: '0.82rem' }}>{s.newReq}</button>
                 </div>
               ) : (
-                <form onSubmit={submit}>
+                <form onSubmit={submit} data-form-name="kontakt" data-track-visible="contact_form">
                   <div className="form-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginBottom: '1.25rem' }}>
                     <div>
                       <label htmlFor="cpg-name" style={labelStyle}>{s.name}</label>

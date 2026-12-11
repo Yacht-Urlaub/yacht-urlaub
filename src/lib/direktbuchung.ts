@@ -1,0 +1,32 @@
+// Packages mit eigener Buchungsstrecke statt Planyo-Iframe (Block 1: Pilot Dalmatien).
+// Weitere Packages brauchen zusätzlich einen Eintrag in netlify/lib/packages.mjs
+// und hier ihre Eckdaten für die Faktenleiste der Package-Seite.
+export const DIREKTBUCHUNG = new Set(['dalmatien'])
+export const DIREKT_ANKER = '#buchen'
+
+type Eckdaten = { personen: { de: string; en: string }; start: { de: string; en: string } }
+export const DIREKT_ECKDATEN: Record<string, Eckdaten> = {
+  // Planyo: 13 Plätze je Yacht = bis 12 Gäste plus Skipper
+  dalmatien: {
+    personen: { de: 'ab 4 Personen, bis 12 möglich', en: 'from 4 people, up to 12' },
+    start: { de: 'Samstag, in der Nebensaison auch Mittwoch', en: 'Saturday, off-season also Wednesday' },
+  },
+}
+
+/** Stand der Buchungsstrecke, den die Package-Seite für Buchungskarte und Preisleiste mitliest. */
+export type BuchungsStand = {
+  pkg: string
+  schritt: number
+  start: string | null
+  ende: string | null
+  dauer: number
+  personen: number
+  gesamt: number | null
+  anzahlung: number | null
+}
+export const STAND_EVENT = 'yu-buchung-stand'
+/** Termin von außen (Leiste „Nächste freie Termine“) in die Buchungsstrecke übernehmen. */
+export type TerminWahl = { pkg: string; start: string; dauer: 7 | 10 | 14 }
+export const WAHL_EVENT = 'yu-buchung-waehle'
+
+export const zurStrecke = () => document.getElementById('buchen')?.scrollIntoView({ behavior: 'smooth', block: 'start' })

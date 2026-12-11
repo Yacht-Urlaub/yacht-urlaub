@@ -286,7 +286,7 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
                   ))}
                 </div>
 
-                <form onSubmit={submit} style={{ padding: '2rem' }}>
+                <form onSubmit={submit} data-form-name="anfrage" data-track-visible="contact_form" style={{ padding: '2rem' }}>
 
                   {/* Step 0: Reisedaten */}
                   {step === 0 && (
