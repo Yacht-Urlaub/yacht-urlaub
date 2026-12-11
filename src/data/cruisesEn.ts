@@ -23,6 +23,7 @@ export type CruisePage = {
   ogImg?: string
   heroAlt?: string
   heroVideo?: string
+  heroMobile?: string
   faqHeading?: string
   faq?: { q: string; a: string }[]
 }
@@ -101,7 +102,12 @@ export const cruisesEn: Record<string, CruisePage> = {
     id: 'for-families',
     breadcrumb: 'for families',
     h1: 'Cruise for families',
-    heroImg: '/images/Zielgruppen/familie.jpeg',
+    heroImg: '/images/Zielgruppen/familie-header-1280.webp',
+    heroSet: '/images/Zielgruppen/familie-header-800.webp 800w, /images/Zielgruppen/familie-header-1280.webp 1280w, /images/Zielgruppen/familie-header-1920.webp 1920w',
+    heroMobile: '/images/Zielgruppen/familie.jpeg',
+    heroPos: '50% 0%',
+    heroAlt: 'Family on a sailing holiday: parents, children and grandparents smiling aboard a sailing yacht at sea',
+    ogImg: '/images/Zielgruppen/familie.jpeg',
     seoTitle: 'Cruise for families – holidays for the whole family | Yacht-Holiday',
     seoDesc: 'Family sailing trips: little pirates get to stand at the helm and feel like real captains. Safety, fun and shared experiences at sea.',
     packageTeasers: ['griechenland', 'kornaten'],

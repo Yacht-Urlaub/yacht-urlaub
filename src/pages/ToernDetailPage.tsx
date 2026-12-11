@@ -32,6 +32,7 @@ type ToernPage = {
   heroPos?: string // object-position, damit das Motiv im 440-px-Band sitzt
   ogImg?: string // eigenes Vorschaubild (JPG) statt heroImg
   heroAlt?: string // Alt-Text des Hero-Bildes (sonst die H1)
+  heroMobile?: string // eigenes Bild fuer Bildschirme bis 767 px (statt heroImg/heroSet)
   heroVideo?: string // Basis-Pfad ohne Endung: <Basis>-1280.mp4 / <Basis>-1920.mp4, nur Desktop, nach dem Laden
   faqHeading?: string
   seoTitle: string
@@ -170,7 +171,12 @@ const toernData: Record<string, ToernPage> = {
     id: 'familien',
     breadcrumb: 'für Familien',
     h1: 'Segeltörn für Familien',
-    heroImg: '/images/Zielgruppen/familie.jpeg',
+    heroImg: '/images/Zielgruppen/familie-header-1280.webp',
+    heroSet: '/images/Zielgruppen/familie-header-800.webp 800w, /images/Zielgruppen/familie-header-1280.webp 1280w, /images/Zielgruppen/familie-header-1920.webp 1920w',
+    heroMobile: '/images/Zielgruppen/familie.jpeg',
+    heroPos: '50% 0%',
+    heroAlt: 'Familie verbringt gemeinsam einen Segelurlaub: Eltern, Kinder und Großeltern lächeln an Bord einer Segelyacht auf dem Meer',
+    ogImg: '/images/Zielgruppen/familie.jpeg',
     seoTitle: 'Segeltörn für Familien – Der perfekte Familienurlaub auf dem Wasser | Yacht-Urlaub',
     seoDesc: 'Familienfreundliche Segeltörns: Kleine Piraten dürfen das Steuer übernehmen, während die Eltern die Seele baumeln lassen. Sicherheit, Spaß und gemeinsame Erlebnisse.',
     packageTeasers: ['griechenland', 'kornaten', 'istrien'],
@@ -499,6 +505,8 @@ export default function ToernDetailPage() {
 
       {/* Hero */}
       <div style={{ position: 'relative', height: '440px', overflow: 'hidden' }}>
+        <picture>
+        {data.heroMobile && <source media="(max-width: 767px)" srcSet={data.heroMobile} />}
         <img
           src={data.heroImg}
           srcSet={data.heroSet}
@@ -509,6 +517,7 @@ export default function ToernDetailPage() {
           style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: data.heroPos }}
           onError={e => { (e.target as HTMLImageElement).src = '/images/Front.jpg' }}
         />
+        </picture>
         {data.heroVideo && <HeroVideo base={data.heroVideo} />}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(15,35,56,0.88) 0%, rgba(15,35,56,0.45) 60%, transparent 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
