@@ -120,7 +120,7 @@ export default function PackagesGrid() {
                 flexDirection: 'column',
               }}
             >
-              <div style={{ position: 'relative', height: '180px', overflow: 'hidden' }}>
+              <div style={{ position: 'relative', aspectRatio: '3 / 2', overflow: 'hidden' }}>
                 <img
                   src={pkg.img}
                   alt={pkg.alt}
