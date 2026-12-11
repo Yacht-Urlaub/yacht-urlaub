@@ -22,6 +22,7 @@ export type CruisePage = {
   heroPos?: string
   ogImg?: string
   heroAlt?: string
+  heroVideo?: string
   faqHeading?: string
   faq?: { q: string; a: string }[]
 }
@@ -34,6 +35,7 @@ export const cruisesEn: Record<string, CruisePage> = {
     heroImg: '/images/Zielgruppen/einsteiger-header-1280.webp',
     heroSet: '/images/Zielgruppen/einsteiger-header-800.webp 800w, /images/Zielgruppen/einsteiger-header-1280.webp 1280w, /images/Zielgruppen/einsteiger-header-1672.webp 1672w',
     heroAlt: 'Sailing yacht under sail in front of the white Miramare Castle on the coast near Trieste',
+    heroVideo: '/videos/header-entdecker',
     ogImg: '/images/Zielgruppen/og-einsteiger.jpg',
     seoTitle: 'Cruise for beginners – sailing holidays without prior knowledge | Yacht-Holiday',
     seoDesc: 'Join our beginner cruises with experienced skippers: no prior knowledge needed. Beautiful bays, turquoise sea, swimming and snorkelling – we take care of the rest.',
@@ -69,6 +71,7 @@ export const cruisesEn: Record<string, CruisePage> = {
     heroSet: '/images/Zielgruppen/freunde-header-800.webp 800w, /images/Zielgruppen/freunde-header-1280.webp 1280w, /images/Zielgruppen/freunde-header-1672.webp 1672w',
     heroPos: '50% 12%',
     heroAlt: 'Four cheerful friends laughing together on the foredeck of a sailing yacht, with blue sea and a rocky coastline behind them',
+    heroVideo: '/videos/header-freunde',
     ogImg: '/images/Zielgruppen/og-freunde.jpg',
     seoTitle: 'Cruise for friends – sail and celebrate together | Yacht-Holiday',
     seoDesc: 'Sailing trips for groups of friends: birthdays, bachelor parties or just a week with friends. Get on deck of one of our dreamlike yachts!',

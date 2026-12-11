@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { useParams, useLocation } from 'react-router-dom'
 import { Link, Navigate } from '../router'
 import { m } from 'framer-motion'
@@ -31,6 +32,7 @@ type ToernPage = {
   heroPos?: string // object-position, damit das Motiv im 440-px-Band sitzt
   ogImg?: string // eigenes Vorschaubild (JPG) statt heroImg
   heroAlt?: string // Alt-Text des Hero-Bildes (sonst die H1)
+  heroVideo?: string // Basis-Pfad ohne Endung: <Basis>-1280.mp4 / <Basis>-1920.mp4, nur Desktop, nach dem Laden
   faqHeading?: string
   seoTitle: string
   seoDesc: string
@@ -51,6 +53,7 @@ const toernData: Record<string, ToernPage> = {
     heroImg: '/images/Zielgruppen/einsteiger-header-1280.webp',
     heroSet: '/images/Zielgruppen/einsteiger-header-800.webp 800w, /images/Zielgruppen/einsteiger-header-1280.webp 1280w, /images/Zielgruppen/einsteiger-header-1672.webp 1672w',
     heroAlt: 'Segelyacht unter Segeln vor dem weißen Schloss Miramare an der Küste bei Triest',
+    heroVideo: '/videos/header-entdecker',
     ogImg: '/images/Zielgruppen/og-einsteiger.jpg',
     seoTitle: 'Segeltörn für Einsteiger – entspannt, sicher & ohne Vorkenntnisse | Yacht-Urlaub',
     seoDesc: 'Segelurlaub für Einsteiger mit erfahrenem Skipper: Keine Vorkenntnisse nötig. Traumhafte Buchten, türkisblaues Meer, Baden und Schnorcheln – wir kümmern uns um den Rest.',
@@ -123,6 +126,7 @@ const toernData: Record<string, ToernPage> = {
     heroSet: '/images/Zielgruppen/freunde-header-800.webp 800w, /images/Zielgruppen/freunde-header-1280.webp 1280w, /images/Zielgruppen/freunde-header-1672.webp 1672w',
     heroPos: '50% 12%',
     heroAlt: 'Vier gut gelaunte Freunde sitzen lachend auf dem Vordeck einer Segelyacht, dahinter blaues Meer und eine felsige Küste',
+    heroVideo: '/videos/header-freunde',
     ogImg: '/images/Zielgruppen/og-freunde.jpg',
     seoTitle: 'Segeltörn für Freunde – Mit Freunden segeln und feiern | Yacht-Urlaub',
     seoDesc: 'Segeltörns für Freundesgruppen: Geburtstag, Junggesellenabschied oder einfach Urlaub mit Freunden. Kommt an Bord einer unserer modernen Yachten!',
@@ -360,6 +364,44 @@ const tdl = {
     moreMotor: 'Motor yachts at a glance', moreHr: 'Sailing in Croatia' },
 }
 
+// Hintergrundvideo im Hero-Band: nur breite Bildschirme, ohne Datensparmodus/
+// reduzierte Bewegung, erst nach dem Laden der Seite (das Poster-Bild bleibt LCP).
+// Beim Prerender entsteht kein <source>, der Snapshot enthaelt nur das Bild.
+function HeroVideo({ base }: { base: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [on, setOn] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 768px)').matches
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+    if (!wide || reduce || saveData || window.__PRERENDER__) return
+    const start = () => setOn(true)
+    if (document.readyState === 'complete') { start(); return }
+    window.addEventListener('load', start, { once: true })
+    return () => window.removeEventListener('load', start)
+  }, [])
+  useEffect(() => {
+    if (!on) return
+    const v = ref.current
+    if (!v) return
+    v.muted = true
+    v.load()
+    v.play().catch(() => {})
+  }, [on])
+  return (
+    <video
+      ref={ref}
+      muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
+      onPlaying={() => setPlaying(true)}
+      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: playing ? 1 : 0, transition: 'opacity 0.8s ease' }}
+    >
+      {on && <source src={`${base}-1920.mp4`} type="video/mp4" media="(min-width: 1280px)" />}
+      {on && <source src={`${base}-1280.mp4`} type="video/mp4" />}
+    </video>
+  )
+}
+
 export default function ToernDetailPage() {
   const { id } = useParams<{ id: string }>()
   const lang = useLang()
@@ -467,6 +509,7 @@ export default function ToernDetailPage() {
           style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: data.heroPos }}
           onError={e => { (e.target as HTMLImageElement).src = '/images/Front.jpg' }}
         />
+        {data.heroVideo && <HeroVideo base={data.heroVideo} />}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(15,35,56,0.88) 0%, rgba(15,35,56,0.45) 60%, transparent 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <m.nav initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '1rem', fontSize: '0.78rem', color: 'rgba(255,255,255,0.6)' }}>
