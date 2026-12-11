@@ -552,7 +552,7 @@ export default function ToernDetailPage() {
             <div className="teaser-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(teaserPackages.length + (data.extraTeaser ? 1 : 0), 4)}, 1fr)`, gap: '1.5rem' }}>
               {teaserPackages.map(pkg => (
                 <div key={pkg.id} style={{ background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 2px 14px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ height: '150px', overflow: 'hidden' }}>
+                  <div style={{ aspectRatio: '3 / 2', overflow: 'hidden' }}>
                     <img src={pkg.cardImg} alt={pkg.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       onError={e => { (e.target as HTMLImageElement).src = '/images/packages/default-header-image.jpg' }} />
                   </div>
@@ -569,7 +569,7 @@ export default function ToernDetailPage() {
               ))}
               {data.extraTeaser && (
                 <div style={{ background: 'var(--navy)', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 2px 14px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ height: '150px', overflow: 'hidden' }}>
+                  <div style={{ aspectRatio: '3 / 2', overflow: 'hidden' }}>
                     <img src={data.extraTeaser.img} alt={data.extraTeaser.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85 }}
                       onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
                   </div>

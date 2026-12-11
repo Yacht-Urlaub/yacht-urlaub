@@ -1039,7 +1039,7 @@ export default function Packages() {
               style={{ background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 2px 16px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column' }}
             >
               {/* Image */}
-              <div style={{ height: '200px', overflow: 'hidden', position: 'relative' }}>
+              <div style={{ aspectRatio: '3 / 2', overflow: 'hidden', position: 'relative' }}>
                 <img
                   src={pkg.cardImg}
                   alt={pkg.title}
