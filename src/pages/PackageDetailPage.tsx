@@ -249,11 +249,13 @@ export default function PackageDetailPage() {
   const visiblePrices = [pkg.price, ...pkg.priceBlocks.map(b => b.base)]
     .map(v => Number(String(v).replace(/[^\d]/g, '')))
     .filter(n => n > 0)
+  // Hat das Paket nur EINEN Preisblock, ist der niedrigste sichtbare Preis der "ab"-Preis (Offer); mehrere Preisbloecke -> AggregateOffer
+  const schemaPrices = pkg.priceBlocks.length <= 1 ? [Math.min(...visiblePrices)] : visiblePrices
   const product: ProductInput = {
     name: pkg.title,
     description: pkg.subtitle,
     images: PACKAGE_SCHEMA_IMAGES[pkg.id] ?? [pkg.heroImg, ...pkg.gallery.map(g => g.src)],
-    prices: visiblePrices,
+    prices: schemaPrices,
     url: pkgUrl,
   }
 

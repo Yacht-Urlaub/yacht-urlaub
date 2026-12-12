@@ -31,12 +31,6 @@ const EXCLUDE = [
   [/^\/(packages|pakete)$/, 'Uebersicht mit mehreren Produkten; jedes Paket hat eine eigene Produktseite mit Offer'],
   [/^\/(yachten|yachts)(\/|$)/, 'Yachtuebersicht/-details ohne feste Preisangabe fuer ein Angebot'],
 ]
-// Seiten, deren Preisspanne erst nach Auswahl im Interface voll sichtbar wird: dort darf NUR highPrice im statischen Snapshot fehlen
-// (lowPrice und alle Einzelpreise der Standardansicht muessen stehen). Begruendung ist Pflicht und wird im Bericht genannt.
-const INTERACTIVE_HIGH = {
-  '/toerns/porto-heli': 'Wochenpreise erscheinen je gewaehlter Yacht (Wochenliste im Buchungsformular); Preis der teuersten Yacht/Woche erst nach Auswahl dieser Yacht sichtbar',
-  '/cruises/porto-heli': 'Wochenpreise erscheinen je gewaehlter Yacht (Wochenliste im Buchungsformular); Preis der teuersten Yacht/Woche erst nach Auswahl dieser Yacht sichtbar',
-}
 const excluded = p => EXCLUDE.find(([re]) => re.test(p))?.[1]
 const IMG_RE = /-1200x(675|900|1200)\.jpg$/
 const SIZES = { 675: [1200, 675], 900: [1200, 900], 1200: [1200, 1200] }
@@ -47,7 +41,6 @@ try { sharp = require('sharp') } catch { /* Abmessungen nur pruefen, wenn sharp 
 const errors = []
 const rows = []
 const noOffer = []
-const interactiveNote = []
 
 async function main() {
   for (const p of pages()) {
@@ -93,10 +86,7 @@ async function main() {
       for (const x of o.offers || []) walk(x)
     }
     offers.forEach(walk)
-    const interactive = INTERACTIVE_HIGH[p.urlPath]
-    const highs = new Set(offers.flatMap(o => (o.highPrice != null ? [Number(o.highPrice)] : [])))
-    const missing = [...new Set(prices)].filter(n => !vis.has(n) && !(interactive && highs.has(n) && !offers.some(o => Number(o.lowPrice ?? o.price) === n)))
-    if (interactive) interactiveNote.push(`${tag}: ${interactive}`)
+    const missing = [...new Set(prices)].filter(n => !vis.has(n))
     if (missing.length) err(`Schema-Preis nicht sichtbar auf der Seite: ${missing.join(', ')} (sichtbar: ${[...vis].slice(0, 12).join(', ')})`)
     if (!vis.size) err('Offer im Schema, aber keine sichtbaren Preise (erfundener Preis?)')
 
@@ -131,7 +121,6 @@ async function main() {
   for (const r of rows) console.log(`  ${pad(r.tag, 58)} ${pad(r.type, 15)} ${pad(`${r.low}${r.high !== r.low ? `-${r.high}` : ''}`, 14)} Angebote:${pad(r.count, 5)} Bilder:${pad(r.images, 3)} bis:${r.valid}`)
   console.log(`\nSeiten mit sichtbaren Preisen bzw. Product OHNE Offer (${noOffer.length}):`)
   for (const n of noOffer) console.log('  ' + n)
-  if (interactiveNote.length) { console.log('\nHinweis (highPrice erst nach Auswahl im Interface sichtbar):'); for (const n of interactiveNote) console.log('  ' + n) }
   if (errors.length) {
     console.error(`\n${errors.length} Fehler:`)
     for (const e of errors) console.error('  ✗ ' + e)

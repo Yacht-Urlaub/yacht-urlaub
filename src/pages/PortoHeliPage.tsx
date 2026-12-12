@@ -427,13 +427,13 @@ export default function PortoHeliPage() {
     ],
   }
 
-  // Produkt-Snippet: jede sichtbare Wochen-Yachtpreis-Kombination ist ein Preis (offerCount = tatsaechlich buchbare Kombinationen),
-  // gleiche Datenquelle wie die Preisanzeige (priceOf). Gueltig bis zur letzten Abreise der Saison.
+  // Produkt-Snippet: nur der sichtbare "ab"-Preis (guenstigste Yacht/Woche, wie in der Seitenleiste), gleiche Datenquelle wie die Anzeige (priceOf).
+  // Gueltig bis zur letzten Abreise der Saison.
   const product: ProductInput = {
     name: t.productName,
     description: t.seoDesc,
     images: ['/images/porto-heli/hero.jpg', '/images/porto-heli/hero-mon.webp'],
-    prices: PH_YACHTS.flatMap(y => dates.map(d => priceOf(y, d)).filter((p): p is number => p !== null)),
+    prices: [lowest],
     priceValidUntil: dates[dates.length - 1],
     url: pageUrl,
   }
