@@ -4,6 +4,10 @@ import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { sendForm } from '../lib/sendForm'
 import RecaptchaHinweis from '../components/RecaptchaHinweis'
+import { eurDe } from '../lib/productSchema'
+
+// Preis pro Person in EUR: EINE Quelle fuer die sichtbare Anzeige und das Produkt-Schema
+const SAILAWAY_PRICE = 690
 
 // Inhalte 1:1 von yacht-urlaub.net/sailaway
 const fakten = [
@@ -119,6 +123,12 @@ export default function SailAwayPage() {
   return (
     <main style={{ paddingTop: '72px' }}>
       <SEO
+        product={{
+          name: 'sail away – die Party-Flottille für alle zw. 21 und 35',
+          description: 'Flottillen-Urlaub für alle zwischen 21 und 35: 7 Tage mit Freunden auf eurer Yacht, Kroatien-Route ab Split mit Hvar, Brač und Makarska. Preis pro Person, Termine auf Anfrage.',
+          images: ['/images/sailaway/party13.webp'],
+          prices: [SAILAWAY_PRICE],
+        }}
         title="sail away – die Party-Flottille für alle zw. 21 und 35 | Yacht-Urlaub"
         description="7 Tage – du und deine Freunde – auf eurer Yacht. Mit Gleichgesinnten Urlaub und Party in einer Flottille: Kroatien-Route ab Split mit Hvar, Brač und Makarska."
         image="/images/sailaway/header.jpg"
@@ -210,7 +220,7 @@ export default function SailAwayPage() {
             Leistungen
           </h2>
           <p style={{ color: 'var(--gold)', fontSize: '1.4rem', fontWeight: 700, textAlign: 'center', marginBottom: '2.5rem', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}>
-            Preis: € 690,- / Person <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', fontWeight: 400 }}>· Termine auf Anfrage</span>
+            Preis: {eurDe(SAILAWAY_PRICE).replace('–', '-')} / Person <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', fontWeight: 400 }}>· Termine auf Anfrage</span>
           </p>
           <div className="sa-leistungen" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', maxWidth: '860px', margin: '0 auto' }}>
             <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '6px', padding: '1.75rem' }}>

@@ -1,6 +1,7 @@
 import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { useLang, isEnHost, BASE_DE, BASE_EN } from '../i18n'
+import { eurDe, type ProductInput } from '../lib/productSchema'
 
 // Inhalte der Altseite yacht-holiday.net/yoga bzw. yacht-urlaub.net/yoga.
 // Die englische Fassung trug den Text; die deutsche war dort nur ein Stummel
@@ -76,6 +77,8 @@ const yl = {
   },
 } as const
 
+// Pakete pro Person in EUR: EINE Quelle fuer die sichtbare Anzeige und das Produkt-Schema
+const YOGA_PRICES = { boat: 1850, cat: 2950 } as const
 const HERO = '/images/yoga/Yoga_in_der_Bucht-hd.jpg'
 
 const gallery = [
@@ -104,30 +107,21 @@ export default function YogaPage() {
   const cap = (o: { de: string; en: string }) => (lang === 'en' ? o.en : o.de)
 
   const pakete = [
-    { name: s.boat, img: '/images/yoga/segelyacht.jpg', preis: '€ 1.850,–',
+    { name: s.boat, img: '/images/yoga/segelyacht.jpg', preis: eurDe(YOGA_PRICES.boat),
       attr: s.boatAttr, best: s.boatBest, people: s.boatPeople, fuel: s.boatFuel },
-    { name: s.cat, img: '/images/yoga/katamaran.jpg', preis: '€ 2.950,–',
+    { name: s.cat, img: '/images/yoga/katamaran.jpg', preis: eurDe(YOGA_PRICES.cat),
       attr: s.catAttr, best: s.catBest, people: s.catPeople, fuel: s.boatFuel },
   ]
 
   const base = isEnHost() ? BASE_EN : BASE_DE
   const yogaUrl = `${base}/yoga/`
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
+  // Produkt-Snippet: Preise = YOGA_PRICES (dieselbe Quelle wie die sichtbaren Paketkarten)
+  const product: ProductInput = {
     name: lang === 'en' ? 'Yoga retreat with Yacht-Holiday' : 'Yoga-Retreat mit Yacht-Urlaub',
     description: s.sub,
-    image: `${base}${HERO}`,
+    images: [HERO, '/images/yoga/Yoga_im_Schatten_vor_altem_Gemaeuer.jpg', '/images/yoga/Zitrusfruechte.jpg'],
+    prices: [YOGA_PRICES.boat, YOGA_PRICES.cat],
     url: yogaUrl,
-    brand: { '@type': 'Brand', name: lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub' },
-    offers: {
-      '@type': 'AggregateOffer',
-      lowPrice: '1850',
-      highPrice: '2950',
-      priceCurrency: 'EUR',
-      offerCount: '2',
-      url: yogaUrl,
-    },
   }
 
   return (
@@ -136,7 +130,7 @@ export default function YogaPage() {
         title={lang === 'en' ? 'Yoga retreat with Yacht-Holiday' : 'Yoga-Retreat mit Yacht-Urlaub'}
         description={s.sub}
         image={HERO}
-        schema={schema}
+        product={product}
       />
 
       {/* Hero */}

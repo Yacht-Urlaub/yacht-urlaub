@@ -70,6 +70,8 @@ function normalise(html) {
   html = html
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/\sdata-static-seo="1"/g, '')
+    // einmalige, seitenweite Aenderung der Robots-Direktive (max-image-preview:large, Rich Results) ist kein Seiteninhalt -> auf die alte Fassung normieren
+    .replace(/<meta name="robots" content="index, follow, max-image-preview:large"\s*\/?>/, '<meta name="robots" content="index, follow">')
     .replace(/<script type="text\/javascript">[\s\S]*?<\/script>/g, '')
     .replace(/<img\b[^>]*>/g, t => t.replace(/\s(?:width|height)="\d+"/g, ''))
     // SVG-Beschriftungen (Tuerkei-Karte): Positionen werden zur Laufzeit aus der Textbreite berechnet und haengen vom Schriftzustand ab

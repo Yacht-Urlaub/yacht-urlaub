@@ -8,6 +8,8 @@ import { packagesEn } from '../data/packagesEn'
 import { cruisesEn } from '../data/cruisesEn'
 import { selectItemAttrs, pkgCategory } from '../engagement'
 import { useLang, enPkgSlugs, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
+import { LUXURY_PRICES, luxuryCard } from '../data/luxuryPrices'
+import { eurDe, type ProductInput } from '../lib/productSchema'
 
 const enPkgPath: Record<string, string> = Object.fromEntries(Object.entries(enPkgSlugs).map(([slug, id]) => [id, slug]))
 
@@ -225,12 +227,12 @@ const toernData: Record<string, ToernPage> = {
     heroPos: '50% 58%',
     ogImg: '/images/luxury/og-luxury.jpg',
     seoTitle: 'Luxus-Yachttrip – Luxury Yachtreise für Genießer | Yacht-Urlaub',
-    seoDesc: 'Luxus-Motoryacht NIKITA (Riva 100 Corsaro, 29,90 m) chartern: 5 Kabinen für 10 Gäste, 5 Crew, Watertoys inklusive – ab € 100.000 pro Woche.',
+    seoDesc: `Luxus-Motoryacht NIKITA (Riva 100 Corsaro, 29,90 m) chartern: 5 Kabinen für 10 Gäste, 5 Crew, Watertoys inklusive – ab ${eurDe(LUXURY_PRICES.off).replace(',–','')} pro Woche.`,
     packageTeasers: [],
     luxury: true,
     faqHeading: 'Häufige Fragen zur NIKITA',
     faq: [
-      { q: 'Was kostet die Charter der Luxus-Motoryacht NIKITA?', a: 'In der Nebensaison (01.06. – 22.06. und 07.09. – 21.09.) kostet die Charter € 100.000 pro Woche, in der Hauptsaison (22.06. – 07.09.) € 110.000 pro Woche.' },
+      { q: 'Was kostet die Charter der Luxus-Motoryacht NIKITA?', a: `In der Nebensaison (01.06. – 22.06. und 07.09. – 21.09.) kostet die Charter ${eurDe(LUXURY_PRICES.off).replace(',–','')} pro Woche, in der Hauptsaison (22.06. – 07.09.) ${eurDe(LUXURY_PRICES.peak).replace(',–','')} pro Woche.` },
       { q: 'Für wie viele Gäste ist die NIKITA ausgelegt?', a: 'Die NIKITA bietet Platz für 10 Gäste in 5 Kabinen mit 5 Bädern. Dazu kommen 5 Crewmitglieder: Kapitän, Techniker, Hostess, Koch und Deckhand.' },
       { q: 'Welche technischen Daten hat die Riva 100 Corsaro?', a: 'Länge 29,90 m, Breite 6,70 m, Tiefgang 2,26 m, Antrieb 2 x MAN R V12 1900 mHP, Höchstgeschwindigkeit 28 Knoten. Die NIKITA ist seit 2022 in Charter.' },
       { q: 'Welche Watertoys sind an Bord?', a: 'Inklusive an Bord sind ein Chase Boat Sacs Strider 10M mit 2x Mercury 350, ein Waydoo Flyer eFoil, ein Seabob F5 rs, ein SUP Paddle Board, ein Wakeboard und Schnorchel-Ausrüstung.' },
@@ -448,32 +450,23 @@ export default function ToernDetailPage() {
       })),
     })
   }
-  if (data.luxury) {
-    schema.push({
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: en ? 'Luxury motor yacht NIKITA (Riva 100 Corsaro) – yacht charter' : 'Luxus-Motoryacht NIKITA (Riva 100 Corsaro) – Yachtcharter',
-      description: data.seoDesc,
-      image: [`${base}/images/luxury/og-luxury.jpg`, `${base}/images/luxury/nikita-17.webp`],
-      url: pageUrl,
-      brand: { '@type': 'Brand', name: 'Riva' },
+  // Luxus-Yacht: Produkt-Snippet (Preise = LUXURY_PRICES, dieselbe Quelle wie Preiskarten und FAQ; Hero-Foto in 16:9/4:3/1:1)
+  const luxuryProduct: ProductInput | undefined = data.luxury ? {
+    name: en ? 'Luxury motor yacht NIKITA (Riva 100 Corsaro) – yacht charter' : 'Luxus-Motoryacht NIKITA (Riva 100 Corsaro) – Yachtcharter',
+    description: data.seoDesc,
+    images: ['/images/luxury/hero-luxury-2000.webp'],
+    prices: [LUXURY_PRICES.off, LUXURY_PRICES.peak],
+    brand: 'Riva',
+    url: pageUrl,
+    extra: {
       additionalProperty: [
         { '@type': 'PropertyValue', name: en ? 'Length' : 'Länge', value: en ? '29.90 m' : '29,90 m' },
         { '@type': 'PropertyValue', name: en ? 'Guests' : 'Gäste', value: '10' },
         { '@type': 'PropertyValue', name: en ? 'Crew' : 'Crew', value: '5' },
         { '@type': 'PropertyValue', name: en ? 'Top speed' : 'Höchstgeschwindigkeit', value: en ? '28 knots' : '28 Knoten' },
       ],
-      offers: {
-        '@type': 'AggregateOffer',
-        priceCurrency: 'EUR',
-        lowPrice: '100000',
-        highPrice: '110000',
-        offerCount: 2,
-        url: pageUrl,
-        availability: 'https://schema.org/InStock',
-      },
-    })
-  }
+    },
+  } : undefined
 
   const faqBlock = data.faq && (
         <section className="section" style={{ background: 'var(--gray-light)' }}>
@@ -501,6 +494,7 @@ export default function ToernDetailPage() {
         description={data.seoDesc}
         image={data.ogImg ?? data.heroImg}
         schema={schema}
+        product={luxuryProduct}
       />
 
       {/* Hero */}
@@ -723,12 +717,12 @@ export default function ToernDetailPage() {
                 <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '6px', padding: '1.75rem' }}>
                   <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.75rem', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 700, marginBottom: '0.5rem' }}>{s.off}</p>
                   <p style={{ color: '#fff', fontSize: '0.82rem', marginBottom: '0.75rem' }}>01.06. – 22.06. &amp; 07.09. – 21.09.</p>
-                  <p style={{ color: 'var(--gold)', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.8rem', fontWeight: 700 }}>€ 100 000,-</p>
+                  <p style={{ color: 'var(--gold)', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.8rem', fontWeight: 700 }}>{luxuryCard(LUXURY_PRICES.off)}</p>
                 </div>
                 <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '6px', padding: '1.75rem' }}>
                   <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.75rem', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 700, marginBottom: '0.5rem' }}>{s.peak}</p>
                   <p style={{ color: '#fff', fontSize: '0.82rem', marginBottom: '0.75rem' }}>22.06. – 07.09.</p>
-                  <p style={{ color: 'var(--gold)', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.8rem', fontWeight: 700 }}>€ 110 000,-</p>
+                  <p style={{ color: 'var(--gold)', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.8rem', fontWeight: 700 }}>{luxuryCard(LUXURY_PRICES.peak)}</p>
                 </div>
               </div>
             </div>

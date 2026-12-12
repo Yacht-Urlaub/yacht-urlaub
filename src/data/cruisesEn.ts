@@ -1,4 +1,6 @@
 // English cruise pages verbatim from yacht-holiday.net
+import { LUXURY_PRICES } from './luxuryPrices'
+import { eurEn } from '../lib/productSchema'
 
 export type CruiseSection = {
   heading?: string
@@ -144,12 +146,12 @@ export const cruisesEn: Record<string, CruisePage> = {
     heroPos: '50% 58%',
     ogImg: '/images/luxury/og-luxury.jpg',
     seoTitle: 'Luxury yacht trip – luxury yacht trips for connoisseurs | Yacht-Holiday',
-    seoDesc: 'Charter the luxury motor yacht NIKITA (Riva 100 Corsaro, 29.90 m): 5 cabins for 10 guests, 5 crew, water toys on board – from € 100,000 per week.',
+    seoDesc: `Charter the luxury motor yacht NIKITA (Riva 100 Corsaro, 29.90 m): 5 cabins for 10 guests, 5 crew, water toys on board – from ${eurEn(LUXURY_PRICES.off).replace('.–','')} per week.`,
     packageTeasers: [],
     luxury: true,
     faqHeading: 'Frequently asked questions about NIKITA',
     faq: [
-      { q: 'How much does it cost to charter the luxury motor yacht NIKITA?', a: 'In the off-season (1 June – 22 June and 7 September – 21 September) the charter costs € 100,000 per week, in the peak season (22 June – 7 September) € 110,000 per week.' },
+      { q: 'How much does it cost to charter the luxury motor yacht NIKITA?', a: `In the off-season (1 June – 22 June and 7 September – 21 September) the charter costs ${eurEn(LUXURY_PRICES.off).replace('.–','')} per week, in the peak season (22 June – 7 September) ${eurEn(LUXURY_PRICES.peak).replace('.–','')} per week.` },
       { q: 'How many guests does NIKITA accommodate?', a: 'NIKITA offers space for 10 guests in 5 cabins with 5 bathrooms. In addition there are 5 crew members: captain, engineer, hostess, chef and deckhand.' },
       { q: 'What are the technical specifications of the Riva 100 Corsaro?', a: 'Length 29.90 m, beam 6.70 m, draught 2.26 m, engines 2 x MAN R V12 1900 mHP, top speed 28 knots. NIKITA has been in charter since 2022.' },
       { q: 'Which water toys are on board?', a: 'On board and included are a Chase Boat Sacs Strider 10M with 2x Mercury 350, a Waydoo Flyer eFoil, a Seabob F5 rs, a SUP paddle board, a wakeboard and snorkelling equipment.' },

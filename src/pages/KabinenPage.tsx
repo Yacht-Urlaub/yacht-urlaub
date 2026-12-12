@@ -4,7 +4,7 @@ import { m } from 'framer-motion'
 import { Link } from '../router'
 import SEO from '../components/SEO'
 import HeroImage from '../components/HeroImage'
-import { useLang, MAIL, isEnHost, BASE_DE, BASE_EN } from '../i18n'
+import { useLang, MAIL } from '../i18n'
 import { sendForm } from '../lib/sendForm'
 import { SparklesIcon } from '../components/Icons'
 import RecaptchaHinweis from '../components/RecaptchaHinweis'
@@ -12,6 +12,8 @@ import KohChangOffer from '../components/KohChangOffer'
 import PhuketOffer from '../components/PhuketOffer'
 import DubrovnikOffer from '../components/DubrovnikOffer'
 import BviOffer from '../components/BviOffer'
+import { CABIN_OFFERS } from '../data/cabinOffers'
+import type { ProductInput } from '../lib/productSchema'
 
 // Angebote 1:1 von der Originalseite (yacht-urlaub.net/kabinenangebote)
 // Aktuell keine gültigen Angebote — Karten bleiben im Code erhalten (Design/Struktur),
@@ -146,38 +148,28 @@ export default function KabinenPage() {
   } as const
   const labelStyle = { fontSize: '0.78rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '5px', display: 'block' } as const
 
-  const base = isEnHost() ? BASE_EN : BASE_DE
-  const kabinenUrl = `${base}${lang === 'en' ? '/cabin-offers/' : '/kabinen/'}`
-  const brand = lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'
-  const schema = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: lang === 'en' ? 'Phuket: 11 nights island-hopping in Phang Nga Bay' : 'Phuket: 11 Nächte Inselhüpfen in der Phang-Nga-Bucht',
-      image: `${base}/images/kabinen/phuket/hero.webp`,
-      url: kabinenUrl,
-      brand: { '@type': 'Brand', name: brand },
-      offers: { '@type': 'Offer', price: '5600', priceCurrency: 'EUR', availability: 'https://schema.org/LimitedAvailability', url: kabinenUrl },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: lang === 'en' ? 'British Virgin Islands: 10 nights between Tortola, Jost Van Dyke, Anegada and Virgin Gorda' : 'British Virgin Islands: 10 Nächte zwischen Tortola, Jost Van Dyke, Anegada und Virgin Gorda',
-      image: `${base}/images/kabinen/karibik-bvi/hero.webp`,
-      url: kabinenUrl,
-      brand: { '@type': 'Brand', name: brand },
-      offers: { '@type': 'Offer', price: '2330', priceCurrency: 'EUR', availability: 'https://schema.org/LimitedAvailability', url: kabinenUrl },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: lang === 'en' ? 'Dubrovnik: 7 nights between the Elaphiti Islands, Korčula and Mljet' : 'Dubrovnik: 7 Nächte zwischen Elaphiten, Korčula und Mljet',
-      image: `${base}/images/kabinen/dubrovnik/hero.webp`,
-      url: kabinenUrl,
-      brand: { '@type': 'Brand', name: brand },
-      offers: { '@type': 'Offer', price: '1390', priceCurrency: 'EUR', availability: 'https://schema.org/LimitedAvailability', url: kabinenUrl },
-    },
-  ]
+  // Produkt-Snippet: EIN Product mit AggregateOffer aus den buchbaren Kabinen-Angeboten (Preise = CABIN_OFFERS, dieselbe
+  // Quelle wie die sichtbare Anzeige). Ausgebuchte Angebote (Koh Chang) bekommen kein Offer.
+  const cabinNames = {
+    phuket: lang === 'en' ? 'Phuket: 11 nights island-hopping in Phang Nga Bay' : 'Phuket: 11 Nächte Inselhüpfen in der Phang-Nga-Bucht',
+    bvi: lang === 'en' ? 'British Virgin Islands: 10 nights between Tortola, Jost Van Dyke, Anegada and Virgin Gorda' : 'British Virgin Islands: 10 Nächte zwischen Tortola, Jost Van Dyke, Anegada und Virgin Gorda',
+    dubrovnik: lang === 'en' ? 'Dubrovnik: 7 nights between the Elaphiti Islands, Korčula and Mljet' : 'Dubrovnik: 7 Nächte zwischen Elaphiten, Korčula und Mljet',
+  } as const
+  const cabinProduct: ProductInput = {
+    name: lang === 'en' ? 'Single cabin on a shared yacht: Phuket, British Virgin Islands, Dubrovnik' : 'Einzelne Kabine auf einer Gemeinschaftsyacht: Phuket, British Virgin Islands, Dubrovnik',
+    description: lang === 'en'
+      ? 'Book a single cabin or berth on a shared yacht: Phuket (Thailand), British Virgin Islands (Caribbean) and Dubrovnik (Croatia). Prices per cabin or berth, skipper and crew included.'
+      : 'Einzelne Kabine bzw. Koje auf einer Gemeinschaftsyacht buchen: Phuket (Thailand), British Virgin Islands (Karibik) und Dubrovnik (Kroatien). Preise pro Kabine bzw. Koje, Skipper und Crew inklusive.',
+    images: [
+      '/images/kabinen/karibik-bvi/gallery/g-palmenstrand.webp',
+      '/images/kabinen/phuket/gallery/g-longtail-pileh.webp',
+      '/images/kabinen/dubrovnik/gallery/g-dubrovnik-lovrijenac.webp',
+    ],
+    availability: 'LimitedAvailability',
+    offers: (['phuket', 'bvi', 'dubrovnik'] as const)
+      .filter(id => !CABIN_OFFERS[id].soldOut)
+      .map(id => ({ name: cabinNames[id], price: CABIN_OFFERS[id].price, validUntil: CABIN_OFFERS[id].from })),
+  }
 
   return (
     <main style={{ paddingTop: '72px' }}>
@@ -187,7 +179,7 @@ export default function KabinenPage() {
           ? 'Book a single cabin on a shared yacht. Current cabin offers for the British Virgin Islands (Caribbean), Dubrovnik (Croatia) and Phuket (Thailand). Ideal for solo travellers and couples.'
           : 'Buchen Sie eine einzelne Kabine auf einer Gemeinschaftsyacht. Aktuelle Kabinen-Angebote für die British Virgin Islands (Karibik), Dubrovnik (Kroatien) und Phuket (Thailand). Ideal für Alleinreisende und Paare.'}
         image="/images/kabinen/kornaten-bucht-hd.jpg"
-        schema={schema}
+        product={cabinProduct}
       />
 
       {/* Hero */}
