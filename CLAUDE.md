@@ -188,6 +188,47 @@ Auf der **EN-Seite** steht neben den Euro-Preisen ein ungefaehrer US-Dollar-Betr
 Kurs `PH_CONFIG.usdRate` in `src/data/portoHeli.ts` (1 EUR = 1,10 USD, Durchschnitt der letzten Monate; gelegentlich pruefen), auf 10 USD gerundet.
 Verbindlich bleibt der Euro-Preis; Schema und Buchungsmail bleiben in EUR.
 
+## Rich Results / Produkt-Schema (verbindlich)
+
+Jede neue oder geänderte Seite mit konkreten Preisen bekommt automatisch Product-Schema mit Offer/AggregateOffer über die
+zentrale Funktion, dazu ein image-Array mit mindestens 3 Bildern in 16:9/4:3/1:1. Keine Preise erfinden; Schema-Preise
+müssen sichtbar auf der Seite stehen und aus derselben Datenquelle kommen. Neue Bilder laufen durch
+`scripts/optimize-images.cjs`.
+
+So geht es (Details und Begründungen in den Kopfkommentaren der Dateien):
+
+- **Zentral:** `<SEO product={{ name, description, images, prices | offers, ... }} />` (`src/lib/productSchema.ts`, eingebunden in
+  `SEO.tsx`). Ein Preis -> `Offer`; mehrere verschiedene -> `AggregateOffer` (lowPrice, highPrice, offerCount = tatsächliche
+  Anzahl der Preise, bei `offers` mit verschachtelten Einzelangeboten). Kein Preis -> `Product` ohne Offer oder gar kein
+  Product (Yachtmodelle mit „Angebot anfragen“ bekommen **kein** Offer). `priceValidUntil` nur, wenn die Daten ein Ende
+  hergeben (Abreisedatum, Saisonende), nie geraten. Kein handgeschriebenes Product-JSON in Seiten mehr.
+- **Preise nur aus der Datenquelle der sichtbaren Anzeige:** Zahlen einmal pflegen (z. B. `src/data/cabinOffers.ts`,
+  `src/data/portoHeli.ts`, `src/data/luxuryPrices.ts`, Paket-`priceBlocks`, `YOGA_PRICES`) und daraus sowohl den sichtbaren
+  Text (`eurDe()`/`eurEn()`) als auch das Schema erzeugen. Nie dieselbe Zahl zusätzlich als Literal im Schema ablegen.
+  Hat ein Angebot schon ein Ende (ausgebucht, Datum vorbei), kommt es nicht mehr ins Schema.
+- **Bilder:** `images` = Fotos der Seite (Hero zuerst, dann Galerie), je mindestens 1200 px breit (das erste ≥ ca. 1000 px hoch
+  für 1:1). Panorama-Heros (z. B. Paket-Header) taugen nicht, dann handverlesene Fotos nehmen (Pakete:
+  `src/data/packageSchemaImages.ts`). Die Zuschnitte `*-1200x675.jpg`, `*-1200x900.jpg`, `*-1200x1200.jpg` erzeugt
+  `node scripts/optimize-images.cjs --schema-crops` aus den Snapshots (sharp wie im Kopfkommentar des Skripts); sie werden
+  mit committet. Galeriebilder müssen echte `<img src>` im Snapshot sein (kein CSS-Hintergrund, kein Nachladen per JS).
+- **Robots/Sitemaps:** `<meta name="robots" content="index, follow, max-image-preview:large">` steht in `index.html`
+  (nur dort, nicht zusätzlich in Helmet). Bild-Sitemaps `public/sitemap-images.xml` (DE) und `public/sitemap-images-en.xml`
+  (EN) erzeugt `node scripts/generate-image-sitemaps.cjs` (in `robots.txt` eingetragen).
+- **Pipeline (nach dem normalen Snapshot-Ablauf, vor dem Commit):**
+  ```
+  NODE_PATH=/tmp/sharp-tools/node_modules node scripts/optimize-images.cjs --schema-crops
+  node scripts/generate-image-sitemaps.cjs
+  node scripts/update-sitemap-lastmod.cjs
+  NODE_PATH=/tmp/sharp-tools/node_modules node scripts/check-schema.cjs
+  ```
+  (`npm i --prefix /tmp/sharp-tools sharp`, falls sharp fehlt.) `check-schema.cjs` bricht ab (Exit 1), wenn eine Seite
+  sichtbare Preise ohne Offer hat, ein Schema-Preis nicht im sichtbaren Text steht, `image` unter 3 Einträge fällt oder ein
+  Zuschnitt fehlt bzw. falsche Maße hat, oder Offer-Details (Währung, url = Canonical, offerCount) nicht stimmen. Es prüft
+  DE und EN. Seiten mit Preisen, die bewusst kein Offer bekommen (FAQ, Übersichten, Reiseziel-Seiten, Törnberichte, News),
+  stehen mit Begründung in `EXCLUDE` im Skript; eine neue Ausnahme braucht dort eine Begründung. Die Rich-Results-Test-URL
+  von Google ist aus der Sandbox nicht erreichbar: `check-schema.cjs` prüft die Pflichtfelder lokal; nach dem Deploy
+  stichprobenartig im Rich Results Test gegenprüfen.
+
 ## SEO-, AEO- und GEO-Standard (verbindlich, alle 14 Tage prüfen)
 
 Für jede neue oder geänderte Seite, jeden Text und jedes Bild gilt `docs/seo-aeo-geo-standards.md`

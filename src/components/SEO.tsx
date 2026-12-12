@@ -3,12 +3,15 @@ import { useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { trackPageView } from '../analytics'
+import { buildProductSchema, type ProductInput } from '../lib/productSchema'
 
 type Props = {
   title: string
   description: string
   image?: string
   schema?: object
+  /** Produkt-Snippet (Preis + Bilder): Product mit Offer/AggregateOffer aus den SICHTBAREN Preisen, siehe lib/productSchema.ts */
+  product?: ProductInput
   /** false: Titel genau wie uebergeben, ohne " | Marke" (z. B. wenn der Titel schon ~60 Zeichen lang ist) */
   brandSuffix?: boolean
 }
@@ -24,7 +27,7 @@ const META_DOMAIN_VERIFICATION = {
 
 const DEFAULT_IMAGE = '/images/Destinationsbilder/Header/seychelles1.jpg'
 
-export default function SEO({ title, description, image, schema, brandSuffix = true }: Props) {
+export default function SEO({ title, description, image, schema, product, brandSuffix = true }: Props) {
   const lang = useLang()
   const { pathname } = useLocation()
   // Vorgerenderte SEO-Tags aus dem Snapshot (scripts/prerender.cjs markiert sie mit data-static-seo) entfernen, sobald die
@@ -64,6 +67,10 @@ export default function SEO({ title, description, image, schema, brandSuffix = t
   const ogSafeImage = rawImage.replace(/\.webp$/i, '.jpg')
   const fullImage = ogSafeImage.startsWith('http') ? ogSafeImage : `${base}${ogSafeImage}`
 
+  const productSchema = product
+    ? buildProductSchema(product, { base, url: fullCanonical, brand })
+    : undefined
+
   return (
     <Helmet>
       <html lang={lang} />
@@ -94,6 +101,9 @@ export default function SEO({ title, description, image, schema, brandSuffix = t
       {/* Structured data */}
       {schema && (
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
+      )}
+      {productSchema && (
+        <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
       )}
     </Helmet>
   )

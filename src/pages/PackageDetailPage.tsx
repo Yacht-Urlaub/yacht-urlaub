@@ -10,6 +10,8 @@ import { packages } from '../components/Packages'
 import { packagesEn } from '../data/packagesEn'
 import { useLang, enPkgSlugs, enPkgPath, isEnHost, BASE_DE, BASE_EN } from '../i18n'
 import type { PriceBlock, Addon } from '../components/Packages'
+import { PACKAGE_SCHEMA_IMAGES } from '../data/packageSchemaImages'
+import type { ProductInput } from '../lib/productSchema'
 
 // Planyo-Blanko-Buchungslinks pro Package (wie Originalseite yacht-urlaub.net)
 const PLANYO_CAL = '46954'
@@ -242,21 +244,17 @@ export default function PackageDetailPage() {
   const base = isEnHost() ? BASE_EN : BASE_DE
   const pkgPath = lang === 'en' ? `/cruises/${enPkgPath[pkg.id] ?? pkg.id}` : `/packages/${pkg.id}`
   const pkgUrl = `${base}${pkgPath}/`
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
+  // Produkt-Snippet: Preise = die auf der Seite SICHTBAREN (Einstiegspreis "ab" + Grundpreis je Preisblock, gleiche Quelle
+  // wie die Anzeige); mehrere verschiedene -> AggregateOffer, sonst Offer. Fotos: handverlesen (siehe packageSchemaImages.ts).
+  const visiblePrices = [pkg.price, ...pkg.priceBlocks.map(b => b.base)]
+    .map(v => Number(String(v).replace(/[^\d]/g, '')))
+    .filter(n => n > 0)
+  const product: ProductInput = {
     name: pkg.title,
     description: pkg.subtitle,
-    image: `${base}${pkg.heroImg.replace(/\.webp$/i, '.jpg')}`,
+    images: PACKAGE_SCHEMA_IMAGES[pkg.id] ?? [pkg.heroImg, ...pkg.gallery.map(g => g.src)],
+    prices: visiblePrices,
     url: pkgUrl,
-    brand: { '@type': 'Brand', name: lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub' },
-    offers: {
-      '@type': 'Offer',
-      price: pkg.price,
-      priceCurrency: 'EUR',
-      availability: 'https://schema.org/InStock',
-      url: pkgUrl,
-    },
   }
 
   return (
@@ -265,7 +263,7 @@ export default function PackageDetailPage() {
         title={`${pkg.title} | ${lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'}`}
         description={pkg.subtitle}
         image={pkg.heroImg}
-        schema={schema}
+        product={product}
       />
 
       {/* Hero */}

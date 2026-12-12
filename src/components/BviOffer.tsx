@@ -3,6 +3,8 @@ import { useLang, yachtModelPath } from '../i18n'
 import { Link } from '../router'
 import { WhatsAppIcon } from './Icons'
 import Lightbox, { type LightboxState } from './Lightbox'
+import { CABIN_OFFERS } from '../data/cabinOffers'
+import { eurDe, eurEn } from '../lib/productSchema'
 
 // Kojen-Angebot British Virgin Islands — Februar/März 2027. Einmaliges
 // Termin-Angebot, daher (anders als die Packages) nicht in
@@ -144,7 +146,7 @@ const t = {
     a2t: 'Fähre', a2: 'Alternativ über St. Thomas (US Virgin Islands) und weiter mit der Fähre nach Road Town auf Tortola. Für die Einreise über die USA ist eine ESTA-Genehmigung nötig. Transfer zur Marina optional zubuchbar.',
     a3t: 'Check-in', a3: 'Ab 17:00 an Bord. Flüge organisieren Sie individuell. Wegen der langen Anreise empfehlen wir, schon einen Tag früher anzureisen und eine Nacht auf Tortola zu verbringen.',
     goodToKnow: 'Gut zu wissen',
-    ctaTitle: '4 Doppelkabinen · ab 6 Teilnehmern', ctaSub: '27.02.–09.03.2027 · € 2.330,– pro Koje',
+    ctaTitle: '4 Doppelkabinen · ab 6 Teilnehmern', ctaSub: '27.02.–09.03.2027 · ' + eurDe(CABIN_OFFERS.bvi.price) + ' pro Koje',
     waFooterPre: 'Fragen zu diesem Törn? Schreiben Sie uns gerne ',
     waFooterLink: 'auf WhatsApp', waFooterPost: '.',
     waFooterMsg: 'Hallo! Ich habe eine Frage zum Kojen-Angebot British Virgin Islands (27.02.–09.03.2027).',
@@ -188,7 +190,7 @@ const t = {
     a2t: 'Ferry', a2: 'Alternatively via St. Thomas (US Virgin Islands) and then on by ferry to Road Town on Tortola. Entering via the US requires an ESTA authorisation. Transfer to the marina optionally bookable.',
     a3t: 'Check-in', a3: 'On board from 17:00. You organise your flights yourself. Given the long journey, we recommend arriving a day early and spending a night on Tortola.',
     goodToKnow: 'Good to know',
-    ctaTitle: '4 double cabins · from 6 participants', ctaSub: '27 Feb–9 Mar 2027 · € 2,330.– per berth',
+    ctaTitle: '4 double cabins · from 6 participants', ctaSub: '27 Feb–9 Mar 2027 · ' + eurEn(CABIN_OFFERS.bvi.price) + ' per berth',
     waFooterPre: 'Questions about this trip? Feel free to message us ',
     waFooterLink: 'on WhatsApp', waFooterPost: '.',
     waFooterMsg: "Hi! I have a question about the British Virgin Islands berth offer (27 Feb–9 Mar 2027).",
@@ -266,7 +268,7 @@ export default function BviOffer({ onRequest }: { onRequest: () => void }) {
         </div>
         <div className="bvi-header-price" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', textAlign: 'right' }}>
           <span style={{ fontSize: '0.8rem', color: '#9aa1ac', textDecoration: 'line-through' }}>€ 2.910,–</span>
-          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>€ 2.330,–</span>
+          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{eurDe(CABIN_OFFERS.bvi.price)}</span>
           <span style={{ fontSize: '0.75rem', color: 'var(--gray)' }}>{s.perCabin}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--blue)' }}>
             {open ? s.close : s.show}
@@ -308,7 +310,7 @@ export default function BviOffer({ onRequest }: { onRequest: () => void }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <span style={{ fontSize: '0.85rem', color: 'var(--gray)' }}>{s.priceLabel}</span>
                 <span style={{ fontSize: '1rem', color: '#9aa1ac', textDecoration: 'line-through' }}>{s.priceOld}</span>
-                <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>€ 2.330,–</span>
+                <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{eurDe(CABIN_OFFERS.bvi.price)}</span>
                 <span style={{ fontSize: '0.88rem', color: '#3d4a5c' }}>{s.pricePP}</span>
               </div>
               <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', padding: '0.7rem 0.85rem', borderRadius: '6px', background: '#fbf4d6', fontSize: '0.85rem', lineHeight: 1.4, color: '#5a4a10' }}>
