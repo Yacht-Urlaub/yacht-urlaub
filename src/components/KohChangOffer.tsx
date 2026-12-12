@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useLang } from '../i18n'
 import { WhatsAppIcon } from './Icons'
 import Lightbox, { type LightboxState } from './Lightbox'
+import { CABIN_OFFERS } from '../data/cabinOffers'
+import { eurDe, eurEn } from '../lib/productSchema'
 
 // Kabinen-Angebot Koh Chang, Thailand — Dezember 2026. Einmaliges Termin-
 // Angebot, daher (anders als die Packages) nicht in components/Packages.tsx
@@ -118,7 +120,7 @@ const t = {
     a2t: '2 · Taxi & Fähre', a2: 'Das Taxi bringt Sie vom Flughafen durchgehend bis zur Marina und fährt mit der Autofähre nach Koh Chang mit.',
     a3t: '3 · Check-in', a3pre: 'Ab 15:00 an Bord. Flüge und Transfers organisieren Sie individuell. Wir empfehlen, ', a3bold: 'mind.', a3post: ' 1 Tag früher anzureisen.',
     goodToKnow: 'Gut zu wissen',
-    ctaTitle: 'Nur 3 Doppelkabinen verfügbar', ctaSub: '09.–20.12.2026 · € 3.550,– pro Kabine',
+    ctaTitle: 'Nur 3 Doppelkabinen verfügbar', ctaSub: '09.–20.12.2026 · ' + eurDe(CABIN_OFFERS.kohChang.price) + ' pro Kabine',
   },
   en: {
     tag: 'Cabin offer · Thailand',
@@ -153,7 +155,7 @@ const t = {
     a2t: '2 · Taxi & ferry', a2: 'The taxi takes you all the way from the airport to the marina, crossing to Koh Chang by car ferry.',
     a3t: '3 · Check-in', a3pre: 'On board from 15:00. You organise flights and transfers yourself. We recommend arriving ', a3bold: 'at least', a3post: ' 1 day early.',
     goodToKnow: 'Good to know',
-    ctaTitle: 'Only 3 double cabins available', ctaSub: '09–20 Dec 2026 · € 3,550.– per cabin',
+    ctaTitle: 'Only 3 double cabins available', ctaSub: '09–20 Dec 2026 · ' + eurEn(CABIN_OFFERS.kohChang.price) + ' per cabin',
   },
 }
 
@@ -252,7 +254,7 @@ export default function KohChangOffer({ onRequest, soldOut = false }: { onReques
         </div>
         <div className="kc-header-price" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', textAlign: 'right' }}>
           <span style={{ fontSize: '0.8rem', color: '#9aa1ac', textDecoration: 'line-through' }}>€ 4.900,–</span>
-          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>€ 3.550,–</span>
+          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{eurDe(CABIN_OFFERS.kohChang.price)}</span>
           <span style={{ fontSize: '0.75rem', color: 'var(--gray)' }}>{s.perCabin}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--blue)' }}>
             {open ? s.close : s.show}
@@ -294,7 +296,7 @@ export default function KohChangOffer({ onRequest, soldOut = false }: { onReques
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <span style={{ fontSize: '0.85rem', color: 'var(--gray)' }}>{s.priceLabel}</span>
                 <span style={{ fontSize: '1rem', color: '#9aa1ac', textDecoration: 'line-through' }}>{s.priceOld}</span>
-                <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>€ 3.550,–</span>
+                <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{eurDe(CABIN_OFFERS.kohChang.price)}</span>
                 <span style={{ fontSize: '0.88rem', color: '#3d4a5c' }}>{s.pricePP}</span>
               </div>
               <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', padding: '0.7rem 0.85rem', borderRadius: '6px', background: '#fbf4d6', fontSize: '0.85rem', lineHeight: 1.4, color: '#5a4a10' }}>
