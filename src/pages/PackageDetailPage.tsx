@@ -114,6 +114,31 @@ function PreisLeiste({ children }: { children: React.ReactNode }) {
   return <div className={`pl-leiste${an ? ' an' : ''}`} aria-hidden={!an}>{children}</div>
 }
 
+// Header-Video je Package (Envato-Footage, Schnittskript footage/schnitt/<pkg>_header.sh). Das Foto bleibt
+// LCP-Bild und Platzhalter; das Video kommt erst nach dem Seitenaufbau und nie bei reduzierter Bewegung,
+// Datensparmodus, 2G/3G oder im Snapshot. Desktop 1280×720, Handy 540×960 hochkant.
+const HEADER_VIDEO: Record<string, string> = { dalmatien: '/video/packages/dalmatien' }
+
+function HeaderVideo({ basis }: { basis: string }) {
+  const [src, setSrc] = useState<string | null>(null)
+  const [laeuft, setLaeuft] = useState(false)
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    if (reduce || conn?.saveData || /2g|3g/.test(conn?.effectiveType ?? '') || window.__PRERENDER__) return
+    const datei = `${basis}-${window.matchMedia('(max-width: 767px)').matches ? 'mobil' : '720'}.mp4`
+    const start = () => setSrc(datei)
+    if (document.readyState === 'complete') { const t = window.setTimeout(start, 0); return () => window.clearTimeout(t) }
+    window.addEventListener('load', start, { once: true })
+    return () => window.removeEventListener('load', start)
+  }, [basis])
+  if (!src) return null
+  return (
+    <video className={`pl-hero-video${laeuft ? ' an' : ''}`} src={src} autoPlay muted loop playsInline preload="auto"
+      aria-hidden="true" onPlaying={() => setLaeuft(true)} />
+  )
+}
+
 const h2Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)', marginBottom: '1.25rem' } as const
 
 // Sidebar-Bild + Partnerlogo pro Package (wie auf der Originalseite)
@@ -334,6 +359,7 @@ export default function PackageDetailPage() {
           style={{ position: 'absolute', inset: 0 }}
           onError={e => { (e.target as HTMLImageElement).style.opacity = '0' }}
         />
+        {HEADER_VIDEO[pkg.id] && <HeaderVideo basis={HEADER_VIDEO[pkg.id]} />}
         <div className="pl-hero-verlauf" />
         <div className="container pl-hero-inhalt">
           <div className="pl-tags">
