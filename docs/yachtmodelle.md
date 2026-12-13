@@ -74,8 +74,11 @@ beim Artefakt-Ersteller). Ein neues Modell: weiteres Objekt in `yachtModels.json
 `public/sitemap.xml` eintragen und den Snapshot-Ablauf aus `CLAUDE.md` laufen lassen.
 
 ## SEO
-- Title: `<Name> – <Typ> chartern | Yacht-Urlaub`, Description: `<Name>: <Tagline>` (höchstens ~150
-  Zeichen, sonst nur die Tagline). Canonical je Seite, JSON-LD `FAQPage` + `BreadcrumbList`.
+- Title: `<Name> – <Typ> chartern | Yacht-Urlaub`. Description (`modelDescription()` in `src/pages/yachtmodelle/data.ts`):
+  `<snippet> <Name> chartern: <Kabinen> Kabinen, <Länge> m. Jetzt Angebot anfragen.` (höchstens 158 Zeichen).
+  `snippet` ist ein eigener, modellspezifischer Nutzen-Satz (60–85 Zeichen, nur belegte Fakten aus Tagline/Pluspunkten) in
+  `yachtModels.json`; die englische Fassung steht wie alle Texte in `yachtModels.en.json`. Neues Modell: `snippet` mitschreiben,
+  sonst greift die einfache Fassung mit Eckdaten und erstem Tagline-Satz. Canonical je Seite, JSON-LD `FAQPage` + `BreadcrumbList`.
 - `image` (og:image): das Vorschaubild des Modells (JPG); Voyager 45 und Hanse 461 nutzen das Standardbild.
 - Jede Seite hat einen Snapshot (`scripts/prerender.cjs`), die URLs stehen in `sitemap.xml` und `llms.txt`.
 

@@ -17,6 +17,8 @@ export interface Model {
   badges: string[]
   src: string
   tagline: string
+  /** Kurzer Satz (ca. 60-85 Zeichen) fuer die Meta-Description; fehlt er, greift der erste Satz der Tagline */
+  snippet?: string
   videos: { id: string; title: string; by: string }[]
   tours: { id: string; title: string; by: string }[]
   key: [string, string][]
@@ -67,22 +69,29 @@ export const keyValue = (m: Model, labels: string[]) => {
   return '–'
 }
 
-/** Meta-Description, je Modell einzigartig: Suchbegriff ("<Name> chartern" / "Charter the <Name>"), Eckdaten und
- *  was die Seite bietet; danach - falls Platz ist - der erste Satz der Tagline. Ziel: 100-158 Zeichen,
- *  damit Suchergebnisse und Link-Vorschauen den Satz nicht abschneiden.
+/** Meta-Description, je Modell einzigartig: erst der Nutzen (m.snippet, ein modellspezifischer Satz), dann Suchbegriff
+ *  ("<Name> chartern" / "Charter the <Name>"), Kabinen, Laenge und Handlungsaufforderung. Ziel: 100-158 Zeichen,
+ *  damit Suchergebnisse und Link-Vorschauen den Satz nicht abschneiden. Ohne snippet (z. B. ausgeblendete Modelle):
+ *  Eckdaten zuerst, danach - falls Platz ist - der erste Satz der Tagline.
  *  Erwartet bei lang === 'en' ein englisch lokalisiertes Modell (lang.ts localizeModel). */
 export function modelDescription(m: Model, lang: 'de' | 'en' = 'de'): string {
   const cab = keyValue(m, ['Kabinen'])
   const en = lang === 'en'
   const len = en ? String(m.len).replace(/\.(\d)$/, '.$10') : String(m.len).replace('.', ',').replace(/,(\d)$/, ',$10')
-  const extras = en
-    ? ['Floor plans', ...(m.videos.length ? ['video'] : []), ...(m.tours.length ? ['3D tour'] : [])]
-    : ['Grundrisse', ...(m.videos.length ? ['Video'] : []), ...(m.tours.length ? ['3D-Rundgang'] : [])]
-  const list = extras.length > 1 ? `${extras.slice(0, -1).join(', ')} & ${extras[extras.length - 1]}` : extras[0]
+  const facts = en
+    ? `Charter the ${m.name}: ${cab} cabins, ${len} m`
+    : `${m.name} chartern: ${cab} Kabinen, ${len} m`
+  if (m.snippet) {
+    for (const cta of en ? ['Request an offer now.', 'Request an offer.'] : ['Jetzt Angebot anfragen.', 'Angebot anfragen.']) {
+      const d = `${m.snippet} ${facts}. ${cta}`
+      if (d.length <= 158) return d
+    }
+    return `${m.snippet} ${facts}.`
+  }
   const typ = en ? (m.typ === 'Katamaran' ? 'catamaran' : 'sailing yacht') : m.typ
   const base = en
-    ? `Charter the ${m.name}: ${typ} by ${m.brand} with ${cab} cabins, ${len} m. ${list} – request an offer now.`
-    : `${m.name} chartern: ${typ} von ${m.brand} mit ${cab} Kabinen, ${len} m. ${list} – jetzt Angebot anfragen.`
+    ? `Charter the ${m.name}: ${typ} by ${m.brand} with ${cab} cabins, ${len} m – request an offer now.`
+    : `${m.name} chartern: ${typ} von ${m.brand} mit ${cab} Kabinen, ${len} m – jetzt Angebot anfragen.`
   const first = m.tagline.split(/(?<=[.!?])\s/)[0]
   const withTag = `${base} ${first}`
   return withTag.length <= 158 ? withTag : base

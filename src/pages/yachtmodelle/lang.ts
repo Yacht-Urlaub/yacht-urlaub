@@ -53,6 +53,7 @@ export function localizeModel(m: Model, lang: Lang): Model {
     year: t(m.year),
     badges: m.badges.map(t),
     tagline: t(m.tagline),
+    snippet: m.snippet ? t(m.snippet) : m.snippet,
     videos: m.videos.map(v => ({ ...v, title: t(v.title), by: t(v.by) })),
     tours: m.tours.map(v => ({ ...v, title: t(v.title), by: t(v.by) })),
     key: m.key.map(p => tr2(p, lang)),
