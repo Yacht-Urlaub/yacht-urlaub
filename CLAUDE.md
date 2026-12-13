@@ -326,3 +326,17 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
   (Autocompact) und in anderen Chats gelten. Ist unklar, ob eine Anweisung des Betreibers auch in Zukunft
   gelten soll oder nur für den Einzelfall, **kurz per Auswahlfrage (`AskUserQuestion`, Checkbox) nachfragen**
   und die Antwort hier festhalten.
+
+# Startseiten-Hero und Package-Landingpages (seit 13.12.2026)
+
+- **Startseite:** `src/components/Hero.tsx` zeigt wechselnde Videoblöcke (je 6 s, Themen der Meta-Anzeigen +
+  Gründe für Yacht-Urlaub). Clips unter `public/video/start/<key>-720.mp4` / `-mobil.mp4` mit Poster `.webp`,
+  Stock-Footage von Envato (Lizenz im Workspace „Yacht-Urlaub (EAGLE PICTURES)“, Schnittskript bei Sebastian
+  Bauer). Geladen wird nur der laufende und der nächste Block. Anzeigen verlinken mit `?thema=<key>`
+  (leben, durchatmen, freunde, familie, natur, luxus, skipper, gaeste), dann startet der passende Block.
+  Neue Blöcke immer in `BLOECKE.de` **und** `BLOECKE.en` anlegen.
+- **Startseite bleibt allgemein:** keine Links/Teaser, die nur auf ein einzelnes Package zielen (Wunsch Manuel).
+- **Package-Seiten** sind eigenständige Landingpages (Ziel von Anzeigen): Hero mit Einstiegssatz, Preis,
+  „Termine & Preise“ und Vertrauenszeile, klebende Unternavigation, drei Gründe, Bildband „Eindrücke“ vor der
+  Buchung, Preisleiste unten am Handy. Texte je Package in `src/data/packageLanding.ts` (DE + EN, nur belegte
+  Aussagen aus Route/Leistungen).

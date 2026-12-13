@@ -12,7 +12,7 @@ const STIMMUNGEN: Record<'de' | 'en', Stimmung[]> = {
   de: [
     {
       key: 'durchatmen', titel: 'Endlich durchatmen', zeile: 'Tun Sie sich etwas Gutes.',
-      text: 'Morgens in der stillen Bucht schwimmen, mittags unter Segeln dösen, abends in der Konoba sitzen. Um Route, Hafen und Anker kümmert sich Ihr Skipper.',
+      text: 'Morgens in der stillen Bucht schwimmen, mittags unter Segeln dösen, abends in der Hafentaverne sitzen. Um Route, Hafen und Anker kümmert sich Ihr Skipper.',
       alt: 'Frau an Deck einer Segelyacht blickt über das ruhige Meer auf die Inseln',
       ziele: [{ label: 'Segeln in Dalmatien', to: '/packages/dalmatien' }, { label: 'Ohne Vorkenntnisse', to: '/toerns/einsteiger' }],
     },
@@ -68,7 +68,7 @@ const TAG: Record<'de' | 'en', { zeit: string; text: string; alt: string; bild: 
     { zeit: '8:00', text: 'Kaffee an Deck. Die Bucht gehört noch Ihnen.', alt: 'Segelyachten ankern morgens in einer grünen Bucht der Kornaten', bild: 'tag-1-morgen' },
     { zeit: '10:00', text: 'Der erste Sprung ins Wasser – türkis bis zum Grund.', alt: 'Schnorchlerin über hellem Sandgrund in türkisem Wasser', bild: 'tag-2-baden' },
     { zeit: '13:00', text: 'Unter Segeln zur nächsten Insel. Mithelfen dürfen Sie, müssen Sie nicht.', alt: 'Segelyacht mit vollen Segeln vor der dalmatinischen Küste', bild: 'tag-3-segeln' },
-    { zeit: '20:00', text: 'Abendessen in der Konoba am Hafen.', alt: 'Gäste beim Abendessen in einem Restaurant am Hafen', bild: 'tag-4-abend' },
+    { zeit: '20:00', text: 'Abendessen in der Taverne am Hafen.', alt: 'Gäste beim Abendessen in einem Restaurant am Hafen', bild: 'tag-4-abend' },
     { zeit: '21:30', text: 'Sonnenuntergang an Deck. Und morgen wieder.', alt: 'Segelyachten im Hafen vor orangem Sonnenuntergang', bild: 'tag-5-sonnenuntergang' },
   ],
   en: [
@@ -136,8 +136,8 @@ export function EinTagAnBord() {
           ))}
         </ol>
         <div className="tag-cta">
-          <Link to={en ? '/en/cruises/dalmatia-croatia' : '/packages/dalmatien'} className="btn btn-gold">
-            {en ? 'Dalmatia: see dates & prices' : 'Dalmatien: Termine & Preise ansehen'}
+          <Link to={en ? '/en/cruises' : '/toerns'} className="btn btn-gold">
+            {en ? 'All trips: dates & prices' : 'Alle Törns: Termine & Preise'}
           </Link>
         </div>
       </div>

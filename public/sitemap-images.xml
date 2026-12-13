@@ -2,11 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.yacht-urlaub.net/</loc>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/hero/hero-karibik-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/toerns/card-einsteiger.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/toerns/card-freunde-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/toerns/card-familien.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/toerns/card-luxury.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/sehnsucht-durchatmen.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/sehnsucht-freunde.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/sehnsucht-natur.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/sehnsucht-luxus.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/tag-1-morgen.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/tag-2-baden.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/tag-3-segeln.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/tag-4-abend.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/tag-5-sonnenuntergang.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/Bewertungen/Google5star.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/segeln-in-dalmatien-800.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Karibik-BVI/gallery/sandy-cay-800.webp</image:loc></image:image>
@@ -1141,15 +1145,7 @@
   <url>
     <loc>https://www.yacht-urlaub.net/packages/dalmatien/</loc>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/split.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/kat-bug-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/dalmatien_route.png</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/41Cr.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/1515592333.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/55Cr.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20380.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20400%20S2%20skizze.png</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20450-4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20620-6.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/dalmatien_gallery5.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/WP_20150818_003.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/milna.jpg</image:loc></image:image>
@@ -1159,6 +1155,14 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/Split%201.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/Zielgruppen/Freunde%20im%20Wasser.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/Makarska%20Kai.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/41Cr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/1515592333.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/55Cr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20380.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20400%20S2%20skizze.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20450-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20620-6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/Bewertungen/Google5star.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/split-1-1200x675.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/split-1-1200x900.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/split-1-1200x1200.jpg</image:loc></image:image>
@@ -1169,13 +1173,6 @@
     <loc>https://www.yacht-urlaub.net/packages/griechenland/</loc>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/gallery/Greece_Sunset_header.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/Griechenland_Route_A_v3.4_mit_Legende.png</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/41Cr.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/1515592333.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/55Cr.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20380.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20400%20S2%20skizze.png</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20450-4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20620-6.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/gallery/Mykonos.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/gallery/BlaueBucht.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/gallery/Poseidon.jpg</image:loc></image:image>
@@ -1185,6 +1182,13 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/gallery/bar-water.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/gallery/image%20(87).jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/gallery/Sonnenuntergang.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/41Cr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/1515592333.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/55Cr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20380.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20400%20S2%20skizze.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20450-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20620-6.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/gallery/naxos-beach-1200x675.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/gallery/naxos-beach-1200x900.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/gallery/naxos-beach-1200x1200.jpg</image:loc></image:image>
@@ -1196,9 +1200,6 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Istrien/istrien-hero.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/kat-bug-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Istrien/Istrien%20mit%20Legende.png</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/41Cr.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/1515592333.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/55Cr.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Istrien/gallery/image%20(102).jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Istrien/gallery/sophie.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Istrien/gallery/Rab.webp</image:loc></image:image>
@@ -1208,6 +1209,9 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Istrien/gallery/image%20(13).webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Istrien/gallery/Kleine%20Insel%20somewhere.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Istrien/gallery/mali-losinj-2295423_1920.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/41Cr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/1515592333.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/55Cr.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Istrien/gallery/sophie-1200x675.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Istrien/gallery/sophie-1200x900.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Istrien/gallery/sophie-1200x1200.jpg</image:loc></image:image>
@@ -1263,13 +1267,6 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/kornaten-bucht-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/kat-bug-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Kornaten/kornaten-karte-1300.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/41Cr.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/1515592333.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/55Cr.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20380.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20400%20S2%20skizze.png</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20450-4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20620-6.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Kornaten/gallery/Mono%20Kornaten.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Kornaten/gallery/Dugi%20Otok.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Kornaten/gallery/Dugi%20Otok%20Wrack.webp</image:loc></image:image>
@@ -1279,6 +1276,13 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Kornaten/gallery/image%20(6).webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Kornaten/gallery/image%20(93).jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Kornaten/gallery/20180909_131842.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/41Cr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/1515592333.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/55Cr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20380.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20400%20S2%20skizze.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20450-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20620-6.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Kornaten/gallery/image-99-1200x675.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Kornaten/gallery/image-99-1200x900.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Kornaten/gallery/image-99-1200x1200.jpg</image:loc></image:image>

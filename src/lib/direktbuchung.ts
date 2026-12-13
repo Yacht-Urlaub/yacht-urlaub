@@ -30,3 +30,7 @@ export type TerminWahl = { pkg: string; start: string; dauer: 7 | 10 | 14 }
 export const WAHL_EVENT = 'yu-buchung-waehle'
 
 export const zurStrecke = () => document.getElementById('buchen')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
+/** Packages, die online buchbar sind (Dalmatien über die eigene Strecke, die übrigen über das Planyo-Formular).
+ *  Für den Hinweis „Direkt online buchbar“ und „Termine & Preise“ auf den Karten (Wunsch Manuel, 13.12.2026). */
+export const ONLINE_BUCHBAR = new Set(['dalmatien', 'kornaten', 'istrien', 'griechenland', 'karibik-bvi', 'karibik-grenadinen'])
