@@ -1,140 +1,206 @@
 import { useLang } from '../i18n'
-import { m } from 'framer-motion'
 import { Link } from '../router'
-import { useRef, useEffect, useState } from 'react'
-import { hadPrerender } from '../prerendered'
+import { useRef, useEffect, useState, useCallback } from 'react'
 
-// Bereits sichtbarer Snapshot-Inhalt wird nicht erneut von opacity 0 eingeblendet.
-const enter = <T extends object>(from: T): T | false => (hadPrerender ? false : from)
+// Startseiten-Hero (13.12.2026): wechselnde Videoblöcke statt eines einzigen Films.
+// Jeder Block greift einen Ansatz der Meta-Anzeigen auf (Ruhe, Freunde, Familie, Natur, Luxus)
+// oder einen Grund, bei Yacht-Urlaub zu buchen (Skipper inklusive, persönliche Beratung + Bewertungen).
+// Clips: Envato (lizenziert im Workspace „Yacht-Urlaub (EAGLE PICTURES)“), je 6 s, Desktop 1280×720,
+// Handy 540×960, unter /video/start/. Geladen wird nur der laufende und der nächste Block.
+// Anzeigen können per ?thema=<key> (z. B. thema=freunde) direkt mit dem passenden Block starten.
+
+type Block = {
+  key: string
+  kicker: string
+  titel: string
+  text: string
+  cta: { label: string; to: string }
+  tab: string
+}
+
+const DAUER = 6000
+
+const BLOECKE: Record<'de' | 'en', Block[]> = {
+  de: [
+    { key: 'leben', tab: 'Yacht-Urlaub', kicker: 'Segelurlaub & Yachtreisen mit Skipper', titel: 'Urlaub, der ein Leben lang bleibt.',
+      text: 'Türkisblaue Buchten, Zeit mit Ihren Liebsten und ein Skipper, der sich um alles kümmert. Von Kroatien bis in die Karibik.',
+      cta: { label: 'Ihren Törn finden', to: '#sehnsucht' } },
+    { key: 'durchatmen', tab: 'Ruhe', kicker: 'Tun Sie sich etwas Gutes', titel: 'Endlich durchatmen.',
+      text: 'Morgens in der stillen Bucht schwimmen, abends in der Hafentaverne sitzen. Um Route, Hafen und Anker kümmert sich Ihr Skipper.',
+      cta: { label: 'Törns ohne Vorkenntnisse', to: '/toerns/einsteiger' } },
+    { key: 'freunde', tab: 'Freunde', kicker: 'Eine Yacht, Ihre Leute, eine Woche', titel: 'Die beste Woche mit Ihren Freunden.',
+      text: 'Vom Bug springen, an Deck kochen, bis spät in die Nacht erzählen. Geschichten, über die Sie in zwanzig Jahren noch lachen.',
+      cta: { label: 'Törns mit Freunden', to: '/toerns/freunde' } },
+    { key: 'familie', tab: 'Familie', kicker: 'Gemeinsam statt nebeneinander', titel: 'Zeit, die Ihre Kinder nie vergessen.',
+      text: 'Schnorcheln in der Bucht, einmal selbst ans Steuer, abends ein Eis im Hafen. Ein Urlaub, den die ganze Familie zusammen erlebt.',
+      cta: { label: 'Törns für Familien', to: '/toerns/familien' } },
+    { key: 'natur', tab: 'Natur', kicker: 'Wasser, so klar wie Glas', titel: 'Buchten, die man nur vom Wasser aus erreicht.',
+      text: 'Ankern über hellem Sand, unbewohnte Inseln, ein Sternenhimmel ohne Stadtlicht. Kroatien, Griechenland, Karibik.',
+      cta: { label: 'Reiseziele entdecken', to: '/destinationen' } },
+    { key: 'luxus', tab: 'Luxus', kicker: 'Urlaub, der sich nach mehr anfühlt', titel: 'Ein Hauch Luxus.',
+      text: 'Ein Katamaran mit viel Platz, Frühstück an Deck und Buchten, in denen nur Ihre Yacht vor Anker liegt.',
+      cta: { label: 'Luxury-Törns', to: '/toerns/luxury' } },
+    { key: 'skipper', tab: 'Skipper inklusive', kicker: 'Warum Yacht-Urlaub', titel: 'Skipper inklusive. Segelschein nicht nötig.',
+      text: 'Ein erfahrener, deutschsprachiger Skipper steuert, plant die Route und kennt die schönsten Buchten. Mithelfen dürfen Sie, müssen Sie nicht.',
+      cta: { label: 'So läuft ein Segelurlaub', to: '/segelurlaub' } },
+    { key: 'gaeste', tab: 'Persönlich', kicker: 'Warum Yacht-Urlaub', titel: 'Seit über 10 Jahren. Persönlich beraten.',
+      text: '★ 5,0 bei Google, Trusted Shops 5,00. Wir planen Ihren Törn mit Ihnen – am Telefon, per WhatsApp oder Sie buchen direkt online.',
+      cta: { label: 'Kostenlos beraten lassen', to: '/kontakt' } },
+  ],
+  en: [
+    { key: 'leben', tab: 'Yacht-Holiday', kicker: 'Sailing holidays & yacht trips with skipper', titel: 'A holiday that stays with you for life.',
+      text: 'Turquoise bays, time with the people you love and a skipper who takes care of everything. From Croatia to the Caribbean.',
+      cta: { label: 'Find your trip', to: '#sehnsucht' } },
+    { key: 'durchatmen', tab: 'Unwind', kicker: 'Do something good for yourself', titel: 'Finally breathe again.',
+      text: 'Swim in a quiet bay in the morning, dine in a harbour tavern at night. Your skipper takes care of route, harbour and anchor.',
+      cta: { label: 'No experience needed', to: '/en/cruises/for-beginners' } },
+    { key: 'freunde', tab: 'Friends', kicker: 'One yacht, your people, one week', titel: 'The best week with your friends.',
+      text: 'Jump off the bow, cook on deck, talk until late at night. Stories you will still be laughing about twenty years from now.',
+      cta: { label: 'Cruises with friends', to: '/en/cruises/for-friends' } },
+    { key: 'familie', tab: 'Family', kicker: 'Together, not side by side', titel: 'Time your kids will never forget.',
+      text: 'Snorkelling in the bay, a turn at the helm, ice cream in the harbour at night. A holiday the whole family shares.',
+      cta: { label: 'Cruises for families', to: '/en/cruises/for-families' } },
+    { key: 'natur', tab: 'Nature', kicker: 'Water as clear as glass', titel: 'Bays you can only reach by sea.',
+      text: 'Anchoring over white sand, uninhabited islands, a night sky without city lights. Croatia, Greece, the Caribbean.',
+      cta: { label: 'Explore destinations', to: '/en/destinations' } },
+    { key: 'luxus', tab: 'Luxury', kicker: 'A holiday that feels like more', titel: 'A touch of luxury.',
+      text: 'A spacious catamaran, breakfast on deck and bays where only your yacht lies at anchor.',
+      cta: { label: 'Luxury cruises', to: '/en/cruises/luxury' } },
+    { key: 'skipper', tab: 'Skipper included', kicker: 'Why Yacht-Holiday', titel: 'Skipper included. No licence needed.',
+      text: 'An experienced skipper sails the yacht, plans the route and knows the best bays. Lend a hand if you like – you never have to.',
+      cta: { label: 'How a sailing holiday works', to: '/en/sailing-holiday' } },
+    { key: 'gaeste', tab: 'Personal', kicker: 'Why Yacht-Holiday', titel: '10+ years. Personal advice.',
+      text: '★ 5.0 on Google, Trusted Shops 5.00. We plan your trip with you – by phone, on WhatsApp, or you book directly online.',
+      cta: { label: 'Free personal advice', to: '/en/contact' } },
+  ],
+}
+
+function startIndex(liste: Block[]): number {
+  if (typeof window === 'undefined') return 0
+  const q = new URLSearchParams(window.location.search)
+  const wunsch = (q.get('thema') || q.get('utm_content') || '').toLowerCase()
+  const i = liste.findIndex((b) => b.key === wunsch)
+  return i >= 0 ? i : 0
+}
 
 export default function Hero() {
   const lang = useLang()
-  const videoRef = useRef<HTMLVideoElement>(null)
-  // Das Hintergrundvideo (~3 MB) nur auf breiten Bildschirmen, ohne
-  // Datensparmodus/reduzierte Bewegung und erst nach dem Laden der Seite —
-  // sonst konkurriert es auf Mobilgeraeten mit allem anderen um die
-  // Bandbreite. Bis dahin (und dauerhaft auf Mobil) steht das Poster-Bild.
-  const [videoOn, setVideoOn] = useState(false)
+  const en = lang === 'en'
+  const liste = BLOECKE[lang]
+  const [aktiv, setAktiv] = useState(() => startIndex(liste))
+  const [videos, setVideos] = useState(false) // erst nach dem Laden der Seite, nie im Snapshot
+  const [mobil] = useState(() => typeof window !== 'undefined' && !window.matchMedia('(min-width: 768px)').matches)
+  const [pause, setPause] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const refs = useRef<(HTMLVideoElement | null)[]>([])
+
+  // Videos erst nach dem Seitenaufbau; nicht bei reduzierter Bewegung, Datensparmodus, 2G/3G oder im Snapshot
   useEffect(() => {
-    const wide = window.matchMedia('(min-width: 768px)').matches
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-    // Beim Prerender (Snapshot) kein Video: die <source>-Tags sollen nicht im statischen HTML stehen
-    if (!wide || reduce || saveData || window.__PRERENDER__) return
-    const start = () => setVideoOn(true)
-    if (document.readyState === 'complete') { start(); return }
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    const langsam = conn?.saveData || /2g|3g/.test(conn?.effectiveType ?? '')
+    if (reduce || langsam || window.__PRERENDER__) return
+    const start = () => setVideos(true)
+    if (document.readyState === 'complete') { const t = window.setTimeout(start, 0); return () => window.clearTimeout(t) }
     window.addEventListener('load', start, { once: true })
     return () => window.removeEventListener('load', start)
   }, [])
+
+  // Geladen wird nur der laufende und der nächste Block (die übrigen kommen aus dem Browser-Cache zurück)
+  const laden = (i: number) => videos && (i === aktiv || i === (aktiv + 1) % liste.length)
+
+  // Nur der aktive Block spielt
   useEffect(() => {
-    if (!videoOn) return
-    const v = videoRef.current
-    if (!v) return
-    v.muted = true
-    v.load()
-    v.play().catch(() => {})
-  }, [videoOn])
+    refs.current.forEach((v, i) => {
+      if (!v) return
+      if (i === aktiv && !pause) { v.currentTime = 0; v.play().catch(() => {}) } else v.pause()
+    })
+  }, [aktiv, pause, videos])
+
+  // Automatisch weiter
+  useEffect(() => {
+    if (pause) return
+    const t = window.setTimeout(() => setAktiv((a) => (a + 1) % liste.length), DAUER)
+    return () => window.clearTimeout(t)
+  }, [aktiv, pause, liste.length])
+
+  const gehe = useCallback((i: number) => { setAktiv(i) }, [])
+  const b = liste[aktiv]
+  const suffix = mobil ? 'mobil' : '720'
+
   return (
-    <section id="home" style={{ position: 'relative', height: '100vh', minHeight: '600px', overflow: 'hidden' }}>
-      {/* Hintergrund: Poster-Bild (LCP, frueh geladen) + Video darueber */}
-      <picture>
-        <source media="(max-width: 767px)" srcSet="/images/hero/hero-karibik-mobile.webp" />
-        <img
-          src="/images/hero/hero-karibik-1600.webp"
-          alt=""
-          width={1600}
-          height={900}
-          fetchPriority="high"
-          decoding="async"
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-      </picture>
-      <video
-        ref={videoRef}
-        muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
-      >
-        {videoOn && <source src="/header-1080.mp4" type="video/mp4" />}
-      </video>
+    <section
+      id="home"
+      className="hero-bloecke"
+      aria-roledescription="carousel"
+      aria-label={en ? 'Sailing holidays with Yacht-Holiday' : 'Segelurlaub mit Yacht-Urlaub'}
+    >
+      {/* Hintergründe: je Block Poster + (nachgeladen) Video, überblendet */}
+      <div className="hb-medien" aria-hidden="true">
+        {liste.map((x, i) => (
+          <div key={x.key} className={`hb-medium${i === aktiv ? ' an' : ''}`}>
+            <picture>
+              <source media="(max-width: 767px)" srcSet={`/video/start/${x.key}-mobil.webp`} />
+              <img
+                src={`/video/start/${x.key}-720.webp`}
+                alt=""
+                width={1280}
+                height={720}
+                {...(i === 0 ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
+                decoding="async"
+              />
+            </picture>
+            {laden(i) && (
+              <video
+                ref={(el) => { refs.current[i] = el }}
+                muted loop playsInline preload="auto" tabIndex={-1}
+                src={`/video/start/${x.key}-${suffix}.mp4`}
+              />
+            )}
+          </div>
+        ))}
+        <div className="hb-verlauf" />
+      </div>
 
-      {/* Overlay */}
-      <div style={{
-        position: 'absolute', inset: 0,
-        background: 'linear-gradient(to bottom, rgba(7,27,47,0.65) 0%, rgba(7,27,47,0.25) 45%, rgba(7,27,47,0.78) 100%)',
-      }} />
+      <div className="container hb-inhalt">
+        <div key={b.key} className="hb-text" aria-live="polite">
+          <p className="hb-kicker">{b.kicker}</p>
+          <h1 className="hb-titel">{b.titel}</h1>
+          <p className="hb-sub">{b.text}</p>
+          <div className="hb-ctas">
+            {b.cta.to.startsWith('#')
+              ? <a href={b.cta.to} className="btn btn-gold">{b.cta.label} ↓</a>
+              : <Link to={b.cta.to} className="btn btn-gold">{b.cta.label} →</Link>}
+            <Link to={en ? '/en/cruises' : '/toerns'} className="btn btn-outline">
+              {en ? 'All trips & dates' : 'Alle Törns & Termine'}
+            </Link>
+          </div>
+        </div>
 
-      {/* Content */}
-      <div className="container" style={{
-        position: 'relative', height: '100%',
-        display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',
-        textAlign: 'center', color: '#fff',
-      }}>
-        <m.p
-          initial={enter({ opacity: 0, y: 20 })}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          style={{ fontSize: '0.8rem', letterSpacing: '0.3em', textTransform: 'uppercase', marginBottom: '1.2rem', opacity: 0.8 }}
-        >
-          {lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'}
-        </m.p>
-
-        <m.h1
-          initial={enter({ opacity: 0, y: 30 })}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.4 }}
-          style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 5rem)', fontWeight: 700, lineHeight: 1.15, marginBottom: '0.5rem' }}
-        >
-          {lang === 'en' ? 'Sailing holidays & yacht trips with\u00a0skipper' : 'Segelurlaub & Yachtreisen mit\u00a0Skipper'}
-        </m.h1>
-
-        <m.p
-          initial={enter({ opacity: 0, y: 20 })}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.6 }}
-          style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.1rem, 3vw, 1.8rem)', fontStyle: 'italic', marginBottom: '2.5rem', opacity: 0.9 }}
-        >
-          A Taste of Paradise
-        </m.p>
-
-        <m.p
-          initial={enter({ opacity: 0 })}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          style={{ fontSize: '0.95rem', maxWidth: '520px', lineHeight: 1.9, opacity: 0.85, marginBottom: '2.5rem' }}
-        >
-          {lang === 'en'
-            ? <>For more than 10 years: high-quality <Link to="/en/sailing-holiday" style={{ color: '#fff', textDecoration: 'underline' }}>sailing holidays</Link> with skipper — from Croatia to the Caribbean, for beginners to luxury.</>
-            : <>Seit über 10 Jahren <Link to="/segelurlaub" style={{ color: '#fff', textDecoration: 'underline' }}>Segelurlaub</Link> und Yachtreisen mit Qualität — von Kroatien bis Karibik, für Einsteiger bis Luxury.</>}
-        </m.p>
-
-        <m.div
-          initial={enter({ opacity: 0, y: 20 })}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.0 }}
-          style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}
-        >
-          <Link to={lang === 'en' ? '/en/holiday-planner' : '/urlaubsplaner'} className="btn btn-gold" style={{ fontSize: '0.82rem', padding: '14px 32px' }}>
-            {lang === 'en' ? 'Plan your holiday →' : 'Urlaub planen →'}
-          </Link>
-          <a href="#toerns" className="btn btn-outline" style={{ fontSize: '0.82rem', padding: '14px 32px' }}>
-            {lang === 'en' ? 'Our trips' : 'Törns entdecken'}
-          </a>
-        </m.div>
-
-        {/* Scroll indicator */}
-        <m.div
-          initial={enter({ opacity: 0 })}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          style={{ position: 'absolute', bottom: '2.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', opacity: 0.6 }}
-        >
-          <span style={{ fontSize: '0.7rem', letterSpacing: '0.15em', textTransform: 'uppercase' }}>{lang === 'en' ? 'Discover' : 'Entdecken'}</span>
-          <m.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            style={{ width: '1px', height: '40px', background: 'rgba(255,255,255,0.5)' }}
-          />
-        </m.div>
+        {/* Kapitel-Leiste: zeigt Fortschritt, jedes Thema direkt anwählbar */}
+        <div className="hb-kapitel" role="tablist" aria-label={en ? 'Topics' : 'Themen'}>
+          {liste.map((x, i) => (
+            <button
+              key={x.key}
+              type="button"
+              role="tab"
+              aria-selected={i === aktiv}
+              className={`hb-tab${i === aktiv ? ' an' : ''}${i === aktiv && !pause ? ' laeuft' : ''}`}
+              onClick={() => gehe(i)}
+              style={{ ['--dauer' as string]: `${DAUER}ms` }}
+            >
+              <span className="hb-balken"><span /></span>
+              <span className="hb-tablabel">{x.tab}</span>
+            </button>
+          ))}
+          <button
+            type="button"
+            className="hb-pause"
+            onClick={() => setPause((p) => !p)}
+            aria-label={pause ? (en ? 'Play' : 'Abspielen') : (en ? 'Pause' : 'Anhalten')}
+          >
+            {pause ? '▶' : '❚❚'}
+          </button>
+        </div>
       </div>
     </section>
   )

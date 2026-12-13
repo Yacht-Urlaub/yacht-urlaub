@@ -17,8 +17,11 @@ Stand: Dezember 2026. Code: `src/analytics.ts`, `src/metaPixel.ts`,
   Domains. Läuft über dieselbe Einwilligung und dieselben Aufrufstellen wie
   GA4 (siehe Abschnitt „Meta-Pixel“ unten). Conversions API (serverseitig) und
   `Purchase` sind **nicht** Teil dieses Stands.
-- Planyo-Buchungen (`purchase`) sind **nicht** Teil dieses Stands (kommt mit
-  dem Umbau der Customer Journey). Der Planyo-iFrame wird nicht angefasst.
+- Planyo-Buchungen (`purchase`): Für Packages mit eigener Buchungsstrecke
+  (Block 1, Pilot Dalmatien) feuert `purchase` im Browser auf der
+  Bestätigungsseite. Noch **nicht** als Schlüsselereignis markiert und noch
+  ohne Meta-Gegenstück; serverseitige Messung über die Planyo-Webhooks folgt
+  in Block 2. Für alle anderen Packages bleibt der Planyo-iFrame.
 
 ## Einwilligung (Consent Mode v2, „Advanced“)
 
@@ -108,10 +111,18 @@ mitgeben).
 | `contact_click` | Klick auf WhatsApp-, `tel:`- oder `mailto:`-Link (ein Listener in `App.tsx`) | `method`: `whatsapp` \| `phone` \| `email`; `link_location`: `fab` \| `side_contact` \| `header` \| `footer` \| `contact_page` \| `contact_section` \| `content` |
 | `booking_start` | Klick auf „Jetzt buchen“ bei einem Package (öffnet das Planyo-Buchungsfenster) | `package_name`, `package_id`, `value` (Einstiegspreis pro Person), `currency` = `EUR` |
 | `booking_search` | Suche im Planyo-Widget auf /buchen abgeschickt | – |
+| `booking_start` (Direktbuchung) | Packages mit eigener Buchungsstrecke (Pilot Dalmatien): erste Interaktion mit der Strecke (Klick/Fokus), einmal pro Seitenaufruf | wie oben, `value` = günstigster Wochenpreis p.P. aus Planyo |
+| `booking_step` | Eigene Buchungsstrecke: Wechsel auf Schritt 1–4 (Termin, Yacht & Extras, Kontakt, Prüfen) | `package_id`, `step` (1–4) |
+| `purchase` | Eigene Buchungsstrecke: Buchung in Planyo **erfolgreich angelegt** (Bestätigungsseite), nicht bei Sandbox-Buchungen | `transaction_id` = Planyo-Buchungsnummer, `value` = Gesamtpreis, `currency` = `EUR`, `items` |
 | `planner_start` | Urlaubsplaner (`/urlaubsplaner`, EN `/holiday-planner`): erste echte Interaktion (erste Auswahl oder Eingabe), **einmal pro Sitzung** (Merker `yu_planner_started` in `sessionStorage`) | – |
 | `planner_step` | Urlaubsplaner: jeder Schrittwechsel (weiter, zurück, Klick auf einen abgeschlossenen Schritt); nicht beim Laden | `step_number` (1–5), `step_name`, `destination` (falls schon gewählt) |
 | `planner_yacht_select` | Urlaubsplaner: Klick auf eine Yachtkachel (auch bei Änderung der Wahl) | `yacht_model`, `destination` (falls schon gewählt) |
 | `planner_submit` | Urlaubsplaner: Anfrage **erfolgreich** abgeschickt (nach dem `generate_lead`) | `yacht_model`, `destination` |
+| `scroll_depth` | Scrolltiefe erreicht (25, 50, 75, 90 %), je Stufe **einmal pro Seitenaufruf**, nur bei Einwilligung | `percent_scrolled` |
+| `form_start` | Erste Interaktion (Fokus) in einem Formular, je Formular einmal, nur bei Einwilligung | `form_name`, `field_name` (zuerst berührtes Feld) |
+| `form_progress` | Ein Feld wurde ausgefüllt (Textfeld beim Verlassen, Auswahl/Haken sofort), je Feld einmal, nur bei Einwilligung | `form_name`, `field_name`, `fields_completed` |
+| `element_visible` | Bereich mit `data-track-visible` war zur Hälfte im Bild, je Name einmal pro Seitenaufruf, nur bei Einwilligung | `element_name` |
+| `select_item` | Klick auf eine Package-/Törn-Kachel (`data-select-item`), nur bei Einwilligung | `item_list_name`, `items` = `[{ item_id, item_name, item_category }]` |
 
 `generate_lead` – `form_name`-Werte: `anfrage` (Kontaktformular auf den
 Seiten, u. a. Yoga), `kontakt` (Kontaktseite), `urlaubsplaner`,
@@ -156,6 +167,55 @@ Consent Mode v2, Meta nur nach „Alle akzeptieren“).
   Verwaltung → Benutzerdefinierte Definitionen → benutzerdefinierte Dimensionen
   (Bereich „Ereignis“): `step_number`, `step_name`, `yacht_model`, `destination`.
   Erst ab dem Anlegen werden die Werte erfasst und berichtet.
+
+## Engagement-Ereignisse (Scrolltiefe, Formulare, Sichtbarkeit, Kacheln)
+
+Code: `src/engagement.ts` (ein Aufruf `initEngagement()` in `App.tsx`), gesendet über
+`trackConsentedEvent` in `src/analytics.ts`. Gilt für beide Domains, die Werte sind
+sprachunabhängig (außer `item_name`, siehe unten).
+
+- **Nur bei Einwilligung** (`yu_cookie_consent` = `accepted`). Anders als `page_view`,
+  `generate_lead` & Co. senden diese vier Ereignisse **auch keine cookielosen Signale**, wenn
+  jemand nichts oder „Nur notwendige“ wählt. **Kein Meta-Pixel-Gegenstück.**
+- **Keine Feldinhalte, nie.** Bei Formularen gehen nur der Formularname und der Feldname aus
+  dem Code raus (`name`-Attribut, sonst `id`, sonst `feld_<Nr.>`, nur `a-z 0-9 _ -`). Ob ein Feld
+  gefüllt ist, wird lokal geprüft, der Wert wird nicht gelesen weitergegeben. Ausgenommen sind
+  `hidden`, `password`, `file`, Absende-Buttons sowie unsichtbare Felder
+  (`aria-hidden`, `tabindex="-1"`, z. B. der Newsletter-Honeypot) und alles in `data-track-ignore`.
+
+| Ereignis | Parameter | Werte |
+| --- | --- | --- |
+| `scroll_depth` | `percent_scrolled` | `25`, `50`, `75`, `90` (Zahl). Berechnet aus der zurückgelegten Scrollstrecke (nicht aus der Seitenhöhe), Seiten mit weniger als 300 px Scrollstrecke senden nichts. Nach einem Seitenwechsel 0,8 s Pause (Rücksprung nach oben). |
+| `form_start` | `form_name`, `field_name` | `form_name` = Wert von `data-form-name` am `<form>` (gleich dem `form_name` des `generate_lead`: `anfrage`, `kontakt`, `kabinen-buchung`, `charter-anfrage`, `skipper-anfrage`, `crew-anfrage`, `partner-anfrage`, `sailaway-anfrage`, `yachtmodell-anfrage`, `porto-heli-buchung`, `tuerkei-anfrage`, `urlaubsplaner`) plus `newsletter` (Mailchimp-Formular im Footer). |
+| `form_progress` | `form_name`, `field_name`, `fields_completed` | `fields_completed` = Anzahl der bisher ausgefüllten Felder dieses Formulars (1, 2, 3 …). |
+| `element_visible` | `element_name` | `price_table` (Preisblock Package), `dates` (Termine: Porto-Heli-Wochenwahl, Planyo-Widget auf /buchen, „Freie Termine & Preise“ auf Package-Seiten), `book_button` (Buchen-Schaltfläche, Porto Heli: Absenden), `contact_form` (Anfrageformular: Kontaktsektion, Kontaktseite, Porto Heli), `reviews` (Bewertungen). Schwelle: 50 % des Bereichs im Bild, bei sehr hohen Bereichen die halbe Bildschirmhöhe. |
+| `select_item` | `item_list_name`, `items[0].item_id`, `items[0].item_name`, `items[0].item_category` | siehe unten |
+
+**Weitere Elemente erfassen:** `data-track-visible="<name>"` an das Element (a–z, 0–9, `_`, `-`),
+Formulare brauchen `data-form-name="<name>"`. Kacheln: in das `<Link>` `{...selectItemAttrs(liste, id, name, kategorie)}`
+(aus `src/engagement.ts`). Neue Namen hier in der Tabelle ergänzen.
+
+**`select_item`-Listen** (`item_list_name`): `home_packages` (Startseite), `packages_grid` („Alle
+Packages auf einen Blick“ auf /buchen und /toerns bzw. /cruises), `destination_packages`
+(Destinationsseiten), `toern_packages` (Törn-Zielgruppenseiten), `segelurlaub_packages`
+(/segelurlaub), `toern_categories` (Zielgruppen-Kacheln auf /toerns). `item_id` ist die
+Package-ID (`dalmatien`, `kornaten`, `istrien`, `griechenland`, `karibik-bvi`, `karibik-grenadinen`)
+bzw. die Zielgruppe (`einsteiger`, …), in DE und EN gleich. `item_name` ist der angezeigte Titel
+(sprachabhängig). `item_category` = Revier (`kroatien`, `griechenland`, `karibik`); bei den
+Zielgruppen-Kacheln, die kein Revier haben, `zielgruppe`.
+
+**GA4 einrichten (einmalig):** Verwaltung → Benutzerdefinierte Definitionen → benutzerdefinierte
+Dimensionen (Bereich „Ereignis“): `percent_scrolled`, `form_name`, `field_name`, `element_name`
+und als benutzerdefinierte Messwert `fields_completed` (Standardmesswert, Einheit „Standard“).
+`item_list_name`, `item_id`, `item_name` und `item_category` sind eingebaute E-Commerce-Dimensionen
+von `select_item` und brauchen keine eigene Definition. Die Parameter erscheinen erst ab dem
+Anlegen in Berichten (DebugView zeigt sie sofort).
+
+**Testen:** URL mit `?ga_debug=1`, „Alle akzeptieren“, dann in DebugView: nach unten scrollen
+(`scroll_depth` 25 → 90, dazwischen `element_visible`), in ein Formular klicken und tippen
+(`form_start`, dann `form_progress` je ausgefülltem Feld, **keine Inhalte in den Parametern**),
+auf eine Package-Kachel klicken (`select_item`). Ohne Einwilligung („Nur notwendige“) darf keines
+der fünf Ereignisse erscheinen.
 
 ## Testen
 

@@ -82,7 +82,7 @@ export default function ReisebueroPage() {
                 <p style={{ color: 'var(--gray)', fontSize: '0.92rem' }}>{s.thanks}</p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit}
+              <form onSubmit={handleSubmit} data-form-name="partner-anfrage"
                 style={{ background: '#fff', borderRadius: '8px', padding: '2rem', boxShadow: '0 2px 14px rgba(0,0,0,0.07)' }}>
                 <div className="partner-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
                   <div>

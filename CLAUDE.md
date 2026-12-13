@@ -188,6 +188,47 @@ Auf der **EN-Seite** steht neben den Euro-Preisen ein ungefaehrer US-Dollar-Betr
 Kurs `PH_CONFIG.usdRate` in `src/data/portoHeli.ts` (1 EUR = 1,10 USD, Durchschnitt der letzten Monate; gelegentlich pruefen), auf 10 USD gerundet.
 Verbindlich bleibt der Euro-Preis; Schema und Buchungsmail bleiben in EUR.
 
+## Rich Results / Produkt-Schema (verbindlich)
+
+Jede neue oder geänderte Seite mit konkreten Preisen bekommt automatisch Product-Schema mit Offer/AggregateOffer über die
+zentrale Funktion, dazu ein image-Array mit mindestens 3 Bildern in 16:9/4:3/1:1. Keine Preise erfinden; Schema-Preise
+müssen sichtbar auf der Seite stehen und aus derselben Datenquelle kommen. Neue Bilder laufen durch
+`scripts/optimize-images.cjs`.
+
+So geht es (Details und Begründungen in den Kopfkommentaren der Dateien):
+
+- **Zentral:** `<SEO product={{ name, description, images, prices | offers, ... }} />` (`src/lib/productSchema.ts`, eingebunden in
+  `SEO.tsx`). Ein Preis -> `Offer`; mehrere verschiedene -> `AggregateOffer` (lowPrice, highPrice, offerCount = tatsächliche
+  Anzahl der Preise, bei `offers` mit verschachtelten Einzelangeboten). Kein Preis -> `Product` ohne Offer oder gar kein
+  Product (Yachtmodelle mit „Angebot anfragen“ bekommen **kein** Offer). `priceValidUntil` nur, wenn die Daten ein Ende
+  hergeben (Abreisedatum, Saisonende), nie geraten. Kein handgeschriebenes Product-JSON in Seiten mehr.
+- **Preise nur aus der Datenquelle der sichtbaren Anzeige:** Zahlen einmal pflegen (z. B. `src/data/cabinOffers.ts`,
+  `src/data/portoHeli.ts`, `src/data/luxuryPrices.ts`, Paket-`priceBlocks`, `YOGA_PRICES`) und daraus sowohl den sichtbaren
+  Text (`eurDe()`/`eurEn()`) als auch das Schema erzeugen. Nie dieselbe Zahl zusätzlich als Literal im Schema ablegen.
+  Hat ein Angebot schon ein Ende (ausgebucht, Datum vorbei), kommt es nicht mehr ins Schema.
+- **Bilder:** `images` = Fotos der Seite (Hero zuerst, dann Galerie), je mindestens 1200 px breit (das erste ≥ ca. 1000 px hoch
+  für 1:1). Panorama-Heros (z. B. Paket-Header) taugen nicht, dann handverlesene Fotos nehmen (Pakete:
+  `src/data/packageSchemaImages.ts`). Die Zuschnitte `*-1200x675.jpg`, `*-1200x900.jpg`, `*-1200x1200.jpg` erzeugt
+  `node scripts/optimize-images.cjs --schema-crops` aus den Snapshots (sharp wie im Kopfkommentar des Skripts); sie werden
+  mit committet. Galeriebilder müssen echte `<img src>` im Snapshot sein (kein CSS-Hintergrund, kein Nachladen per JS).
+- **Robots/Sitemaps:** `<meta name="robots" content="index, follow, max-image-preview:large">` steht in `index.html`
+  (nur dort, nicht zusätzlich in Helmet). Bild-Sitemaps `public/sitemap-images.xml` (DE) und `public/sitemap-images-en.xml`
+  (EN) erzeugt `node scripts/generate-image-sitemaps.cjs` (in `robots.txt` eingetragen).
+- **Pipeline (nach dem normalen Snapshot-Ablauf, vor dem Commit):**
+  ```
+  NODE_PATH=/tmp/sharp-tools/node_modules node scripts/optimize-images.cjs --schema-crops
+  node scripts/generate-image-sitemaps.cjs
+  node scripts/update-sitemap-lastmod.cjs
+  NODE_PATH=/tmp/sharp-tools/node_modules node scripts/check-schema.cjs
+  ```
+  (`npm i --prefix /tmp/sharp-tools sharp`, falls sharp fehlt.) `check-schema.cjs` bricht ab (Exit 1), wenn eine Seite
+  sichtbare Preise ohne Offer hat, ein Schema-Preis nicht im sichtbaren Text steht, `image` unter 3 Einträge fällt oder ein
+  Zuschnitt fehlt bzw. falsche Maße hat, oder Offer-Details (Währung, url = Canonical, offerCount) nicht stimmen. Es prüft
+  DE und EN. Seiten mit Preisen, die bewusst kein Offer bekommen (FAQ, Übersichten, Reiseziel-Seiten, Törnberichte, News),
+  stehen mit Begründung in `EXCLUDE` im Skript; eine neue Ausnahme braucht dort eine Begründung. Die Rich-Results-Test-URL
+  von Google ist aus der Sandbox nicht erreichbar: `check-schema.cjs` prüft die Pflichtfelder lokal; nach dem Deploy
+  stichprobenartig im Rich Results Test gegenprüfen.
+
 ## SEO-, AEO- und GEO-Standard (verbindlich, alle 14 Tage prüfen)
 
 Für jede neue oder geänderte Seite, jeden Text und jedes Bild gilt `docs/seo-aeo-geo-standards.md`
@@ -214,3 +255,88 @@ direkt im Chat mitteilen — ebenso den Netlify-Deploy-Preview-Link,
 sobald er verfügbar ist (Status-Check `netlify/.../deploy-preview` am
 PR, braucht nach dem Erstellen ein paar Minuten). Nichts als "live"
 bezeichnen, solange es nicht tatsächlich nach `main` gemergt ist.
+
+# Planyo: Änderungen nur mit größter Sorgfalt
+
+Planyo (Buchungssystem, Site-ID 46954) ist mächtig, aber komplex. Ein
+unbedachter API-Aufruf kann Kalender, Preise oder Buchungen für alle
+Packages lahmlegen. Das ist schon passiert: Ein „harmloser“ Test, der
+alle API-Methoden ohne Parameter aufrief, um die Rechte eines Keys zu
+ermitteln, hat per `set_weekly_schedule` den gesamten Sandbox-Kalender
+gesperrt. Deshalb gilt verbindlich:
+
+- **Erst Sandbox, dann Live.** Alles wird zuerst gegen
+  `sandbox.planyo.com` gebaut und getestet (Kopie der Echtdaten, wird
+  jede Nacht überschrieben). Live (`www.planyo.com`) erst, wenn es dort
+  nachweislich funktioniert und der User zugestimmt hat.
+- **Keine „ich probier mal“-Aufrufe.** Schreibende Methoden (`set_*`,
+  `add_*`, `modify_*`, `remove_*`, `delete_*`, `make_reservation`,
+  `do_reservation_action`, …) nur gezielt aufrufen: vorher die Doku der
+  Methode lesen (`https://www.planyo.com/api.php?topic=<methode>`),
+  alle Parameter vollständig und bewusst setzen, Wirkung vorher dem
+  User beschreiben. Nie Methoden „durchprobieren“, nie mit Platzhalter-
+  IDs wie 0 (manche Methoden gelten dann für die ganze Site).
+- **Rechte eines Keys nur mit lesenden Methoden prüfen**, oder den User
+  fragen.
+- **Kein `admin_mode=true`** bei Buchungen: Er umgeht Verfügbarkeit und
+  Regeln und erzeugt Konflikt-Buchungen.
+- **Testbuchungen** nur in der Sandbox, mit erkennbarem Testnamen,
+  `@example.com`-Adresse und `send_notifications=false`, danach sofort
+  stornieren (`do_reservation_action`, `action=Cancel`, `is_quiet=true`).
+- **Rate-Limits:** max. 30 Aufrufe in 3 s, 300/min, 3600/h, 12000/Tag
+  (sonst Fehlercode 5). Massenabfragen bündeln, z. B. `get_rental_price`
+  mit `start_time_2…_50`.
+- **Nach jedem schreibenden Test** lesend prüfen, dass nichts anderes
+  verändert wurde (Verfügbarkeit, Preise), und Auffälligkeiten sofort
+  melden statt weiter zu probieren.
+- **Keys nie ins Repo.** Sie gehören in Netlify-Umgebungsvariablen
+  (`PLANYO_API_KEY`, ggf. `PLANYO_SANDBOX=1`) bzw. in die Einstellungen
+  der Cloud-Umgebung.
+- **Keine eigenen Preisregeln außerhalb von Planyo.** Preise, Abzüge
+  und Rabatte kommen ausschließlich aus Planyo (Preis-Manager,
+  Gutscheine); die Website rechnet nichts Eigenes und übersteuert keinen
+  Preis (`custom_price` nicht verwenden). Zeigt das Modul einen anderen
+  Preis als das Planyo-Formular, ist das ein Fehler im Modul: Ursache
+  suchen (z. B. fehlender Parameter wie `rental_duration_text`), nicht
+  beim User nachfragen, ob die Planyo-Regel „gewollt“ ist.
+- Die öffentliche Netlify-Function `netlify/functions/planyo.mjs` lässt
+  nur die Methoden der Buchungsstrecke durch (Freigabeliste). Verwaltungs-
+  Methoden wie `list_reservations` würden Kundendaten öffentlich machen
+  und kommen dort nie hinein.
+
+Gesammeltes Wissen zur Planyo-Einrichtung (Ressourcen, Formularfelder,
+Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
+
+# Zusammenarbeit und Arbeitsweise (verbindlich)
+
+- **Sprache im Chat:** Antworten an den Betreiber immer auf Deutsch, knapp, ohne ständige Zwischenmeldungen.
+  Am Ende benennen, was geändert wurde, was geprüft wurde und was noch offen ist (ehrlich, inkl. Grenzen).
+- **Mergen nur auf ausdrückliches Go.** Pull Request anlegen, PR-Link und Netlify-Preview-Link im Chat nennen,
+  dann warten. Ein Go zu einem PR gilt nur für diesen PR. Gemergt wird per Squash.
+- **Branch:** nur auf dem in der Sitzung vorgegebenen Branch entwickeln. Nach einem Merge den Branch frisch von
+  `origin/main` neu aufsetzen, nie auf den alten, bereits gesquashten Stand aufbauen.
+- **Snapshots:** nach jeder Änderung an Code oder Inhalt die Schritte aus „Snapshot nach jeder Content-Änderung
+  neu erzeugen“ komplett durchlaufen lassen (nie mittendrin abbrechen), prüfen und mit committen.
+- **Messung (GA4/Meta):** neue Ereignisse nur nach Einwilligung, nie Feldinhalte oder personenbezogene Daten
+  senden, in `docs/analytics.md` dokumentieren und die in GA4 anzulegenden Dimensionen nennen.
+- **Retuschen/Bildbearbeitung:** vorher/nachher kontrollieren (Zoom und normale Anzeigegröße) und im Chat
+  ehrlich nennen, was bleibt oder sichtbar ist.
+- **Diese Datei pflegen:** Wesentlicher Kontext und allgemeine Regeln, die auch künftig gelten sollen, gehören in
+  diese Datei (oder in `docs/…`) und nicht nur in den Chat, damit sie auch nach einer Kontextkürzung
+  (Autocompact) und in anderen Chats gelten. Ist unklar, ob eine Anweisung des Betreibers auch in Zukunft
+  gelten soll oder nur für den Einzelfall, **kurz per Auswahlfrage (`AskUserQuestion`, Checkbox) nachfragen**
+  und die Antwort hier festhalten.
+
+# Startseiten-Hero und Package-Landingpages (seit 13.12.2026)
+
+- **Startseite:** `src/components/Hero.tsx` zeigt wechselnde Videoblöcke (je 6 s, Themen der Meta-Anzeigen +
+  Gründe für Yacht-Urlaub). Clips unter `public/video/start/<key>-720.mp4` / `-mobil.mp4` mit Poster `.webp`,
+  Stock-Footage von Envato (Lizenz im Workspace „Yacht-Urlaub (EAGLE PICTURES)“, Schnittskript bei Sebastian
+  Bauer). Geladen wird nur der laufende und der nächste Block. Anzeigen verlinken mit `?thema=<key>`
+  (leben, durchatmen, freunde, familie, natur, luxus, skipper, gaeste), dann startet der passende Block.
+  Neue Blöcke immer in `BLOECKE.de` **und** `BLOECKE.en` anlegen.
+- **Startseite bleibt allgemein:** keine Links/Teaser, die nur auf ein einzelnes Package zielen (Wunsch Manuel).
+- **Package-Seiten** sind eigenständige Landingpages (Ziel von Anzeigen): Hero mit Einstiegssatz, Preis,
+  „Termine & Preise“ und Vertrauenszeile, klebende Unternavigation, drei Gründe, Bildband „Eindrücke“ vor der
+  Buchung, Preisleiste unten am Handy. Texte je Package in `src/data/packageLanding.ts` (DE + EN, nur belegte
+  Aussagen aus Route/Leistungen).

@@ -17,6 +17,7 @@ import { useLang, isEnHost, BASE_DE, BASE_EN, MAIL, yachtModelPath, withSlash } 
 import { sendForm } from '../lib/sendForm'
 import { trackEvent } from '../analytics'
 import { PH_CONFIG, PH_PHOTOS, PH_PRICES, PH_SEASON, PH_SKYSCANNER_URL, PH_YACHTS, type PhYacht } from '../data/portoHeli'
+import type { ProductInput } from '../lib/productSchema'
 
 type Lang = 'de' | 'en'
 
@@ -48,7 +49,6 @@ const plus7 = (d: string) => {
 }
 const allMins = PH_YACHTS.map(minPrice)
 const lowest = Math.min(...allMins)
-const highest = Math.max(...PH_YACHTS.flatMap(y => dates.map(d => priceOf(y, d)).filter((p): p is number => p !== null)))
 
 const eur = (n: number, lang: Lang) =>
   lang === 'en' ? `€${n.toLocaleString('en-GB', { maximumFractionDigits: 0 })}` : `${n.toLocaleString('de-DE', { maximumFractionDigits: 0 })} €`
@@ -398,22 +398,10 @@ export default function PortoHeliPage() {
     document.getElementById('buchen')?.scrollIntoView({ block: 'start' })
   }
 
-  // ── SEO: Produkt mit Preisspanne + FAQ + Brotkrumen (alles aus denselben Daten wie die Sichtbarkeit) ──
+  // ── SEO: FAQ + Brotkrumen (@graph); das Produkt mit Preisspanne kommt ueber product={...} (zentral, lib/productSchema.ts) ──
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Product',
-        name: t.productName,
-        description: t.seoDesc,
-        image: [`${base}/images/porto-heli/hero.jpg`, `${base}/images/porto-heli/d-mon3.webp`],
-        url: pageUrl,
-        brand: { '@type': 'Brand', name: lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub' },
-        offers: {
-          '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: lowest, highPrice: highest,
-          offerCount: dates.length * PH_YACHTS.length, availability: 'https://schema.org/InStock', url: pageUrl,
-        },
-      },
       {
         '@type': 'TouristAttraction',
         name: 'Monemvasia',
@@ -439,13 +427,24 @@ export default function PortoHeliPage() {
     ],
   }
 
+  // Produkt-Snippet: nur der sichtbare "ab"-Preis (guenstigste Yacht/Woche, wie in der Seitenleiste), gleiche Datenquelle wie die Anzeige (priceOf).
+  // Gueltig bis zur letzten Abreise der Saison.
+  const product: ProductInput = {
+    name: t.productName,
+    description: t.seoDesc,
+    images: ['/images/porto-heli/hero.jpg', '/images/porto-heli/hero-mon.webp'],
+    prices: [lowest],
+    priceValidUntil: dates[dates.length - 1],
+    url: pageUrl,
+  }
+
   const sideFromPrice = eur(lowest, lang)
   const usdOn = lang === 'en' // US-Dollar-Richtwert nur auf der EN-Seite (yacht-holiday.net)
   const waHref = `https://wa.me/436602652481?text=${encodeURIComponent(t.waText)}`
 
   return (
     <main className="ph" style={{ paddingTop: '72px' }}>
-      <SEO title={t.seoTitle} description={t.seoDesc} image="/images/porto-heli/hero.jpg" schema={schema} />
+      <SEO title={t.seoTitle} description={t.seoDesc} image="/images/porto-heli/hero.jpg" schema={schema} product={product} />
 
       {/* Hero */}
       <section className="ph-hero" id="top">
@@ -595,7 +594,7 @@ export default function PortoHeliPage() {
               </div>
             </div>
           ) : (
-            <form className="ph-book" id="ph-form" noValidate onSubmit={submit}>
+            <form className="ph-book" id="ph-form" data-form-name="porto-heli-buchung" data-track-visible="contact_form" noValidate onSubmit={submit}>
               <div>
                 <div className="ph-card"><h3>{t.step1}</h3>
                   <div className="ph-pills">
@@ -606,7 +605,7 @@ export default function PortoHeliPage() {
                     ))}
                   </div>
                 </div>
-                <div className="ph-card"><h3>{t.step2} <small>{t.freeWeeks(freeCount)}</small></h3>
+                <div className="ph-card" data-track-visible="dates"><h3>{t.step2} <small>{t.freeWeeks(freeCount)}</small></h3>
                   <div className="ph-months">
                     {Object.keys(groups).map(m => (
                       <div className="mo" key={m}>
@@ -669,7 +668,7 @@ export default function PortoHeliPage() {
                   <span>{t.termsA} <Link to={t.termsPath}>{t.terms}</Link> {t.termsAnd} <Link to={t.privacyPath}>{t.privacy}</Link>.</span>
                 </label>
                 {msg && <p className="ph-err" role="alert">{msg}</p>}
-                <button className="btn btn-gold" type="submit" disabled={!price || sending}>{sending ? t.sending : t.submit}</button>
+                <button className="btn btn-gold" type="submit" data-track-visible="book_button" disabled={!price || sending}>{sending ? t.sending : t.submit}</button>
                 <p className="note">{t.noPay}</p>
               </aside>
             </form>

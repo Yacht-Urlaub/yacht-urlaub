@@ -30,3 +30,6 @@ Disallow: /
 # derselben Anwendung ausgeliefert.
 Sitemap: https://www.yacht-urlaub.net/sitemap.xml
 Sitemap: https://www.yacht-holiday.net/sitemap-en.xml
+# Bild-Sitemaps (Hero, Galerie und Produkt-Schema-Bilder je Seite; erzeugt von scripts/generate-image-sitemaps.cjs)
+Sitemap: https://www.yacht-urlaub.net/sitemap-images.xml
+Sitemap: https://www.yacht-holiday.net/sitemap-images-en.xml

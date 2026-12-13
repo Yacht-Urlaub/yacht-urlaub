@@ -852,7 +852,7 @@ export default function TuerkeiPage() {
             </div>
           ) : (
             <div className="tk-req">
-              <form noValidate onSubmit={e => { e.preventDefault(); submit() }}>
+              <form data-form-name="tuerkei-anfrage" noValidate onSubmit={e => { e.preventDefault(); submit() }}>
                 <div className="tk-card"><h3>{t.step[0]}</h3>{chipRow('base', t.opts.base)}
                   {req.base === 3 && <p className="tk-owhint"><b>{t.owHintB}</b>{t.owHint}</p>}</div>
                 <div className="tk-card"><h3>{t.step[1]}</h3>{chipRow('type', t.opts.type, { marginBottom: 12 })}{chipRow('crew', t.opts.crew)}</div>

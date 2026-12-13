@@ -735,6 +735,7 @@ export default function UrlaubsplanerPage() {
                 </div>
 
                 <form
+                  data-form-name="urlaubsplaner"
                   onSubmit={handleSubmit}
                   style={{ background: '#fff', borderRadius: '8px', padding: '2.5rem', boxShadow: '0 2px 20px rgba(0,0,0,0.07)', maxWidth: '560px', margin: '0 auto' }}
                 >

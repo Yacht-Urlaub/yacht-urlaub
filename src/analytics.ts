@@ -104,6 +104,17 @@ export function trackEvent(name: string, params: Record<string, unknown> = {}) {
 }
 
 /**
+ * Ereignis NUR bei gespeicherter Einwilligung ("Alle akzeptieren"). Anders
+ * als trackEvent sendet es ohne Einwilligung auch keine cookielosen Signale
+ * (Consent Mode Advanced) und hat kein Meta-Gegenstueck. Fuer die
+ * Engagement-Ereignisse in src/engagement.ts.
+ */
+export function trackConsentedEvent(name: string, params: Record<string, unknown> = {}) {
+  if (getConsent() !== 'accepted' || !gtagReady()) return
+  window.gtag!('event', name, params)
+}
+
+/**
  * Seitenaufruf. Wird von SEO.tsx aufgerufen (jede Seite hat genau eine
  * <SEO>-Komponente), weil dort der endgueltige Seitentitel bekannt ist — ein
  * Timer nach dem Routenwechsel haette bei lazy geladenen Seiten den Titel der

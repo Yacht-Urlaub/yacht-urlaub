@@ -7,6 +7,7 @@ import { packages } from '../components/Packages'
 import { packagesEn } from '../data/packagesEn'
 import { destinations } from '../data/destinationen'
 import { destinationsEn } from '../data/destinationenEn'
+import { selectItemAttrs, pkgCategory } from '../engagement'
 
 /**
  * /segelurlaub/ (DE) und /en/sailing-holiday (EN, Adresse /sailing-holiday/ auf yacht-holiday.net)
@@ -641,7 +642,7 @@ export default function SegelurlaubPage() {
                   <span style={{ fontSize: '0.8rem', fontWeight: 400 }}>{s.cost.from} </span>€ {p.price},-
                 </p>
                 <p style={{ ...small, fontSize: '0.78rem', marginBottom: '0.9rem', flex: 1 }}>{s.cost.per}{p.note ? `, ${p.note}` : ''}</p>
-                <Link to={pkgHref(p.id)} className="btn btn-primary" style={{ fontSize: '0.72rem', padding: '9px 16px', alignSelf: 'flex-start' }}>
+                <Link to={pkgHref(p.id)} {...selectItemAttrs('segelurlaub_packages', p.id, p.title, pkgCategory(p.id))} className="btn btn-primary" style={{ fontSize: '0.72rem', padding: '9px 16px', alignSelf: 'flex-start' }}>
                   {s.teaser.pk}
                 </Link>
               </div>
