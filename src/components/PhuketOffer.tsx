@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useLang } from '../i18n'
 import { WhatsAppIcon } from './Icons'
 import Lightbox, { type LightboxState } from './Lightbox'
+import { CABIN_OFFERS } from '../data/cabinOffers'
+import { eurDe, eurEn } from '../lib/productSchema'
 
 // Kabinen-Angebot Phuket, Thailand — Februar 2027. Einmaliges Termin-
 // Angebot, daher (anders als die Packages) nicht in components/Packages.tsx
@@ -129,7 +131,7 @@ const t = {
     a2t: '2 · Taxi', a2: 'Vom Flughafen Phuket sind es mit dem Taxi nur rund 30 bis 40 Minuten bis zur Ao Po Grand Marina an der Nordostküste der Insel.',
     a3t: '3 · Check-in', a3pre: 'Ab 15:00 an Bord. Flüge und Transfers organisieren Sie individuell. Wir empfehlen, ', a3bold: 'mind.', a3post: ' 1 Tag früher anzureisen.',
     goodToKnow: 'Gut zu wissen',
-    ctaTitle: 'Nur 4 Doppelkabinen verfügbar', ctaSub: '02.–13.02.2027 · € 5.600,– pro Kabine',
+    ctaTitle: 'Nur 4 Doppelkabinen verfügbar', ctaSub: '02.–13.02.2027 · ' + eurDe(CABIN_OFFERS.phuket.price) + ' pro Kabine',
     waFooterPre: 'Fragen zu diesem Törn? Schreiben Sie uns gerne ',
     waFooterLink: 'auf WhatsApp', waFooterPost: '.',
     waFooterMsg: 'Hallo! Ich habe eine Frage zum Kabinen-Angebot Phuket (02.–13.02.2027).',
@@ -171,7 +173,7 @@ const t = {
     a2t: '2 · Taxi', a2: "From Phuket airport it's only around 30 to 40 minutes by taxi to Ao Po Grand Marina on the island's north-east coast.",
     a3t: '3 · Check-in', a3pre: 'On board from 15:00. You organise flights and transfers yourself. We recommend arriving ', a3bold: 'at least', a3post: ' 1 day early.',
     goodToKnow: 'Good to know',
-    ctaTitle: 'Only 4 double cabins available', ctaSub: '02–13 Feb 2027 · € 5,600.– per cabin',
+    ctaTitle: 'Only 4 double cabins available', ctaSub: '02–13 Feb 2027 · ' + eurEn(CABIN_OFFERS.phuket.price) + ' per cabin',
     waFooterPre: 'Questions about this trip? Feel free to message us ',
     waFooterLink: 'on WhatsApp', waFooterPost: '.',
     waFooterMsg: "Hi! I have a question about the Phuket cabin offer (02–13 Feb 2027).",
@@ -225,7 +227,7 @@ export default function PhuketOffer({ onRequest }: { onRequest: () => void }) {
         </div>
         <div className="ph-header-price" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', textAlign: 'right' }}>
           <span style={{ fontSize: '0.8rem', color: '#9aa1ac', textDecoration: 'line-through' }}>€ 6.900,–</span>
-          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>€ 5.600,–</span>
+          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{eurDe(CABIN_OFFERS.phuket.price)}</span>
           <span style={{ fontSize: '0.75rem', color: 'var(--gray)' }}>{s.perCabin}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--blue)' }}>
             {open ? s.close : s.show}
@@ -267,7 +269,7 @@ export default function PhuketOffer({ onRequest }: { onRequest: () => void }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <span style={{ fontSize: '0.85rem', color: 'var(--gray)' }}>{s.priceLabel}</span>
                 <span style={{ fontSize: '1rem', color: '#9aa1ac', textDecoration: 'line-through' }}>{s.priceOld}</span>
-                <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>€ 5.600,–</span>
+                <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{eurDe(CABIN_OFFERS.phuket.price)}</span>
                 <span style={{ fontSize: '0.88rem', color: '#3d4a5c' }}>{s.pricePP}</span>
               </div>
               <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', padding: '0.7rem 0.85rem', borderRadius: '6px', background: '#fbf4d6', fontSize: '0.85rem', lineHeight: 1.4, color: '#5a4a10' }}>

@@ -3,6 +3,8 @@ import { m } from 'framer-motion'
 import { BASE_DE, yachtModelPath } from '../i18n'
 import { Link } from '../router'
 import SEO from '../components/SEO'
+import { CABIN_OFFERS } from '../data/cabinOffers'
+import { eurDe } from '../lib/productSchema'
 
 // Rueckblick auf das Event "Sail into the Seasons – Vienna Edition"
 // (14.11.2026, District Living Vienna). Das Event richtete sich nur an den
@@ -45,7 +47,7 @@ const angebote = [
     date: '05.–12.06.2027',
     facts: ['Katamaran Bali 4.1 mit Skipper Manuel', 'ACI Marina Dubrovnik', 'Altstadt vom Wasser, Austern in Ston, Nationalpark Mljet'],
     old: '€ 1.980,–',
-    price: '€ 1.390,–',
+    price: eurDe(CABIN_OFFERS.dubrovnik.price),
     href: '/kabinen#dubrovnik',
   },
   {
@@ -58,7 +60,7 @@ const angebote = [
     model: { id: 'bali-4-2', label: 'Bali 4.2' },
     facts: ['Katamaran Bali 4.2 mit Skipper Manuel', 'Start ab Tortola', 'The Baths, Anegada-Hummer, Painkiller an der White Bay'],
     old: '€ 2.910,–',
-    price: '€ 2.330,–',
+    price: eurDe(CABIN_OFFERS.bvi.price),
     href: '/kabinen#bvi',
   },
 ]

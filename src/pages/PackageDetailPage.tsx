@@ -15,6 +15,8 @@ import Bewertungen from '../components/Bewertungen'
 import { BuchungsKarte, BuchungsLeiste, NaechsteTermine, Vertrauen } from '../components/PackageBuchungsbox'
 import { ladeKalender, abPreis as berechneAbPreis } from '../lib/planyo'
 import { DIREKTBUCHUNG, DIREKT_ANKER, DIREKT_ECKDATEN, zurStrecke } from '../lib/direktbuchung'
+import { PACKAGE_SCHEMA_IMAGES } from '../data/packageSchemaImages'
+import type { ProductInput } from '../lib/productSchema'
 
 // Planyo-Blanko-Buchungslinks pro Package (wie Originalseite yacht-urlaub.net)
 const PLANYO_CAL = '46954'
@@ -269,21 +271,20 @@ export default function PackageDetailPage() {
   const base = isEnHost() ? BASE_EN : BASE_DE
   const pkgPath = lang === 'en' ? `/cruises/${enPkgPath[pkg.id] ?? pkg.id}` : `/packages/${pkg.id}`
   const pkgUrl = `${base}${pkgPath}/`
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
+  // Produkt-Snippet: Preise = die auf der Seite SICHTBAREN (Einstiegspreis "ab" + Grundpreis je Preisblock, gleiche Quelle
+  // wie die Anzeige); mehrere verschiedene -> AggregateOffer, sonst Offer. Fotos: handverlesen (siehe packageSchemaImages.ts).
+  // Direktbuchung: der sichtbare "ab"-Preis kommt live aus Planyo (abAnzeige), ebenso der ersetzte Grundpreis im Preisblock
+  const visiblePrices = [abAnzeige, ...pkg.priceBlocks.map(b => (direkt && b.base === pkg.price ? abAnzeige : b.base))]
+    .map(v => Number(String(v).replace(/[^\d]/g, '')))
+    .filter(n => n > 0)
+  // Hat das Paket nur EINEN Preisblock, ist der niedrigste sichtbare Preis der "ab"-Preis (Offer); mehrere Preisbloecke -> AggregateOffer
+  const schemaPrices = pkg.priceBlocks.length <= 1 ? [Math.min(...visiblePrices)] : visiblePrices
+  const product: ProductInput = {
     name: pkg.title,
     description: pkg.subtitle,
-    image: `${base}${pkg.heroImg.replace(/\.webp$/i, '.jpg')}`,
+    images: PACKAGE_SCHEMA_IMAGES[pkg.id] ?? [pkg.heroImg, ...pkg.gallery.map(g => g.src)],
+    prices: schemaPrices,
     url: pkgUrl,
-    brand: { '@type': 'Brand', name: lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub' },
-    offers: {
-      '@type': 'Offer',
-      price: abAnzeige,
-      priceCurrency: 'EUR',
-      availability: 'https://schema.org/InStock',
-      url: pkgUrl,
-    },
   }
 
   return (
@@ -292,7 +293,7 @@ export default function PackageDetailPage() {
         title={`${pkg.title} | ${lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'}`}
         description={pkg.subtitle}
         image={pkg.heroImg}
-        schema={schema}
+        product={product}
       />
 
       {/* Hero */}

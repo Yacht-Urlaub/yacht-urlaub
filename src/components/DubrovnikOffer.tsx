@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useLang } from '../i18n'
 import { WhatsAppIcon } from './Icons'
 import Lightbox, { type LightboxState } from './Lightbox'
+import { CABIN_OFFERS } from '../data/cabinOffers'
+import { eurDe, eurEn } from '../lib/productSchema'
 
 // Kojen-Angebot Dubrovnik, Kroatien — Juni 2027. Einmaliges Termin-
 // Angebot, daher (anders als die Packages) nicht in components/Packages.tsx
@@ -130,7 +132,7 @@ const t = {
     a2t: 'Fahren', a2: 'Ab Wien rund 1.000 km über Zagreb und die Autobahn A1 bis Ploče, weiter über die Pelješac-Brücke ohne Grenzübertritt nach Bosnien. Parkplätze direkt in der ACI Marina (kostenpflichtig).',
     a3t: 'Check-in', a3: 'Ab 17:00 an Bord. Flüge und Transfers organisieren Sie individuell. Mit dem Auto empfehlen wir eine Zwischenübernachtung oder eine frühe Abfahrt.',
     goodToKnow: 'Gut zu wissen',
-    ctaTitle: '4 Doppelkabinen · ab 5 Teilnehmern', ctaSub: '05.–12.06.2027 · € 1.390,– pro Koje',
+    ctaTitle: '4 Doppelkabinen · ab 5 Teilnehmern', ctaSub: '05.–12.06.2027 · ' + eurDe(CABIN_OFFERS.dubrovnik.price) + ' pro Koje',
     waFooterPre: 'Fragen zu diesem Törn? Schreiben Sie uns gerne ',
     waFooterLink: 'auf WhatsApp', waFooterPost: '.',
     waFooterMsg: 'Hallo! Ich habe eine Frage zum Kojen-Angebot Dubrovnik (05.–12.06.2027).',
@@ -174,7 +176,7 @@ const t = {
     a2t: 'Driving', a2: 'From Vienna around 1,000 km via Zagreb and the A1 motorway to Ploče, then across the Pelješac Bridge without crossing into Bosnia. Parking directly at ACI Marina (fee applies).',
     a3t: 'Check-in', a3: 'On board from 17:00. You organise flights and transfers yourself. If driving, we recommend an overnight stop en route or an early start.',
     goodToKnow: 'Good to know',
-    ctaTitle: '4 double cabins · from 5 participants', ctaSub: '5–12 Jun 2027 · € 1,390.– per berth',
+    ctaTitle: '4 double cabins · from 5 participants', ctaSub: '5–12 Jun 2027 · ' + eurEn(CABIN_OFFERS.dubrovnik.price) + ' per berth',
     waFooterPre: 'Questions about this trip? Feel free to message us ',
     waFooterLink: 'on WhatsApp', waFooterPost: '.',
     waFooterMsg: "Hi! I have a question about the Dubrovnik berth offer (5–12 Jun 2027).",
@@ -252,7 +254,7 @@ export default function DubrovnikOffer({ onRequest }: { onRequest: () => void })
         </div>
         <div className="db-header-price" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', textAlign: 'right' }}>
           <span style={{ fontSize: '0.8rem', color: '#9aa1ac', textDecoration: 'line-through' }}>€ 1.980,–</span>
-          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>€ 1.390,–</span>
+          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{eurDe(CABIN_OFFERS.dubrovnik.price)}</span>
           <span style={{ fontSize: '0.75rem', color: 'var(--gray)' }}>{s.perCabin}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--blue)' }}>
             {open ? s.close : s.show}
@@ -294,7 +296,7 @@ export default function DubrovnikOffer({ onRequest }: { onRequest: () => void })
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <span style={{ fontSize: '0.85rem', color: 'var(--gray)' }}>{s.priceLabel}</span>
                 <span style={{ fontSize: '1rem', color: '#9aa1ac', textDecoration: 'line-through' }}>{s.priceOld}</span>
-                <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>€ 1.390,–</span>
+                <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{eurDe(CABIN_OFFERS.dubrovnik.price)}</span>
                 <span style={{ fontSize: '0.88rem', color: '#3d4a5c' }}>{s.pricePP}</span>
               </div>
               <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', padding: '0.7rem 0.85rem', borderRadius: '6px', background: '#fbf4d6', fontSize: '0.85rem', lineHeight: 1.4, color: '#5a4a10' }}>

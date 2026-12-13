@@ -14,6 +14,14 @@
 //   NODE_PATH=/tmp/sharp-tools/node_modules node scripts/optimize-images.cjs [--force]
 //
 // Neue Bilder: Eintrag in JOBS ergaenzen, Skript laufen lassen, Dateien mit committen.
+//
+// Zweiter Modus `--schema-crops` (Produkt-Schema / Rich Results, siehe CLAUDE.md "Rich Results / Produkt-Schema"):
+//   NODE_PATH=/tmp/sharp-tools/node_modules node scripts/optimize-images.cjs --schema-crops [--force]
+// Liest die JSON-LD-Bilder der vorgerenderten Snapshots (public/**/index.html), findet jede URL der Form
+// `<slug>-1200x675.jpg` (16:9), `-1200x900.jpg` (4:3) und `-1200x1200.jpg` (1:1), sucht die Quelldatei im selben Ordner
+// (Dateiname-Slug wie lib/productSchema.ts: Kleinbuchstaben, Bindestriche; .webp/.jpg/.jpeg/.png, groesste Aufloesung)
+// und erzeugt den fehlenden Zuschnitt (cover, JPEG q82). Warnt, wenn die Quelle mehr als 1,25-fach hochskaliert werden
+// muesste (dann ein groesseres Foto waehlen). Nach dem Prerender ausfuehren, Dateien mit committen.
 
 const path = require('node:path')
 const fs = require('node:fs')
@@ -107,4 +115,47 @@ async function main() {
   }
   console.log(`${done} erzeugt, ${skipped} uebersprungen`)
 }
-main()
+// ── Modus --schema-crops ──────────────────────────────────────────────────────────────────────────────────────────────
+const slugify = t => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+const CROP_RE = /\/images\/[^"'\\<>\s]+?-1200x(675|900|1200)\.jpg/g
+const MAX_UPSCALE = 1.25
+
+function walk(dir, acc = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name)
+    if (e.isDirectory()) { if (e.name !== 'node_modules' && e.name !== '.git' && e.name !== 'images') walk(f, acc) } else if (e.name === 'index.html') acc.push(f)
+  }
+  return acc
+}
+
+async function schemaCrops() {
+  const PUBLIC = path.resolve(__dirname, '..', 'public')
+  const urls = new Set()
+  const files = [...walk(PUBLIC), ...['home-de.html', 'home-en.html'].map(f => path.resolve(__dirname, '..', 'prerendered', f)).filter(fs.existsSync)]
+  for (const f of files) for (const m of fs.readFileSync(f, 'utf-8').matchAll(CROP_RE)) urls.add(decodeURI(m[0]))
+  let made = 0, skipped = 0, bad = 0
+  for (const url of [...urls].sort()) {
+    const rel = url.replace(/^\/images\//, '')
+    const dir = path.dirname(rel)
+    const m = /^(.*)-1200x(675|900|1200)\.jpg$/.exec(path.basename(rel))
+    const slug = m[1], h = Number(m[2])
+    const absDir = path.join(IMAGES, dir)
+    const cands = fs.existsSync(absDir) ? fs.readdirSync(absDir).filter(n => /\.(webp|jpe?g|png)$/i.test(n) && !/-1200x(675|900|1200)\.jpg$/.test(n) && slugify(n.replace(/\.[a-z0-9]+$/i, '')) === slug) : []
+    if (!cands.length) { console.error('Quelle fehlt fuer', url); bad++; continue }
+    let best = null
+    for (const n of cands) { const meta = await sharp(path.join(absDir, n)).metadata(); const px = meta.width * meta.height; if (!best || px > best.px) best = { n, px, w: meta.width, h: meta.height } }
+    const out = path.join(IMAGES, rel)
+    const srcFile = path.join(absDir, best.n)
+    if (!FORCE && fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(srcFile).mtimeMs) { skipped++; continue }
+    const scale = Math.max(1200 / best.w, h / best.h)
+    if (scale > MAX_UPSCALE) { console.error(`ZU KLEIN: ${dir}/${best.n} (${best.w}x${best.h}) muesste ${scale.toFixed(2)}-fach auf 1200x${h} hochskaliert werden`); bad++ }
+    await sharp(srcFile).resize({ width: 1200, height: h, fit: 'cover', position: 'centre' }).jpeg({ quality: 82, mozjpeg: true }).toFile(out)
+    console.log(`${rel}  <-  ${best.n} (${best.w}x${best.h})`)
+    made++
+  }
+  console.log(`${made} Zuschnitte erzeugt, ${skipped} uebersprungen, ${bad} Probleme (${urls.size} Schema-Bild-URLs)`)
+  if (bad) process.exitCode = 1
+}
+
+if (process.argv.includes('--schema-crops')) schemaCrops()
+else main()
