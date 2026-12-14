@@ -182,6 +182,7 @@ SPA hydratisiert mit dem Startseiten-Fallback, selbstreferenzierender Canonical 
   Sitemaps: **neue Route, neuer Slug oder neues Angebot => Skript neu laufen lassen und `public/_redirects` committen.**
 - **Unbekannte Pfade = echter 404** (letzte Regel in `netlify.toml`, `/404.html`); die SPA hat keinen Startseiten-Fallback
   mehr, sondern `src/pages/NotFoundPage.tsx` (noindex).
+- **Live-Test nach dem Deploy:** `docs/live-test-domain-trennung.md`.
 - **Pruefung:** `node scripts/check-redirects.cjs` (simuliert Netlifys Regelreihenfolge; benoetigt
   `npm i --prefix /tmp/nlr @netlify/redirect-parser netlify-redirector`). Host-gebundene Regeln lassen sich weder auf
   Deploy-Previews (netlify.app-Host) noch von der Sandbox aus live testen; nach dem Deploy stichprobenartig mit `curl -I` pruefen.
