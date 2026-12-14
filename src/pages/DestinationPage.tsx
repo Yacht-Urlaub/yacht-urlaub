@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import NotFoundPage from './NotFoundPage'
 import { useNavigate } from '../navigate'
 import SEO from '../components/SEO'
 import DestinationDetail, { destinations } from '../components/DestinationDetail'
@@ -51,14 +52,7 @@ export default function DestinationPage() {
   const list = lang === 'en' ? destinationsEn : destinations
   const dest = list.find(d => d.id === resolvedId)
 
-  if (!dest) {
-    return (
-      <main style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '1rem' }}>
-        <h1 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)' }}>{lang === 'en' ? 'Destination not found' : 'Destination nicht gefunden'}</h1>
-        <button onClick={() => navigate('/destinationen')} className="btn btn-primary">{lang === 'en' ? '← All destinations' : '← Alle Destinationen'}</button>
-      </main>
-    )
-  }
+  if (!dest) return <NotFoundPage />
 
   const meta = destMeta[dest.id]
   const description = meta?.[lang] ?? (lang === 'en'

@@ -37,7 +37,10 @@ Hoechstens ein Hop, keine Ketten.
 
 `https://www.yacht-holiday.net/zufallspfad-xyz/`, `https://www.yacht-urlaub.net/zufallspfad-xyz/` und
 `https://www.yacht-holiday.net/yachtmodelle/gibt-es-nicht/` muessen Status **404** liefern (nicht 200, nicht 301);
-Body ist die statische 404-Seite.
+Body ist die statische 404-Seite: auf yacht-urlaub.net `lang="de"`, H1 „Diese Seite gibt es nicht mehr“, Title
+„Seite nicht gefunden | Yacht-Urlaub“; auf yacht-holiday.net `lang="en"`, H1 „This page does not exist“, Title
+„Page not found | Yacht-Holiday“, Link auf `https://www.yacht-holiday.net/` (Quelle `public/__en/404.html`, host-gebundene
+404-Regel in `netlify.toml`).
 
 ## 4. Regression: muss weiter 200 sein
 
@@ -51,12 +54,17 @@ Body ist die statische 404-Seite.
 
 - `https://www.yacht-urlaub.net/yachten/segelyacht-monohull/` -> 301 nach `/yachten/#monohull`.
 - `https://www.yacht-holiday.net/yachts/sailing-yacht-monohull/` -> 301 nach `/yachts/#monohull`.
+- `Location` ist bei diesen Tab-Weiterleitungen absolut (`https://www.…/yachten/#monohull`).
+- Alle vier Tabs (`#monohull`, `#katamaran`, `#motoryacht`, `#motorkat`) auf beiden Domains: Ueberschrift, Breadcrumb im
+  Fliesstext, Ausstattungslisten, Bildunterschriften und alt-Texte ausschliesslich in der Sprache der Domain.
 - `https://www.yacht-urlaub.net/yachten/?tab=katamaran` -> 200, Canonical im HTML ohne `?tab=`.
 - Im Browser (Playwright) `/yachten/#katamaran` bzw. `/yachts/#katamaran` oeffnen: Tab „Katamaran“ aktiv; ebenso `#motoryacht`, `#motorkat`.
 
 ## 6. SPA-404 im Browser
 
-Clientseitig ins Leere navigieren: erwartet „Diese Seite gibt es nicht“ (DE) bzw. „This page does not exist“ (EN)
+Clientseitig ins Leere navigieren, auch auf unbekannte Slugs von Detailseiten (`/yacht-models/gibt-es-nicht/`,
+`/yachtmodelle/gibt-es-nicht/`, `/destinations/gibt-es-nicht/`, `/cruises/gibt-es-nicht/`): die URL bleibt unveraendert
+(kein Sprung auf `/en/...` oder die Uebersicht). Erwartet:  „Diese Seite gibt es nicht“ (DE) bzw. „This page does not exist“ (EN)
 und `<meta name="robots" content="noindex, follow">`, nicht die Startseite.
 
 ## 7. Gerenderte Meta-Daten (Stichprobe, DE und EN)

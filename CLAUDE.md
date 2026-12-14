@@ -181,7 +181,9 @@ SPA hydratisiert mit dem Startseiten-Fallback, selbstreferenzierender Canonical 
   EN-Domain). `/`, `/faq`, `/yoga` existieren auf beiden Domains und bleiben unberuehrt. Quelle sind i18n-Tabelle und
   Sitemaps: **neue Route, neuer Slug oder neues Angebot => Skript neu laufen lassen und `public/_redirects` committen.**
 - **Unbekannte Pfade = echter 404** (letzte Regel in `netlify.toml`, `/404.html`); die SPA hat keinen Startseiten-Fallback
-  mehr, sondern `src/pages/NotFoundPage.tsx` (noindex).
+  mehr, sondern `src/pages/NotFoundPage.tsx` (noindex). Auch unbekannte Slugs auf Detailseiten zeigen diese Ansicht unter der
+  aufgerufenen URL (kein `<Navigate>` auf Uebersicht oder `/en/...`; `Navigate`/`Link` nie direkt aus `react-router-dom`, sondern
+  aus `src/router.tsx`). Die EN-Domain liefert `public/__en/404.html` (host-gebundene 404-Regel vor der letzten Regel).
 - **Live-Test nach dem Deploy:** `docs/live-test-domain-trennung.md`.
 - **Pruefung:** `node scripts/check-redirects.cjs` (simuliert Netlifys Regelreihenfolge; benoetigt
   `npm i --prefix /tmp/nlr @netlify/redirect-parser netlify-redirector`). Host-gebundene Regeln lassen sich weder auf

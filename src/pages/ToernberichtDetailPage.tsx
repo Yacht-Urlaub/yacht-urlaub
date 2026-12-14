@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
-import { Link, Navigate } from '../router'
+import { Link } from '../router'
+import NotFoundPage from './NotFoundPage'
 import { useState, useEffect } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
@@ -39,7 +40,7 @@ export default function ToernberichtDetailPage() {
     return () => document.removeEventListener('keydown', onKey)
   }, [lightbox])
 
-  if (!tb) return <Navigate to={s.base} replace />
+  if (!tb) return <NotFoundPage />
 
   const images = tb.blocks.filter(b => b.t === 'i')
 

@@ -78,9 +78,9 @@ async function main() {
     [EN, '/segelurlaub/', 301, `https://${EN}/sailing-holiday/`],
     [EN, '/toerns/porto-heli/', 301, `https://${EN}/cruises/porto-heli/`],
     [EN, '/packages/istrien/', 301, `https://${DE}/packages/istrien/`],
-    [EN, '/zufallspfad-xyz/', 404, null],
-    [EN, '/yachtmodelle/gibt-es-nicht/', 404, null],
-    [DE, '/zufallspfad-xyz/', 404, null],
+    [EN, '/zufallspfad-xyz/', 404, '/__en/404.html'],
+    [EN, '/yachtmodelle/gibt-es-nicht/', 404, '/__en/404.html'],
+    [DE, '/zufallspfad-xyz/', 404, '/404.html'],
     [DE, '/yacht-models/', 301, `https://${EN}/yacht-models/`],
     [DE, '/destinations/croatia/', 301, `https://${EN}/destinations/croatia/`],
     [DE, '/yachtmodelle/lagoon-47/', 200, null],
@@ -92,7 +92,11 @@ async function main() {
     [EN, '/', 200, null], [DE, '/', 200, null],
     [EN, '/faq/', 200, null], [DE, '/faq/', 200, null],
     [EN, '/yoga/', 200, null], [DE, '/yoga/', 200, null],
-    [EN, '/yachts/sailing-yacht-monohull/', 301, null],
+    // Tab-Weiterleitungen: absolute Location-URLs, Ziel auf der jeweiligen Domain
+    [EN, '/yachts/sailing-yacht-monohull/', 301, `https://${EN}/yachts/#monohull`],
+    [EN, '/yachts/sailing-catamaran/', 301, `https://${EN}/yachts/#katamaran`],
+    [DE, '/yachten/segelyacht-monohull/', 301, `https://${DE}/yachten/#monohull`],
+    [DE, '/yachten/motor-katamaran/', 301, `https://${DE}/yachten/#motorkat`],
   ]
   let bad = 0
   const rows = []
