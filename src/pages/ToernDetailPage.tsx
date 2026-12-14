@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useParams, useLocation } from 'react-router-dom'
-import { Link, Navigate } from '../router'
+import { Link } from '../router'
+import NotFoundPage from './NotFoundPage'
 import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { packages } from '../components/Packages'
@@ -416,7 +417,7 @@ export default function ToernDetailPage() {
   const s = tdl[lang]
   const data = id ? (lang === 'en' ? (cruisesEn[id] as unknown as ToernPage) : toernData[id]) : null
 
-  if (!data) return <Navigate to={s.toernsHref} replace />
+  if (!data) return <NotFoundPage />
 
   const pkgList = lang === 'en' ? packagesEn : packages
   const pkgHref = (pid: string) => lang === 'en' ? `/en/cruises/${enPkgPath[pid] ?? pid}` : `/packages/${pid}`

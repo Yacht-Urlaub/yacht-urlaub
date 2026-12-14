@@ -13,7 +13,7 @@ export default function NotFoundPage() {
     const old = meta?.getAttribute('content') ?? null
     const oldTitle = document.title
     meta?.setAttribute('content', 'noindex, follow')
-    document.title = en ? 'Page not found | Yacht Holiday' : 'Seite nicht gefunden | Yacht-Urlaub'
+    document.title = en ? 'Page not found | Yacht-Holiday' : 'Seite nicht gefunden | Yacht-Urlaub'
     return () => {
       if (meta && old !== null) meta.setAttribute('content', old)
       document.title = oldTitle

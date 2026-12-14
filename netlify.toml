@@ -145,19 +145,19 @@
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/yachts/sailing-yacht-monohull/"
-  to = "/yachts/#monohull"
+  to = "https://www.yacht-holiday.net/yachts/#monohull"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/yachts/sailing-yacht-monohull/sailing-yacht-monohull/"
-  to = "/yachts/#monohull"
+  to = "https://www.yacht-holiday.net/yachts/#monohull"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/yachts/sailing-catamaran/"
-  to = "/yachts/#katamaran"
+  to = "https://www.yacht-holiday.net/yachts/#katamaran"
   status = 301
   force = true
 
@@ -648,32 +648,32 @@
   force = true
 
 [[redirects]]
-  from = "/yachten/segelyacht-monohull/"
-  to = "/yachten/#monohull"
+  from = "https://www.yacht-urlaub.net/yachten/segelyacht-monohull/"
+  to = "https://www.yacht-urlaub.net/yachten/#monohull"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/yachten/segelyacht-monohull/segelyacht-monohull/"
-  to = "/yachten/#monohull"
+  from = "https://www.yacht-urlaub.net/yachten/segelyacht-monohull/segelyacht-monohull/"
+  to = "https://www.yacht-urlaub.net/yachten/#monohull"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/yachten/segel-katamaran/"
-  to = "/yachten/#katamaran"
+  from = "https://www.yacht-urlaub.net/yachten/segel-katamaran/"
+  to = "https://www.yacht-urlaub.net/yachten/#katamaran"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/yachten/motoryacht-monohull/"
-  to = "/yachten/#motoryacht"
+  from = "https://www.yacht-urlaub.net/yachten/motoryacht-monohull/"
+  to = "https://www.yacht-urlaub.net/yachten/#motoryacht"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/yachten/motor-katamaran/"
-  to = "/yachten/#motorkat"
+  from = "https://www.yacht-urlaub.net/yachten/motor-katamaran/"
+  to = "https://www.yacht-urlaub.net/yachten/#motorkat"
   status = 301
   force = true
 
@@ -911,6 +911,12 @@
 # URL als 200er-Kopie der Startseite. Alle gueltigen Routen (DE und EN, auch
 # alle Detailseiten per ID) haben einen Prerender-Snapshot; vorhandene Dateien
 # gehen dieser Regel (nicht erzwungen) vor. Muss die LETZTE Regel bleiben.
+# Englische Domain: eigene 404-Seite (lang="en"), Status bleibt 404. Nicht erzwungen: vorhandene Dateien gehen vor.
+[[redirects]]
+  from = "https://www.yacht-holiday.net/*"
+  to = "/__en/404.html"
+  status = 404
+
 [[redirects]]
   from = "/*"
   to = "/404.html"

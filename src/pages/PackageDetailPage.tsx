@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { trackEvent } from '../analytics'
+import NotFoundPage from './NotFoundPage'
 import { Link } from '../router'
 import { useState, useEffect } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
@@ -221,16 +222,7 @@ export default function PackageDetailPage() {
     return () => document.removeEventListener('keydown', onKey)
   }, [lightbox])
 
-  if (!pkg) {
-    return (
-      <main style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ textAlign: 'center' }}>
-          <h1 style={{ color: 'var(--navy)' }}>{s.notFound}</h1>
-          <Link to="/" className="btn btn-primary" style={{ marginTop: '1rem', display: 'inline-block' }}>{s.home}</Link>
-        </div>
-      </main>
-    )
-  }
+  if (!pkg) return <NotFoundPage />
 
   const bookingUrl = planyoBookingUrl(pkg.id, lang)
   // GA4 booking_start: Paketname + Einstiegspreis pro Person (EUR), siehe docs/analytics.md
