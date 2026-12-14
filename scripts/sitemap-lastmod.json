@@ -1,11 +1,11 @@
 {
   "https://www.yacht-holiday.net/": {
     "hash": "1f7a2909b4369f75",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-holiday.net/book-now/": {
     "hash": "cfacb73ab0dd115b",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-holiday.net/cabin-offers/": {
     "hash": "72349eafe3ad0464",
@@ -33,19 +33,19 @@
   },
   "https://www.yacht-holiday.net/cruises/": {
     "hash": "0d544cee2723c2de",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-holiday.net/cruises/caribbean-bvi/": {
     "hash": "72975605bc9f34e6",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-holiday.net/cruises/caribbean-grenadines/": {
     "hash": "eb8f6696c63710a5",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-holiday.net/cruises/dalmatia-croatia/": {
     "hash": "66f17e107f863e53",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-holiday.net/cruises/for-beginners/": {
     "hash": "0b1ab467f2b033d3",
@@ -61,19 +61,19 @@
   },
   "https://www.yacht-holiday.net/cruises/greece/": {
     "hash": "5fd4f7e4364ea421",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-holiday.net/cruises/kornati-croatia/": {
     "hash": "2faa8691033f2fba",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-holiday.net/cruises/luxury/": {
     "hash": "ac387ab0a896f4df",
     "lastmod": "2026-12-12"
   },
   "https://www.yacht-holiday.net/cruises/porto-heli/": {
-    "hash": "78b98dc1160d7c6f",
-    "lastmod": "2026-12-12"
+    "hash": "efca86ad4e75b66d",
+    "lastmod": "2026-12-13"
   },
   "https://www.yacht-holiday.net/data-privacy/": {
     "hash": "6034a857a7ded3bd",
@@ -421,7 +421,7 @@
   },
   "https://www.yacht-urlaub.net/": {
     "hash": "dd31fca98a883fde",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-urlaub.net/agb/": {
     "hash": "c856736576cccfcc",
@@ -429,7 +429,7 @@
   },
   "https://www.yacht-urlaub.net/buchen/": {
     "hash": "968b359ec712e1ab",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-urlaub.net/charter/": {
     "hash": "968d0d29b3546c84",
@@ -509,27 +509,27 @@
   },
   "https://www.yacht-urlaub.net/packages/dalmatien/": {
     "hash": "061389c6b8b82745",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-urlaub.net/packages/griechenland/": {
     "hash": "70ec5758b3d82b86",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-urlaub.net/packages/istrien/": {
     "hash": "5d7f4839516c4ca7",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-urlaub.net/packages/karibik-bvi/": {
     "hash": "9e7281bb8fbdd8d6",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-urlaub.net/packages/karibik-grenadinen/": {
     "hash": "3b1798cf1a6c6dfa",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-urlaub.net/packages/kornaten/": {
     "hash": "9c497879c070854b",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-urlaub.net/reisebuero/": {
     "hash": "8a5daeda32e250ac",
@@ -605,7 +605,7 @@
   },
   "https://www.yacht-urlaub.net/toerns/": {
     "hash": "f3c9c3f7ffc0698a",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-14"
   },
   "https://www.yacht-urlaub.net/toerns/einsteiger/": {
     "hash": "a065ec61c87e1909",
@@ -624,8 +624,8 @@
     "lastmod": "2026-12-12"
   },
   "https://www.yacht-urlaub.net/toerns/porto-heli/": {
-    "hash": "0a334a5d2a721e09",
-    "lastmod": "2026-12-12"
+    "hash": "ea8b5232b3fb09b8",
+    "lastmod": "2026-12-13"
   },
   "https://www.yacht-urlaub.net/urlaubsplaner/": {
     "hash": "14b1f5678ac08106",
