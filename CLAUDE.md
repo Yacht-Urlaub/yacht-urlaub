@@ -169,6 +169,25 @@ Wenn unklar ist, ob eine Änderung einen Snapshot ungültig macht: lieber
 einmal zu oft neu generieren. Der Lauf dauert für alle ~99 Seiten rund
 3–4 Minuten.
 
+## Domain-Trennung: eine Bereitstellung, zwei Hosts (verbindlich)
+
+`dist/` wird von yacht-urlaub.net **und** yacht-holiday.net ausgeliefert. Dateien (Snapshots) gewinnen gegen nicht
+erzwungene Netlify-Regeln, deshalb waren deutsche Pfade auf der EN-Domain (und umgekehrt) erreichbar: Status 200,
+SPA hydratisiert mit dem Startseiten-Fallback, selbstreferenzierender Canonical -> Duplikate in der Search Console.
+
+- **`public/_redirects` ist generiert** (`npx --yes tsx scripts/generate-host-redirects.ts`), nicht von Hand pflegen:
+  je Pfad, der nur in einer Sprache existiert, eine erzwungene 301 auf der falschen Domain (DE-Pfad auf EN-Domain ->
+  passende EN-Seite laut `langPair()` in `src/i18n.ts`, ohne EN-Gegenstueck -> deutsche Seite; EN-Pfad auf DE-Domain ->
+  EN-Domain). `/`, `/faq`, `/yoga` existieren auf beiden Domains und bleiben unberuehrt. Quelle sind i18n-Tabelle und
+  Sitemaps: **neue Route, neuer Slug oder neues Angebot => Skript neu laufen lassen und `public/_redirects` committen.**
+- **Unbekannte Pfade = echter 404** (letzte Regel in `netlify.toml`, `/404.html`); die SPA hat keinen Startseiten-Fallback
+  mehr, sondern `src/pages/NotFoundPage.tsx` (noindex).
+- **Pruefung:** `node scripts/check-redirects.cjs` (simuliert Netlifys Regelreihenfolge; benoetigt
+  `npm i --prefix /tmp/nlr @netlify/redirect-parser netlify-redirector`). Host-gebundene Regeln lassen sich weder auf
+  Deploy-Previews (netlify.app-Host) noch von der Sandbox aus live testen; nach dem Deploy stichprobenartig mit `curl -I` pruefen.
+- **Tabs auf /yachten** laufen ueber den Hash (`/yachten/#monohull`, `#katamaran`, `#motoryacht`, `#motorkat`), nicht ueber
+  `?tab=` (sonst Query-Varianten der Seite in der Search Console). Neue interne Links und Redirect-Ziele immer mit Hash.
+
 ## Porto-Heli-Seite: Preise und Termine aktualisieren
 
 Die Seite `/toerns/porto-heli` (EN `/cruises/porto-heli`,

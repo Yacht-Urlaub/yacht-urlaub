@@ -749,7 +749,7 @@ export default function ToernDetailPage() {
               </div>
               <p style={{ textAlign: 'center', marginTop: '2rem', color: 'var(--gray)', fontSize: '0.9rem' }}>
                 {s.more}:{' '}
-                <Link to={en ? '/en/yachts?tab=motoryacht' : '/yachten?tab=motoryacht'} style={{ color: 'var(--blue)', fontWeight: 600 }}>{s.moreMotor}</Link>
+                <Link to={en ? '/en/yachts#motoryacht' : '/yachten#motoryacht'} style={{ color: 'var(--blue)', fontWeight: 600 }}>{s.moreMotor}</Link>
                 {' · '}
                 <Link to={en ? '/en/destinations/croatia' : '/destinationen/kroatien'} style={{ color: 'var(--blue)', fontWeight: 600 }}>{s.moreHr}</Link>
               </p>

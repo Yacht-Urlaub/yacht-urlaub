@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { Link } from '../router'
 import { m, AnimatePresence } from 'framer-motion'
 import { yachtCards, yachtCategories } from '../data/yachten'
@@ -40,8 +40,11 @@ export default function Yachten() {
   const cats = lang === 'en'
     ? yachtCategories.map(c => yachtCategoriesEn.find(e => e.id === c.id) ?? c)
     : yachtCategories
+  // Tab per Hash (#monohull ...), damit es keine URL-Varianten mit Query-Parameter gibt
+  // (Search Console: "Alternative Seite mit richtigem kanonischen Tag"). ?tab= bleibt als Altlink lesbar.
   const [searchParams] = useSearchParams()
-  const tabParam = searchParams.get('tab')
+  const { hash } = useLocation()
+  const tabParam = hash.replace('#', '') || searchParams.get('tab')
   const [activeTab, setActiveTab] = useState(validTabs.includes(tabParam ?? '') ? tabParam! : 'monohull')
   const [lightbox, setLightbox] = useState<string | null>(null)
 

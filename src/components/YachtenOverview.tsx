@@ -2,10 +2,10 @@ import { m } from 'framer-motion'
 import { useNavigate } from '../navigate'
 
 const types = [
-  { label: 'Segelyacht', sub: 'Monohull', img: '/images/yachten/monohull.jpg', href: '/yachten?tab=monohull' },
-  { label: 'Segel-Katamaran', sub: 'Mehr Komfort', img: '/images/yachten/katamaran.jpg', href: '/yachten?tab=katamaran' },
-  { label: 'Motoryacht', sub: 'Monohull', img: '/images/yachten/motoryacht.jpg', href: '/yachten?tab=motoryacht' },
-  { label: 'Motor-Katamaran', sub: 'Power & Komfort', img: '/images/yachten/motoryacht-katamaran.jpg', href: '/yachten?tab=motorkat' },
+  { label: 'Segelyacht', sub: 'Monohull', img: '/images/yachten/monohull.jpg', href: '/yachten#monohull' },
+  { label: 'Segel-Katamaran', sub: 'Mehr Komfort', img: '/images/yachten/katamaran.jpg', href: '/yachten#katamaran' },
+  { label: 'Motoryacht', sub: 'Monohull', img: '/images/yachten/motoryacht.jpg', href: '/yachten#motoryacht' },
+  { label: 'Motor-Katamaran', sub: 'Power & Komfort', img: '/images/yachten/motoryacht-katamaran.jpg', href: '/yachten#motorkat' },
 ]
 
 export default function YachtenOverview() {

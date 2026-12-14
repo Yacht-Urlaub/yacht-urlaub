@@ -145,19 +145,19 @@
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/yachts/sailing-yacht-monohull/"
-  to = "/yachts/?tab=monohull"
+  to = "/yachts/#monohull"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/yachts/sailing-yacht-monohull/sailing-yacht-monohull/"
-  to = "/yachts/?tab=monohull"
+  to = "/yachts/#monohull"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/yachts/sailing-catamaran/"
-  to = "/yachts/?tab=katamaran"
+  to = "/yachts/#katamaran"
   status = 301
   force = true
 
@@ -649,31 +649,31 @@
 
 [[redirects]]
   from = "/yachten/segelyacht-monohull/"
-  to = "/yachten/?tab=monohull"
+  to = "/yachten/#monohull"
   status = 301
   force = true
 
 [[redirects]]
   from = "/yachten/segelyacht-monohull/segelyacht-monohull/"
-  to = "/yachten/?tab=monohull"
+  to = "/yachten/#monohull"
   status = 301
   force = true
 
 [[redirects]]
   from = "/yachten/segel-katamaran/"
-  to = "/yachten/?tab=katamaran"
+  to = "/yachten/#katamaran"
   status = 301
   force = true
 
 [[redirects]]
   from = "/yachten/motoryacht-monohull/"
-  to = "/yachten/?tab=motoryacht"
+  to = "/yachten/#motoryacht"
   status = 301
   force = true
 
 [[redirects]]
   from = "/yachten/motor-katamaran/"
-  to = "/yachten/?tab=motorkat"
+  to = "/yachten/#motorkat"
   status = 301
   force = true
 

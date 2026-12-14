@@ -40,10 +40,10 @@ const navEn = [
   },
   {
     label: 'Yachts', href: '/en/yachts', items: [
-      { label: 'Sailing yacht (monohull)', href: '/en/yachts?tab=monohull' },
-      { label: 'Sailing catamaran', href: '/en/yachts?tab=katamaran' },
-      { label: 'Motor yacht (monohull)', href: '/en/yachts?tab=motoryacht' },
-      { label: 'Power catamaran', href: '/en/yachts?tab=motorkat' },
+      { label: 'Sailing yacht (monohull)', href: '/en/yachts#monohull' },
+      { label: 'Sailing catamaran', href: '/en/yachts#katamaran' },
+      { label: 'Motor yacht (monohull)', href: '/en/yachts#motoryacht' },
+      { label: 'Power catamaran', href: '/en/yachts#motorkat' },
       { label: 'Yacht models', href: '/en/yacht-models' },
     ]
   },
@@ -95,10 +95,10 @@ const navDe = [
   },
   {
     label: 'Yachten', href: '/yachten', items: [
-      { label: 'Segelyacht (Monohull)', href: '/yachten?tab=monohull' },
-      { label: 'Segel-Katamaran', href: '/yachten?tab=katamaran' },
-      { label: 'Motoryacht (Monohull)', href: '/yachten?tab=motoryacht' },
-      { label: 'Motor-Katamaran', href: '/yachten?tab=motorkat' },
+      { label: 'Segelyacht (Monohull)', href: '/yachten#monohull' },
+      { label: 'Segel-Katamaran', href: '/yachten#katamaran' },
+      { label: 'Motoryacht (Monohull)', href: '/yachten#motoryacht' },
+      { label: 'Motor-Katamaran', href: '/yachten#motorkat' },
       { label: 'Yachtmodelle', href: '/yachtmodelle' },
     ]
   },
