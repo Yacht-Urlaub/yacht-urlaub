@@ -689,3 +689,89 @@ img {
 @media (prefers-reduced-motion: reduce) { .pl-hero > img, .pl-hero-inhalt > * { animation: none; } }
 .pl-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
 .pl-hero-video.an { opacity: 1; }
+
+/* Package-Landingpages, Conversion-Bausteine (14.12.2026): Bewertung, Stationen, Kostenblock, 3 Schritte, FAQ */
+.pl-zitat { max-width: 860px; margin: -1rem 0 3rem; padding: 1.4rem 1.6rem; border-left: 4px solid #e0a23a; background: #fffaf0; border-radius: 0 12px 12px 0; }
+.pl-zitat-sterne { color: #fbbc04; letter-spacing: 2px; font-size: 0.95rem; margin-bottom: 0.4rem; }
+.pl-zitat blockquote { margin: 0; color: var(--navy); font-size: 1.02rem; line-height: 1.7; font-style: italic; }
+.pl-zitat figcaption { margin-top: 0.6rem; color: var(--gray); font-size: 0.8rem; font-weight: 600; }
+.pl-verlauf-sub { color: var(--gray); font-size: 0.92rem; margin: -0.6rem 0 1.5rem; max-width: 680px; }
+.pl-verlauf-h3 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 1.05rem; color: var(--blue); font-style: italic; margin: 0 0 0.6rem; }
+.pl-verlauf-intro { color: #444; font-size: 0.93rem; line-height: 1.75; white-space: pre-line; margin: 0 0 1.5rem; }
+.pl-routen-wahl { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; }
+.pl-routen-wahl button { border: 1px solid var(--gray-mid); background: #fff; color: var(--navy); font-weight: 600; font-size: 0.82rem; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.pl-routen-wahl button.an { background: var(--navy); border-color: var(--navy); color: #fff; }
+.pl-ablauf { list-style: none; margin: 0 0 2rem; padding: 0; position: relative; }
+.pl-ablauf::before { content: ''; position: absolute; left: 17px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--blue), #7fc4ff); opacity: 0.35; }
+.pl-station { display: grid; grid-template-columns: 36px 1fr; gap: 1rem; padding: 0 0 1.5rem; position: relative; }
+.pl-station-nr { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; position: relative; z-index: 1; box-shadow: 0 0 0 4px #fff; }
+.pl-station h4 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: var(--navy); font-size: 1.02rem; margin: 0.4rem 0 0.35rem; }
+.pl-station p { color: #444; font-size: 0.92rem; line-height: 1.7; white-space: pre-line; margin: 0; }
+.pl-station p.zu { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pl-station-mehr { background: none; border: 0; padding: 0; margin-top: 0.3rem; color: var(--blue); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+.pl-kosten { max-width: 860px; margin: 0 0 4rem; padding: 2rem; border-radius: 14px; background: #fff; border: 1px solid var(--gray-mid); box-shadow: 0 8px 30px rgba(7,27,47,0.06); scroll-margin-top: 140px; }
+.pl-kosten h2, .pl-schritte h2, .pl-faq h2 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: var(--navy); font-size: clamp(1.3rem, 2.5vw, 1.7rem); margin: 0 0 0.5rem; }
+.pl-kosten-sub { color: var(--gray); font-size: 0.92rem; margin: 0 0 1.4rem; }
+.pl-kosten-regler { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; color: var(--navy); font-size: 0.92rem; }
+.pl-kosten-regler input { flex: 1; min-width: 180px; accent-color: var(--blue); }
+.pl-kosten-liste { margin: 0; }
+.pl-kosten-liste > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px dashed var(--gray-mid); }
+.pl-kosten-liste dt { color: var(--navy); font-weight: 600; font-size: 0.92rem; }
+.pl-kosten-liste dt small { display: block; color: var(--gray); font-weight: 400; font-size: 0.76rem; margin-top: 2px; }
+.pl-kosten-liste dd { margin: 0; color: var(--navy); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pl-kosten-liste .summe { border-bottom: 0; margin-top: 0.4rem; padding: 1rem 1.2rem; background: var(--navy); border-radius: 10px; }
+.pl-kosten-liste .summe dt, .pl-kosten-liste .summe dd { color: #fff; }
+.pl-kosten-liste .summe dt small { color: rgba(255,255,255,0.75); }
+.pl-kosten-liste .summe dd { font-size: 1.25rem; }
+.pl-kosten-hinweis { color: var(--gray); font-size: 0.78rem; line-height: 1.6; margin: 1rem 0 0; }
+.pl-kosten-hinweis a { color: var(--blue); font-weight: 600; }
+.pl-schritte { margin: 0 0 4rem; }
+.pl-schritte ol { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.pl-schritte li { background: var(--gray-light); border-radius: 14px; padding: 1.5rem; }
+.pl-schritte li span { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: #e0a23a; color: #fff; font-weight: 700; align-items: center; justify-content: center; margin-bottom: 0.7rem; }
+.pl-schritte h3 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: var(--navy); font-size: 1.05rem; margin: 0 0 0.4rem; }
+.pl-schritte p { color: #555; font-size: 0.9rem; line-height: 1.6; margin: 0; }
+.pl-faq { max-width: 860px; margin: 0 0 4rem; scroll-margin-top: 140px; }
+.pl-faq h2 { margin-bottom: 1.2rem; }
+.pl-faq details { border-bottom: 1px solid var(--gray-mid); }
+.pl-faq summary { cursor: pointer; list-style: none; padding: 1rem 2rem 1rem 0; position: relative; color: var(--navy); font-weight: 600; font-size: 0.97rem; }
+.pl-faq summary::-webkit-details-marker { display: none; }
+.pl-faq summary::after { content: '+'; position: absolute; right: 0.25rem; top: 0.8rem; font-size: 1.3rem; color: var(--blue); transition: transform 0.2s; }
+.pl-faq details[open] summary::after { transform: rotate(45deg); }
+.pl-faq details p { color: #444; font-size: 0.92rem; line-height: 1.7; white-space: pre-line; margin: 0 0 1.1rem; }
+.pl-faq details a, .pl-faq-wa a { color: var(--blue); font-weight: 600; }
+.pl-faq-wa { margin: 1.2rem 0 0; color: var(--navy); font-size: 0.92rem; }
+.pl-wa-unten { display: inline-block; margin-top: 1.2rem; color: var(--navy); font-weight: 600; font-size: 0.88rem; }
+@media (max-width: 900px) { .pl-schritte ol { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .pl-kosten { padding: 1.4rem 1.1rem; } .pl-zitat { margin-top: 0; } }
+
+/* Startseite: Törn-Finder (14.12.2026) */
+.tf { padding: 5rem 0; background: linear-gradient(180deg, #fff 0%, #eef5fb 100%); }
+.tf-innen { max-width: 860px; text-align: center; }
+.tf h2 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: var(--navy); font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin: 0 0 0.5rem; }
+.tf-sub { color: var(--gray); margin: 0 0 1.2rem; }
+.tf-punkte { display: flex; justify-content: center; gap: 8px; margin-bottom: 1.5rem; }
+.tf-punkte span { width: 28px; height: 6px; border-radius: 3px; background: var(--gray-mid); transition: background 0.3s; }
+.tf-punkte span.an { background: #e0a23a; }
+.tf-punkte span.voll { background: var(--navy); }
+.tf-karte { background: #fff; border-radius: 18px; padding: 2rem; box-shadow: 0 14px 40px rgba(7,27,47,0.1); text-align: left; }
+.tf-karte h3 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: var(--navy); font-size: 1.25rem; margin: 0 0 1.2rem; text-align: center; }
+.tf-wahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+.tf-wahl { border: 2px solid var(--gray-mid); background: #fff; border-radius: 12px; padding: 1.1rem 1rem; font-weight: 600; font-size: 0.95rem; color: var(--navy); cursor: pointer; transition: border-color 0.2s, transform 0.2s, background 0.2s; }
+.tf-wahl:hover, .tf-wahl:focus-visible { border-color: var(--blue); background: #f2f8fd; transform: translateY(-2px); }
+.tf-zurueck { display: block; margin: 1.2rem auto 0; background: none; border: 0; color: var(--gray); font-size: 0.85rem; cursor: pointer; }
+.tf-hinweis { color: #555; font-size: 0.9rem; line-height: 1.6; text-align: center; margin: -0.4rem 0 1.2rem; }
+.tf-ergebnis { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.tf-paket { display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 1rem; border: 1px solid var(--gray-mid); border-radius: 12px; overflow: hidden; text-decoration: none; padding-right: 1rem; transition: box-shadow 0.2s; }
+.tf-paket:hover { box-shadow: 0 8px 24px rgba(7,27,47,0.12); }
+.tf-paket img { width: 110px; height: 90px; object-fit: cover; display: block; }
+.tf-paket-text strong { display: block; color: var(--navy); font-size: 0.98rem; }
+.tf-paket-text small { color: var(--gray); font-size: 0.8rem; }
+.tf-paket-pfeil { color: var(--blue); font-size: 1.2rem; }
+.tf-fuss { display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.tf-fuss .tf-zurueck { margin: 0; }
+@media (max-width: 767px) {
+  .tf { padding: 3.5rem 0; }
+  .tf-karte { padding: 1.4rem 1rem; }
+  .tf-wahlen, .tf-ergebnis { grid-template-columns: 1fr; }
+}

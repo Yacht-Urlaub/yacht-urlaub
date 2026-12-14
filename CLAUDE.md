@@ -340,3 +340,11 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
   „Termine & Preise“ und Vertrauenszeile, klebende Unternavigation, drei Gründe, Bildband „Eindrücke“ vor der
   Buchung, Preisleiste unten am Handy. Texte je Package in `src/data/packageLanding.ts` (DE + EN, nur belegte
   Aussagen aus Route/Leistungen).
+- **Conversion-Bausteine (seit 14.12.2026)** in `src/components/PackageLandingTeile.tsx`: echte Google-Rezension unter den
+  Gründen (Zuordnung `PACKAGE_BEWERTUNG`), Reiseverlauf als Stationen (Text bleibt vollständig im HTML, nur optisch
+  gekürzt; mehrere Routen als Auswahl), „So einfach geht's“, „Was kostet meine Woche wirklich?“ (Grundpreis + Endreinigung
+  aus `ENDREINIGUNG` + Sprit/Gebühren-Pauschale aus den Zusatzpaketen, sonst FAQ-Richtwerte; nur Schätzung, keine
+  Buchungspreise), Fragen & Antworten (Texte aus `src/data/faqDe.ts` / `faqEn.ts`, nicht doppelt pflegen) und
+  „Frage per WhatsApp“. Rezensionen liegen in `src/data/bewertungen.ts`.
+- **Startseite: Törn-Finder** (`src/components/ToernFinder.tsx`): 3 Fragen, Empfehlung nur aus Package-Tags und Revier,
+  verlinkt immer auch die passende Törn-Art. Ereignis `toern_finder` (siehe `docs/analytics.md`).

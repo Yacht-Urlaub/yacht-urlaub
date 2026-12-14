@@ -123,6 +123,7 @@ mitgeben).
 | `form_progress` | Ein Feld wurde ausgefüllt (Textfeld beim Verlassen, Auswahl/Haken sofort), je Feld einmal, nur bei Einwilligung | `form_name`, `field_name`, `fields_completed` |
 | `element_visible` | Bereich mit `data-track-visible` war zur Hälfte im Bild, je Name einmal pro Seitenaufruf, nur bei Einwilligung | `element_name` |
 | `select_item` | Klick auf eine Package-/Törn-Kachel (`data-select-item`), nur bei Einwilligung | `item_list_name`, `items` = `[{ item_id, item_name, item_category }]` |
+| `toern_finder` | Startseite, Törn-Finder: dritte Frage beantwortet (Empfehlung wird gezeigt), nur bei Einwilligung | `finder_wer` (`familie` \| `freunde` \| `zweit`), `finder_wohin` (`mittelmeer` \| `karibik` \| `egal`), `finder_art` (`einsteiger` \| `entdecken` \| `luxus`) |
 
 `generate_lead` – `form_name`-Werte: `anfrage` (Kontaktformular auf den
 Seiten, u. a. Yoga), `kontakt` (Kontaktseite), `urlaubsplaner`,
@@ -188,7 +189,7 @@ sprachunabhängig (außer `item_name`, siehe unten).
 | `scroll_depth` | `percent_scrolled` | `25`, `50`, `75`, `90` (Zahl). Berechnet aus der zurückgelegten Scrollstrecke (nicht aus der Seitenhöhe), Seiten mit weniger als 300 px Scrollstrecke senden nichts. Nach einem Seitenwechsel 0,8 s Pause (Rücksprung nach oben). |
 | `form_start` | `form_name`, `field_name` | `form_name` = Wert von `data-form-name` am `<form>` (gleich dem `form_name` des `generate_lead`: `anfrage`, `kontakt`, `kabinen-buchung`, `charter-anfrage`, `skipper-anfrage`, `crew-anfrage`, `partner-anfrage`, `sailaway-anfrage`, `yachtmodell-anfrage`, `porto-heli-buchung`, `tuerkei-anfrage`, `urlaubsplaner`) plus `newsletter` (Mailchimp-Formular im Footer). |
 | `form_progress` | `form_name`, `field_name`, `fields_completed` | `fields_completed` = Anzahl der bisher ausgefüllten Felder dieses Formulars (1, 2, 3 …). |
-| `element_visible` | `element_name` | `price_table` (Preisblock Package), `dates` (Termine: Porto-Heli-Wochenwahl, Planyo-Widget auf /buchen, „Freie Termine & Preise“ auf Package-Seiten), `book_button` (Buchen-Schaltfläche, Porto Heli: Absenden), `contact_form` (Anfrageformular: Kontaktsektion, Kontaktseite, Porto Heli), `reviews` (Bewertungen). Schwelle: 50 % des Bereichs im Bild, bei sehr hohen Bereichen die halbe Bildschirmhöhe. |
+| `element_visible` | `element_name` | `price_table` (Preisblock Package), `dates` (Termine: Porto-Heli-Wochenwahl, Planyo-Widget auf /buchen, „Freie Termine & Preise“ auf Package-Seiten), `book_button` (Buchen-Schaltfläche, Porto Heli: Absenden), `contact_form` (Anfrageformular: Kontaktsektion, Kontaktseite, Porto Heli), `reviews` (Bewertungen), `cost_calculator` (Kostenblock „Was kostet meine Woche wirklich?“ auf Package-Seiten). Schwelle: 50 % des Bereichs im Bild, bei sehr hohen Bereichen die halbe Bildschirmhöhe. |
 | `select_item` | `item_list_name`, `items[0].item_id`, `items[0].item_name`, `items[0].item_category` | siehe unten |
 
 **Weitere Elemente erfassen:** `data-track-visible="<name>"` an das Element (a–z, 0–9, `_`, `-`),

@@ -17,6 +17,7 @@ import { ladeKalender, abPreis as berechneAbPreis } from '../lib/planyo'
 import { DIREKTBUCHUNG, DIREKT_ANKER, DIREKT_ECKDATEN, zurStrecke } from '../lib/direktbuchung'
 import { PACKAGE_SCHEMA_IMAGES } from '../data/packageSchemaImages'
 import { PACKAGE_LANDING } from '../data/packageLanding'
+import { PackageBewertung, Reiseverlauf, KostenRechner, SoEinfach, PackageFaq, WaKurz } from '../components/PackageLandingTeile'
 import type { ProductInput } from '../lib/productSchema'
 
 // Planyo-Blanko-Buchungslinks pro Package (wie Originalseite yacht-urlaub.net)
@@ -159,7 +160,6 @@ const sidebarExtras: Record<string, { img: string; alt: string; logo: string; lo
     logoAlt: "The British Virgin Islands – Nature's little secrets",
   },
 }
-const h3Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.5rem' } as const
 const pStyle = { color: '#444', fontSize: '0.93rem', lineHeight: 1.75, whiteSpace: 'pre-line' } as const
 
 function AddonCard({ addon }: { addon: Addon }) {
@@ -248,7 +248,8 @@ const L = {
     termine: 'Termine & Preise', dauer: 'Reisedauer', dauerW: '7, 10 oder 14 Tage', gruppe: 'Gruppe',
     checkin: 'Start', anz: 'Anzahlung', anzW: 'Rest 4 Wochen vor Reisebeginn', tage: 'Tage',
     routeAnsehen: 'Route ansehen', subnavLabel: 'Abschnitte dieser Seite',
-    nav: { ueberblick: 'Überblick', route: 'Route', eindruecke: 'Eindrücke', verlauf: 'Reiseverlauf', preise: 'Preise & Leistungen' },
+    nav: { ueberblick: 'Überblick', route: 'Route', eindruecke: 'Eindrücke', verlauf: 'Reiseverlauf', preise: 'Preise & Leistungen', fragen: 'Fragen' },
+    verlaufTitel: 'Ihre Woche Station für Station',
     vertrauen: ['★ 5,0 bei Google', 'Trusted Shops 5,00', 'Skipper inklusive', 'Persönliche Beratung'],
     bandTitel: (land: string) => `So fühlt sich eine Woche ${land.startsWith('Karibik') ? 'in der Karibik' : `in ${land}`} an` },
   en: { included: 'included:', facts: 'Facts:', route: 'The route', detail: 'Your journey details',
@@ -263,7 +264,8 @@ const L = {
     termine: 'Dates & prices', dauer: 'Duration', dauerW: '7, 10 or 14 days', gruppe: 'Group',
     checkin: 'Check-in', anz: 'Deposit', anzW: 'balance 4 weeks before departure', tage: 'days',
     routeAnsehen: 'See the route', subnavLabel: 'Sections of this page',
-    nav: { ueberblick: 'Overview', route: 'Route', eindruecke: 'Impressions', verlauf: 'Itinerary', preise: 'Prices & inclusions' },
+    nav: { ueberblick: 'Overview', route: 'Route', eindruecke: 'Impressions', verlauf: 'Itinerary', preise: 'Prices & inclusions', fragen: 'FAQ' },
+    verlaufTitel: 'Your week, stop by stop',
     vertrauen: ['★ 5.0 on Google', 'Trusted Shops 5.00', 'Skipper included', 'Personal advice'],
     bandTitel: (land: string) => `What a week ${land.startsWith('Caribbean') ? 'in the Caribbean' : `in ${land}`} feels like` },
 }
@@ -310,6 +312,8 @@ export default function PackageDetailPage() {
 
   const direkt = DIREKTBUCHUNG.has(pkg.id)
   const landing = PACKAGE_LANDING[pkg.id]
+  // Zahlen für Kostenblock und FAQ (Zusatzpakete, Einzelkabine) aus den deutschen Package-Daten, sprachunabhängig
+  const pkgDe = packages.find(p => p.id === pkg.id) ?? pkg
   const eck = DIREKT_ECKDATEN[pkg.id]
   const abAnzeige = direkt && planyoAb !== null ? String(Math.round(planyoAb)) : pkg.price
   const bookingUrl = direkt ? DIREKT_ANKER : planyoBookingUrl(pkg.id, lang)
@@ -374,6 +378,7 @@ export default function PackageDetailPage() {
               ? <a href={DIREKT_ANKER} className="btn btn-gold" data-track-visible="book_button" onClick={(e) => { e.preventDefault(); zurStrecke() }}>▶ {s.termine}</a>
               : <BookNowButton track={bookingTrack} bookingUrl={bookingUrl} fallbackTo={s.buchen} className="btn btn-gold" label={`▶ ${s.termine}`} />}
             <a href="#route" className="pl-link">{s.routeAnsehen} ↓</a>
+            <WaKurz titel={pkg.title} className="pl-link" />
           </div>
           <ul className="pl-vertrauen">
             {s.vertrauen.map((v: string) => <li key={v}>{v}</li>)}
@@ -389,6 +394,7 @@ export default function PackageDetailPage() {
           <a href="#eindruecke">{s.nav.eindruecke}</a>
           <a href="#reiseverlauf">{s.nav.verlauf}</a>
           <a href="#preise">{s.nav.preise}</a>
+          <a href="#fragen">{s.nav.fragen}</a>
           <span className="pl-subnav-preis">{s.from} € {abAnzeige},-</span>
           {direkt
             ? <a href={DIREKT_ANKER} className="btn btn-gold pl-subnav-cta" onClick={(e) => { e.preventDefault(); zurStrecke() }}>{s.termine}</a>
@@ -414,6 +420,7 @@ export default function PackageDetailPage() {
             ))}
           </section>
         )}
+        {landing && <PackageBewertung pkgId={pkg.id} />}
         {direkt && eck && (
           <dl className="pv-fakten">
             <div><dt>{s.dauer}</dt><dd>{s.dauerW}</dd></div>
@@ -607,6 +614,8 @@ export default function PackageDetailPage() {
           </div>
         </section>
 
+        <SoEinfach direkt={direkt} />
+
         {/* Buchung nach Route, Leistungen und Karte (erst überzeugen, dann buchen) */}
         {direkt && <Buchungsstrecke key={pkg.id} pkg={pkg.id} titel={pkg.title} />}
 
@@ -614,23 +623,8 @@ export default function PackageDetailPage() {
         <div className="pv-links">
         {/* {s.detail} */}
         <div id="reiseverlauf" style={{ marginBottom: '4rem', maxWidth: '860px', scrollMarginTop: '140px' }}>
-          <h2 style={h2Style}>{s.detail}</h2>
-          {pkg.detailSections.map((section, si) => (
-            <div key={si} style={{ marginBottom: '2.5rem' }}>
-              {section.heading && (
-                <h3 style={{ ...h3Style, fontSize: '1.15rem', fontStyle: 'italic', color: 'var(--blue)', marginBottom: '0.75rem' }}>{section.heading}</h3>
-              )}
-              {section.intro && <p style={{ ...pStyle, marginBottom: '1.5rem' }}>{section.intro}</p>}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                {section.stops.map(stop => (
-                  <div key={stop.name}>
-                    <h4 style={h3Style}>{stop.name}</h4>
-                    <p style={pStyle}>{stop.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+          <h2 style={h2Style}>{s.verlaufTitel}</h2>
+          <Reiseverlauf key={pkg.id} sections={pkg.detailSections} />
           <div data-track-visible="dates">
             <BookNowButton track={bookingTrack} bookingUrl={bookingUrl} fallbackTo={s.buchen} className="btn btn-primary" style={{ fontSize: '0.85rem' }} label={s.dates} />
           </div>
@@ -696,11 +690,14 @@ export default function PackageDetailPage() {
         {pkg.priceBlocks.map((block, i) => (
           <PriceBlockSection key={i} block={direkt && planyoAb !== null && block.base === pkg.price ? { ...block, base: abAnzeige } : block} bookingUrl={bookingUrl} track={bookingTrack} />
         ))}
+        <KostenRechner key={pkg.id} pkgDe={pkgDe} ab={abAnzeige} />
         </div>
         {direkt && <div className="pv-rechts"><BuchungsKarte pkg={pkg.id} ab={abAnzeige} /></div>}
         </div>
 
         {direkt && <div className="pv-bewertungen"><Bewertungen /></div>}
+
+        <PackageFaq pkgDe={pkgDe} titel={pkg.title} />
 
         {/* CTA */}
         <div style={{ textAlign: 'center', background: 'var(--gray-light)', borderRadius: '6px', padding: '3rem 2rem' }}>
@@ -716,6 +713,7 @@ export default function PackageDetailPage() {
             </Link>
             <BookNowButton track={bookingTrack} bookingUrl={bookingUrl} fallbackTo={s.buchen} className="btn btn-primary" style={{ fontSize: '0.9rem', padding: '14px 32px' }} label={s.dates} />
           </div>
+          <WaKurz titel={pkg.title} className="pl-wa-unten" />
         </div>
       </div>
 

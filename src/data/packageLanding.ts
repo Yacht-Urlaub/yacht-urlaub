@@ -93,3 +93,26 @@ export const PACKAGE_LANDING: Record<string, PackageLanding> = {
     ],
   },
 }
+
+// Endreinigung je Package, wörtlich aus den „Generellen Hinweisen“ (Packages.tsx, hints). Grenadinen nennt keinen Betrag:
+// dort greift die allgemeine FAQ-Spanne (ca. 20–40 € pro Person). Grundlage für „Was kostet meine Woche wirklich?“.
+export type Reinigung = { art: 'person' | 'yacht'; von: number; bis: number; ab?: boolean }
+export const ENDREINIGUNG: Record<string, Reinigung> = {
+  dalmatien: { art: 'person', von: 40, bis: 40 },
+  kornaten: { art: 'person', von: 40, bis: 40 },
+  istrien: { art: 'person', von: 40, bis: 40 },
+  griechenland: { art: 'yacht', von: 120, bis: 120 },
+  'karibik-bvi': { art: 'yacht', von: 200, bis: 200, ab: true },
+  'karibik-grenadinen': { art: 'person', von: 20, bis: 40 },
+}
+
+// Eine passende echte Google-Rezension je Package (Index in src/data/bewertungen.ts), steht unter den drei Gründen.
+// Kroatien: Rezensionen, die das Revier nennen; Griechenland und Karibik: Gloria (Organisation, ohne Reviernennung).
+export const PACKAGE_BEWERTUNG: Record<string, number> = {
+  dalmatien: 1,
+  kornaten: 4,
+  istrien: 3,
+  griechenland: 0,
+  'karibik-bvi': 0,
+  'karibik-grenadinen': 0,
+}

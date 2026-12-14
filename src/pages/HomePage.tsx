@@ -3,6 +3,7 @@ import { useLang, isEnHost, BASE_DE, BASE_EN, MAIL } from '../i18n'
 import Hero from '../components/Hero'
 import { Sehnsucht, EinTagAnBord } from '../components/StartEmotion'
 import Packages from '../components/Packages'
+import ToernFinder from '../components/ToernFinder'
 import News from '../components/News'
 import Bewertungen from '../components/Bewertungen'
 import SektionTeaser from '../components/SektionTeaser'
@@ -42,6 +43,7 @@ export default function HomePage() {
       <Sehnsucht />
       <EinTagAnBord />
       <Bewertungen />
+      <ToernFinder />
       <Packages />
       <News />
       <SektionTeaser />
