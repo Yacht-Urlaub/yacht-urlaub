@@ -117,7 +117,7 @@ export default function ToernsPage() {
   const base = isEnHost() ? BASE_EN : BASE_DE
   const brand = en ? 'Yacht-Holiday' : 'Yacht-Urlaub'
   const hubUrl = `${base}${en ? '/cruises/' : '/toerns/'}`
-  const catUrl = (id: string) => `${hubUrl}/${en ? enCruiseIds[id] : id}`
+  const catUrl = (id: string) => `${hubUrl}${en ? enCruiseIds[id] : id}/`
   const metaDescription = en
     ? 'Skippered sailing cruises for everyone: beginner, friends, family and luxury cruises in Croatia, Greece, the Caribbean and beyond – no sailing experience needed.'
     : 'Segeltörns mit Skipper für jeden: Einsteiger-, Freunde-, Familien- und Luxury-Törns in Kroatien, Griechenland, der Karibik und mehr – ohne Vorkenntnisse buchbar.'

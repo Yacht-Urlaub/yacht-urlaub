@@ -19,6 +19,7 @@ import PageLoader from './components/PageLoader'
 // Chunks, daher bleibt das statische HTML fuer Crawler unveraendert
 // vollstaendig).
 const HomePage = lazy(() => import('./pages/HomePage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const DestinationenPage = lazy(() => import('./pages/DestinationenPage'))
 const DestinationPage = lazy(() => import('./pages/DestinationPage'))
 const YachtenPage = lazy(() => import('./pages/YachtenPage'))
@@ -203,7 +204,7 @@ function AnimatedRoutes() {
           <Route path={toHref("/en/trip-reports")} element={<ToernberichtePage />} />
           <Route path={toHref("/en/trip-reports/:slug")} element={<ToernberichtDetailPage />} />
           <Route path={toHref("/en/news/charter-models-2027")} element={<NewsCharterModelle2027Page />} />
-          <Route path="*" element={<HomePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         {!hideKontakt && <Kontakt showYoga={isYogaPage} />}
         <Footer />

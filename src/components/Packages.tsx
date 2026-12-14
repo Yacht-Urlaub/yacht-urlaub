@@ -68,7 +68,7 @@ const SEGELYACHT_UNTERKUNFT: Accommodation = {
     'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, größzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche. Die Belegung erfolgt entsprechend den Kabinenplätzen, während der Salon allen Gästen frei zur Verfügung steht!',
   ],
   layouts: MONO_LAYOUTS,
-  link: { label: 'Mehr Details zu Segel-Yachten', to: '/yachten?tab=monohull' },
+  link: { label: 'Mehr Details zu Segel-Yachten', to: '/yachten#monohull' },
 }
 const SEGELYACHT_UNTERKUNFT_MONO_ONLY: Accommodation = {
   title: 'Segelyacht als Unterkunft',
@@ -77,7 +77,7 @@ const SEGELYACHT_UNTERKUNFT_MONO_ONLY: Accommodation = {
     'Bei diesem Package kommen Segel-Monohulls (Einrumpfer-Yachten) zum Einsatz. Die Belegung erfolgt entsprechend den Kabinenplätzen. Der Salon bleibt frei zur Verfügung für alle!',
   ],
   layouts: MONO_LAYOUTS,
-  link: { label: 'Mehr Details zu Segel-Yachten', to: '/yachten?tab=monohull' },
+  link: { label: 'Mehr Details zu Segel-Yachten', to: '/yachten#monohull' },
 }
 const KATAMARAN_UNTERKUNFT: Accommodation = {
   title: 'Segel-Katamaran als Unterkunft',
@@ -87,7 +87,7 @@ const KATAMARAN_UNTERKUNFT: Accommodation = {
     'Die Belegung erfolgt entsprechend den Kabinenplätzen, während der Salon allen Gästen frei zur Verfügung steht!',
   ],
   layouts: KAT_LAYOUTS,
-  link: { label: 'Mehr Details zu Katamaran-Yachten', to: '/yachten?tab=katamaran' },
+  link: { label: 'Mehr Details zu Katamaran-Yachten', to: '/yachten#katamaran' },
 }
 
 export const packages: Package[] = [
