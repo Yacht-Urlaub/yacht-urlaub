@@ -324,17 +324,41 @@
   </url>
   <url>
     <loc>https://www.yacht-holiday.net/destinations/croatia/</loc>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/header-makarska.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/packages/dalmatien/gallery/segeln-in-dalmatien-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/packages/Kornaten/kornaten-bucht-card.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/kroatien-logo-en.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/stari-grad-hvar-optimiert-fuer-den-druck-vjeko-begovic.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/zadar-bei-yacht-urlaub.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/Dubrovnik1.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/Hvar.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/Korcula.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/landkarte_europa_Kroatien_gross.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/header_panorma_makarska.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-losinj-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-kornati-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-split-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-dubrovnik-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-sunset-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-dubrovnik3-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-telascica-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-freunde-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-peka-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-katbug-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-hero-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-korcula-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-mljet-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-starigrad-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-trogir-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-kornatbucht-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-insel-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-milna-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-zadar-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-kat2-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-pinien-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-dugiotok-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-dubmauer-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-ankerbucht-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-blau-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-makarska-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-diokletian-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-istrien-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-krka-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-steg-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-dubrovnik4-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-pula-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-korcula.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-kornati.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.yacht-holiday.net/destinations/greece/</loc>

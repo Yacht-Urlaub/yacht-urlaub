@@ -123,7 +123,7 @@ Seiten, u. a. Yoga), `kontakt` (Kontaktseite), `urlaubsplaner`,
 `kabinen-buchung`, `charter-anfrage`, `skipper-anfrage`, `crew-anfrage`,
 `partner-anfrage` (Reisebüro), `sailaway-anfrage`, `yachtmodell-anfrage`
 (Yachtmodell-Detailseiten), `porto-heli-buchung`, `tuerkei-anfrage` (Anfrage auf der
-Destination Türkei).
+Destination Türkei), `kroatien-anfrage` (Anfrage auf der Destination Kroatien).
 
 `link_location`: `fab` = schwebender WhatsApp-Button, `side_contact` =
 Kontaktleiste am rechten Rand, `header`/`footer` = Navigation bzw. Fußzeile,
