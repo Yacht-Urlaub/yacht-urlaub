@@ -23,6 +23,7 @@ const FORM_LABELS = {
   'porto-heli-buchung': 'Verbindliche Buchungsanfrage Porto Heli',
   'tuerkei-anfrage': 'Anfrage Segelreise Türkei',
   'kroatien-anfrage': 'Anfrage Segelurlaub Kroatien',
+  'kanaren-anfrage': 'Anfrage Segelurlaub Kanaren',
   'yachtmodell-anfrage': 'Yachtmodell-Anfrage',
 }
 
@@ -386,12 +387,69 @@ function kroatienMail(data) {
   }
 }
 
+// Eingangsbestaetigung fuer die Kanaren-Anfrage (unverbindliche Anfrage, kein Preis, Winterrevier)
+function kanarenMail(data) {
+  const lang = data.sprache === 'en' ? 'en' : 'de'
+  const vorname = String(pick(data, ['name'])).split(/\s+/)[0] || ''
+  const wann = data.anreise ? datum(data.anreise, lang) : (lang === 'en' ? 'still open' : 'noch offen')
+  const gaeste = `${data.erwachsene || '?'}${data.kinder && data.kinder !== '0' ? ` + ${data.kinder}` : ''}`
+  const dauerEn = { '7 Nächte': '7 nights', '10 Nächte': '10 nights', '14 Nächte': '14 nights', Flexibel: 'flexible' }
+  const typEn = { Katamaran: 'catamaran', Segelyacht: 'sailing yacht', Motoryacht: 'motor yacht', Offen: 'open' }
+  const crewEn = { 'Mit Skipper': 'with skipper', 'Skipper + Hostess': 'skipper + hostess', 'Ohne Skipper (mit Schein)': 'without skipper (licence required)' }
+  const hafenEn = { 'Teneriffa Ost (Radazul / Santa Cruz)': 'Tenerife East (Radazul / Santa Cruz)', 'Teneriffa Süd (Las Galletas / San Miguel)': 'Tenerife South (Las Galletas / San Miguel)', 'Gran Canaria (Pasito Blanco / Las Palmas)': 'Gran Canaria (Pasito Blanco / Las Palmas)', 'Bitte beraten': 'please advise me' }
+  const abflugEn = { Wien: 'Vienna', München: 'Munich', Zürich: 'Zurich', Anderer: 'other' }
+  if (lang === 'en') {
+    return {
+      subject: 'Your enquiry for a sailing holiday in the Canary Islands – we have received it',
+      text: [
+        `Hello ${vorname},`,
+        '',
+        'thank you for your enquiry. This is what we received:',
+        '',
+        `Departure port: ${hafenEn[data.hafen] || data.hafen}`,
+        `Yacht: ${typEn[data.yachtTyp] || data.yachtTyp}, ${crewEn[data.crew] || data.crew}`,
+        `Arrival from: ${wann} (${dauerEn[data.reisedauer] || data.reisedauer})`,
+        `Guests: ${gaeste}`,
+        `Departure airport: ${abflugEn[data.abflug] || data.abflug}`,
+        '',
+        'What happens next: we will send you suitable yachts with a final price within 24 hours. Your enquiry is free and non-binding; a contract only comes into being once you confirm an offer.',
+        '',
+        'Questions? Simply reply to this e-mail or call us on +43 1 997 15 82.',
+        '',
+        'Kind regards',
+        'Your Yacht-Holiday team',
+      ].join('\n'),
+    }
+  }
+  return {
+    subject: 'Ihre Anfrage für einen Segelurlaub auf den Kanaren – wir haben sie erhalten',
+    text: [
+      `Guten Tag ${vorname},`,
+      '',
+      'vielen Dank für Ihre Anfrage. Das haben wir erhalten:',
+      '',
+      `Ausgangshafen: ${data.hafen}`,
+      `Yacht: ${data.yachtTyp}, ${data.crew}`,
+      `Anreise ab: ${wann} (${data.reisedauer})`,
+      `Gäste: ${gaeste}`,
+      `Abflughafen: ${data.abflug}`,
+      '',
+      'So geht es weiter: Wir schicken Ihnen innerhalb von 24 Stunden passende Yachten mit Endpreis. Ihre Anfrage ist kostenlos und unverbindlich; ein Vertrag kommt erst zustande, wenn Sie ein Angebot bestätigen.',
+      '',
+      'Fragen? Antworten Sie einfach auf diese E-Mail oder rufen Sie uns an: +43 1 997 15 82.',
+      '',
+      'Herzliche Grüße',
+      'Ihr Yacht-Urlaub-Team',
+    ].join('\n'),
+  }
+}
+
 async function sendeKundenbestaetigung(formKey, data, email) {
-  if (!['porto-heli-buchung', 'tuerkei-anfrage', 'kroatien-anfrage'].includes(formKey)) return
+  if (!['porto-heli-buchung', 'tuerkei-anfrage', 'kroatien-anfrage', 'kanaren-anfrage'].includes(formKey)) return
   try {
     const apiKey = process.env.RESEND_API_KEY
     if (!apiKey) return
-    const { subject, text } = formKey === 'tuerkei-anfrage' ? tuerkeiMail(data) : formKey === 'kroatien-anfrage' ? kroatienMail(data) : kundenMail(data)
+    const { subject, text } = formKey === 'tuerkei-anfrage' ? tuerkeiMail(data) : formKey === 'kroatien-anfrage' ? kroatienMail(data) : formKey === 'kanaren-anfrage' ? kanarenMail(data) : kundenMail(data)
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
