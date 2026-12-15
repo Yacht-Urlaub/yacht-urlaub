@@ -50,6 +50,7 @@ const PortoHeliPage = lazy(() => import('./pages/PortoHeliPage'))
 const SegelurlaubPage = lazy(() => import('./pages/SegelurlaubPage'))
 const TuerkeiPage = lazy(() => import('./pages/TuerkeiPage'))
 const KroatienPage = lazy(() => import('./pages/KroatienPage'))
+const KanarenPage = lazy(() => import('./pages/KanarenPage'))
 
 function LangProvider({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation()
@@ -146,6 +147,7 @@ function AnimatedRoutes() {
           <Route path="/destinationen" element={<DestinationenPage />} />
           <Route path="/destinationen/tuerkei" element={<TuerkeiPage />} />
           <Route path="/destinationen/kroatien" element={<KroatienPage />} />
+          <Route path="/destinationen/kanaren" element={<KanarenPage />} />
           <Route path="/destinationen/:id" element={<DestinationPage />} />
           <Route path="/yachten" element={<YachtenPage />} />
           {/* Yachtmodelle: deutsche Fassung; die englische steht unten (/en/yacht-models) */}
@@ -183,6 +185,7 @@ function AnimatedRoutes() {
           <Route path={toHref("/en/destinations")} element={<DestinationenPage />} />
           <Route path={toHref("/en/destinations/turkey")} element={<TuerkeiPage />} />
           <Route path={toHref("/en/destinations/croatia")} element={<KroatienPage />} />
+          <Route path={toHref("/en/destinations/canaries")} element={<KanarenPage />} />
           <Route path={toHref("/en/destinations/:id")} element={<DestinationPage />} />
           <Route path={toHref("/en/yachts")} element={<YachtenPage />} />
           <Route path={toHref("/en/yacht-models")} element={<YachtModelleOverviewPage />} />
