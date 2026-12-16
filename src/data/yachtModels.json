@@ -3900,7 +3900,56 @@
    ]
   ],
   "badges": [],
-  "images": [],
+  "images": [
+   {
+    "src": "/images/yachtmodelle/gallery/bali-4-8-1.webp",
+    "alt": "Bali 4.8: unter Segeln",
+    "w": 1260,
+    "h": 840
+   },
+   {
+    "src": "/images/yachtmodelle/gallery/bali-4-8-2.webp",
+    "alt": "Bali 4.8: Heck",
+    "w": 1260,
+    "h": 840
+   },
+   {
+    "src": "/images/yachtmodelle/gallery/bali-4-8-3.webp",
+    "alt": "Bali 4.8: Vorderdeck",
+    "w": 1260,
+    "h": 840
+   },
+   {
+    "src": "/images/yachtmodelle/gallery/bali-4-8-4.webp",
+    "alt": "Bali 4.8: Cockpit",
+    "w": 1260,
+    "h": 840
+   },
+   {
+    "src": "/images/yachtmodelle/gallery/bali-4-8-5.webp",
+    "alt": "Bali 4.8: Salon",
+    "w": 1260,
+    "h": 840
+   },
+   {
+    "src": "/images/yachtmodelle/gallery/bali-4-8-6.webp",
+    "alt": "Bali 4.8: Küche",
+    "w": 1260,
+    "h": 840
+   },
+   {
+    "src": "/images/yachtmodelle/gallery/bali-4-8-7.webp",
+    "alt": "Bali 4.8: Kabine",
+    "w": 1260,
+    "h": 840
+   },
+   {
+    "src": "/images/yachtmodelle/gallery/bali-4-8-8.webp",
+    "alt": "Bali 4.8: Bad",
+    "w": 1260,
+    "h": 840
+   }
+  ],
   "extras": [],
   "poster": "/images/yachtmodelle/bali-4-8-foto.jpg",
   "card": "/images/yachtmodelle/bali-4-8-foto-card.jpg"
