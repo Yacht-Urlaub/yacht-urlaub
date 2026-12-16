@@ -957,10 +957,13 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# CORS: Bilder duerfen von anderen Origins per Browser geladen werden (z. B. Google Ads Asset-Auswahl). Nur fuer /images/*.
+# Der Header gilt fuer beide Domains (yacht-urlaub.net und yacht-holiday.net), weil beide dasselbe dist/ ausliefern.
 [[headers]]
   for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+    Access-Control-Allow-Origin = "*"
 
 [[headers]]
   for = "/logo.png"
