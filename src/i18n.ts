@@ -158,7 +158,7 @@ export const routePairs: [de: string, en: string][] = [
   ['/yachten', '/en/yachts'],
   ['/yachtmodelle', '/en/yacht-models'],
   ['/charter', '/en/charter/yacht-charter'],
-  ['/skipper', '/en/charter/crew-charter'],
+  ['/charter/skipper-und-bord-service', '/en/charter/crew-charter'],
   ['/crew', '/en/contact/crew'],
   ['/reisebuero', '/en/contact/travel-agencies'],
   ['/faq', '/en/faq'],

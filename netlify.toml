@@ -605,9 +605,29 @@
   status = 301
   force = true
 
+# Skipper-Seite ist von /skipper/ auf die alte Adresse /charter/skipper-und-bord-service/ umgezogen (einzelner Hop).
+# Host-gebunden an die deutsche Domain, damit /skipper auf yacht-holiday.net nicht ueber einen Zwischenschritt laeuft.
 [[redirects]]
-  from = "/charter/skipper-und-bord-service/"
-  to = "/skipper/"
+  from = "https://www.yacht-urlaub.net/skipper"
+  to = "https://www.yacht-urlaub.net/charter/skipper-und-bord-service/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.yacht-urlaub.net/skipper/"
+  to = "https://www.yacht-urlaub.net/charter/skipper-und-bord-service/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://yacht-urlaub.net/skipper"
+  to = "https://www.yacht-urlaub.net/charter/skipper-und-bord-service/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://yacht-urlaub.net/skipper/"
+  to = "https://www.yacht-urlaub.net/charter/skipper-und-bord-service/"
   status = 301
   force = true
 

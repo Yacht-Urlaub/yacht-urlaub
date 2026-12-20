@@ -79,8 +79,8 @@ const colsDe = [
       { label: 'Unsere Yachten', href: '/yachten' },
       { label: 'Yachtmodelle', href: '/yachtmodelle' },
       { label: 'Yacht-Charter', href: '/charter' },
-      { label: 'Skipper- & Bord-Service', href: '/skipper' },
-      { label: 'Crew-Charter', href: '/charter' },
+      { label: 'Skipper- & Bord-Service', href: '/charter/skipper-und-bord-service' },
+      { label: 'Crew-Charter', href: '/charter/skipper-und-bord-service' },
     ],
   },
   {

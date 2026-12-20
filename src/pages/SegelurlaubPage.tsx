@@ -55,7 +55,7 @@ const T = {
         {
           title: 'Mit Skipper',
           text: 'Der Skipper übernimmt Navigation, Sicherheit und Anlegemanöver. Sie brauchen keine Vorkenntnisse und keinen Schein. Unsere Packages werden mit Skipper gebucht – für die meisten Gäste der entspannteste Weg.',
-          link: [{ to: '/skipper', label: 'Skipper- und Bord-Service' }],
+          link: [{ to: '/charter/skipper-und-bord-service', label: 'Skipper- und Bord-Service' }],
         },
         {
           title: 'Selbst segeln (Bareboat)',
@@ -65,7 +65,7 @@ const T = {
         {
           title: 'Mit Crew',
           text: 'Zusätzlich zum Skipper kümmert sich Bordservice um Verpflegung und Sauberkeit an Bord. Sie lehnen sich zurück und genießen – auch das lässt sich zubuchen.',
-          link: [{ to: '/skipper', label: 'Crew und Bordservice' }],
+          link: [{ to: '/charter/skipper-und-bord-service', label: 'Crew und Bordservice' }],
         },
       ] as Card[],
     },
