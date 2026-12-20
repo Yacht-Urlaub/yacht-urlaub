@@ -19,10 +19,14 @@ import { Fragment, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import SEO from '../components/SEO'
 import RecaptchaHinweis from '../components/RecaptchaHinweis'
-import { BASE_EN, linkHref } from '../i18n'
+import { BASE_EN, MAIL, linkHref } from '../i18n'
 import { sendForm } from '../lib/sendForm'
 
 const IMG = '/images/jci-sailing'
+// Kontakt: gleiche WhatsApp-Nummer und EN-Adresse wie im restlichen Auftritt (siehe MAIL.en in i18n.ts)
+const WA_NUMBER = '436602652481'
+const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hello, I have a question regarding JCI Sailing Athens.')}`
+const MAIL_LINK = `mailto:${MAIL.en}?subject=${encodeURIComponent('Question regarding JCI Sailing Athens')}`
 
 // ── Preise: einzige Quelle (EUR, Bali 4.8, Alimos, 11–18 Sep 2027) ────────────────────────────────────────────────
 const COST = { yacht: 15200, hostess: 1500, deposit: 4000 }
@@ -196,6 +200,13 @@ export default function JciSailingPage() {
     if (ok) { setSent(true); document.getElementById('book')?.scrollIntoView() }
     else setSendError('Sorry, your request could not be sent. Please try again or write to office@yacht-holiday.net.')
   }
+
+  const contactLinks = (
+    <div style={{ display: 'flex', gap: '12px 28px', flexWrap: 'wrap', alignItems: 'center', fontSize: '17px' }}>
+      <a href={WA_LINK} target="_blank" rel="noopener noreferrer" style={{ color: '#0079AD', fontWeight: 600, textDecoration: 'underline' }}>WhatsApp +43 660 2652481</a>
+      <a href={MAIL_LINK} style={{ color: '#0079AD', fontWeight: 600, textDecoration: 'underline' }}>{MAIL.en}</a>
+    </div>
+  )
 
   const pageUrl = `${BASE_EN}/jci-sailing/`
   const schema = {
@@ -487,6 +498,8 @@ export default function JciSailingPage() {
       <div style={{ display: "flex", flexDirection: "column", gap: "18px", maxWidth: "760px" }}>
       <span style={{ fontFamily: "Montserrat,sans-serif", fontWeight: 700, fontSize: "13px", letterSpacing: ".12em", textTransform: "uppercase", color: "#0097D7" }}>Prices &amp; booking</span>
       <h2 style={{ margin: "0", fontFamily: "Montserrat,sans-serif", fontWeight: 800, fontSize: "clamp(34px,4.2vw,54px)", lineHeight: "1.05", letterSpacing: "-.02em", textWrap: "balance" }}>A cabin, or the whole yacht.</h2>
+      <p style={{ margin: "0", fontSize: "17px", lineHeight: 1.55, color: "#4A4766" }}>Questions before you book? Write to us:</p>
+      {contactLinks}
       </div>
       <div role="radiogroup" aria-label="How do you want to sail?" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,360px),1fr))", gap: "16px" }}>
       {modeOptions.map((mo, i_mo) => (<Fragment key={i_mo}>
@@ -645,6 +658,11 @@ export default function JciSailingPage() {
       <p style={{ margin: "12px 0 0", fontSize: "16px", lineHeight: "1.6", color: "#4A4766" }}>{q.a}</p>
       </details>
       </Fragment>))}
+      </div>
+      <div style={{ background: "#F4F6FA", borderRadius: "20px", padding: "24px 28px", display: "flex", flexDirection: "column", gap: "10px" }}>
+      <strong style={{ fontFamily: "Montserrat,sans-serif", fontWeight: 700, fontSize: "19px" }}>Another question?</strong>
+      <span style={{ fontSize: "16px", color: "#4A4766" }}>Message us on WhatsApp or by e-mail.</span>
+      {contactLinks}
       </div>
       </div>
       </section>
