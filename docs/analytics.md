@@ -80,6 +80,9 @@ Code: `src/metaPixel.ts` (eingehängt in `src/analytics.ts`).
   Manager bewusst **an** (Entscheidung Sebastian Bauer, 20.12.2026; in der
   Datenschutzerklärung, Abschnitt 6, beschrieben): das Pixel liest E-Mail/Telefon/
   Name aus Formularen und sendet sie gehasht an Meta.
+  „Automatische Events“ (Meta fügt per KI selbst erkannte Events hinzu) ist **aus**, die für
+  07.01.2027 geplante Aktivierung wurde am 20.12.2026 abgelehnt. Nicht wieder einschalten: Doppelzählung
+  (z. B. Klicks als zweite Leads) und nicht in der Datenschutzerklärung beschrieben.
 - **Domain-Bestätigung:** `<meta name="facebook-domain-verification">` je
   Domain (yacht-urlaub.net / yacht-holiday.net) in `src/components/SEO.tsx`;
   steht dadurch auch in den Prerender-Snapshots (Meta-Crawler führt kein JS aus).
