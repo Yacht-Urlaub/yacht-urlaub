@@ -103,7 +103,10 @@ export default async (req, context) => {
 
   try {
     const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-    if (!r.ok) console.error('meta-capi', r.status, (await r.text()).slice(0, 300))
+    const antwort = (await r.text()).slice(0, 300)
+    if (!r.ok) console.error('meta-capi', r.status, antwort)
+    // Nur Ereignisname + Meta-Antwort (events_received, fbtrace_id), nie Nutzerdaten
+    else if (process.env.META_CAPI_TEST_CODE) console.log('meta-capi ok', name, antwort)
   } catch (e) {
     console.error('meta-capi', e?.message)
   }
