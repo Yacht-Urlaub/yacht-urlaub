@@ -117,6 +117,22 @@
     <image:image><image:loc>https://www.yacht-holiday.net/images/urlaubsplaner/og-urlaubsplaner.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.yacht-holiday.net/jci-sailing/</loc>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/jci-logo.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/hero-bali48.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/deck-cockpit.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/bali48-sailing.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/networking-deck.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/bali48-deck-crew.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/route-map.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/bali48-lounge.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/bali48-saloon.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/team-manuel.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/team-julian.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/team-mauricio.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/team-rebecca.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.yacht-holiday.net/news/charter-models-2027/</loc>
     <image:image><image:loc>https://www.yacht-holiday.net/images/news/charter-modelle-2027.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/news/charter-modelle-2027.jpg</image:loc></image:image>

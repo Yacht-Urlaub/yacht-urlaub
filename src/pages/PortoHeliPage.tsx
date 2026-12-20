@@ -428,12 +428,13 @@ export default function PortoHeliPage() {
   }
 
   // Produkt-Snippet: nur der sichtbare "ab"-Preis (guenstigste Yacht/Woche, wie in der Seitenleiste), gleiche Datenquelle wie die Anzeige (priceOf).
-  // Gueltig bis zur letzten Abreise der Saison.
+  // Gueltig ab dem Preisstand (Booking-Manager-Import, auf der Seite sichtbar als "Stand"), bis zur letzten Abreise der Saison.
   const product: ProductInput = {
     name: t.productName,
     description: t.seoDesc,
     images: ['/images/porto-heli/hero.jpg', '/images/porto-heli/hero-mon.webp'],
     prices: [lowest],
+    validFrom: PH_CONFIG.stand,
     priceValidUntil: dates[dates.length - 1],
     url: pageUrl,
   }
