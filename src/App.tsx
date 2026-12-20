@@ -126,7 +126,8 @@ const pageVariants = {
 
 // Seiten, die nicht zum normalen Auftritt gehoeren (eigener Kopf/Fuss, kein Navbar/Footer/Schnellkontakt/WhatsApp/Popup).
 // Der Cookie-Hinweis bleibt: Messung laeuft weiter nur nach Einwilligung.
-const STANDALONE_PAGES = ['/en/jci-sailing']
+const STANDALONE_PAGES = ['/en/jci-sailing', '/jci-sailing']
+const isPreviewHost = () => typeof window !== 'undefined' && window.location.hostname.endsWith('.netlify.app')
 const isStandalonePage = (internal: string) => STANDALONE_PAGES.includes(internal)
 
 function AnimatedRoutes() {
@@ -217,6 +218,9 @@ function AnimatedRoutes() {
           <Route path={toHref("/en/yoga")} element={<YogaPage />} />
           {/* Eigenstaendige Landingpage (nur EN, kein DE-Pendant, eigener Kopf/Fuss): siehe JciSailingPage.tsx */}
           <Route path={toHref("/en/jci-sailing")} element={<JciSailingPage />} />
+          {/* Nur Netlify-Deploy-Previews (*.netlify.app, kein EN-Host): dort wuerde /jci-sailing/ sonst als "nicht gefunden" erscheinen,
+              weil der Snapshot unter dem EN-Pfad liegt. Auf yacht-urlaub.net leitet eine erzwungene 301 auf die EN-Domain um. */}
+          {!enHost && isPreviewHost() && <Route path="/jci-sailing" element={<JciSailingPage />} />}
           <Route path={toHref("/en/trip-reports")} element={<ToernberichtePage />} />
           <Route path={toHref("/en/trip-reports/:slug")} element={<ToernberichtDetailPage />} />
           <Route path={toHref("/en/news/charter-models-2027")} element={<NewsCharterModelle2027Page />} />

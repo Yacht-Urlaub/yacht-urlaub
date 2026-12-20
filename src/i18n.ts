@@ -103,6 +103,8 @@ export function stripEn(pathname: string): string {
 
 export function langFromPath(pathname: string): Lang {
   if (isEnHost()) return 'en'
+  // Landingpage nur auf Englisch; auf Netlify-Previews (kein EN-Host) liegt sie unter /jci-sailing, siehe App.tsx
+  if (pathname === '/jci-sailing' || pathname === '/jci-sailing/') return 'en'
   return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'de'
 }
 
