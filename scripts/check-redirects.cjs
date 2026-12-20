@@ -92,6 +92,18 @@ async function main() {
     [EN, '/', 200, null], [DE, '/', 200, null],
     [EN, '/faq/', 200, null], [DE, '/faq/', 200, null],
     [EN, '/yoga/', 200, null], [DE, '/yoga/', 200, null],
+    // Skipper-Seite: /skipper/ ist auf die alte Adresse zurueckgezogen (genau ein Hop, EN-Domain ohne Zwischenschritt)
+    [DE, '/skipper', 301, `https://${DE}/charter/skipper-und-bord-service/`],
+    [DE, '/skipper/', 301, `https://${DE}/charter/skipper-und-bord-service/`],
+    ['yacht-urlaub.net', '/skipper/', 301, `https://${DE}/charter/skipper-und-bord-service/`],
+    [DE, '/charter/skipper-und-bord-service/', 200, null],
+    [EN, '/skipper', 404, '/__en/404.html'],
+    [EN, '/charter/skipper-und-bord-service/', 301, `https://${EN}/charter/crew-charter/`],
+    [EN, '/charter/crew-charter/', 200, null],
+    // Einsteiger-Seite: Alt-Variante mit genau einer 301 auf die kanonische Adresse
+    [DE, '/toerns/fuer-einsteiger/', 301, '/toerns/einsteiger/'],
+    [DE, '/toerns/fuer-einsteiger', 301, '/toerns/einsteiger/'],
+    [DE, '/toerns/einsteiger/', 200, null],
     // Tab-Weiterleitungen: absolute Location-URLs, Ziel auf der jeweiligen Domain
     [EN, '/yachts/sailing-yacht-monohull/', 301, `https://${EN}/yachts/#monohull`],
     [EN, '/yachts/sailing-catamaran/', 301, `https://${EN}/yachts/#katamaran`],

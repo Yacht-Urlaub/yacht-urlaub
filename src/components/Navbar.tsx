@@ -76,7 +76,7 @@ const navDe = [
   {
     label: 'Charter', href: '/charter', items: [
       { label: 'Yacht-Charter anfragen', href: '/charter' },
-      { label: 'Skipper- und Bord-Service', href: '/skipper' },
+      { label: 'Skipper- und Bord-Service', href: '/charter/skipper-und-bord-service' },
     ]
   },
   {

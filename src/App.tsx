@@ -41,7 +41,8 @@ const KabinenPage = lazy(() => import('./pages/KabinenPage'))
 const UrlaubsplanerPage = lazy(() => import('./pages/UrlaubsplanerPage'))
 const CrewPage = lazy(() => import('./pages/CrewPage'))
 const ReisebueroPage = lazy(() => import('./pages/ReisebueroPage'))
-const SkipperPage = lazy(() => import('./pages/SkipperPage'))
+const SkipperPage = lazy(() => import('./pages/SkipperPage')) // nur noch EN (/charter/crew-charter)
+const SkipperServicePage = lazy(() => import('./pages/SkipperServicePage'))
 const SailAwayPage = lazy(() => import('./pages/SailAwayPage'))
 const JciSailingPage = lazy(() => import('./pages/JciSailingPage'))
 const ToernberichtDetailPage = lazy(() => import('./pages/ToernberichtDetailPage'))
@@ -177,7 +178,7 @@ function AnimatedRoutes() {
           <Route path="/urlaubsplaner" element={<UrlaubsplanerPage />} />
           <Route path="/crew" element={<CrewPage />} />
           <Route path="/reisebuero" element={<ReisebueroPage />} />
-          <Route path="/skipper" element={<SkipperPage />} />
+          <Route path="/charter/skipper-und-bord-service" element={<SkipperServicePage />} />
           <Route path="/sailaway" element={<SailAwayPage />} />
           <Route path="/yoga" element={<YogaPage />} />
           <Route path="/faq" element={<FaqPage />} />

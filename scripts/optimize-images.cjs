@@ -49,6 +49,22 @@ const JOBS = [
     { name: 'destinationen/kroatien/header-makarska.webp', w: 2400, q: 68, maxKB: 150, minQ: 56 } ] },
   { src: 'destinationen/griechenland/header_header_greece.jpg', out: [
     { name: 'destinationen/griechenland/header-griechenland.webp', w: 2046, q: 68, maxKB: 150, minQ: 56 } ] },
+  // Skipper-/Bordservice-Seite (/charter/skipper-und-bord-service): Hero in 1600/800, Skipper-Foto, Essensbilder als Galerie
+  { src: 'charter/skipper-header.jpg', out: [
+    { name: 'charter/skipper-header-1600.webp', w: 1600, q: 72, maxKB: 150, minQ: 60 },
+    { name: 'charter/skipper-header-800.webp', w: 800, q: 70, maxKB: 60, minQ: 54 } ] },
+  { src: 'charter/skipper-hd.jpg', out: [
+    { name: 'charter/skipper-hd-1200.webp', w: 1200, q: 72, maxKB: 110, minQ: 58 } ] },
+  { src: 'charter/Tacos.jpg', out: [
+    { name: 'charter/tacos-800.webp', w: 800, q: 72, maxKB: 70, minQ: 58 } ] },
+  { src: 'charter/fruehstueck-an-bord.jpg', out: [
+    { name: 'charter/fruehstueck-an-bord-800.webp', w: 800, q: 72, maxKB: 70, minQ: 58 } ] },
+  { src: 'charter/essen-an-bord.png', out: [
+    { name: 'charter/essen-an-bord-800.webp', w: 800, q: 72, maxKB: 70, minQ: 58 } ] },
+  { src: 'charter/typisches-fruehstueck.jpg', out: [
+    { name: 'charter/typisches-fruehstueck-800.webp', w: 800, q: 72, maxKB: 70, minQ: 58 } ] },
+  { src: 'charter/bordservice.jpg', out: [
+    { name: 'charter/bordservice-800.webp', w: 800, q: 72, maxKB: 70, minQ: 58 } ] },
   // Inhaltsbilder: auf die Anzeigebreite (mit Reserve fuer 2x) verkleinern
   { src: 'packages/dalmatien/gallery/Kat-Bug.webp', out: [
     { name: 'packages/dalmatien/gallery/kat-bug-1200.webp', w: 1200, q: 72, maxKB: 110, minQ: 58 } ] },
