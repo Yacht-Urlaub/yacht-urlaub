@@ -162,14 +162,54 @@ export function trackMetaPageView(): string | undefined {
   if (!active || !window.fbq) return undefined
   const eventID = newEventId()
   window.fbq('track', 'PageView', {}, { eventID })
+  sendeCapi('PageView', eventID, {})
   return eventID
 }
 
-/** Meta-Gegenstueck zu einem GA4-Ereignis senden (falls es eines gibt). Gibt die eventID zurueck. */
+// --- Conversions API (netlify/functions/meta-capi.mjs) ---------------------------------------
+// Jedes Pixel-Ereignis geht mit derselben eventID zusaetzlich an die eigene Function, die es
+// serverseitig an Meta weitergibt (Meta dedupliziert). Nur bei Einwilligung (Aufrufer pruefen
+// `active`). Kontaktdaten (nur Lead/Purchase) gibt setMetaNutzerdaten() vorher mit; sie gehen im
+// Klartext nur an die eigene Function und werden dort gehasht, nie an GA4.
+type Nutzerdaten = { em?: string; ph?: string; fn?: string; ln?: string; country?: string }
+let wartendeNutzerdaten: Nutzerdaten | null = null
+
+/** Kontaktdaten fuer das naechste Lead-/Purchase-Ereignis (einmalig verwendet). */
+export function setMetaNutzerdaten(u: Nutzerdaten | null) {
+  wartendeNutzerdaten = active ? u : null // ohne Einwilligung nichts vorhalten
+}
+
+function cookie(name: string): string | undefined {
+  const m = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`))
+  return m ? decodeURIComponent(m[1]) : undefined
+}
+
+function fbcWert(): string | undefined {
+  const c = cookie('_fbc')
+  if (c) return c
+  const id = new URLSearchParams(window.location.search).get('fbclid')
+  return id ? `fb.1.${Date.now()}.${id}` : undefined
+}
+
+function sendeCapi(name: string, eventID: string, params: Record<string, unknown>) {
+  try {
+    const user = name === 'Lead' || name === 'Purchase' ? wartendeNutzerdaten : null
+    if (user) wartendeNutzerdaten = null
+    const body = JSON.stringify({
+      event_name: name, event_id: eventID, event_source_url: window.location.href,
+      custom_data: params, fbp: cookie('_fbp'), fbc: fbcWert(), user: user ?? undefined,
+    })
+    void fetch('/.netlify/functions/meta-capi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {})
+  } catch {
+    // Messung darf die Seite nie stoeren
+  }
+}
+
 // view_item vor der Einwilligung merken: Wer per Anzeige auf einer Package-Seite landet, stimmt erst
 // danach zu. enableAnalytics() sendet es dann nach dem PageView nach (nur, wenn die Seite noch dieselbe ist).
 let wartendesViewItem: { params: Record<string, unknown>; pfad: string } | null = null
 
+/** Meta-Gegenstueck zu einem GA4-Ereignis senden (falls es eines gibt). Gibt die eventID zurueck. */
 export function trackMetaEvent(gaName: string, params: Record<string, unknown> = {}): string | undefined {
   if (gaName === 'view_item' && (!active || !window.fbq)) {
     wartendesViewItem = { params, pfad: window.location.pathname }
@@ -182,6 +222,7 @@ export function trackMetaEvent(gaName: string, params: Record<string, unknown> =
   if (!mapped) return undefined
   const eventID = newEventId()
   window.fbq(mapped.custom ? 'trackCustom' : 'track', mapped.name, mapped.params, { eventID })
+  sendeCapi(mapped.name, eventID, mapped.params)
   return eventID
 }
 

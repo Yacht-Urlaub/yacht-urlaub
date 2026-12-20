@@ -13,6 +13,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLang, type Lang } from '../i18n'
 import { Link } from '../router'
 import { trackEvent } from '../analytics'
+import { setMetaNutzerdaten } from '../metaPixel'
 import { getRecaptchaToken } from '../lib/recaptcha'
 import {
   ladeKalender, ladePreis, buche, abPreis, PlanyoError,
@@ -334,6 +335,8 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
       const b = await buche({ kennung, lang, auswahl: a, kontakt: z.kontakt, agb: z.agb, recaptcha, refcode: refcode ? `web-${pkg}-${refcode}` : `web-${pkg}` })
       setZ((v) => ({ ...v, buchung: b, schritt: 5, maxSchritt: 5 }))
       if (!b.sandbox) {
+        const k = z.kontakt
+        setMetaNutzerdaten({ em: k.email, ph: `+${k.telefonVorwahl}${k.telefon.replace(/^0+/, "")}`, fn: k.vorname, ln: k.nachname, country: k.land })
         trackEvent('purchase', { transaction_id: b.reservationId, value: b.gesamt, currency: 'EUR', items: [{ item_id: pkg, item_name: titel, quantity: b.personen }] })
       }
       requestAnimationFrame(() => oben.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))

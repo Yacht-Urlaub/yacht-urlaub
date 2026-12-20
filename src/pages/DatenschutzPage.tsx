@@ -36,7 +36,8 @@ const dse = {
 
     hMeta_: '6. Meta-Pixel (Facebook/Instagram)',
     pMetaA: 'Mit Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG, über den Cookie-Banner) nutzen wir das Meta-Pixel der Meta Platforms Ireland Limited, Merrion Road, Dublin 4, Irland („Meta“). Wir verwenden es, um zu messen, ob Anzeigen auf Facebook und Instagram zu Anfragen, Kontaktaufnahmen (Telefon, WhatsApp, E-Mail) oder Buchungsvorgängen auf unserer Website führen, und um Besuchern unserer Website auf Facebook und Instagram passende Werbung anzuzeigen (Remarketing).',
-    pMetaB: 'Dafür wird nach Ihrer Einwilligung ein Skript von Meta geladen und es werden Cookies (_fbp, _fbc) gesetzt. An Meta werden folgende Informationen übermittelt: Ihre IP-Adresse, Angaben zu Browser und Gerät, die aufgerufene Seite und die Herkunftsseite, die Cookie-Kennungen sowie die Ereignisse „Seitenaufruf“, „Anfrage abgesendet“ (mit der Bezeichnung des Formulars), „Kontaktaufnahme“ (mit der Art: Telefon, WhatsApp oder E-Mail) und „Buchungsvorgang gestartet“ (mit Bezeichnung und Preis des Angebots). Namen, E-Mail-Adressen oder Telefonnummern aus unseren Formularen werden nicht an Meta übermittelt. Eine Übermittlung in die USA ist nicht ausgeschlossen. Meta kann die Daten mit Ihrem Facebook- bzw. Instagram-Konto verknüpfen, sofern Sie dort angemeldet sind.',
+    pMetaB: 'Dafür wird nach Ihrer Einwilligung ein Skript von Meta geladen und es werden Cookies (_fbp, _fbc) gesetzt. An Meta werden folgende Informationen übermittelt: Ihre IP-Adresse, Angaben zu Browser und Gerät, die aufgerufene Seite und die Herkunftsseite, die Cookie-Kennungen sowie die Ereignisse „Seitenaufruf“, „Angebot angesehen“ (mit Bezeichnung des Angebots), „Anfrage abgesendet“ (mit der Bezeichnung des Formulars), „Kontaktaufnahme“ (mit der Art: Telefon, WhatsApp oder E-Mail), „Buchungsvorgang gestartet“ (mit Bezeichnung und Preis des Angebots), „Buchung abgeschlossen“ (mit Angebot, Gesamtpreis und Personenzahl) sowie die Schritte unseres Urlaubsplaners. Eine Übermittlung in die USA ist nicht ausgeschlossen. Meta kann die Daten mit Ihrem Facebook- bzw. Instagram-Konto verknüpfen, sofern Sie dort angemeldet sind.',
+    pMetaB2: 'Erweiterter Abgleich und Conversions API: Damit Meta eine Anfrage oder Buchung der richtigen Anzeige zuordnen kann, übermitteln wir bei abgesendeten Formularen und abgeschlossenen Buchungen zusätzlich Ihre E-Mail-Adresse, Telefonnummer, Ihren Vor- und Nachnamen und Ihr Land – jedoch nur als nicht umkehrbarer Hashwert (SHA-256), nicht im Klartext. Meta gleicht diese Hashwerte mit eigenen Daten ab und löscht sie nach dem Abgleich. Die genannten Ereignisse senden wir außerdem über unseren eigenen Server direkt an Meta (Conversions API), damit sie auch dann ankommen, wenn der Browser die Übertragung blockiert; dabei werden zusätzlich Ihre IP-Adresse und Browserkennung übermittelt. Beides geschieht ausschließlich mit Ihrer Einwilligung über den Cookie-Banner; ohne Einwilligung wird nichts an Meta gesendet.',
     pMetaC: 'Für die Erhebung und Übermittlung dieser Daten an Meta sind wir gemeinsam mit Meta verantwortlich (Art. 26 DSGVO); die Vereinbarung dazu finden Sie unter',
     pMetaD: 'Für die anschließende Verarbeitung durch Meta ist Meta allein verantwortlich; Informationen dazu in der',
     pMetaDLink: 'Datenschutzrichtlinie von Meta',
@@ -86,7 +87,7 @@ const dse = {
 
     h11_: '14. Änderungen dieser Datenschutzerklärung',
     p11: 'Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen unserer Leistungen in der Datenschutzerklärung umzusetzen. Für Ihren erneuten Besuch gilt dann die neue Datenschutzerklärung.',
-    stand: 'Stand: November 2026',
+    stand: 'Stand: Dezember 2026',
   },
 
   en: {
@@ -123,7 +124,8 @@ const dse = {
 
     hMeta_: '6. Meta Pixel (Facebook/Instagram)',
     pMetaA: 'With your consent (Art. 6(1)(a) GDPR, section 25(1) TDDDG, given via the cookie banner) we use the Meta Pixel provided by Meta Platforms Ireland Limited, Merrion Road, Dublin 4, Ireland (“Meta”). We use it to measure whether ads on Facebook and Instagram lead to enquiries, contacts (phone, WhatsApp, e-mail) or booking processes on our website, and to show visitors to our website suitable advertising on Facebook and Instagram (remarketing).',
-    pMetaB: 'For this purpose, after you have given your consent, a script from Meta is loaded and cookies (_fbp, _fbc) are set. The following information is transmitted to Meta: your IP address, information about your browser and device, the page viewed and the referring page, the cookie identifiers, and the events “page view”, “enquiry submitted” (with the name of the form), “contact made” (with the type: phone, WhatsApp or e-mail) and “booking process started” (with the name and price of the offer). Names, e-mail addresses or phone numbers from our forms are not transmitted to Meta. A transfer to the USA cannot be ruled out. Meta may link the data to your Facebook or Instagram account if you are logged in there.',
+    pMetaB: 'For this purpose, after you have given your consent, a script from Meta is loaded and cookies (_fbp, _fbc) are set. The following information is transmitted to Meta: your IP address, information about your browser and device, the page viewed and the referring page, the cookie identifiers, and the events “page view”, “offer viewed” (with the name of the offer), “enquiry submitted” (with the name of the form), “contact made” (with the type: phone, WhatsApp or e-mail), “booking process started” (with the name and price of the offer), “booking completed” (with the offer, total price and number of guests) and the steps of our holiday planner. A transfer to the USA cannot be ruled out. Meta may link the data to your Facebook or Instagram account if you are logged in there.',
+    pMetaB2: 'Advanced matching and Conversions API: so that Meta can attribute an enquiry or booking to the right ad, we additionally transmit your e-mail address, phone number, first and last name and country when you submit a form or complete a booking – but only as an irreversible hash value (SHA-256), not in plain text. Meta matches these hash values against its own data and deletes them after matching. We also send the events listed above directly from our own server to Meta (Conversions API), so that they arrive even if your browser blocks the transmission; in this case your IP address and browser identifier are also transmitted. Both happen only with your consent via the cookie banner; without consent nothing is sent to Meta.',
     pMetaC: 'We are jointly responsible with Meta for the collection and transmission of this data to Meta (Art. 26 GDPR); the agreement can be found at',
     pMetaD: 'Meta is solely responsible for any subsequent processing by Meta; for information see the',
     pMetaDLink: 'Meta privacy policy',
@@ -173,7 +175,7 @@ const dse = {
 
     h11_: '14. Changes to this privacy policy',
     p11: 'We reserve the right to amend this privacy policy so that it always complies with current legal requirements, or in order to reflect changes to our services. The new privacy policy will then apply to your next visit.',
-    stand: 'Last updated: November 2026',
+    stand: 'Last updated: December 2026',
   },
 }
 
@@ -277,6 +279,7 @@ export default function DatenschutzPage() {
             <h2 style={headingStyle}>{s.hMeta_}</h2>
             <p style={textStyle}>{s.pMetaA}</p>
             <p style={textStyle}>{s.pMetaB}</p>
+            <p style={textStyle}>{s.pMetaB2}</p>
             <p style={textStyle}>
               {s.pMetaC}{' '}
               <a href="https://www.facebook.com/legal/controller_addendum" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--blue)' }}>https://www.facebook.com/legal/controller_addendum</a>.

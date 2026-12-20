@@ -15,8 +15,8 @@ Stand: Dezember 2026. Code: `src/analytics.ts`, `src/metaPixel.ts`,
   `AW-…`-Conversion im Code.
 - **Meta-Pixel** (Facebook/Instagram), Pixel-ID `934962698069526`, für beide
   Domains. Läuft über dieselbe Einwilligung und dieselben Aufrufstellen wie
-  GA4 (siehe Abschnitt „Meta-Pixel“ unten). Conversions API (serverseitig) ist
-  **nicht** Teil dieses Stands; `Purchase` und `ViewContent` seit 20.12.2026 (Browser-Pixel).
+  GA4 (siehe Abschnitt „Meta-Pixel“ unten). Seit 20.12.2026 zusätzlich `Purchase`,
+  `ViewContent` und die **Conversions API** (`netlify/functions/meta-capi.mjs`, Abschnitt unten).
 - Planyo-Buchungen (`purchase`): Für Packages mit eigener Buchungsstrecke
   (Block 1, Pilot Dalmatien) feuert `purchase` im Browser auf der
   Bestätigungsseite. Noch **nicht** als Schlüsselereignis markiert; Meta-Gegenstück
@@ -76,8 +76,10 @@ Code: `src/metaPixel.ts` (eingehängt in `src/analytics.ts`).
 - Wieder zustimmen im selben Seitenaufruf: `fbq('consent','grant')` + PageView.
 - Die automatische Ereigniserkennung (`autoConfig`: Button-Klicks,
   Seiten-Metadaten) ist ausgeschaltet — es gehen nur die Ereignisse der
-  Tabelle unten raus. Im Events Manager zusätzlich prüfen, dass „Automatischer
-  erweiterter Abgleich“ **aus** ist (wird dort pro Pixel eingestellt).
+  Tabelle unten raus. „Automatischer erweiterter Abgleich“ ist im Events
+  Manager bewusst **an** (Entscheidung Sebastian Bauer, 20.12.2026; in der
+  Datenschutzerklärung, Abschnitt 6, beschrieben): das Pixel liest E-Mail/Telefon/
+  Name aus Formularen und sendet sie gehasht an Meta.
 - **Domain-Bestätigung:** `<meta name="facebook-domain-verification">` je
   Domain (yacht-urlaub.net / yacht-holiday.net) in `src/components/SEO.tsx`;
   steht dadurch auch in den Prerender-Snapshots (Meta-Crawler führt kein JS aus).
@@ -99,10 +101,29 @@ Code: `src/metaPixel.ts` (eingehängt in `src/analytics.ts`).
 
 **eventID:** Jedes Meta-Ereignis bekommt eine UUID und sendet sie als
 `eventID` mit (`fbq('track', name, params, { eventID })`). `trackMetaEvent` /
-`trackMetaPageView` geben die ID zurück. Für die spätere Conversions API
-muss dieselbe ID als `event_id` serverseitig mitgeschickt werden, dann
-dedupliziert Meta (z. B. die ID im Formular-POST an `contact.mjs`
-mitgeben).
+`trackMetaPageView` geben die ID zurück. Dieselbe ID geht als `event_id` an die
+Conversions API, dann dedupliziert Meta Browser- und Server-Ereignis.
+
+## Conversions API (seit 20.12.2026)
+
+- **Ablauf:** `src/metaPixel.ts` (`sendeCapi`) schickt jedes Pixel-Ereignis (PageView + Tabelle oben)
+  mit derselben `event_id` per `fetch(..., keepalive)` an `/.netlify/functions/meta-capi`. Nur bei
+  Einwilligung (dieselbe `active`-Prüfung wie `fbq`). Die Function ergänzt IP und User-Agent aus der
+  Anfrage, `_fbp`/`_fbc` (bzw. `fbclid` aus der URL) kommen vom Browser, und sendet an
+  `graph.facebook.com/v25.0/934962698069526/events` (`action_source=website`).
+- **Kontaktdaten (nur `Lead`/`Purchase`):** `setMetaNutzerdaten()` direkt vor dem Ereignis
+  (`src/lib/sendForm.ts`: aus den Formularfeldern email/mail, telefon/phone/tel, vorname/nachname bzw.
+  name, land/country; `Buchungsstrecke.tsx`: aus dem Kontakt-Schritt). Sie gehen im Klartext nur an
+  die eigene Function, werden dort nach Meta-Vorgaben normalisiert und **SHA-256-gehasht**; nie an GA4,
+  nie in Logs. Ohne Einwilligung werden sie nicht einmal zwischengespeichert.
+- **Schutz:** Freigabeliste der Ereignisnamen, nur eigene Domains/Previews als `event_source_url`,
+  `custom_data` nur flache kurze Werte.
+- **Netlify-Umgebungsvariablen:** `META_CAPI_TOKEN` (Events Manager → Datensatz „Yacht-Urlaub Pixel“ →
+  Einstellungen → Conversions API → „Zugriffstoken generieren“; nie ins Repo). Ohne Token antwortet die
+  Function 204 und sendet nichts. Optional `META_CAPI_TEST_CODE` (Code aus „Test-Events“) zum Prüfen,
+  danach wieder löschen.
+- **Prüfen:** Events Manager → Test-Events (mit Testcode) bzw. Übersicht: je Ereignis „Browser · Server“
+  und Deduplizierung; Fehler stehen im Netlify-Function-Log (`meta-capi`).
 
 ## Ereignisse
 

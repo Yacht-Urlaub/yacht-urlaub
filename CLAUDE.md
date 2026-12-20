@@ -319,6 +319,9 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
   neu erzeugen“ komplett durchlaufen lassen (nie mittendrin abbrechen), prüfen und mit committen.
 - **Messung (GA4/Meta):** neue Ereignisse nur nach Einwilligung, nie Feldinhalte oder personenbezogene Daten
   senden, in `docs/analytics.md` dokumentieren und die in GA4 anzulegenden Dimensionen nennen.
+  Ausnahme (Entscheidung Sebastian Bauer, 20.12.2026): Meta erweiterter Abgleich + Conversions API bekommen bei
+  Lead/Purchase E-Mail, Telefon, Name, Land **nur SHA-256-gehasht** (`netlify/functions/meta-capi.mjs`), nach
+  Einwilligung, beschrieben in der Datenschutzerklärung (Abschnitt 6). GA4 bekommt weiterhin keine Kundendaten.
 - **Retuschen/Bildbearbeitung:** vorher/nachher kontrollieren (Zoom und normale Anzeigegröße) und im Chat
   ehrlich nennen, was bleibt oder sichtbar ist.
 - **Diese Datei pflegen:** Wesentlicher Kontext und allgemeine Regeln, die auch künftig gelten sollen, gehören in
