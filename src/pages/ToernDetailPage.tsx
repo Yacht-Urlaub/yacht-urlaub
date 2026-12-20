@@ -565,22 +565,16 @@ export default function ToernDetailPage() {
         </div>
       </div>
 
-      {/* Einsteiger: Kurzantwort direkt unter dem Hero (steht im prerenderten HTML) */}
-      {extras && (
-        <section style={{ background: '#fff', padding: '2.5rem 0 0' }}>
-          <div className="container">
-            <div style={{ background: 'var(--blue-pale, #eaf4fb)', borderLeft: '4px solid var(--blue)', borderRadius: '4px', padding: '1.25rem 1.5rem', maxWidth: '860px' }}>
-              <p style={{ color: 'var(--blue)', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>{extras.answerLabel}</p>
-              <p style={{ color: 'var(--navy)', fontSize: '1.02rem', lineHeight: 1.7, margin: 0 }}>{extras.answer}</p>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Package-Teaser (echte Angebote wie auf der Originalseite) */}
       {teaserPackages.length > 0 && (
         <section style={{ background: 'var(--gray-light)', padding: '3.5rem 0' }}>
           <div className="container">
+            {extras && (
+              <div style={{ maxWidth: '860px', marginBottom: '1.75rem' }}>
+                <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '0.75rem', lineHeight: 1.3 }}>{extras.routesH}</h2>
+                <p style={{ color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.75, margin: 0 }}>{extras.routesIntro}</p>
+              </div>
+            )}
             <div className="teaser-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(teaserPackages.length + (data.extraTeaser ? 1 : 0), 4)}, 1fr)`, gap: '1.5rem' }}>
               {teaserPackages.map(pkg => (
                 <div key={pkg.id} style={{ background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 2px 14px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column' }}>
@@ -593,6 +587,7 @@ export default function ToernDetailPage() {
                       {pkg.title}
                     </h3>
                     <p style={{ color: '#555', fontSize: '0.8rem', lineHeight: 1.55, flex: 1, marginBottom: '1rem' }}>{pkg.subtitle}</p>
+                    {extras && <p style={{ color: 'var(--gray)', fontSize: '0.8rem', lineHeight: 1.55, marginTop: '-0.5rem', marginBottom: '1rem' }}><strong style={{ color: 'var(--navy)' }}>{extras.dauerLabel}:</strong> {extras.dauer}</p>}
                     <Link to={pkgHref(pkg.id)} {...selectItemAttrs('toern_packages', pkg.id, pkg.title, pkgCategory(pkg.id))} className="btn btn-primary" style={{ fontSize: '0.72rem', padding: '9px 16px', alignSelf: 'flex-start' }}>
                       {s.offer}
                     </Link>
@@ -721,6 +716,10 @@ export default function ToernDetailPage() {
                   </tbody>
                 </table>
               </div>
+              <div style={{ background: '#fff', borderLeft: '4px solid var(--blue)', borderRadius: '4px', padding: '1.25rem 1.5rem', maxWidth: '860px', marginTop: '1.75rem' }}>
+                <p style={{ color: 'var(--blue)', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>{extras.answerLabel}</p>
+                <p style={{ color: 'var(--navy)', fontSize: '1.02rem', lineHeight: 1.7, margin: 0 }}>{extras.answer}</p>
+              </div>
             </div>
           </section>
 
@@ -746,34 +745,10 @@ export default function ToernDetailPage() {
                   </tbody>
                 </table>
               </div>
-              <p style={{ marginTop: '1.25rem' }}><Link to={extras.vsLink.to} style={{ color: 'var(--blue)', fontWeight: 700, fontSize: '0.92rem' }}>{extras.vsLink.label}</Link></p>
-            </div>
-          </section>
-
-          <section className="section" style={{ background: 'var(--gray-light)' }}>
-            <div className="container">
-              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1.25rem', lineHeight: 1.3 }}>{extras.routesH}</h2>
-              <p style={{ color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.85, maxWidth: '860px', marginBottom: '1.5rem' }}>{extras.routesIntro}</p>
-              <div className="ex-routes">
-                {extras.routes.map(r => {
-                  const pkg = pkgList.find(p => p.id === r.id)
-                  if (!pkg) return null
-                  return (
-                    <div key={r.id} style={{ background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 2px 14px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column' }}>
-                      <div style={{ aspectRatio: '3 / 2', overflow: 'hidden' }}>
-                        <img src={pkg.cardImg} alt={pkg.title} width={800} height={533} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                          onError={e => { (e.target as HTMLImageElement).src = '/images/packages/default-header-image.jpg' }} />
-                      </div>
-                      <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                        <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '0.6rem' }}>{pkg.title}</h3>
-                        <p style={{ color: 'var(--gray)', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '0.35rem' }}><strong style={{ color: 'var(--navy)' }}>{extras.revierLabel}:</strong> {r.revier}</p>
-                        <p style={{ color: 'var(--gray)', fontSize: '0.88rem', lineHeight: 1.6, flex: 1, marginBottom: '1rem' }}><strong style={{ color: 'var(--navy)' }}>{extras.dauerLabel}:</strong> {r.dauer}</p>
-                        <Link to={pkgHref(pkg.id)} className="btn btn-primary" style={{ fontSize: '0.72rem', padding: '9px 16px', alignSelf: 'flex-start' }}>{extras.routeLabel}</Link>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
+              <p style={{ marginTop: '1.25rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.75rem' }}>
+                {extras.vsPkgLinks.map(l => <Link key={l.id} to={pkgHref(l.id)} style={{ color: 'var(--blue)', fontWeight: 700, fontSize: '0.92rem' }}>{l.label}</Link>)}
+                <Link to={extras.vsLink.to} style={{ color: 'var(--blue)', fontWeight: 700, fontSize: '0.92rem' }}>{extras.vsLink.label}</Link>
+              </p>
             </div>
           </section>
         </>
@@ -882,10 +857,8 @@ export default function ToernDetailPage() {
         .ex-table th, .ex-table td { text-align: left; vertical-align: top; padding: 14px 14px; border-bottom: 1px solid var(--gray-mid); font-size: 0.92rem; line-height: 1.6; color: var(--gray); }
         .ex-table th { color: var(--navy); font-size: 0.85rem; background: var(--gray-light); }
         .ex-table td strong { color: var(--navy); }
-        .ex-routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
         .ex-faq summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
         @media (max-width: 1000px) { .teaser-grid { grid-template-columns: 1fr 1fr !important; } }
-        @media (max-width: 900px) { .ex-routes { grid-template-columns: minmax(0, 1fr); } }
         @media (max-width: 600px) {
           .ex-stack thead { display: none; }
           .ex-stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--gray-mid); }

@@ -103,7 +103,7 @@ const FAQ: [string, string][] = [
   ['Wo schläft der Skipper?', 'Der Skipper belegt eine eigene Kabine an Bord. So bleibt der Salon für Ihre Gruppe frei. Auch der Bordservice braucht einen eigenen Schlafplatz.'],
   ['Kocht der Skipper?', 'Nein. Kochen, Einkaufen und Abwasch übernimmt der Bordservice (Hostess oder Koch), den Sie dazubuchen können.'],
   ['Kann ich Skipper oder Hostess zu meiner eigenen Charteryacht buchen?', 'Ja. Sie können Personal auch zu einer Yacht buchen, die Sie bereits gechartert haben.'],
-  ['Woher kommen Ihre Skipper?', 'Unsere Trustworthy-Skipper sind handverlesen: Wir wählen sie gezielt für jede Crew aus, schulen und briefen sie vorab und entsenden sie direkt. Kein kurzfristig vor Ort angeheuerter Skipper, keine Fremdfirmen oder Dritte.'],
+  ['Woher kommen Ihre Skipper?', 'Unsere Vertrauens-Skipper sind handverlesen: Wir wählen sie gezielt für jede Crew aus, schulen und briefen sie vorab und entsenden sie direkt. Kein kurzfristig vor Ort angeheuerter Skipper, keine Fremdfirmen oder Dritte.'],
   ['Wer passt auf die Kinder auf?', 'Weder Skipper noch Bordservice übernehmen die Kinderbetreuung. Dafür können Sie eine Nanny dazubuchen.'],
   ['Was kostet ein Skipper pro Tag?', 'Das hängt von Revier, Saison und Dauer ab. Die Verpflegung des Skippers läuft über die Bordkasse. Ein genaues Angebot erhalten Sie über die Anfrage.'],
 ]
@@ -309,7 +309,7 @@ export default function SkipperServicePage() {
               <a className="btn btn-outline" href="#optionen">Optionen vergleichen</a>
             </div>
             <div className="sk-facts">
-              <span><b>Handverlesene Skipper von Yacht-Urlaub</b>„Trustworthy“: gezielt für Sie ausgewählt &amp; gebrieft</span>
+              <span><b>Handverlesene Skipper von Yacht-Urlaub</b>„Vertrauens-Skipper“: gezielt für Sie ausgewählt &amp; gebrieft</span>
               <span><b>Kontakt vor Abreise</b>Routenplanung mit dem Skipper</span>
               <span><b>Auch zur eigenen Yacht</b>Personal einzeln zubuchbar</span>
             </div>
@@ -361,7 +361,7 @@ export default function SkipperServicePage() {
             <h2>Was macht der Skipper an Bord?</h2>
             <p>Der Skipper navigiert die Yacht sicher von Hafen zu Hafen, legt selbstständig an und ab und kennt das Revier aus erster Hand. Mithelfen und Mitsegeln ist willkommen, aber kein Muss: Sie können Leinen und Steuer übernehmen oder sich einfach zurücklehnen.</p>
             <p>Schon vor der Abreise meldet sich Ihr Skipper, um die Route mit Ihnen zu planen. Auf Wunsch gibt es zusätzlich eine Törnbesprechung zum persönlichen Kennenlernen.</p>
-            <div className="sk-trust"><b>Trustworthy-Skipper: handverlesen von Yacht-Urlaub</b><p>Kein Zufallsskipper, der wenige Tage vorher vor Ort angeheuert wird. Wir wählen Ihren Skipper gezielt für Ihre Crew aus, schulen ihn und briefen ihn vorab zu Route, Wünschen und Erfahrung an Bord. Keine Fremdfirmen, keine Vermittlung über Dritte.</p></div>
+            <div className="sk-trust"><b>Vertrauens-Skipper: handverlesen von Yacht-Urlaub</b><p>Kein Zufallsskipper, der wenige Tage vorher vor Ort angeheuert wird. Wir wählen Ihren Skipper gezielt für Ihre Crew aus, schulen ihn und briefen ihn vorab zu Route, Wünschen und Erfahrung an Bord. Keine Fremdfirmen, keine Vermittlung über Dritte.</p></div>
             <p>Der Skipper belegt eine eigene Kabine und wird nach seemännischem Brauch aus der Bordkasse mitverpflegt. <Link to="/crew" style={{ color: 'var(--blue)' }}>Unser Stamm-Personal kennenlernen »</Link></p>
           </div>
           <div>

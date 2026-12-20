@@ -17,12 +17,13 @@ export type EinsteigerExtras = {
   /** Zeile mit einer einzigen Zelle ueber beide Reviere (colspan), wenn es keine reviergenaue Aussage gibt */
   vs: { k: string; kvarner?: string; kornaten?: string; both?: string }[]
   vsLink: { to: string; label: string }
+  /** Routen-Karten stehen oben (bestehende Teaser-Sektion); hier nur die Ergaenzungen dazu */
   routesH: string
   routesIntro: string
-  routes: { id: string; revier: string; dauer: string }[]
-  routeLabel: string
-  revierLabel: string
   dauerLabel: string
+  dauer: string
+  /** Links unter der Kvarner/Kornaten-Tabelle zu den passenden Packages (statt zweiter Kartenreihe) */
+  vsPkgLinks: { id: string; label: string }[]
   faq: { q: string; a: string }[]
 }
 
@@ -40,7 +41,7 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
       {
         k: 'Skipper an Bord',
         why: 'Der Skipper trägt die Verantwortung für Yacht und Sicherheit. Sie brauchen weder Schein noch Vorkenntnisse.',
-        we: 'Handverlesene Trustworthy-Skipper von Yacht-Urlaub: Wir wählen den Skipper gezielt für Ihre Crew aus, schulen und briefen ihn vorab. Keine kurzfristig vor Ort angeheuerten Skipper, keine Fremdfirmen.',
+        we: 'Handverlesene Vertrauens-Skipper von Yacht-Urlaub: Wir wählen den Skipper gezielt für Ihre Crew aus, schulen und briefen ihn vorab. Keine kurzfristig vor Ort angeheuerten Skipper, keine Fremdfirmen.',
         link: { to: '/charter/skipper-und-bord-service', label: 'Skipper und Bordservice »' },
       },
       {
@@ -88,15 +89,13 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
     ],
     vsLink: { to: '/destinationen/kroatien', label: 'Alle Routen und Reviere in Kroatien »' },
     routesH: 'Anfängerfreundliche Routen',
-    routesIntro: 'Diese drei Packages sind für Einsteiger markiert. Alle fahren mit deutschsprachigem Skipper und fester Route mit Häfen und Buchten.',
-    routes: [
-      { id: 'istrien', revier: 'Istrien und Kvarner Bucht ab Pula oder Punat auf Krk: Cres, Lošinj, Rab', dauer: '7, 10 oder 14 Tage' },
-      { id: 'kornaten', revier: 'Kornaten ab Zadar, Biograd oder Šibenik: Murter, Dugi Otok, Nationalpark Kornati', dauer: '7, 10 oder 14 Tage' },
-      { id: 'dalmatien', revier: 'Dalmatien ab Split oder Trogir: Brač, Hvar, Vis, Korčula, Šolta', dauer: '7, 10 oder 14 Tage' },
-    ],
-    routeLabel: 'Zum Package',
-    revierLabel: 'Revier',
+    routesIntro: 'Diese drei Packages sind für Einsteiger markiert. Alle fahren mit deutschsprachigem Skipper und fester Route mit Häfen und Buchten. Wählen Sie Ihr Revier, die Details stehen im jeweiligen Package.',
     dauerLabel: 'Dauer',
+    dauer: '7, 10 oder 14 Tage',
+    vsPkgLinks: [
+      { id: 'istrien', label: 'Package Kvarner Bucht ab Krk oder Pula »' },
+      { id: 'kornaten', label: 'Package Kornaten ab Zadar »' },
+    ],
     faq: [
       { q: 'Brauche ich einen Segelschein für einen Segeltörn?', a: 'Nein. Bei einem Segeltörn mit Skipper brauchen Sie weder Segelschein noch Segelerfahrung. Der Skipper ist für die Yacht verantwortlich und navigiert.' },
       { q: 'Muss ich an Bord mithelfen?', a: 'Nein. Mithelfen und Mitsegeln ist gern gesehen, aber kein Muss. Sie können Leinen und Steuer übernehmen oder einfach entspannen.' },
@@ -115,7 +114,7 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
       {
         k: 'Skipper on board',
         why: 'The skipper is responsible for the yacht and for safety. You need neither a licence nor prior experience.',
-        we: 'Hand-picked “Trustworthy” skippers from Yacht-Holiday: we choose the skipper specifically for your crew, train and brief them in advance. No skippers hired locally at short notice, no third-party companies.',
+        we: 'Hand-picked skippers we trust, from Yacht-Holiday: we choose the skipper specifically for your crew, train and brief them in advance. No skippers hired locally at short notice, no third-party companies.',
         link: { to: '/en/charter/crew-charter', label: 'Crew charter »' },
       },
       {
@@ -163,15 +162,13 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
     ],
     vsLink: { to: '/en/destinations/croatia', label: 'All routes and areas in Croatia »' },
     routesH: 'Beginner-friendly routes',
-    routesIntro: 'These three packages are marked for beginners. All sail with a German-speaking skipper on a fixed route with harbours and bays.',
-    routes: [
-      { id: 'istrien', revier: 'Istria and Kvarner Bay from Pula or Punat on Krk: Cres, Lošinj, Rab', dauer: '7, 10 or 14 days' },
-      { id: 'kornaten', revier: 'Kornati from Zadar, Biograd or Šibenik: Murter, Dugi Otok, Kornati National Park', dauer: '7, 10 or 14 days' },
-      { id: 'dalmatien', revier: 'Dalmatia from Split or Trogir: Brač, Hvar, Vis, Korčula, Šolta', dauer: '7, 10 or 14 days' },
-    ],
-    routeLabel: 'View package',
-    revierLabel: 'Area',
+    routesIntro: 'These three packages are marked for beginners. All sail with a German-speaking skipper on a fixed route with harbours and bays. Choose your area, the details are in each package.',
     dauerLabel: 'Duration',
+    dauer: '7, 10 or 14 days',
+    vsPkgLinks: [
+      { id: 'istrien', label: 'Package Kvarner Bay from Krk or Pula »' },
+      { id: 'kornaten', label: 'Package Kornati from Zadar »' },
+    ],
     faq: [
       { q: 'Do I need a sailing licence for a sailing trip?', a: 'No. On a trip with a skipper you need neither a sailing licence nor sailing experience. The skipper is responsible for the yacht and navigates.' },
       { q: 'Do I have to help out on board?', a: 'No. Helping out and sailing along is welcome but not a must. You can take the lines and the helm or simply relax.' },
