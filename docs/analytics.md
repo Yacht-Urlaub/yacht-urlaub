@@ -124,7 +124,8 @@ Seiten, u. a. Yoga), `kontakt` (Kontaktseite), `urlaubsplaner`,
 `partner-anfrage` (Reisebüro), `sailaway-anfrage`, `yachtmodell-anfrage`
 (Yachtmodell-Detailseiten), `porto-heli-buchung`, `tuerkei-anfrage` (Anfrage auf der
 Destination Türkei), `kroatien-anfrage` (Anfrage auf der Destination Kroatien),
-`kanaren-anfrage` (Anfrage auf der Destination Kanaren).
+`kanaren-anfrage` (Anfrage auf der Destination Kanaren), `jci-sailing-anfrage`
+(JCI-Landingpage `/jci-sailing`, nur EN; keine Feldinhalte, nur nach Einwilligung).
 
 `link_location`: `fab` = schwebender WhatsApp-Button, `side_contact` =
 Kontaktleiste am rechten Rand, `header`/`footer` = Navigation bzw. Fußzeile,
@@ -181,7 +182,7 @@ sprachunabhängig (außer `item_name`, siehe unten).
 | Ereignis | Parameter | Werte |
 | --- | --- | --- |
 | `scroll_depth` | `percent_scrolled` | `25`, `50`, `75`, `90` (Zahl). Berechnet aus der zurückgelegten Scrollstrecke (nicht aus der Seitenhöhe), Seiten mit weniger als 300 px Scrollstrecke senden nichts. Nach einem Seitenwechsel 0,8 s Pause (Rücksprung nach oben). |
-| `form_start` | `form_name`, `field_name` | `form_name` = Wert von `data-form-name` am `<form>` (gleich dem `form_name` des `generate_lead`: `anfrage`, `kontakt`, `kabinen-buchung`, `charter-anfrage`, `skipper-anfrage`, `crew-anfrage`, `partner-anfrage`, `sailaway-anfrage`, `yachtmodell-anfrage`, `porto-heli-buchung`, `tuerkei-anfrage`, `urlaubsplaner`) plus `newsletter` (Mailchimp-Formular im Footer). |
+| `form_start` | `form_name`, `field_name` | `form_name` = Wert von `data-form-name` am `<form>` (gleich dem `form_name` des `generate_lead`: `anfrage`, `kontakt`, `kabinen-buchung`, `charter-anfrage`, `skipper-anfrage`, `crew-anfrage`, `partner-anfrage`, `sailaway-anfrage`, `yachtmodell-anfrage`, `porto-heli-buchung`, `tuerkei-anfrage`, `urlaubsplaner`, `jci-sailing-anfrage`) plus `newsletter` (Mailchimp-Formular im Footer). |
 | `form_progress` | `form_name`, `field_name`, `fields_completed` | `fields_completed` = Anzahl der bisher ausgefüllten Felder dieses Formulars (1, 2, 3 …). |
 | `element_visible` | `element_name` | `price_table` (Preisblock Package), `dates` (Termine: Porto-Heli-Wochenwahl, Planyo-Widget auf /buchen, „Freie Termine & Preise“ auf Package-Seiten), `book_button` (Buchen-Schaltfläche, Porto Heli: Absenden), `contact_form` (Anfrageformular: Kontaktsektion, Kontaktseite, Porto Heli), `reviews` (Bewertungen). Schwelle: 50 % des Bereichs im Bild, bei sehr hohen Bereichen die halbe Bildschirmhöhe. |
 | `select_item` | `item_list_name`, `items[0].item_id`, `items[0].item_name`, `items[0].item_category` | siehe unten |

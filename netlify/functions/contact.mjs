@@ -24,6 +24,7 @@ const FORM_LABELS = {
   'tuerkei-anfrage': 'Anfrage Segelreise Türkei',
   'kroatien-anfrage': 'Anfrage Segelurlaub Kroatien',
   'kanaren-anfrage': 'Anfrage Segelurlaub Kanaren',
+  'jci-sailing-anfrage': 'JCI Sail Retreat 2027 (Landingpage, EN)',
   'yachtmodell-anfrage': 'Yachtmodell-Anfrage',
 }
 
@@ -58,6 +59,9 @@ const LABELS = {
   operationsFee: 'Nebenkosten / Operations-Fee (EUR)', skipper: 'Skipper (EUR)',
   rundung: 'Rundung (EUR)', preisstand: 'Preisstand', sprache: 'Sprache der Seite',
   // Tuerkei-Anfrage
+  // JCI Sail Retreat 2027
+  land: 'Land', lom: 'Local organisation (LOM)', jciBuchung: 'Buchung', jciPlaetze: 'Plätze (Kabine)', jciGruppe: 'Gruppengröße (Yacht)',
+  jciHostess: 'Hostess', jciErfahrung: 'Segelerfahrung', jciTwinning: 'Twinning gewünscht', geschaetzterPreis: 'Geschätzte Summe',
   ausgangshafen: 'Ausgangshafen', crew: 'Crew', anreise: 'Anreise ab', reisedauer: 'Dauer', erwachsene: 'Erwachsene', kinder: 'Kinder',
 }
 
@@ -444,12 +448,36 @@ function kanarenMail(data) {
   }
 }
 
+// Eingangsbestaetigung fuer die JCI-Sail-Retreat-Anfrage (nur Englisch, unverbindliche Anfrage; Zahlung erst nach Bestaetigung)
+function jciMail(data) {
+  const vorname = String(pick(data, ['vorname', 'name'])).split(/\s+/)[0] || ''
+  const was = data.jciBuchung === 'Whole yacht' ? 'a whole yacht' : (String(data.jciPlaetze || '').startsWith('2') ? 'a shared cabin for two' : 'a berth in a shared cabin')
+  return {
+    subject: 'JCI Sail Retreat 2027 – we have received your request',
+    text: [
+      `Hello ${vorname},`,
+      '',
+      'thank you for your request for the JCI Sail Retreat (11–18 September 2027, Athens, Greece). This is what we received:',
+      '',
+      `Booking: ${was}`,
+      `Estimated total: ${data.geschaetzterPreis || '-'}`,
+      '',
+      'What happens next: your request is non-binding. We will get back to you shortly to confirm your place. Once confirmed, you pay 50 % right away and the remaining 50 % six weeks before departure.',
+      '',
+      'Questions? Simply reply to this e-mail.',
+      '',
+      'Kind regards',
+      'Your Yacht-Holiday team',
+    ].join('\n'),
+  }
+}
+
 async function sendeKundenbestaetigung(formKey, data, email) {
-  if (!['porto-heli-buchung', 'tuerkei-anfrage', 'kroatien-anfrage', 'kanaren-anfrage'].includes(formKey)) return
+  if (!['porto-heli-buchung', 'tuerkei-anfrage', 'kroatien-anfrage', 'kanaren-anfrage', 'jci-sailing-anfrage'].includes(formKey)) return
   try {
     const apiKey = process.env.RESEND_API_KEY
     if (!apiKey) return
-    const { subject, text } = formKey === 'tuerkei-anfrage' ? tuerkeiMail(data) : formKey === 'kroatien-anfrage' ? kroatienMail(data) : formKey === 'kanaren-anfrage' ? kanarenMail(data) : kundenMail(data)
+    const { subject, text } = formKey === 'tuerkei-anfrage' ? tuerkeiMail(data) : formKey === 'kroatien-anfrage' ? kroatienMail(data) : formKey === 'kanaren-anfrage' ? kanarenMail(data) : formKey === 'jci-sailing-anfrage' ? jciMail(data) : kundenMail(data)
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },

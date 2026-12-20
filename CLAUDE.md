@@ -261,6 +261,15 @@ So geht es (Details und Begründungen in den Kopfkommentaren der Dateien):
   von Google ist aus der Sandbox nicht erreichbar: `check-schema.cjs` prüft die Pflichtfelder lokal; nach dem Deploy
   stichprobenartig im Rich Results Test gegenprüfen.
 
+## JCI-Landingpage (`/jci-sailing`, nur Englisch)
+
+`src/pages/JciSailingPage.tsx`: eigenstaendige Event-Landingpage "JCI Sail Retreat 2027" nur auf yacht-holiday.net (`/jci-sailing`, intern `/en/jci-sailing`),
+**bewusst ohne deutsches Gegenstueck** (kein `routePairs`-Eintrag, kein hreflang, nur `sitemap-en.xml`; auf yacht-urlaub.net leitet die generierte `_redirects` um).
+Eigener Kopf und Fuss (Fuss: nur Terms, Imprint und "organized by" mit Yacht-Holiday-Logo); Navbar, Footer, Anfrage-Sektion, Schnellkontakt, WhatsApp und Popup
+werden ueber `STANDALONE_PAGES` in `App.tsx` ausgeblendet (Cookie-Hinweis bleibt). Eigenes Design (Montserrat + Source Sans 3, selbst gehostet unter `public/fonts/`),
+Preise aus einer Quelle (`COST`), Formular `jci-sailing-anfrage` (`sendForm`, englische Eingangsbestaetigung in `netlify/functions/contact.mjs`), Event-Schema ohne Offer
+(Ausnahme in `EXCLUDE` von `check-schema.cjs`). Aenderungen an Text oder Preisen: nur EN, kein DE-Pendant anlegen.
+
 ## SEO-, AEO- und GEO-Standard (verbindlich, alle 14 Tage prüfen)
 
 Für jede neue oder geänderte Seite, jeden Text und jedes Bild gilt `docs/seo-aeo-geo-standards.md`

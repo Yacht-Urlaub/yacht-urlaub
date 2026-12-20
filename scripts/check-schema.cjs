@@ -33,6 +33,7 @@ const EXCLUDE = [
   [/^\/(toerns|cruises)$/, 'Uebersicht mit mehreren Produkten; jedes Angebot hat eine eigene Produktseite mit Offer'],
   [/^\/(packages|pakete)$/, 'Uebersicht mit mehreren Produkten; jedes Paket hat eine eigene Produktseite mit Offer'],
   [/^\/(yachten|yachts)(\/|$)/, 'Yachtuebersicht/-details ohne feste Preisangabe fuer ein Angebot'],
+  [/^\/jci-sailing$/, 'JCI Sail Retreat (eigenstaendige EN-Event-Landingpage): Preise gelten fuer genau diesen Termin, kein Preisstand-Datum in den Daten; stattdessen Event-Schema ohne Offer'],
 ]
 const excluded = p => EXCLUDE.find(([re]) => re.test(p))?.[1]
 

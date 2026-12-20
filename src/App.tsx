@@ -43,6 +43,7 @@ const CrewPage = lazy(() => import('./pages/CrewPage'))
 const ReisebueroPage = lazy(() => import('./pages/ReisebueroPage'))
 const SkipperPage = lazy(() => import('./pages/SkipperPage'))
 const SailAwayPage = lazy(() => import('./pages/SailAwayPage'))
+const JciSailingPage = lazy(() => import('./pages/JciSailingPage'))
 const ToernberichtDetailPage = lazy(() => import('./pages/ToernberichtDetailPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const YogaPage = lazy(() => import('./pages/YogaPage'))
@@ -123,6 +124,11 @@ const pageVariants = {
   exit: { opacity: 0, y: -8, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] as [number, number, number, number] } },
 }
 
+// Seiten, die nicht zum normalen Auftritt gehoeren (eigener Kopf/Fuss, kein Navbar/Footer/Schnellkontakt/WhatsApp/Popup).
+// Der Cookie-Hinweis bleibt: Messung laeuft weiter nur nach Einwilligung.
+const STANDALONE_PAGES = ['/en/jci-sailing']
+const isStandalonePage = (internal: string) => STANDALONE_PAGES.includes(internal)
+
 function AnimatedRoutes() {
   const location = useLocation()
   const internal = toInternal(location.pathname)
@@ -130,6 +136,8 @@ function AnimatedRoutes() {
   // Globale "Anfrage starten"-Sektion auf Seiten ausblenden, die selbst ein Formular sind
   const hideKontakt = ['/urlaubsplaner', '/en/holiday-planner', '/kontakt', '/en/contact'].includes(internal)
   const isYogaPage = internal === '/yoga' || internal === '/en/yoga'
+  // Eigenstaendige Landingpage mit eigenem Kopf und Fuss: kein Standard-Footer, keine Anfrage-Sektion
+  const standalone = isStandalonePage(internal)
   return (
     // Suspense bewusst AUSSERHALB von AnimatePresence/m.div: haengt es
     // innen (pro Seite neu gemountet), spielt beim Seitenwechsel zuerst die
@@ -207,16 +215,36 @@ function AnimatedRoutes() {
           <Route path={toHref("/en/terms")} element={<AgbPage />} />
           <Route path={toHref("/en/contact")} element={<ContactPage />} />
           <Route path={toHref("/en/yoga")} element={<YogaPage />} />
+          {/* Eigenstaendige Landingpage (nur EN, kein DE-Pendant, eigener Kopf/Fuss): siehe JciSailingPage.tsx */}
+          <Route path={toHref("/en/jci-sailing")} element={<JciSailingPage />} />
           <Route path={toHref("/en/trip-reports")} element={<ToernberichtePage />} />
           <Route path={toHref("/en/trip-reports/:slug")} element={<ToernberichtDetailPage />} />
           <Route path={toHref("/en/news/charter-models-2027")} element={<NewsCharterModelle2027Page />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
-        {!hideKontakt && <Kontakt showYoga={isYogaPage} />}
-        <Footer />
+        {!hideKontakt && !standalone && <Kontakt showYoga={isYogaPage} />}
+        {!standalone && <Footer />}
       </m.div>
     </AnimatePresence>
     </Suspense>
+  )
+}
+
+// Globale Elemente (Navbar, Schnellkontakt, WhatsApp, Popup) ausser auf eigenstaendigen Landingpages
+function Chrome({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation()
+  const standalone = isStandalonePage(toInternal(pathname))
+  return (
+    <>
+      <ScrollToTop />
+      <Analytics />
+      {!standalone && <Navbar />}
+      {children}
+      {!standalone && <SideContact />}
+      {!standalone && <WhatsApp />}
+      <CookieBanner />
+      {!standalone && <BlackFridayPopup />}
+    </>
   )
 }
 
@@ -224,14 +252,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <LangProvider>
-      <ScrollToTop />
-      <Analytics />
-      <Navbar />
-      <AnimatedRoutes />
-      <SideContact />
-      <WhatsApp />
-      <CookieBanner />
-      <BlackFridayPopup />
+      <Chrome>
+        <AnimatedRoutes />
+      </Chrome>
       </LangProvider>
     </BrowserRouter>
   )
