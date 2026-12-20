@@ -228,6 +228,16 @@ So geht es (Details und Begründungen in den Kopfkommentaren der Dateien):
   `src/data/portoHeli.ts`, `src/data/luxuryPrices.ts`, Paket-`priceBlocks`, `YOGA_PRICES`) und daraus sowohl den sichtbaren
   Text (`eurDe()`/`eurEn()`) als auch das Schema erzeugen. Nie dieselbe Zahl zusätzlich als Literal im Schema ablegen.
   Hat ein Angebot schon ein Ende (ausgebucht, Datum vorbei), kommt es nicht mehr ins Schema.
+- **`validFrom` und `priceValidUntil` (Google-Hinweis „Feld validFrom fehlt“ bei Händlereinträgen):** Jedes Offer bekommt, wenn die
+  Daten es hergeben, `validFrom` (ISO `YYYY-MM-DD`, Datum, ab dem der Preis gilt, z. B. Preisstand des Booking-Manager-Imports
+  `PH_CONFIG.stand`; **nicht** der Abreisetag) und `priceValidUntil` (Ende der Preisgültigkeit: Saisonende, letzte Abreise, Abreisetag
+  eines Einzelangebots). Beides kommt über die zentrale Funktion (`<SEO product={{ …, validFrom, priceValidUntil }} />` bzw. je
+  Einzelangebot `offers[].validFrom/validUntil`), gilt für DE und EN und stammt aus **derselben Datenquelle** wie die sichtbare Anzeige
+  (z. B. das Stand-Datum, das auch auf der Seite steht). **Nie ein Datum erfinden** (kein „heute“, kein geratener Saisonstart): gibt
+  die Datenquelle keins her, bleibt das Feld weg, die Seite steht in `NO_VALID_FROM` in `scripts/check-schema.cjs` mit Begründung und
+  im Bericht wird dem Betreiber gemeldet, welche Seiten betroffen sind. Eine neue Seite mit Preis braucht entweder `validFrom` oder
+  diesen Eintrag, sonst bricht `check-schema.cjs` ab; das Skript prüft außerdem ISO-Format und `validFrom` ≤ `priceValidUntil`.
+  Neue Preisdaten daher möglichst gleich mit Stand-/Gültigkeitsdatum pflegen (wie `PH_CONFIG.stand`), damit die Seite es bekommt.
 - **Bilder:** `images` = Fotos der Seite (Hero zuerst, dann Galerie), je mindestens 1200 px breit (das erste ≥ ca. 1000 px hoch
   für 1:1). Panorama-Heros (z. B. Paket-Header) taugen nicht, dann handverlesene Fotos nehmen (Pakete:
   `src/data/packageSchemaImages.ts`). Die Zuschnitte `*-1200x675.jpg`, `*-1200x900.jpg`, `*-1200x1200.jpg` erzeugt

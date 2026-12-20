@@ -5,7 +5,11 @@
 //   stehen, und zwar aus derselben Datenquelle, die die sichtbare Anzeige speist (nie Zahlen im Schema doppelt pflegen).
 // - Kein Preis -> Product ohne offers (oder, bei reinen Anfrage-Seiten, gar kein Product).
 // - 1 Preis (oder lauter gleiche) -> Offer; mehrere verschiedene Preise -> AggregateOffer (lowPrice/highPrice/offerCount).
-// - priceValidUntil nur, wenn die Daten ein Ende (Saison, Abreise) hergeben. Nichts raten.
+// - validFrom / priceValidUntil nur, wenn die Daten sie hergeben (ISO YYYY-MM-DD). Nichts raten, nie ein Datum
+//   "heute" oder "Saisonstart" erfinden: validFrom = Datum, ab dem der Preis gilt (z. B. Preisstand des
+//   Booking-Manager-Imports, `PH_CONFIG.stand`), NICHT der Abreisetag. priceValidUntil = Ende der Preisgueltigkeit
+//   (Saisonende, letzte Abreise, Abreisetag eines Einzelangebots). Fehlt ein Datum in den Daten, bleibt das Feld weg;
+//   `node scripts/check-schema.cjs` listet diese Seiten ("ohne validFrom") und prueft Format und Reihenfolge.
 // - image: Array aus Zuschnitten 16:9, 4:3, 1:1 (je 1200 px breit, JPG). Die Zuschnitte erzeugt
 //   `node scripts/optimize-images.cjs --schema-crops` aus den Snapshots; scripts/check-schema.cjs prueft sie.
 //
@@ -19,8 +23,10 @@ export type ProductOffer = {
   price: number
   url?: string
   availability?: Availability
-  /** ISO-Datum (YYYY-MM-DD), z. B. Abreisetag */
+  /** ISO-Datum (YYYY-MM-DD), z. B. Abreisetag; bis dahin gilt der Preis (priceValidUntil) */
   validUntil?: string
+  /** ISO-Datum (YYYY-MM-DD), ab dem der Preis gilt (validFrom); nur wenn in den Daten vorhanden */
+  validFrom?: string
 }
 
 export type ProductInput = {
@@ -34,7 +40,10 @@ export type ProductInput = {
   offers?: ProductOffer[]
   currency?: 'EUR'
   availability?: Availability
+  /** ISO-Datum (YYYY-MM-DD): Ende der Preisgueltigkeit (Saisonende, letzte Abreise). Nur aus den Daten. */
   priceValidUntil?: string
+  /** ISO-Datum (YYYY-MM-DD): Beginn der Preisgueltigkeit (z. B. Preisstand des Booking-Manager-Imports). Nur aus den Daten. */
+  validFrom?: string
   /** Standard: Yacht-Urlaub bzw. Yacht-Holiday; bei Yachtmodellen die Werft */
   brand?: string
   /** Standard: kanonische Adresse der Seite */
@@ -123,6 +132,7 @@ export function buildProductSchema(
     priceCurrency: currency,
     availability: AVAIL(e.availability ?? input.availability ?? 'InStock'),
     url: e.url ?? url,
+    ...((e.validFrom ?? input.validFrom) ? { validFrom: e.validFrom ?? input.validFrom } : {}),
     ...((e.validUntil ?? input.priceValidUntil) ? { priceValidUntil: e.validUntil ?? input.priceValidUntil } : {}),
   })
 
@@ -140,6 +150,7 @@ export function buildProductSchema(
       offerCount: valid.length,
       availability,
       url,
+      ...(input.validFrom ? { validFrom: input.validFrom } : {}),
       ...(input.priceValidUntil ? { priceValidUntil: input.priceValidUntil } : {}),
       ...(input.offers?.length ? { offers: valid.map(singleOffer) } : {}),
     }
