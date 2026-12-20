@@ -15,12 +15,12 @@ Stand: Dezember 2026. Code: `src/analytics.ts`, `src/metaPixel.ts`,
   `AW-…`-Conversion im Code.
 - **Meta-Pixel** (Facebook/Instagram), Pixel-ID `934962698069526`, für beide
   Domains. Läuft über dieselbe Einwilligung und dieselben Aufrufstellen wie
-  GA4 (siehe Abschnitt „Meta-Pixel“ unten). Conversions API (serverseitig) und
-  `Purchase` sind **nicht** Teil dieses Stands.
+  GA4 (siehe Abschnitt „Meta-Pixel“ unten). Conversions API (serverseitig) ist
+  **nicht** Teil dieses Stands; `Purchase` und `ViewContent` seit 20.12.2026 (Browser-Pixel).
 - Planyo-Buchungen (`purchase`): Für Packages mit eigener Buchungsstrecke
   (Block 1, Pilot Dalmatien) feuert `purchase` im Browser auf der
-  Bestätigungsseite. Noch **nicht** als Schlüsselereignis markiert und noch
-  ohne Meta-Gegenstück; serverseitige Messung über die Planyo-Webhooks folgt
+  Bestätigungsseite. Noch **nicht** als Schlüsselereignis markiert; Meta-Gegenstück
+  `Purchase` seit 20.12.2026; serverseitige Messung über die Planyo-Webhooks folgt
   in Block 2. Für alle anderen Packages bleibt der Planyo-iFrame.
 
 ## Einwilligung (Consent Mode v2, „Advanced“)
@@ -92,8 +92,10 @@ Code: `src/metaPixel.ts` (eingehängt in `src/analytics.ts`).
 | `planner_submit` | `Lead` | `content_name` = `urlaubsplaner`, `content_category` = `destination`, `yacht_model` |
 | `contact_click` | `Contact` | `content_category` = `method` (`phone` \| `whatsapp` \| `email`) |
 | `booking_start` | `InitiateCheckout` | `value`, `currency` = `EUR`, `content_name` = `package_name` |
+| `view_item` | `ViewContent` | `content_type` = `product`, `content_ids` = [Package-ID], `content_name` = Package-Titel (Aufruf einer Package-Seite, `PackageDetailPage.tsx`) |
+| `purchase` | `Purchase` | `value` = Gesamtpreis, `currency` = `EUR`, `content_ids` = [Package-ID], `content_name`, `num_items` = Personen (nur echte Direktbuchung, nie Sandbox; keine Kundendaten) |
 
-`booking_search` und `affiliate_click` haben kein Meta-Gegenstück. Die `Planner…`-Ereignisse sind Meta-Custom-Events (`fbq('trackCustom', …)`), `Lead` ein Standardereignis.
+`booking_search`, `booking_step`, `affiliate_click`, `toern_finder` und `cost_calculator` haben kein Meta-Gegenstück. Für Kampagnen-Optimierung in Meta: `Lead` (Anfragen/Urlaubsplaner), `Purchase` (Direktbuchung), Zwischenstufen `InitiateCheckout`, `ViewContent`, `Contact`. Die `Planner…`-Ereignisse sind Meta-Custom-Events (`fbq('trackCustom', …)`), `Lead` ein Standardereignis.
 
 **eventID:** Jedes Meta-Ereignis bekommt eine UUID und sendet sie als
 `eventID` mit (`fbq('track', name, params, { eventID })`). `trackMetaEvent` /
@@ -111,6 +113,7 @@ mitgeben).
 | `contact_click` | Klick auf WhatsApp-, `tel:`- oder `mailto:`-Link (ein Listener in `App.tsx`) | `method`: `whatsapp` \| `phone` \| `email`; `link_location`: `fab` \| `side_contact` \| `header` \| `footer` \| `contact_page` \| `contact_section` \| `content` |
 | `booking_start` | Klick auf „Jetzt buchen“ bei einem Package (öffnet das Planyo-Buchungsfenster) | `package_name`, `package_id`, `value` (Einstiegspreis pro Person), `currency` = `EUR` |
 | `booking_search` | Suche im Planyo-Widget auf /buchen abgeschickt | – |
+| `view_item` | Aufruf einer Package-Seite (`PackageDetailPage.tsx`), einmal je Package-Wechsel, nicht im Prerender | `currency` = `EUR`, `items` = [{`item_id`, `item_name`}] |
 | `booking_start` (Direktbuchung) | Packages mit eigener Buchungsstrecke (Pilot Dalmatien): erste Interaktion mit der Strecke (Klick/Fokus), einmal pro Seitenaufruf | wie oben, `value` = günstigster Wochenpreis p.P. aus Planyo |
 | `booking_step` | Eigene Buchungsstrecke: Wechsel auf Schritt 1–4 (Termin, Yacht & Extras, Kontakt, Prüfen) | `package_id`, `step` (1–4) |
 | `purchase` | Eigene Buchungsstrecke: Buchung in Planyo **erfolgreich angelegt** (Bestätigungsseite), nicht bei Sandbox-Buchungen | `transaction_id` = Planyo-Buchungsnummer, `value` = Gesamtpreis, `currency` = `EUR`, `items` |

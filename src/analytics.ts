@@ -30,7 +30,7 @@
  *   Meta-Pixel strikt nur nach Einwilligung.
  */
 import { getConsent } from './consent'
-import { initMetaPixel, enableMetaPixel, disableMetaPixel, trackMetaEvent, trackMetaPageView } from './metaPixel'
+import { initMetaPixel, enableMetaPixel, disableMetaPixel, trackMetaEvent, trackMetaPageView, flushWartendeMetaEvents } from './metaPixel'
 
 type GtagArgs = unknown[]
 declare global {
@@ -73,6 +73,7 @@ export function enableAnalytics() {
   if (gtagReady()) window.gtag!('consent', 'update', GRANTED)
   enableMetaPixel()
   trackMetaPageView() // Meta laedt erst jetzt; der GA4-Treffer der Seite ist schon gezaehlt
+  flushWartendeMetaEvents() // z. B. ViewContent der Package-Seite, auf der die Zustimmung kam
 }
 
 // Google-Cookies (GA4, Ads/Conversion-Linker) beim Widerruf entfernen.

@@ -291,6 +291,13 @@ export default function PackageDetailPage() {
   // Nur der Wert des gerade angezeigten Packages zählt (gleiche Komponente bei Wechsel /packages/a → /packages/b)
   const planyoAb = pkg && planyoAbRoh?.id === pkg.id ? planyoAbRoh.wert : null
   const [mapIdx, setMapIdx] = useState(0)
+  // GA4 view_item / Meta ViewContent je aufgerufenem Package (docs/analytics.md)
+  const pkgId = pkg?.id
+  const pkgTitel = pkg?.title
+  useEffect(() => {
+    if (!pkgId || window.__PRERENDER__) return
+    trackEvent('view_item', { currency: 'EUR', items: [{ item_id: pkgId, item_name: pkgTitel }] })
+  }, [pkgId, pkgTitel])
 
   useEffect(() => {
     if (lightbox === null) return

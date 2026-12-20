@@ -137,6 +137,20 @@ const META_EVENTS: Record<string, (p: Record<string, unknown>) => MetaMap | null
       params: { ...(value !== undefined ? { value } : {}), currency: 'EUR', content_name: p.package_name },
     }
   },
+  // Package-Seite aufgerufen (Remarketing, Optimierung auf Interesse)
+  view_item: p => {
+    const it = Array.isArray(p.items) ? (p.items[0] as Record<string, unknown> | undefined) : undefined
+    return { name: 'ViewContent', params: opt({ content_type: 'product', content_ids: it?.item_id ? [it.item_id] : undefined, content_name: it?.item_name }) }
+  },
+  // Abgeschlossene Direktbuchung (Buchungsstrecke, nicht Sandbox). Keine Kundendaten.
+  purchase: p => {
+    const value = num(p.value)
+    const it = Array.isArray(p.items) ? (p.items[0] as Record<string, unknown> | undefined) : undefined
+    return {
+      name: 'Purchase',
+      params: opt({ value: value ?? 0, currency: 'EUR', content_type: 'product', content_ids: it?.item_id ? [it.item_id] : undefined, content_name: it?.item_name, num_items: num(it?.quantity) }),
+    }
+  },
   planner_start: () => ({ name: 'PlannerStart', params: {}, custom: true }),
   planner_step: p => ({ name: 'PlannerStep', params: opt({ step_number: p.step_number, step_name: p.step_name, destination: p.destination }), custom: true }),
   planner_yacht_select: p => ({ name: 'PlannerYachtSelect', params: opt({ yacht_model: p.yacht_model, destination: p.destination }), custom: true }),
@@ -152,7 +166,15 @@ export function trackMetaPageView(): string | undefined {
 }
 
 /** Meta-Gegenstueck zu einem GA4-Ereignis senden (falls es eines gibt). Gibt die eventID zurueck. */
+// view_item vor der Einwilligung merken: Wer per Anzeige auf einer Package-Seite landet, stimmt erst
+// danach zu. enableAnalytics() sendet es dann nach dem PageView nach (nur, wenn die Seite noch dieselbe ist).
+let wartendesViewItem: { params: Record<string, unknown>; pfad: string } | null = null
+
 export function trackMetaEvent(gaName: string, params: Record<string, unknown> = {}): string | undefined {
+  if (gaName === 'view_item' && (!active || !window.fbq)) {
+    wartendesViewItem = { params, pfad: window.location.pathname }
+    return undefined
+  }
   if (!active || !window.fbq) return undefined
   const map = META_EVENTS[gaName]
   if (!map) return undefined
@@ -161,4 +183,11 @@ export function trackMetaEvent(gaName: string, params: Record<string, unknown> =
   const eventID = newEventId()
   window.fbq(mapped.custom ? 'trackCustom' : 'track', mapped.name, mapped.params, { eventID })
   return eventID
+}
+
+/** Direkt nach der Einwilligung: gemerktes view_item der aktuellen Seite nachsenden. */
+export function flushWartendeMetaEvents() {
+  const w = wartendesViewItem
+  wartendesViewItem = null
+  if (w && w.pfad === window.location.pathname) trackMetaEvent('view_item', w.params)
 }
