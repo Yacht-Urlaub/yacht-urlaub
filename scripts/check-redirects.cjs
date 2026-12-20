@@ -100,6 +100,10 @@ async function main() {
     [EN, '/skipper', 404, '/__en/404.html'],
     [EN, '/charter/skipper-und-bord-service/', 301, `https://${EN}/charter/crew-charter/`],
     [EN, '/charter/crew-charter/', 200, null],
+    // Einsteiger-Seite: Alt-Variante mit genau einer 301 auf die kanonische Adresse
+    [DE, '/toerns/fuer-einsteiger/', 301, '/toerns/einsteiger/'],
+    [DE, '/toerns/fuer-einsteiger', 301, '/toerns/einsteiger/'],
+    [DE, '/toerns/einsteiger/', 200, null],
     // Tab-Weiterleitungen: absolute Location-URLs, Ziel auf der jeweiligen Domain
     [EN, '/yachts/sailing-yacht-monohull/', 301, `https://${EN}/yachts/#monohull`],
     [EN, '/yachts/sailing-catamaran/', 301, `https://${EN}/yachts/#katamaran`],

@@ -11,6 +11,7 @@ import { selectItemAttrs, pkgCategory } from '../engagement'
 import { useLang, enPkgSlugs, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
 import { LUXURY_PRICES, luxuryCard } from '../data/luxuryPrices'
 import { eurDe, type ProductInput } from '../lib/productSchema'
+import { einsteigerExtras, EINSTEIGER_MODIFIED } from '../data/einsteigerExtras'
 
 const enPkgPath: Record<string, string> = Object.fromEntries(Object.entries(enPkgSlugs).map(([slug, id]) => [id, slug]))
 
@@ -425,6 +426,9 @@ export default function ToernDetailPage() {
     .map(pid => pkgList.find(p => p.id === pid))
     .filter((p): p is NonNullable<typeof p> => !!p)
 
+  // Einsteiger-Seite (DE einsteiger / EN for-beginners): zusaetzliche Abschnitte, bestehende Inhalte bleiben unveraendert
+  const extras = data.id === 'einsteiger' || data.id === 'for-beginners' ? einsteigerExtras[lang] : null
+
   const { pathname } = useLocation()
   const base = isEnHost() ? BASE_EN : BASE_DE
   const pageUrl = `${base}${withSlash(pathname.replace(/\/+$/, '') || '/')}`
@@ -440,11 +444,22 @@ export default function ToernDetailPage() {
       ],
     },
   ]
-  if (data.faq && data.faq.length > 0) {
+  if (extras) {
+    schema.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: data.h1,
+      url: pageUrl,
+      inLanguage: lang,
+      dateModified: EINSTEIGER_MODIFIED,
+    })
+  }
+  const allFaq = [...(data.faq ?? []), ...(extras?.faq ?? [])]
+  if (allFaq.length > 0) {
     schema.push({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: data.faq.map(f => ({
+      mainEntity: allFaq.map(f => ({
         '@type': 'Question',
         name: f.q,
         acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -469,20 +484,30 @@ export default function ToernDetailPage() {
     },
   } : undefined
 
-  const faqBlock = data.faq && (
+  const faqBlock = (data.faq || extras) && (
         <section className="section" style={{ background: 'var(--gray-light)' }}>
           <div className="container" style={{ maxWidth: '760px' }}>
             <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.4rem', color: 'var(--navy)', marginBottom: '1.5rem' }}>
               {data.faqHeading ?? s.faqH}
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
-              {data.faq.map(f => (
+              {(data.faq ?? []).map(f => (
                 <div key={f.q} style={{ background: '#fff', borderRadius: '6px', padding: '1.25rem 1.5rem' }}>
                   <p style={{ color: 'var(--navy)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.35rem' }}>{f.q}</p>
                   <p style={{ color: 'var(--gray)', fontSize: '0.9rem', lineHeight: 1.6 }}>{f.a}</p>
                 </div>
               ))}
             </div>
+            {extras && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
+                {extras.faq.map(f => (
+                  <details key={f.q} className="ex-faq" style={{ background: '#fff', borderRadius: '6px' }}>
+                    <summary style={{ cursor: 'pointer', color: 'var(--navy)', fontWeight: 700, fontSize: '0.95rem', padding: '1.25rem 1.5rem', minHeight: '44px' }}>{f.q}</summary>
+                    <p style={{ color: 'var(--gray)', fontSize: '0.9rem', lineHeight: 1.6, margin: 0, padding: '0 1.5rem 1.25rem' }}>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            )}
             <Link to={s.faqHref} style={{ color: 'var(--blue)', fontWeight: 700, fontSize: '0.9rem' }}>{s.faqAll}</Link>
           </div>
         </section>
@@ -539,6 +564,18 @@ export default function ToernDetailPage() {
           </m.div>
         </div>
       </div>
+
+      {/* Einsteiger: Kurzantwort direkt unter dem Hero (steht im prerenderten HTML) */}
+      {extras && (
+        <section style={{ background: '#fff', padding: '2.5rem 0 0' }}>
+          <div className="container">
+            <div style={{ background: 'var(--blue-pale, #eaf4fb)', borderLeft: '4px solid var(--blue)', borderRadius: '4px', padding: '1.25rem 1.5rem', maxWidth: '860px' }}>
+              <p style={{ color: 'var(--blue)', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>{extras.answerLabel}</p>
+              <p style={{ color: 'var(--navy)', fontSize: '1.02rem', lineHeight: 1.7, margin: 0 }}>{extras.answer}</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Package-Teaser (echte Angebote wie auf der Originalseite) */}
       {teaserPackages.length > 0 && (
@@ -664,6 +701,84 @@ export default function ToernDetailPage() {
         </section>
       ))}
 
+      {/* Einsteiger: Kriterien-Tabelle, Kvarner vs. Kornaten, Routenkarten (nur ergaenzt, nichts ersetzt) */}
+      {extras && (
+        <>
+          <section className="section" style={{ background: 'var(--gray-light)' }}>
+            <div className="container">
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1.25rem', lineHeight: 1.3 }}>{extras.critH}</h2>
+              <div className="ex-scroll">
+                <table className="ex-table ex-stack">
+                  <thead><tr>{extras.critHead.map(h => <th key={h}>{h}</th>)}</tr></thead>
+                  <tbody>
+                    {extras.crit.map(r => (
+                      <tr key={r.k}>
+                        <td data-l={extras.critHead[0]}><strong>{r.k}</strong></td>
+                        <td data-l={extras.critHead[1]}>{r.why}</td>
+                        <td data-l={extras.critHead[2]}>{r.we}{r.link && <> <Link to={r.link.to} style={{ color: 'var(--blue)', fontWeight: 600 }}>{r.link.label}</Link></>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="section" style={{ background: '#fff' }}>
+            <div className="container">
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1.25rem', lineHeight: 1.3 }}>{extras.vsH}</h2>
+              <p style={{ color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.85, maxWidth: '860px', marginBottom: '1.5rem' }}>{extras.vsAnswer}</p>
+              <div className="ex-scroll">
+                <table className="ex-table ex-stack">
+                  <thead><tr>{extras.vsHead.map((h, i) => <th key={i}>{h || (lang === 'en' ? 'Topic' : 'Thema')}</th>)}</tr></thead>
+                  <tbody>
+                    {extras.vs.map(r => (
+                      <tr key={r.k}>
+                        <td data-l={extras.vsHead[0] || (lang === 'en' ? 'Topic' : 'Thema')}><strong>{r.k}</strong></td>
+                        {r.both
+                          ? <td colSpan={2} className="ex-both">{r.both}</td>
+                          : <>
+                              <td data-l={extras.vsHead[1]}>{r.kvarner}</td>
+                              <td data-l={extras.vsHead[2]}>{r.kornaten}</td>
+                            </>}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p style={{ marginTop: '1.25rem' }}><Link to={extras.vsLink.to} style={{ color: 'var(--blue)', fontWeight: 700, fontSize: '0.92rem' }}>{extras.vsLink.label}</Link></p>
+            </div>
+          </section>
+
+          <section className="section" style={{ background: 'var(--gray-light)' }}>
+            <div className="container">
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1.25rem', lineHeight: 1.3 }}>{extras.routesH}</h2>
+              <p style={{ color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.85, maxWidth: '860px', marginBottom: '1.5rem' }}>{extras.routesIntro}</p>
+              <div className="ex-routes">
+                {extras.routes.map(r => {
+                  const pkg = pkgList.find(p => p.id === r.id)
+                  if (!pkg) return null
+                  return (
+                    <div key={r.id} style={{ background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 2px 14px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column' }}>
+                      <div style={{ aspectRatio: '3 / 2', overflow: 'hidden' }}>
+                        <img src={pkg.cardImg} alt={pkg.title} width={800} height={533} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                          onError={e => { (e.target as HTMLImageElement).src = '/images/packages/default-header-image.jpg' }} />
+                      </div>
+                      <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
+                        <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '0.6rem' }}>{pkg.title}</h3>
+                        <p style={{ color: 'var(--gray)', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '0.35rem' }}><strong style={{ color: 'var(--navy)' }}>{extras.revierLabel}:</strong> {r.revier}</p>
+                        <p style={{ color: 'var(--gray)', fontSize: '0.88rem', lineHeight: 1.6, flex: 1, marginBottom: '1rem' }}><strong style={{ color: 'var(--navy)' }}>{extras.dauerLabel}:</strong> {r.dauer}</p>
+                        <Link to={pkgHref(pkg.id)} className="btn btn-primary" style={{ fontSize: '0.72rem', padding: '9px 16px', alignSelf: 'flex-start' }}>{extras.routeLabel}</Link>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       {/* FAQ (Einsteiger; bei Luxury hinter den Daten, siehe unten) */}
       {!data.luxury && faqBlock}
 
@@ -762,7 +877,22 @@ export default function ToernDetailPage() {
       {data.luxury && faqBlock}
 
       <style>{`
+        .ex-scroll { overflow-x: auto; }
+        .ex-table { border-collapse: collapse; width: 100%; background: #fff; }
+        .ex-table th, .ex-table td { text-align: left; vertical-align: top; padding: 14px 14px; border-bottom: 1px solid var(--gray-mid); font-size: 0.92rem; line-height: 1.6; color: var(--gray); }
+        .ex-table th { color: var(--navy); font-size: 0.85rem; background: var(--gray-light); }
+        .ex-table td strong { color: var(--navy); }
+        .ex-routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+        .ex-faq summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
         @media (max-width: 1000px) { .teaser-grid { grid-template-columns: 1fr 1fr !important; } }
+        @media (max-width: 900px) { .ex-routes { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 600px) {
+          .ex-stack thead { display: none; }
+          .ex-stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--gray-mid); }
+          .ex-stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 7.5em; }
+          .ex-stack td::before { content: attr(data-l); float: inline-start; width: 7em; margin-inline-start: -7.5em; font-size: 0.78rem; color: var(--navy); font-weight: 700; }
+          .ex-stack td.ex-both { padding-inline-start: 0; }
+        }
         @media (max-width: 900px) {
           .content-grid { grid-template-columns: 1fr !important; direction: ltr !important; }
           .luxury-grid { grid-template-columns: 1fr !important; }
