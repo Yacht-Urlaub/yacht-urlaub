@@ -343,7 +343,7 @@ export default function SailAwayPage() {
               </div>
               {failed && (
                 <p style={{ fontSize: '0.82rem', color: '#e53e3e', marginBottom: '0.75rem', lineHeight: 1.5 }}>
-                  Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@yacht-urlaub.net.
+                  Deine Anfrage konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib an info@yacht-urlaub.net.
                 </p>
               )}
               <button type="submit" disabled={sending} className="btn btn-primary" style={{ fontSize: '0.95rem', padding: '14px 40px', opacity: sending ? 0.6 : 1 }}>

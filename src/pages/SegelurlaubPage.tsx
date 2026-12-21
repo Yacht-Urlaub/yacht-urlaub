@@ -32,16 +32,16 @@ const T = {
     seoTitle: 'Segelurlaub mit Skipper – Kroatien, Griechenland & Karibik',
     seoDesc:
       'Segelurlaub mit Skipper: Kroatien, Griechenland, Karibik & Seychellen. Ohne Vorkenntnisse, persönliche Beratung, über 10 Jahre Erfahrung. Jetzt anfragen.',
-    h1: 'Segelurlaub – Ihr Urlaub auf dem Meer',
+    h1: 'Segelurlaub – dein Urlaub auf dem Meer',
     heroAlt: 'Segelurlaub: Eine Frau auf dem Vordeck einer Segelyacht blickt über das blaue Meer auf eine Küste',
     intro:
-      'Segelurlaub heißt: jeden Tag eine andere Bucht, abends ein neuer Hafen – und Ihr Skipper bringt Sie sicher hin. Ohne Vorkenntnisse, ohne Kofferpacken, mit persönlicher Beratung.',
+      'Segelurlaub heißt: jeden Tag eine andere Bucht, abends ein neuer Hafen – und dein Skipper bringt dich sicher hin. Ohne Vorkenntnisse, ohne Kofferpacken, mit persönlicher Beratung.',
     btnPk: 'Packages ansehen', btnReq: 'Anfrage starten',
     what: {
       h: 'Was ist ein Segelurlaub?',
       p: [
-        'Ein Segelurlaub ist eine Urlaubsreise auf einer Yacht: Sie wohnen an Bord, und die Yacht bringt Sie von Bucht zu Bucht und von Hafen zu Hafen. Statt eines Hotelzimmers haben Sie eine eigene Kabine, statt täglichem Kofferpacken jeden Tag einen neuen Ausblick. Gesegelt wird meist nur ein Teil des Tages – dazwischen wird gebadet, geschnorchelt, in einer Taverne zu Mittag gegessen und am Abend durch den Hafenort geschlendert.',
-        'Dafür müssen Sie weder segeln können noch einen Schein besitzen. Bei unseren Reisen sind ein erfahrener Skipper und eine komfortable Yacht dabei; ob Sie mit anpacken oder einfach die Aussicht genießen, entscheiden Sie selbst. Wer zum ersten Mal an Bord geht, findet alles Wichtige in unserem',
+        'Ein Segelurlaub ist eine Urlaubsreise auf einer Yacht: Du wohnst an Bord, und die Yacht bringt dich von Bucht zu Bucht und von Hafen zu Hafen. Statt eines Hotelzimmers hast du eine eigene Kabine, statt täglichem Kofferpacken jeden Tag einen neuen Ausblick. Gesegelt wird meist nur ein Teil des Tages – dazwischen wird gebadet, geschnorchelt, in einer Taverne zu Mittag gegessen und am Abend durch den Hafenort geschlendert.',
+        'Dafür musst du weder segeln können noch einen Schein besitzen. Bei unseren Reisen sind ein erfahrener Skipper und eine komfortable Yacht dabei; ob du mit anpackst oder einfach die Aussicht genießt, entscheidest du selbst. Wer zum ersten Mal an Bord geht, findet alles Wichtige in unserem',
       ],
       linkLabel: 'Segelurlaub für Anfänger', linkTo: '/toerns/einsteiger',
       after: '. Wer schon Erfahrung hat, darf natürlich selbst ans Ruder.',
@@ -50,27 +50,27 @@ const T = {
     },
     how: {
       h: 'Segelurlaub mit Skipper oder selbst segeln?',
-      intro: 'Es gibt drei Wege, einen Segelurlaub zu organisieren. Welcher passt, hängt von Ihrer Erfahrung und Ihrer Gruppe ab.',
+      intro: 'Es gibt drei Wege, einen Segelurlaub zu organisieren. Welcher passt, hängt von deiner Erfahrung und deiner Gruppe ab.',
       cards: [
         {
           title: 'Mit Skipper',
-          text: 'Der Skipper übernimmt Navigation, Sicherheit und Anlegemanöver. Sie brauchen keine Vorkenntnisse und keinen Schein. Unsere Packages werden mit Skipper gebucht – für die meisten Gäste der entspannteste Weg.',
+          text: 'Der Skipper übernimmt Navigation, Sicherheit und Anlegemanöver. Du brauchst keine Vorkenntnisse und keinen Schein. Unsere Packages werden mit Skipper gebucht – für die meisten Gäste der entspannteste Weg.',
           link: [{ to: '/charter/skipper-und-bord-service', label: 'Skipper- und Bord-Service' }],
         },
         {
           title: 'Selbst segeln (Bareboat)',
-          text: 'Sie chartern die Yacht ohne Skipper und führen sie selbst. Dafür sind in der Regel ein Bootsführerschein und Segelerfahrung nötig. Wir beraten Sie zu Yacht, Revier und Termin.',
+          text: 'Du charterst die Yacht ohne Skipper und führst sie selbst. Dafür sind in der Regel ein Bootsführerschein und Segelerfahrung nötig. Wir beraten dich zu Yacht, Revier und Termin.',
           link: [{ to: '/charter', label: 'Yacht-Charter anfragen' }],
         },
         {
           title: 'Mit Crew',
-          text: 'Zusätzlich zum Skipper kümmert sich Bordservice um Verpflegung und Sauberkeit an Bord. Sie lehnen sich zurück und genießen – auch das lässt sich zubuchen.',
+          text: 'Zusätzlich zum Skipper kümmert sich Bordservice um Verpflegung und Sauberkeit an Bord. Du lehnst dich zurück und genießt – auch das lässt sich zubuchen.',
           link: [{ to: '/charter/skipper-und-bord-service', label: 'Crew und Bordservice' }],
         },
       ] as Card[],
     },
     reviere: {
-      h: 'Die schönsten Reviere für Ihren Segelurlaub',
+      h: 'Die schönsten Reviere für deinen Segelurlaub',
       intro: 'Ob kurze Etappen in Kroatien, Inselhüpfen in Griechenland, Buchten in der Türkei oder Karibik im Winter: Hier sind unsere Reviere im Überblick.',
       season: 'Beste Reisezeit',
       cards: [
@@ -116,7 +116,7 @@ const T = {
         },
         {
           id: 'balearen', title: 'Segelurlaub auf den Balearen',
-          text: 'Mallorca, Menorca und der Nationalpark Cabrera: Mittelmeer-Flair in kurzer Flugdistanz. Reisen stellen wir individuell für Sie zusammen.',
+          text: 'Mallorca, Menorca und der Nationalpark Cabrera: Mittelmeer-Flair in kurzer Flugdistanz. Reisen stellen wir individuell für dich zusammen.',
           link: [
             { to: '/destinationen/balearen', label: 'Revier Balearen' },
             { to: '/toernberichte/mallorca-menorca-cabrera', label: 'Törnbericht Balearen' },
@@ -184,17 +184,17 @@ const T = {
       intro: 'Unsere Packages starten bei',
       introMid: 'pro Person. Der Basis-Preis umfasst die Yacht mit Übernachtung an Bord und den Skipper. Die Preise der einzelnen Reisen:',
       per: 'pro Person', from: 'ab', onReq: 'Preise je Woche und Yacht auf der Reiseseite', toOffer: 'Zum Angebot',
-      note: 'Dazu kommen je nach Reise Endreinigung (ca. 20–40 € pro Person), Proviant, Sprit und Hafengebühren. Was genau enthalten ist, steht bei jedem Package; eine Aufstellung finden Sie in unseren',
+      note: 'Dazu kommen je nach Reise Endreinigung (ca. 20–40 € pro Person), Proviant, Sprit und Hafengebühren. Was genau enthalten ist, steht bei jedem Package; eine Aufstellung findest du in unseren',
       noteLink: 'häufigen Fragen', noteLinkTo: '/faq',
-      noteEnd: '. Für Reisen ohne Package (z. B. Balearen, Kanaren, Seychellen) erstellen wir Ihnen ein Angebot auf Anfrage.',
+      noteEnd: '. Für Reisen ohne Package (z. B. Balearen, Kanaren, Seychellen) erstellen wir dir auf Anfrage ein Angebot.',
       portoHeli: 'Segeln ab Porto Heli',
     },
     day: {
       h: 'Ein Tag an Bord',
-      intro: 'So kann ein Tag auf Ihrem Segelurlaub aussehen – je nach Wetter und Wunsch passt der Skipper den Ablauf an.',
+      intro: 'So kann ein Tag in deinem Segelurlaub aussehen – je nach Wetter und Wunsch passt der Skipper den Ablauf an.',
       steps: [
-        { t: 'Morgens', x: 'Kaffee im Cockpit, ein erster Sprung ins Wasser. Beim Frühstück besprechen Sie mit dem Skipper die Etappe des Tages.' },
-        { t: 'Vormittag', x: 'Leinen los. Wenn der Wind passt, werden die Segel gesetzt, sonst hilft der Motor. Sie steuern mit, dösen im Netz oder schauen einfach zu.' },
+        { t: 'Morgens', x: 'Kaffee im Cockpit, ein erster Sprung ins Wasser. Beim Frühstück besprichst du mit dem Skipper die Etappe des Tages.' },
+        { t: 'Vormittag', x: 'Leinen los. Wenn der Wind passt, werden die Segel gesetzt, sonst hilft der Motor. Du steuerst mit, döst im Netz oder schaust einfach zu.' },
         { t: 'Mittag', x: 'Der Anker fällt in einer ruhigen Bucht: schwimmen, schnorcheln, Snack an Bord, Pause im Schatten.' },
         { t: 'Nachmittag', x: 'Weiterfahrt zum nächsten Ziel oder mit dem Beiboot an Land – zu einem Strand, einer Altstadt oder einem Aussichtspunkt.' },
         { t: 'Abend', x: 'Im Hafen oder vor Anker: Abendessen in einer Konoba oder Taverne, oder Grillen an Bord. Der Skipper kennt die besten Adressen vor Ort.' },
@@ -205,12 +205,12 @@ const T = {
       all: 'Alle Fragen und Antworten ansehen »', allTo: '/faq',
       items: [
         { q: 'Wann ist die beste Reisezeit für einen Segelurlaub?', a: 'In Kroatien, Griechenland, der Türkei und auf den Balearen von April bzw. Mai bis Oktober, in der Karibik und in Thailand von November bis April, auf den Kanaren ganzjährig. Der Hochsommer ist am wärmsten, Frühjahr und Herbst sind ruhiger und milder.' },
-        { q: 'Wie viele Personen können mitreisen?', a: 'Unsere Packages sind für Gruppen von etwa 4 bis 12 Personen ausgelegt; die Mindestteilnehmerzahl liegt bei 4 Personen, bei Katamaranen bei 6. Für Einzelreisende und Paare gibt es Kabinen-Angebote, bei denen Sie einen Platz auf einer Yacht buchen.' },
-        { q: 'Brauche ich einen Segelschein oder Segelerfahrung?', a: 'Nein. Bei Reisen mit Skipper sind weder Vorkenntnisse noch ein Bootsführerschein nötig. Wer ohne Skipper segeln möchte, braucht in der Regel einen Bootsführerschein; dazu beraten wir Sie gerne.' },
+        { q: 'Wie viele Personen können mitreisen?', a: 'Unsere Packages sind für Gruppen von etwa 4 bis 12 Personen ausgelegt; die Mindestteilnehmerzahl liegt bei 4 Personen, bei Katamaranen bei 6. Für Einzelreisende und Paare gibt es Kabinen-Angebote, bei denen du einen Platz auf einer Yacht buchst.' },
+        { q: 'Brauche ich einen Segelschein oder Segelerfahrung?', a: 'Nein. Bei Reisen mit Skipper sind weder Vorkenntnisse noch ein Bootsführerschein nötig. Wer ohne Skipper segeln möchte, braucht in der Regel einen Bootsführerschein; dazu beraten wir dich gerne.' },
         { q: 'Was ist im Preis enthalten?', a: 'Im Basis-Preis sind die Yacht mit Übernachtung an Bord und der Skipper enthalten. Nicht enthalten sind unter anderem Endreinigung, Sprit, Hafengebühren, Proviant und die Anreise. Einiges davon lässt sich als Zusatzpaket buchen, zum Beispiel eine Spritpauschale oder das Comfort-Package.' },
-        { q: 'Kann ich eine einzelne Kabine buchen?', a: 'Ja. In unseren Kabinen-Angeboten, zum Beispiel in Dubrovnik, auf den BVI oder in Thailand, buchen Sie eine Kabine auf einer Gemeinschaftsyacht.' },
-        { q: 'Ist ein Segelurlaub für Kinder geeignet?', a: 'Ja, Kinder sind willkommen. Ein festes Mindestalter gibt es nicht; ob die Reise für Ihr Kind passt, entscheiden Sie als Eltern. Bei der Wahl von Route und Reisezeit für Ihren Segelurlaub mit Familie beraten wir Sie persönlich.' },
-        { q: 'Wann sollte ich einen Segelurlaub buchen?', a: 'Je früher, desto größer die Auswahl an Yachten und Wunschterminen, vor allem für den Sommer und die Ferienzeiten. Eine Anfrage ist unverbindlich; auf ein individuelles Angebot haben Sie sieben Tage Zeit für die Reservierung.' },
+        { q: 'Kann ich eine einzelne Kabine buchen?', a: 'Ja. In unseren Kabinen-Angeboten, zum Beispiel in Dubrovnik, auf den BVI oder in Thailand, buchst du eine Kabine auf einer Gemeinschaftsyacht.' },
+        { q: 'Ist ein Segelurlaub für Kinder geeignet?', a: 'Ja, Kinder sind willkommen. Ein festes Mindestalter gibt es nicht; ob die Reise für dein Kind passt, entscheidet ihr als Eltern. Bei der Wahl von Route und Reisezeit für euren Segelurlaub mit Familie beraten wir euch persönlich.' },
+        { q: 'Wann sollte ich einen Segelurlaub buchen?', a: 'Je früher, desto größer die Auswahl an Yachten und Wunschterminen, vor allem für den Sommer und die Ferienzeiten. Eine Anfrage ist unverbindlich; auf ein individuelles Angebot hast du sieben Tage Zeit für die Reservierung.' },
         { q: 'Wie lange dauert ein Segelurlaub?', a: 'Typisch ist eine Woche (7 Tage); je nach Package sind auch 10 oder 14 Tage möglich.' },
       ],
     },

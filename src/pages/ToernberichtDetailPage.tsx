@@ -11,8 +11,8 @@ import { useLang, isEnHost, BASE_DE, BASE_EN } from '../i18n'
 const dd = {
   de: {
     base: '/toernberichte', home: 'Start', list: 'Törnberichte',
-    ctaHeading: 'Lust auf Ihren eigenen Törn?',
-    ctaText: 'Starten Sie jetzt Ihre unverbindliche Anfrage — oder stöbern Sie weiter in unseren Törnberichten.',
+    ctaHeading: 'Lust auf deinen eigenen Törn?',
+    ctaText: 'Starte jetzt deine unverbindliche Anfrage — oder stöbere weiter in unseren Törnberichten.',
     ctaRequest: 'ANFRAGE STARTEN', ctaBack: '← Alle Törnberichte', planer: '/urlaubsplaner',
     seoSuffix: 'Törnbericht',
   },

@@ -128,7 +128,7 @@ export function faqsFor(m: Model, lang: 'de' | 'en' = 'de'): [string, string][] 
   return [
     ...m.faq,
     ...base,
-    ['Kann ich mit oder ohne Skipper chartern?', 'Beides ist möglich. Ohne Skipper brauchen Sie einen gültigen Bootsführerschein und Erfahrung, je nach Revier auch ein Funkzeugnis. Mit Skipper übernimmt er Navigation und Manöver – und Sie genießen die Woche.'],
-    [`Was kostet eine Woche auf der ${m.name}?`, 'Das hängt von Revier, Saison und Baujahr ab. Sie bekommen von uns ein Angebot mit allen Nebenkosten, damit Sie vorher wissen, was die Woche kostet.'],
+    ['Kann ich mit oder ohne Skipper chartern?', 'Beides ist möglich. Ohne Skipper brauchst du einen gültigen Bootsführerschein und Erfahrung, je nach Revier auch ein Funkzeugnis. Mit Skipper übernimmt er Navigation und Manöver – und du genießt die Woche.'],
+    [`Was kostet eine Woche auf der ${m.name}?`, 'Das hängt von Revier, Saison und Baujahr ab. Du bekommst von uns ein Angebot mit allen Nebenkosten, damit du vorher weißt, was die Woche kostet.'],
   ]
 }

@@ -14,7 +14,7 @@ const destMeta: Record<string, { de: string; en: string }> = {
     en: 'Sailing holiday in Croatia: over 1,200 islands, turquoise water and historic towns. Cruises in Dalmatia, Istria and the Kornati Islands – for beginners and experts alike.',
   },
   griechenland: {
-    de: 'Segelurlaub Griechenland: Ionische Inseln, Kykladen und Dodekanes. Erleben Sie Mykonos, Santorini und Korfu vom Wasser aus – mit oder ohne Skipper.',
+    de: 'Segelurlaub Griechenland: Ionische Inseln, Kykladen und Dodekanes. Erlebe Mykonos, Santorini und Korfu vom Wasser aus – mit oder ohne Skipper.',
     en: 'Sailing holiday in Greece: the Ionian Islands, the Cyclades and the Dodecanese. Experience Mykonos, Santorini and Corfu from the water – with or without a skipper.',
   },
   balearen: {
@@ -57,7 +57,7 @@ export default function DestinationPage() {
   const meta = destMeta[dest.id]
   const description = meta?.[lang] ?? (lang === 'en'
     ? `Sailing holiday ${dest.name} with Yacht-Holiday. Discover the most beautiful bays and cruising areas.`
-    : `Segelurlaub ${dest.name} mit Yacht-Urlaub. Entdecken Sie die schönsten Buchten und Reviere.`)
+    : `Segelurlaub ${dest.name} mit Yacht-Urlaub. Entdecke die schönsten Buchten und Reviere.`)
   const base = isEnHost() ? BASE_EN : BASE_DE
   const schema = {
     '@context': 'https://schema.org',

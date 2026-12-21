@@ -26,7 +26,7 @@ const DATE_MODIFIED = '2026-12-20'
 const OPTIONS = [
   {
     top: true, who: 'Für Einsteiger & Entspannte', name: 'Nur Skipper',
-    text: 'Der Skipper segelt, Sie genießen. Kochen und Einkauf organisieren Sie als Gruppe selbst oder Sie gehen abends essen.',
+    text: 'Der Skipper segelt, du genießt. Kochen und Einkaufen organisiert ihr als Gruppe selbst, oder ihr geht abends essen.',
     list: ['Sicheres Navigieren, An- & Ablegen', 'Revier- und Restauranttipps', 'Mitsegeln möglich, nie Pflicht'],
   },
   {
@@ -36,7 +36,7 @@ const OPTIONS = [
   },
   {
     who: 'Für Paare & Alleinreisende', name: 'Kabine auf einem Crew-Törn',
-    text: 'Sie buchen nicht die ganze Yacht, sondern eine Kabine bzw. Koje auf einem unserer Törns. Skipper und Route sind schon dabei.',
+    text: 'Du buchst nicht die ganze Yacht, sondern eine Kabine bzw. Koje auf einem unserer Törns. Skipper und Route sind schon dabei.',
     list: ['Ideal ohne eigene Gruppe', 'Feste Termine und Routen'], toerns: true,
   },
 ]
@@ -93,19 +93,19 @@ const INKLUSIVE: [string, string, string, string][] = [
 const STEPS: [string, string][] = [
   ['Anfrage senden', 'Revier, Termin, Personenzahl und gewünschte Crew angeben, mit oder ohne eigene Yacht.'],
   ['Angebot erhalten', 'Wir schlagen Yacht und Crew vor und schicken das Angebot mit allen Leistungen.'],
-  ['Skipper kennenlernen', 'Vor der Abreise meldet sich Ihr Skipper und plant die Route mit Ihnen. Eine Törnbesprechung ist optional.'],
+  ['Skipper kennenlernen', 'Vor der Abreise meldet sich dein Skipper und plant die Route mit dir. Eine Törnbesprechung ist optional.'],
   ['Ablegen', 'Einchecken, Bordkasse einrichten, los geht’s. Die Crew kümmert sich um den Rest.'],
 ]
 
 const FAQ: [string, string][] = [
-  ['Brauche ich einen Segelschein, wenn ich einen Skipper buche?', 'Nein. Der Skipper ist für die Yacht verantwortlich und navigiert. Sie brauchen weder Schein noch Segelerfahrung.'],
-  ['Muss ich beim Segeln mithelfen?', 'Nein. Mithelfen und Mitsegeln ist gern gesehen, aber kein Muss. Sie können Leinen und Steuer übernehmen oder einfach entspannen.'],
-  ['Wo schläft der Skipper?', 'Der Skipper belegt eine eigene Kabine an Bord. So bleibt der Salon für Ihre Gruppe frei. Auch der Bordservice braucht einen eigenen Schlafplatz.'],
-  ['Kocht der Skipper?', 'Nein. Kochen, Einkaufen und Abwasch übernimmt der Bordservice (Hostess oder Koch), den Sie dazubuchen können.'],
-  ['Kann ich Skipper oder Hostess zu meiner eigenen Charteryacht buchen?', 'Ja. Sie können Personal auch zu einer Yacht buchen, die Sie bereits gechartert haben.'],
-  ['Woher kommen Ihre Skipper?', 'Unsere Vertrauens-Skipper sind handverlesen: Wir wählen sie gezielt für jede Crew aus, schulen und briefen sie vorab und entsenden sie direkt. Kein kurzfristig vor Ort angeheuerter Skipper, keine Fremdfirmen oder Dritte.'],
-  ['Wer passt auf die Kinder auf?', 'Weder Skipper noch Bordservice übernehmen die Kinderbetreuung. Dafür können Sie eine Nanny dazubuchen.'],
-  ['Was kostet ein Skipper pro Tag?', 'Das hängt von Revier, Saison und Dauer ab. Die Verpflegung des Skippers läuft über die Bordkasse. Ein genaues Angebot erhalten Sie über die Anfrage.'],
+  ['Brauche ich einen Segelschein, wenn ich einen Skipper buche?', 'Nein. Der Skipper ist für die Yacht verantwortlich und navigiert. Du brauchst weder Schein noch Segelerfahrung.'],
+  ['Muss ich beim Segeln mithelfen?', 'Nein. Mithelfen und Mitsegeln ist gern gesehen, aber kein Muss. Du kannst Leinen und Steuer übernehmen oder einfach entspannen.'],
+  ['Wo schläft der Skipper?', 'Der Skipper belegt eine eigene Kabine an Bord. So bleibt der Salon für eure Gruppe frei. Auch der Bordservice braucht einen eigenen Schlafplatz.'],
+  ['Kocht der Skipper?', 'Nein. Kochen, Einkaufen und Abwasch übernimmt der Bordservice (Hostess oder Koch), den du dazubuchen kannst.'],
+  ['Kann ich Skipper oder Hostess zu meiner eigenen Charteryacht buchen?', 'Ja. Du kannst Personal auch zu einer Yacht buchen, die du bereits gechartert hast.'],
+  ['Woher kommen eure Skipper?', 'Unsere Vertrauens-Skipper sind handverlesen: Wir wählen sie gezielt für jede Crew aus, schulen und briefen sie vorab und entsenden sie direkt. Kein kurzfristig vor Ort angeheuerter Skipper, keine Fremdfirmen oder Dritte.'],
+  ['Wer passt auf die Kinder auf?', 'Weder Skipper noch Bordservice übernehmen die Kinderbetreuung. Dafür kannst du eine Nanny dazubuchen.'],
+  ['Was kostet ein Skipper pro Tag?', 'Das hängt von Revier, Saison und Dauer ab. Die Verpflegung des Skippers läuft über die Bordkasse. Ein genaues Angebot bekommst du über die Anfrage.'],
 ]
 
 const JUMP: [string, string][] = [
@@ -303,13 +303,13 @@ export default function SkipperServicePage() {
               <Link to="/">Start</Link> › <Link to="/charter">Charter</Link> › Skipper und Bordservice
             </nav>
             <h1>Skipper und Bordservice – Yachturlaub mit Crew</h1>
-            <div className="sk-answer"><b>Kurz gesagt</b>Bei einem Yachturlaub mit Crew übernimmt ein professioneller Skipper Navigation, An- und Ablegen. Auf Wunsch kauft eine Hostess bzw. ein Koch ein, kocht und hält Küche und Salon sauber. Sie brauchen keinen Segelschein und müssen nicht mitsegeln. Die Crew können Sie zu einem unserer Törns oder zu einer bereits gecharterten Yacht dazubuchen.</div>
+            <div className="sk-answer"><b>Kurz gesagt</b>Bei einem Yachturlaub mit Crew übernimmt ein professioneller Skipper Navigation, An- und Ablegen. Auf Wunsch kauft eine Hostess bzw. ein Koch ein, kocht und hält Küche und Salon sauber. Du brauchst keinen Segelschein und musst nicht mitsegeln. Die Crew kannst du zu einem unserer Törns oder zu einer bereits gecharterten Yacht dazubuchen.</div>
             <div className="sk-cta">
               <a className="btn btn-primary" href="#anfrage">Crew anfragen</a>
               <a className="btn btn-outline" href="#optionen">Optionen vergleichen</a>
             </div>
             <div className="sk-facts">
-              <span><b>Handverlesene Skipper von Yacht-Urlaub</b>„Vertrauens-Skipper“: gezielt für Sie ausgewählt &amp; gebrieft</span>
+              <span><b>Handverlesene Skipper von Yacht-Urlaub</b>„Vertrauens-Skipper“: gezielt für dich ausgewählt &amp; gebrieft</span>
               <span><b>Kontakt vor Abreise</b>Routenplanung mit dem Skipper</span>
               <span><b>Auch zur eigenen Yacht</b>Personal einzeln zubuchbar</span>
             </div>
@@ -335,8 +335,8 @@ export default function SkipperServicePage() {
       {/* Optionen */}
       <section id="optionen" className="sk-sea">
         <div className="sk-w">
-          <h2>Welche Crew-Option passt zu Ihnen?</h2>
-          <p className="sk-lead">Drei Varianten, je nachdem, wie viel Sie an Bord selbst machen möchten. Personal können Sie auch zu einer Yacht buchen, die Sie bereits gechartert haben.</p>
+          <h2>Welche Crew-Option passt zu dir?</h2>
+          <p className="sk-lead">Drei Varianten, je nachdem, wie viel ihr an Bord selbst machen wollt. Personal kannst du auch zu einer Yacht buchen, die du bereits gechartert hast.</p>
           <div className="sk-opts">
             {OPTIONS.map(o => (
               <div key={o.name} className={`sk-opt${o.top ? ' top' : ''}`}>
@@ -359,9 +359,9 @@ export default function SkipperServicePage() {
         <div className="sk-w sk-two">
           <div>
             <h2>Was macht der Skipper an Bord?</h2>
-            <p>Der Skipper navigiert die Yacht sicher von Hafen zu Hafen, legt selbstständig an und ab und kennt das Revier aus erster Hand. Mithelfen und Mitsegeln ist willkommen, aber kein Muss: Sie können Leinen und Steuer übernehmen oder sich einfach zurücklehnen.</p>
-            <p>Schon vor der Abreise meldet sich Ihr Skipper, um die Route mit Ihnen zu planen. Auf Wunsch gibt es zusätzlich eine Törnbesprechung zum persönlichen Kennenlernen.</p>
-            <div className="sk-trust"><b>Vertrauens-Skipper: handverlesen von Yacht-Urlaub</b><p>Kein Zufallsskipper, der wenige Tage vorher vor Ort angeheuert wird. Wir wählen Ihren Skipper gezielt für Ihre Crew aus, schulen ihn und briefen ihn vorab zu Route, Wünschen und Erfahrung an Bord. Keine Fremdfirmen, keine Vermittlung über Dritte.</p></div>
+            <p>Der Skipper navigiert die Yacht sicher von Hafen zu Hafen, legt selbstständig an und ab und kennt das Revier aus erster Hand. Mithelfen und Mitsegeln ist willkommen, aber kein Muss: Du kannst Leinen und Steuer übernehmen oder dich einfach zurücklehnen.</p>
+            <p>Schon vor der Abreise meldet sich dein Skipper, um die Route mit dir zu planen. Auf Wunsch gibt es zusätzlich eine Törnbesprechung zum persönlichen Kennenlernen.</p>
+            <div className="sk-trust"><b>Vertrauens-Skipper: handverlesen von Yacht-Urlaub</b><p>Kein Zufallsskipper, der wenige Tage vorher vor Ort angeheuert wird. Wir wählen deinen Skipper gezielt für deine Crew aus, schulen ihn und briefen ihn vorab zu Route, Wünschen und Erfahrung an Bord. Keine Fremdfirmen, keine Vermittlung über Dritte.</p></div>
             <p>Der Skipper belegt eine eigene Kabine und wird nach seemännischem Brauch aus der Bordkasse mitverpflegt. <Link to="/crew" style={{ color: 'var(--blue)' }}>Unser Stamm-Personal kennenlernen »</Link></p>
           </div>
           <div>
@@ -391,9 +391,9 @@ export default function SkipperServicePage() {
           </div>
           <div>
             <h2>Hostess &amp; Koch: der Bordservice</h2>
-            <p>Mit Bordservice müssen Sie sich um nichts kümmern, was mit Essen zu tun hat. Die Hostess bzw. der Koch erledigt den Einkauf vor dem Start, bereitet Frühstück und Mittagssnack zu und kocht nach Absprache das Abendessen. Danach wird gespült und die Küche aufgeräumt. Der Skipper bleibt am Steuer, Sie haben Urlaub.</p>
+            <p>Mit Bordservice musst du dich um nichts kümmern, was mit Essen zu tun hat. Die Hostess bzw. der Koch erledigt den Einkauf vor dem Start, bereitet Frühstück und Mittagssnack zu und kocht nach Absprache das Abendessen. Danach wird gespült und die Küche aufgeräumt. Der Skipper bleibt am Steuer, du hast Urlaub.</p>
             <DoDont yesTitle="Der Bordservice …" yes={BORD_YES} noTitle="Der Bordservice … nicht" no={BORD_NO} />
-            <p style={{ fontSize: '.9rem', color: 'var(--gray)' }}>Der Bordservice braucht einen eigenen Schlafplatz an Bord. Planen Sie bei der Yachtwahl also eine Kabine mehr ein.</p>
+            <p style={{ fontSize: '.9rem', color: 'var(--gray)' }}>Der Bordservice braucht einen eigenen Schlafplatz an Bord. Plan bei der Yachtwahl also eine Kabine mehr ein.</p>
           </div>
         </div>
       </section>
@@ -402,7 +402,7 @@ export default function SkipperServicePage() {
       <section id="inklusive">
         <div className="sk-w">
           <h2>All-inclusive mit Crew: Was ist drin, was nicht?</h2>
-          <p className="sk-lead">Die Grundfrage hinter „Katamaran mit Skipper und Hostess all inclusive“: Was zahlen Sie im Angebot, was über die Bordkasse vor Ort?</p>
+          <p className="sk-lead">Die Grundfrage hinter „Katamaran mit Skipper und Hostess all inclusive“: Was zahlst du im Angebot, was über die Bordkasse vor Ort?</p>
           <div className="sk-scroll">
             <table className="sk-stack">
               <thead><tr><th>Posten</th><th>Im Crew-Angebot</th><th>Bordkasse vor Ort</th><th>Hinweis</th></tr></thead>
@@ -426,7 +426,7 @@ export default function SkipperServicePage() {
         <div className="sk-w sk-two">
           <div>
             <h2>Yachturlaub mit Crew und Kindern</h2>
-            <p>Gerade Familien profitieren von einer Crew: Der Skipper wählt geschützte Buchten und kurze Etappen, und die Eltern müssen nicht gleichzeitig segeln und auf die Kinder achten. Wichtig ist, dass weder Skipper noch Bordservice die Kinderbetreuung übernehmen. Dafür können Sie eine Nanny dazubuchen.</p>
+            <p>Gerade Familien profitieren von einer Crew: Der Skipper wählt geschützte Buchten und kurze Etappen, und die Eltern müssen nicht gleichzeitig segeln und auf die Kinder achten. Wichtig ist, dass weder Skipper noch Bordservice die Kinderbetreuung übernehmen. Dafür kannst du eine Nanny dazubuchen.</p>
             <p>Für Familien eignet sich meist ein Segelkatamaran: Er liegt ruhig im Wasser, krängt kaum und bietet viel Platz an Deck. <Link to="/toerns/familien" style={{ color: 'var(--blue)' }}>Familientörns ansehen »</Link></p>
           </div>
           <div className="sk-dos" style={{ gridTemplateColumns: 'minmax(0,1fr)' }}>
@@ -435,7 +435,7 @@ export default function SkipperServicePage() {
               <ul>
                 <li>Rettungswesten in Kindergrößen vorab anfragen</li>
                 <li>Nanny bzw. Kinderbetreuung an Bord zubuchbar</li>
-                <li>Route und Etappenlänge planen Sie gemeinsam mit dem Skipper vor der Abreise</li>
+                <li>Route und Etappenlänge planst du gemeinsam mit dem Skipper vor der Abreise</li>
                 <li>Katamaran: getrennte Kabinen, große Netze am Bug, stabil vor Anker</li>
               </ul>
             </div>
@@ -446,7 +446,7 @@ export default function SkipperServicePage() {
       {/* Ablauf */}
       <section id="ablauf">
         <div className="sk-w">
-          <h2>So buchen Sie Ihre Crew – in 4 Schritten</h2>
+          <h2>So buchst du deine Crew – in 4 Schritten</h2>
           <ol className="sk-steps">
             {STEPS.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}
           </ol>
@@ -467,19 +467,19 @@ export default function SkipperServicePage() {
       <section id="anfrage">
         <div className="sk-w sk-two">
           <div>
-            <h2>Crew für Ihren Yachturlaub anfragen</h2>
-            <p>Sagen Sie uns, wann und wo es hingehen soll. Wir melden uns mit einem passenden Vorschlag für Yacht und Crew. Sie haben bereits eine Yacht gechartert? Dann buchen wir nur das Personal dazu.</p>
+            <h2>Crew für deinen Yachturlaub anfragen</h2>
+            <p>Sag uns, wann und wo es hingehen soll. Wir melden uns mit einem passenden Vorschlag für Yacht und Crew. Du hast schon eine Yacht gechartert? Dann buchen wir nur das Personal dazu.</p>
             <p>Lieber direkt sprechen? Kontakt über <Link to="/kontakt">yacht-urlaub.net/kontakt</Link></p>
           </div>
           {sent ? (
-            <div className="sk-ok" role="status">Vielen Dank! Ihre Anfrage wurde übermittelt — wir melden uns schnellstmöglich.</div>
+            <div className="sk-ok" role="status">Vielen Dank! Deine Anfrage wurde übermittelt — wir melden uns schnellstmöglich.</div>
           ) : (
             <form className="sk-form" onSubmit={handleSubmit} data-form-name="skipper-anfrage">
               <label>Name *<input id="skp-name" required name="name" autoComplete="name" value={form.name} onChange={e => set('name', e.target.value)} /></label>
               <label>E-Mail *<input id="skp-email" required type="email" name="email" autoComplete="email" value={form.email} onChange={e => set('email', e.target.value)} /></label>
               <label className="full">Telefonnummer<input id="skp-telefon" type="tel" name="telefon" autoComplete="tel" value={form.telefon} onChange={e => set('telefon', e.target.value)} /></label>
               <label className="full">Nachricht *<textarea id="skp-nachricht" required name="nachricht" rows={5} placeholder="Revier, Zeitraum, Personenzahl, gewünschte Crew, Kinder dabei?" value={form.nachricht} onChange={e => set('nachricht', e.target.value)} /></label>
-              {failed && <p className="sk-err full" role="alert">Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@yacht-urlaub.net.</p>}
+              {failed && <p className="sk-err full" role="alert">Deine Anfrage konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib an info@yacht-urlaub.net.</p>}
               <div className="full">
                 <button type="submit" disabled={sending} className="btn btn-primary" style={{ opacity: sending ? 0.6 : 1 }}>{sending ? 'wird gesendet …' : 'Anfrage senden'}</button>
                 <RecaptchaHinweis />

@@ -34,7 +34,7 @@ const cards = [
   },
   {
     title: 'Destinationen',
-    text: 'Alles was Sie über unsere Segelreviere wissen müssen — Tipps, Häfen, Highlights.',
+    text: 'Alles, was du über unsere Segelreviere wissen musst — Tipps, Häfen, Highlights.',
     img: '/images/team_destinationen/destinationen.jpg',
     cta: 'Destinationen entdecken',
     href: '/destinationen',
@@ -66,7 +66,7 @@ export default function Team() {
             Unser Team
           </p>
           <h2 className="section-title">Menschen hinter dem Törn</h2>
-          <p className="section-subtitle">Wir sind leidenschaftliche Segler mit jahrelanger Erfahrung — und freuen uns darauf, Sie an Bord zu begrüßen.</p>
+          <p className="section-subtitle">Wir sind leidenschaftliche Segler mit jahrelanger Erfahrung — und freuen uns darauf, dich an Bord zu begrüßen.</p>
         </m.div>
 
         {/* Team members */}

@@ -185,13 +185,13 @@ function PriceBlockSection({ block, bookingUrl, track }: { block: PriceBlock; bo
 }
 
 const L = {
-  de: { included: 'inkludiert sind:', facts: 'Reise-Facts:', route: 'Die Route', detail: 'Ihre Reise im Detail',
+  de: { included: 'inkludiert sind:', facts: 'Reise-Facts:', route: 'Die Route', detail: 'Deine Reise im Detail',
     map: 'Routenkarte', maps: 'Routenkarten', impressions: 'Eindrücke', prices: 'Preise', base: 'Basis-Preis',
     sailing: 'Segelurlaub', pp: 'pro Person', from: 'ab', zusatz: 'Diese ZUSATZpakete sind optional bei Buchung wählbar',
     premium: 'Diese PREMIUMpakete sind optional bei Buchung wählbar', plus: 'zzgl.',
     hints: 'Generelle Hinweise', faqQ: '„Was kostet mich die gesamte Reise?" –', faqL: 'Verweis zu den FAQs »',
     book: '▶ JETZT BUCHEN!', dates: '▶ FREIE TERMINE & PREISE', indiv: 'Individueller Törn?',
-    indivSub: 'Sie möchten lieber eine eigene Route, andere Termine oder ein individuelles Angebot?',
+    indivSub: 'Du möchtest lieber eine eigene Route, andere Termine oder ein individuelles Angebot?',
     start: 'ANFRAGE STARTEN', notFound: 'Package nicht gefunden', home: 'Zur Startseite',
     buchen: '/buchen', planer: '/urlaubsplaner', faq: '/faq' },
   en: { included: 'included:', facts: 'Facts:', route: 'The route', detail: 'Your journey details',

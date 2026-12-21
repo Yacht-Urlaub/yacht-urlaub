@@ -261,11 +261,11 @@ function kundenMail(data) {
     }
   }
   return {
-    subject: 'Ihre Buchungsanfrage für Porto Heli – wir haben sie erhalten',
+    subject: 'Deine Buchungsanfrage für Porto Heli – wir haben sie erhalten',
     text: [
-      `Guten Tag ${vorname},`,
+      `Hallo ${vorname},`,
       '',
-      'vielen Dank für Ihre Buchungsanfrage. Das haben wir erhalten:',
+      'vielen Dank für deine Buchungsanfrage. Das haben wir erhalten:',
       '',
       'Destination: Porto Heli, Peloponnes',
       `Yacht: ${data.yacht} (mit Skipper)`,
@@ -273,12 +273,12 @@ function kundenMail(data) {
       `Gäste: ${data.gaeste}`,
       `Gesamtpreis: ${euro(data.endpreisKunde, lang)} inklusive Skipper`,
       '',
-      'So geht es weiter: Wir prüfen die Verfügbarkeit und bestätigen Ihnen die Buchung innerhalb von 24 Stunden. Erst mit unserer Buchungsbestätigung kommt der Vertrag zustande. Sie enthält alle Vertrags- und Zahlungsinformationen (50 % bei Buchung, 50 % sechs Wochen vor Reiseantritt). Ist die Woche nicht mehr verfügbar, informieren wir Sie und unterbreiten Ihnen auf Wunsch eine Alternative. Sie zahlen nichts, solange keine Buchung bestätigt wurde.',
+      'So geht es weiter: Wir prüfen die Verfügbarkeit und bestätigen dir die Buchung innerhalb von 24 Stunden. Erst mit unserer Buchungsbestätigung kommt der Vertrag zustande. Sie enthält alle Vertrags- und Zahlungsinformationen (50 % bei Buchung, 50 % sechs Wochen vor Reiseantritt). Ist die Woche nicht mehr verfügbar, sagen wir dir Bescheid und schlagen dir auf Wunsch eine Alternative vor. Du zahlst nichts, solange keine Buchung bestätigt wurde.',
       '',
-      'Fragen? Antworten Sie einfach auf diese E-Mail oder rufen Sie uns an: +43 1 997 15 82.',
+      'Fragen? Antworte einfach auf diese E-Mail oder ruf uns an: +43 1 997 15 82.',
       '',
       'Herzliche Grüße',
-      'Ihr Yacht-Urlaub-Team',
+      'Dein Yacht-Urlaub-Team',
     ].join('\n'),
   }
 }
@@ -316,23 +316,23 @@ function tuerkeiMail(data) {
     }
   }
   return {
-    subject: 'Ihre Anfrage für eine Segelreise in der Türkei – wir haben sie erhalten',
+    subject: 'Deine Anfrage für eine Segelreise in der Türkei – wir haben sie erhalten',
     text: [
-      `Guten Tag ${vorname},`,
+      `Hallo ${vorname},`,
       '',
-      'vielen Dank für Ihre Anfrage. Das haben wir erhalten:',
+      'vielen Dank für deine Anfrage. Das haben wir erhalten:',
       '',
       `Ausgangshafen: ${data.ausgangshafen}`,
       `Yacht: ${data.yachtTyp}, ${data.crew}`,
       `Anreise ab: ${wann} (${data.reisedauer})`,
       `Gäste: ${gaeste}`,
       '',
-      'So geht es weiter: Wir schicken Ihnen innerhalb von 24 Stunden passende Yachten mit Endpreis. Ihre Anfrage ist kostenlos und unverbindlich; ein Vertrag kommt erst zustande, wenn Sie ein Angebot bestätigen.',
+      'So geht es weiter: Wir schicken dir innerhalb von 24 Stunden passende Yachten mit Endpreis. Deine Anfrage ist kostenlos und unverbindlich; ein Vertrag kommt erst zustande, wenn du ein Angebot bestätigst.',
       '',
-      'Fragen? Antworten Sie einfach auf diese E-Mail oder rufen Sie uns an: +43 1 997 15 82.',
+      'Fragen? Antworte einfach auf diese E-Mail oder ruf uns an: +43 1 997 15 82.',
       '',
       'Herzliche Grüße',
-      'Ihr Yacht-Urlaub-Team',
+      'Dein Yacht-Urlaub-Team',
     ].join('\n'),
   }
 }
@@ -370,23 +370,23 @@ function kroatienMail(data) {
     }
   }
   return {
-    subject: 'Ihre Anfrage für einen Segelurlaub in Kroatien – wir haben sie erhalten',
+    subject: 'Deine Anfrage für einen Segelurlaub in Kroatien – wir haben sie erhalten',
     text: [
-      `Guten Tag ${vorname},`,
+      `Hallo ${vorname},`,
       '',
-      'vielen Dank für Ihre Anfrage. Das haben wir erhalten:',
+      'vielen Dank für deine Anfrage. Das haben wir erhalten:',
       '',
       `Revier: ${data.revier}`,
       `Yacht: ${data.yachtTyp}, ${data.crew}`,
       `Anreise ab: ${wann} (${data.reisedauer})`,
       `Gäste: ${gaeste}`,
       '',
-      'So geht es weiter: Wir schicken Ihnen innerhalb von 24 Stunden passende Yachten mit Endpreis. Ihre Anfrage ist kostenlos und unverbindlich; ein Vertrag kommt erst zustande, wenn Sie ein Angebot bestätigen.',
+      'So geht es weiter: Wir schicken dir innerhalb von 24 Stunden passende Yachten mit Endpreis. Deine Anfrage ist kostenlos und unverbindlich; ein Vertrag kommt erst zustande, wenn du ein Angebot bestätigst.',
       '',
-      'Fragen? Antworten Sie einfach auf diese E-Mail oder rufen Sie uns an: +43 1 997 15 82.',
+      'Fragen? Antworte einfach auf diese E-Mail oder ruf uns an: +43 1 997 15 82.',
       '',
       'Herzliche Grüße',
-      'Ihr Yacht-Urlaub-Team',
+      'Dein Yacht-Urlaub-Team',
     ].join('\n'),
   }
 }
@@ -426,11 +426,11 @@ function kanarenMail(data) {
     }
   }
   return {
-    subject: 'Ihre Anfrage für einen Segelurlaub auf den Kanaren – wir haben sie erhalten',
+    subject: 'Deine Anfrage für einen Segelurlaub auf den Kanaren – wir haben sie erhalten',
     text: [
-      `Guten Tag ${vorname},`,
+      `Hallo ${vorname},`,
       '',
-      'vielen Dank für Ihre Anfrage. Das haben wir erhalten:',
+      'vielen Dank für deine Anfrage. Das haben wir erhalten:',
       '',
       `Ausgangshafen: ${data.hafen}`,
       `Yacht: ${data.yachtTyp}, ${data.crew}`,
@@ -438,12 +438,12 @@ function kanarenMail(data) {
       `Gäste: ${gaeste}`,
       `Abflughafen: ${data.abflug}`,
       '',
-      'So geht es weiter: Wir schicken Ihnen innerhalb von 24 Stunden passende Yachten mit Endpreis. Ihre Anfrage ist kostenlos und unverbindlich; ein Vertrag kommt erst zustande, wenn Sie ein Angebot bestätigen.',
+      'So geht es weiter: Wir schicken dir innerhalb von 24 Stunden passende Yachten mit Endpreis. Deine Anfrage ist kostenlos und unverbindlich; ein Vertrag kommt erst zustande, wenn du ein Angebot bestätigst.',
       '',
-      'Fragen? Antworten Sie einfach auf diese E-Mail oder rufen Sie uns an: +43 1 997 15 82.',
+      'Fragen? Antworte einfach auf diese E-Mail oder ruf uns an: +43 1 997 15 82.',
       '',
       'Herzliche Grüße',
-      'Ihr Yacht-Urlaub-Team',
+      'Dein Yacht-Urlaub-Team',
     ].join('\n'),
   }
 }
@@ -519,7 +519,7 @@ export default async (req) => {
     console.log(`[recaptcha] ${formKey}: ${captcha.grund}${enforce ? ' → abgewiesen' : ' → durchgelassen (monitor)'}`)
     if (enforce) {
       await meldeAbgewiesen(formKey, data, captcha.grund)
-      return json({ error: 'Ihre Anfrage konnte nicht geprüft werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut.' }, 403)
+      return json({ error: 'Deine Anfrage konnte nicht geprüft werden. Bitte lade die Seite neu und versuch es noch einmal.' }, 403)
     }
   } else {
     console.log(`[recaptcha] ${formKey}: ${captcha.grund}${captcha.score != null ? `, Score ${captcha.score}, Host ${captcha.hostname}` : ''}`)

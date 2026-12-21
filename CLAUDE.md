@@ -16,6 +16,20 @@ im Nachgang, nicht nur beim ersten Anlegen.
 - **Yachtmodelle:** Texte-Änderung in `src/data/yachtModels.json` → `src/data/yachtModels.en.json` mitpflegen und
   `node scripts/check-yachtmodelle-en.cjs` laufen lassen (siehe `docs/yachtmodelle.md`).
 
+# Ansprache auf Deutsch: „du“ (verbindlich)
+
+Die deutsche Website spricht Besucher mit **du** an, gilt auch für alle künftigen Texte: Seiten, SEO-Title/
+Description, Schema, Formulare, Fehlermeldungen, Cookie-Banner, Checkboxen und Bestätigungs-Mails an Kunden.
+
+- „du“, „dein“, „dir“, „dich“ **klein** (groß nur am Satzanfang). Spricht man eine Gruppe an, „ihr/euch/euer“.
+- Nicht nur Pronomen tauschen: Sätze so formulieren, wie man sie im du natürlich sagen würde. Achtung bei
+  Stichpunktlisten unter Überschriften wie „Ja, wenn du …“ (`fitYes`/`fitNo` in `yachtModels.json`): das Verb steht
+  dort ohne Pronomen und muss zur du-Form passen („mit 6 Personen reist“).
+- **Beim „Sie“ bleiben:** Rechtstexte (Datenschutzerklärung, AGB-Seite und -PDF) und die Reisebüro-Seite
+  (`/reisebuero`, Geschäftskunden). Kundenzitate und Bewertungen werden nie umgeschrieben.
+- Bei geänderten Texten in `yachtModels.json` die deutschen Schlüssel in `yachtModels.en.json` mitziehen.
+- Der Chat mit dem Betreiber läuft ebenfalls per du.
+
 # Bildraster: keine leeren Plätze (verbindlich)
 
 Bei Bilder- und Kartenrastern (Galerien, Kachelreihen) darf kein Platz leer bleiben. Die Bildanzahl muss zur

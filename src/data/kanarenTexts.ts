@@ -44,15 +44,15 @@ export const DE: KnTexts = {
   "heroAlt": "Die Steilküste von Los Gigantes auf Teneriffa fällt senkrecht in den tiefblauen Atlantik",
   "badge": "Wintersaison Oktober bis April",
   "eyebrow": "Teneriffa · La Gomera · Gran Canaria",
-  "h1": "Segeln auf den Kanaren: Ihr Sommer, wenn zu Hause Winter ist",
-  "lead": "Rund 4 bis 5 Flugstunden nach Süden, und Sie stehen im T-Shirt an Deck. Vulkaninseln, Grindwale vor dem Bug und Abende in kleinen Atlantikhäfen. Ihre Segelreise mit Skipper ab Teneriffa oder Gran Canaria, im November und den ganzen Winter über.",
+  "h1": "Segeln auf den Kanaren: Dein Sommer, wenn zu Hause Winter ist",
+  "lead": "Rund 4 bis 5 Flugstunden nach Süden, und du stehst im T-Shirt an Deck. Vulkaninseln, Grindwale vor dem Bug und Abende in kleinen Atlantikhäfen. Deine Segelreise mit Skipper ab Teneriffa oder Gran Canaria, im November und den ganzen Winter über.",
   "tagHi": "Highlight",
   "tagPort": "Hafentag",
   "ctaOffer": "Angebot in 24 Std. →",
   "ctaRoutes": "Routen ansehen",
   "whyKick": "Warum Kanaren im Winter",
   "whyH2": "Segelurlaub auf den Kanaren: Wale, Vulkane und Sonne statt Nebel",
-  "whyIntro": "Wenn im Mittelmeer die Saison zu Ende ist, beginnt sie auf den Kanaren. Zwischen Teneriffa, La Gomera und Gran Canaria segeln Sie im Atlantik: mit Blick auf den Teide, mit Walen im Kielwasser und mit Häfen, in denen sich Fahrtensegler aus aller Welt treffen. Ein Revier für alle, die im November noch einmal Sommer wollen.",
+  "whyIntro": "Wenn im Mittelmeer die Saison zu Ende ist, beginnt sie auf den Kanaren. Zwischen Teneriffa, La Gomera und Gran Canaria segelst du im Atlantik: mit Blick auf den Teide, mit Walen im Kielwasser und mit Häfen, in denen sich Fahrtensegler aus aller Welt treffen. Ein Revier für alle, die im November noch einmal Sommer wollen.",
   "why": [
     [
       "Sommer im November",
@@ -64,14 +64,14 @@ export const DE: KnTexts = {
     ],
     [
       "Vulkane und Steilküsten",
-      "Der Teide mit 3.715 m, die senkrechten Wände von Los Gigantes und die grünen Schluchten La Gomeras: Kulisse, die Sie nur vom Wasser aus so sehen."
+      "Der Teide mit 3.715 m, die senkrechten Wände von Los Gigantes und die grünen Schluchten La Gomeras: Kulisse, die du so nur vom Wasser aus siehst."
     ],
     [
       "Kanarisch genießen",
       "Papas arrugadas mit Mojo, frischer Fisch, Wein von Vulkanböden und abends ein Barraquito: Die Häfen sind klein, die Küche ist herzlich."
     ]
   ],
-  "answer": "Kurz gesagt: Eine Segelreise auf den Kanaren starten Sie bei Yacht-Urlaub ab **Teneriffa** (Las Galletas, San Miguel, Radazul, Santa Cruz) oder ab **Gran Canaria** (Pasito Blanco, Las Palmas). Die beste Zeit ist **Oktober bis April**, besonders der November. Angereist wird über die Flughäfen Teneriffa Süd oder Gran Canaria, Direktflüge gibt es ab Wien, München, Frankfurt und Zürich. Der Atlantik ist anspruchsvoller als das Mittelmeer, deshalb empfehlen wir eine Yachtreise mit Skipper.",
+  "answer": "Kurz gesagt: Deine Segelreise auf den Kanaren startest du bei Yacht-Urlaub ab **Teneriffa** (Las Galletas, San Miguel, Radazul, Santa Cruz) oder ab **Gran Canaria** (Pasito Blanco, Las Palmas). Die beste Zeit ist **Oktober bis April**, besonders der November. Angereist wird über die Flughäfen Teneriffa Süd oder Gran Canaria, Direktflüge gibt es ab Wien, München, Frankfurt und Zürich. Der Atlantik ist anspruchsvoller als das Mittelmeer, deshalb empfehlen wir eine Yachtreise mit Skipper.",
   "sideH": "Reisedaten Kanaren",
   "side": [
     [
@@ -121,16 +121,16 @@ export const DE: KnTexts = {
   ],
   "sideBtn": "Angebot anfragen →",
   "honKick": "Ehrlich gesagt",
-  "honH2": "Atlantik statt Mittelmeer: Was Sie vor dem Segeltörn auf den Kanaren wissen sollten",
-  "honIntro": "Die Kanaren sind kein Buchtenbummel-Revier wie Kroatien oder die Türkei. Wer das weiß, erlebt hier eine der schönsten Segelwochen des Jahres. Damit Ihre Erwartungen passen, sagen wir es offen:",
+  "honH2": "Atlantik statt Mittelmeer: Was du vor dem Segeltörn auf den Kanaren wissen solltest",
+  "honIntro": "Die Kanaren sind kein Buchtenbummel-Revier wie Kroatien oder die Türkei. Wer das weiß, erlebt hier eine der schönsten Segelwochen des Jahres. Damit deine Erwartungen passen, sagen wir es offen:",
   "hon": [
     [
       "Dünung und Düsenwind",
-      "Zwischen den Inseln wird der Passat oft beschleunigt, in diesen Zonen kann es mit 25 bis 30 Knoten wehen, und die Atlantikwelle ist spürbar höher als im Mittelmeer. Ihr Skipper wählt das passende Wetterfenster und startet die Überfahrten meist früh am Morgen."
+      "Zwischen den Inseln wird der Passat oft beschleunigt, in diesen Zonen kann es mit 25 bis 30 Knoten wehen, und die Atlantikwelle ist spürbar höher als im Mittelmeer. Dein Skipper wählt das passende Wetterfenster und startet die Überfahrten meist früh am Morgen."
     ],
     [
       "Häfen statt Ankerbuchten",
-      "Geschützte Ankerbuchten sind rar. Die Nächte verbringen Sie fast immer in Marinas und kleinen Inselhäfen, mit Duschen, Restaurants und Leben am Steg. Im Winter sind die Häfen gut besucht, Ihr Skipper organisiert die Liegeplätze."
+      "Geschützte Ankerbuchten sind rar. Die Nächte verbringst du fast immer in Marinas und kleinen Inselhäfen, mit Duschen, Restaurants und Leben am Steg. Im Winter sind die Häfen gut besucht, dein Skipper organisiert die Liegeplätze."
     ],
     [
       "Längere Schläge",
@@ -149,7 +149,7 @@ export const DE: KnTexts = {
     " Wer leicht seekrank wird, startet ab Teneriffa Süd mit der Route nach La Gomera. Die Etappen sind dort am kürzesten. Für segelbegeisterte Crews sind die Zwei-Insel-Törns zwischen Teneriffa und Gran Canaria ein echtes Atlantik-Erlebnis."
   ],
   "basesKick": "Die Ausgangshäfen",
-  "basesH2": "Teneriffa oder Gran Canaria: Welcher Ausgangshafen passt zu Ihnen?",
+  "basesH2": "Teneriffa oder Gran Canaria: Welcher Ausgangshafen passt zu dir?",
   "basesIntro": "Unsere Yachten liegen im Süden und Osten Teneriffas sowie auf Gran Canaria. Hier der schnelle Vergleich, von Nord nach Süd.",
   "baseLabels": [
     "Flughafen",
@@ -194,7 +194,7 @@ export const DE: KnTexts = {
   ],
   "routesKick": "Routenvorschläge · je 7 Nächte · max. 200 Seemeilen",
   "routesH2": "Segeltörn Kanaren: drei Routen zwischen Teneriffa, La Gomera und Gran Canaria",
-  "routesIntro": "Unsere Routen sind ein Rahmen, kein Fahrplan. Auf dem Atlantik entscheidet das Wetter mit: Ihr Skipper passt Etappen und Reihenfolge an Wind, Welle und Ihre Wünsche an.",
+  "routesIntro": "Unsere Routen sind ein Rahmen, kein Fahrplan. Auf dem Atlantik entscheidet das Wetter mit: Dein Skipper passt Etappen und Reihenfolge an Wind, Welle und deine Wünsche an.",
   "tabsLabel": "Route wählen",
   "nights7": "7 Nächte",
   "changeDay": "Wechseltag Samstag",
@@ -231,7 +231,7 @@ export const DE: KnTexts = {
           "Montag",
           "ca. 55 sm",
           "Las Palmas de Gran Canaria",
-          "Der große Schlag über den Atlantik, rund um die Halbinsel La Isleta in den Hafen von Las Palmas. Halten Sie Ausschau nach Delfinen.",
+          "Der große Schlag über den Atlantik, rund um die Halbinsel La Isleta in den Hafen von Las Palmas. Halte Ausschau nach Delfinen.",
           0,
           "laspalmas"
         ],
@@ -360,7 +360,7 @@ export const DE: KnTexts = {
       "tip": [
         "Verlängerung · 10 bis 14 Nächte",
         "Weiter nach La Palma oder El Hierro",
-        "Mit mehr Zeit segeln Sie von La Gomera weiter zu den wilden Westinseln: nach La Palma, der „Isla Bonita“, oder nach El Hierro im Südwesten. Die Überfahrten sind mit rund 35 bis 50 Seemeilen länger, dafür erleben Sie die ursprünglichsten Inseln der Kanaren. Wir prüfen gerne, ob das zu Ihrem Termin und Ihrer Crew passt."
+        "Mit mehr Zeit segelst du von La Gomera weiter zu den wilden Westinseln: nach La Palma, der „Isla Bonita“, oder nach El Hierro im Südwesten. Die Überfahrten sind mit rund 35 bis 50 Seemeilen länger, dafür erlebst du die ursprünglichsten Inseln der Kanaren. Wir prüfen gerne, ob das zu deinem Termin und deiner Crew passt."
       ]
     },
     "gc": {
@@ -393,7 +393,7 @@ export const DE: KnTexts = {
           "Montag",
           "ca. 50 sm",
           "Las Galletas (Teneriffa)",
-          "Früher Start für die Überfahrt nach Teneriffa, vor Ihnen wächst der Teide aus dem Meer. Abends im Fischerort Las Galletas.",
+          "Früher Start für die Überfahrt nach Teneriffa, vor dir wächst der Teide aus dem Meer. Abends im Fischerort Las Galletas.",
           0,
           "galletas"
         ],
@@ -479,7 +479,7 @@ export const DE: KnTexts = {
       "kn-teide",
       "Wolkenmeer unterhalb des Teide-Nationalparks",
       "Über den Wolken am Teide",
-      "Ein Hafentag reicht für einen Ausflug in den Teide-Nationalpark, UNESCO-Welterbe. Oft liegt das Wolkenmeer unter Ihnen."
+      "Ein Hafentag reicht für einen Ausflug in den Teide-Nationalpark, UNESCO-Welterbe. Oft liegt das Wolkenmeer unter dir."
     ],
     [
       "kn-garajonay",
@@ -497,12 +497,12 @@ export const DE: KnTexts = {
       "kn-segel",
       "Katamaran unter Segeln auf dem glitzernden Atlantik vor Teneriffa",
       "Echtes Atlantiksegeln",
-      "Lange Dünung, stetiger Passat und die nächste Insel immer vor Augen. Hier spüren Sie, warum Weltumsegler auf den Kanaren Station machen."
+      "Lange Dünung, stetiger Passat und die nächste Insel immer vor Augen. Hier spürst du, warum Weltumsegler auf den Kanaren Station machen."
     ]
   ],
   "galKick": "Eindrücke",
   "galH2": "Bilder von den Kanaren",
-  "galIntro": "Klicken Sie auf ein Bild, um es groß zu sehen.",
+  "galIntro": "Klick auf ein Bild, um es groß zu sehen.",
   "gal": [
     "Steilküste von Los Gigantes, Teneriffa",
     "Grindwal vor der Küste Teneriffas",
@@ -566,7 +566,7 @@ export const DE: KnTexts = {
     ]
   ],
   "climNote": [
-    "Gerundete Durchschnittswerte für den Süden Teneriffas. Das tatsächliche Wetter kann abweichen. Im Sommer bieten wir die Kanaren nicht an, dann empfehlen wir Ihnen ",
+    "Gerundete Durchschnittswerte für den Süden Teneriffas. Das tatsächliche Wetter kann abweichen. Im Sommer bieten wir die Kanaren nicht an, dann empfehlen wir dir ",
     "Kroatien",
     ", ",
     "Griechenland",
@@ -580,13 +580,13 @@ export const DE: KnTexts = {
     "/destinationen/tuerkei"
   ],
   "reqKick": "Unverbindliche Anfrage",
-  "reqH2": "Ihr Segelurlaub auf den Kanaren: Angebot in 24 Stunden",
-  "reqIntro": "Sagen Sie uns, wann und mit wem Sie segeln möchten. Wir schicken Ihnen passende Yachten mit Endpreis, inklusive Skipper, wenn gewünscht.",
+  "reqH2": "Dein Segelurlaub auf den Kanaren: Angebot in 24 Stunden",
+  "reqIntro": "Sag uns, wann und mit wem du segeln möchtest. Wir schicken dir passende Yachten mit Endpreis, inklusive Skipper, wenn gewünscht.",
   "step": [
     "1 · Ausgangshafen",
     "2 · Yacht & Crew",
     "3 · Termin & Gäste",
-    "4 · Ihre Daten"
+    "4 · Deine Daten"
   ],
   "opts": {
     "base": [
@@ -622,9 +622,9 @@ export const DE: KnTexts = {
   },
   "bareHint": [
     "Ohne Skipper:",
-    " Die Kanaren sind ein anspruchsvolles Atlantikrevier. Wir prüfen gerne, ob Ihr Schein und Ihre Erfahrung dafür passen."
+    " Die Kanaren sind ein anspruchsvolles Atlantikrevier. Wir prüfen gerne, ob dein Schein und deine Erfahrung dafür passen."
   ],
-  "summerErr": "Die Kanaren bieten wir von Oktober bis April an. Für den Sommer empfehlen wir Ihnen gerne ein anderes Revier.",
+  "summerErr": "Die Kanaren bieten wir von Oktober bis April an. Für den Sommer empfehlen wir dir gerne ein anderes Revier.",
   "fArr": "Anreise ab",
   "fDur": "Dauer",
   "fAd": "Erwachsene",
@@ -635,7 +635,7 @@ export const DE: KnTexts = {
   "fFrom": "Abflughafen",
   "fMsg": "Wünsche (optional)",
   "fMsgPh": "z. B. Walbeobachtung, Kinder an Bord, Geburtstag, Weihnachten an Bord …",
-  "sumH": "Ihre Anfrage",
+  "sumH": "Deine Anfrage",
   "sumKeys": [
     "Hafen",
     "Yacht",
@@ -659,24 +659,24 @@ export const DE: KnTexts = {
   "submit": "Angebot anfordern",
   "sending": "Wird gesendet …",
   "note24": "Antwort innerhalb von 24 Stunden.",
-  "errFields": "Bitte prüfen Sie die markierten Felder.",
-  "errAgb": "Bitte bestätigen Sie die Datenschutzbestimmungen.",
-  "errSend": "Das Senden hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns per WhatsApp.",
-  "doneH": "Danke, {n}! Ihre Anfrage ist bei uns angekommen.",
-  "doneP": "Wir melden uns innerhalb von 24 Stunden mit passenden Yachten und Endpreisen für Ihre Segelreise auf den Kanaren. Eine Bestätigung ist an Ihre E-Mail-Adresse unterwegs.",
+  "errFields": "Bitte prüf die markierten Felder.",
+  "errAgb": "Bitte bestätige die Datenschutzbestimmungen.",
+  "errSend": "Das Senden hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib uns per WhatsApp.",
+  "doneH": "Danke, {n}! Deine Anfrage ist bei uns angekommen.",
+  "doneP": "Wir melden uns innerhalb von 24 Stunden mit passenden Yachten und Endpreisen für deine Segelreise auf den Kanaren. Eine Bestätigung ist an deine E-Mail-Adresse unterwegs.",
   "doneNew": "Weitere Anfrage",
   "waBtn": "WhatsApp",
   "waText": "Hallo, ich interessiere mich für einen Segelurlaub auf den Kanaren.",
   "travKick": "Anreise & Flüge",
-  "travH2": "Anreise zu Ihrer Segelreise auf den Kanaren",
-  "travIntro": "Im Winter fliegen zahlreiche Airlines direkt aus Österreich, Deutschland und der Schweiz auf die Kanaren. Die Flugzeit beträgt rund 4 bis 5 Stunden. Den Transfer zur Yacht organisieren wir gerne für Sie.",
-  "airFit": "Passt zu Ihrer Route",
+  "travH2": "Anreise zu deiner Segelreise auf den Kanaren",
+  "travIntro": "Im Winter fliegen zahlreiche Airlines direkt aus Österreich, Deutschland und der Schweiz auf die Kanaren. Die Flugzeit beträgt rund 4 bis 5 Stunden. Den Transfer zur Yacht organisieren wir gerne für dich.",
+  "airFit": "Passt zu deiner Route",
   "airAlt": "Alternative",
   "changeRoute": "Route ändern",
   "airNotes": {
-    "ost": "Für die Route **ab Teneriffa Ost** fliegen Sie am besten nach **Teneriffa Süd**, mit Umstieg auch nach Teneriffa Nord, nur rund 20 km von Radazul.",
-    "sued": "Für die Route **ab Teneriffa Süd** fliegen Sie nach **Teneriffa Süd**, die Marina liegt nur wenige Kilometer entfernt.",
-    "gc": "Für die Route **ab Gran Canaria** fliegen Sie nach **Gran Canaria**, rund 37 km bis Pasito Blanco."
+    "ost": "Für die Route **ab Teneriffa Ost** fliegst du am besten nach **Teneriffa Süd**, mit Umstieg auch nach Teneriffa Nord, nur rund 20 km von Radazul.",
+    "sued": "Für die Route **ab Teneriffa Süd** fliegst du nach **Teneriffa Süd**, die Marina liegt nur wenige Kilometer entfernt.",
+    "gc": "Für die Route **ab Gran Canaria** fliegst du nach **Gran Canaria**, rund 37 km bis Pasito Blanco."
   },
   "trav": [
     [
@@ -695,7 +695,7 @@ export const DE: KnTexts = {
       "tfn",
       "Flughafen Teneriffa Nord (TFN)",
       "Rund 20 km von Santa Cruz und Radazul. Hier landen vor allem Flüge vom spanischen Festland, aus dem deutschsprachigen Raum meist mit Umstieg.",
-      "Praktisch, wenn Sie über Madrid oder Barcelona reisen."
+      "Praktisch, wenn du über Madrid oder Barcelona reist."
     ]
   ],
   "flightsHead": [
@@ -722,7 +722,7 @@ export const DE: KnTexts = {
       "Edelweiss, Condor"
     ]
   ],
-  "flightsNote": "Stand Winterflugplan 2026/27. Flugtage und Airlines ändern sich je nach Saison, wir prüfen gerne die passenden Flüge zu Ihrem Wechseltag. Vor Ort zahlen Sie in Euro. Die Kanaren gehören zur EU, liegen aber außerhalb des EU-Zollgebiets: Für Mitbringsel gelten Freimengen.",
+  "flightsNote": "Stand Winterflugplan 2026/27. Flugtage und Airlines ändern sich je nach Saison, wir prüfen gerne die passenden Flüge zu deinem Wechseltag. Vor Ort zahlst du in Euro. Die Kanaren gehören zur EU, liegen aber außerhalb des EU-Zollgebiets: Für Mitbringsel gelten Freimengen.",
   "faqH": "Häufige Fragen zum Segeln auf den Kanaren",
   "faq": [
     [
@@ -731,15 +731,15 @@ export const DE: KnTexts = {
     ],
     [
       "Ist Segeln auf den Kanaren schwierig?",
-      "Die Kanaren sind anspruchsvoller als das Mittelmeer: Zwischen den Inseln wird der Passat oft beschleunigt, die Atlantikdünung ist höher und die Überfahrten dauern 4 bis 9 Stunden. Mit einem erfahrenen Skipper an Bord genießen Sie das Revier entspannt, er wählt das passende Wetterfenster und kennt die Häfen."
+      "Die Kanaren sind anspruchsvoller als das Mittelmeer: Zwischen den Inseln wird der Passat oft beschleunigt, die Atlantikdünung ist höher und die Überfahrten dauern 4 bis 9 Stunden. Mit einem erfahrenen Skipper an Bord genießt du das Revier entspannt, er wählt das passende Wetterfenster und kennt die Häfen."
     ],
     [
       "Brauche ich für eine Segelreise auf den Kanaren einen Segelschein?",
-      "Nein, wenn Sie mit Skipper reisen, und genau das empfehlen wir auf den Kanaren. Wer selbst skippern möchte, braucht einen gültigen Bootsführerschein für das Meer, ein Funkzeugnis und Erfahrung mit Atlantikbedingungen. Wir prüfen gerne, ob Ihr Schein anerkannt wird."
+      "Nein, wenn du mit Skipper reist, und genau das empfehlen wir auf den Kanaren. Wer selbst skippern möchte, braucht einen gültigen Bootsführerschein für das Meer, ein Funkzeugnis und Erfahrung mit Atlantikbedingungen. Wir prüfen gerne, ob dein Schein anerkannt wird."
     ],
     [
       "Welche Route ist die beste für Einsteiger und Familien?",
-      "Die Route ab Teneriffa Süd nach La Gomera. Die Überfahrten sind mit 10 bis 26 Seemeilen am kürzesten, die Marinas liegen nur wenige Kilometer vom Flughafen Teneriffa Süd entfernt und unterwegs haben Sie die besten Chancen auf Grindwale und Delfine."
+      "Die Route ab Teneriffa Süd nach La Gomera. Die Überfahrten sind mit 10 bis 26 Seemeilen am kürzesten, die Marinas liegen nur wenige Kilometer vom Flughafen Teneriffa Süd entfernt und unterwegs hast du die besten Chancen auf Grindwale und Delfine."
     ],
     [
       "Wo sieht man auf den Kanaren Wale und Delfine?",
@@ -747,7 +747,7 @@ export const DE: KnTexts = {
     ],
     [
       "Ankern wir in Buchten oder liegen wir im Hafen?",
-      "Meist im Hafen. Geschützte Ankerbuchten sind auf den Kanaren selten, deshalb übernachten Sie fast immer in Marinas oder kleinen Inselhäfen. Tagsüber legt Ihr Skipper bei ruhigem Wetter gerne einen Badestopp ein."
+      "Meist im Hafen. Geschützte Ankerbuchten sind auf den Kanaren selten, deshalb übernachtest du fast immer in Marinas oder kleinen Inselhäfen. Tagsüber legt dein Skipper bei ruhigem Wetter gerne einen Badestopp ein."
     ],
     [
       "Wie viele Seemeilen segelt man pro Woche?",
@@ -755,15 +755,15 @@ export const DE: KnTexts = {
     ],
     [
       "Was tun gegen Seekrankheit?",
-      "Wer empfindlich ist, wählt die Route ab Teneriffa Süd mit den kürzesten Etappen und bucht einen Katamaran, der deutlich weniger schaukelt. Bewährt haben sich ausreichend Schlaf, leichtes Essen, frische Luft an Deck und ein Mittel aus der Apotheke, das Sie vor der Abfahrt einnehmen. Fragen Sie dazu Ihren Arzt oder Apotheker."
+      "Wer empfindlich ist, wählt die Route ab Teneriffa Süd mit den kürzesten Etappen und bucht einen Katamaran, der deutlich weniger schaukelt. Bewährt haben sich ausreichend Schlaf, leichtes Essen, frische Luft an Deck und ein Mittel aus der Apotheke, das du vor der Abfahrt nimmst. Frag dazu am besten in der Arztpraxis oder Apotheke nach."
     ],
     [
       "Welche Flughäfen und Direktflüge gibt es?",
-      "Für Teneriffa fliegen Sie nach Teneriffa Süd (TFS), für Gran Canaria nach Gran Canaria (LPA). Im Winterflugplan gibt es Direktflüge ab Wien, München, Frankfurt und Zürich, zum Beispiel mit Austrian Airlines, Discover Airlines, Condor und Edelweiss. Die Flugzeit beträgt rund 4 bis 5 Stunden."
+      "Für Teneriffa fliegst du nach Teneriffa Süd (TFS), für Gran Canaria nach Gran Canaria (LPA). Im Winterflugplan gibt es Direktflüge ab Wien, München, Frankfurt und Zürich, zum Beispiel mit Austrian Airlines, Discover Airlines, Condor und Edelweiss. Die Flugzeit beträgt rund 4 bis 5 Stunden."
     ],
     [
       "Warum bietet Yacht-Urlaub die Kanaren nicht im Sommer an?",
-      "Bei uns sind die Kanaren ein reines Winterrevier von Oktober bis April. Für den Sommer empfehlen wir Ihnen Kroatien, Griechenland oder die Türkei."
+      "Bei uns sind die Kanaren ein reines Winterrevier von Oktober bis April. Für den Sommer empfehlen wir dir Kroatien, Griechenland oder die Türkei."
     ],
     [
       "Katamaran oder Segelyacht?",
@@ -771,12 +771,12 @@ export const DE: KnTexts = {
     ],
     [
       "Brauche ich für die Kanaren einen Reisepass?",
-      "Die Kanaren gehören zu Spanien und damit zur EU. Staatsangehörige aus Deutschland, Österreich und der Schweiz reisen mit gültigem Personalausweis oder Reisepass ein. Die Inseln liegen aber außerhalb des EU-Zollgebiets, deshalb gelten für Einkäufe Freimengen. Bitte prüfen Sie vor der Reise die aktuellen Bestimmungen."
+      "Die Kanaren gehören zu Spanien und damit zur EU. Staatsangehörige aus Deutschland, Österreich und der Schweiz reisen mit gültigem Personalausweis oder Reisepass ein. Die Inseln liegen aber außerhalb des EU-Zollgebiets, deshalb gelten für Einkäufe Freimengen. Bitte prüf vor der Reise die aktuellen Bestimmungen."
     ]
   ],
   "ctaKick": "Persönliche Beratung",
   "ctaH2": "Teneriffa, La Gomera oder Gran Canaria?",
-  "ctaText": "Wir sagen Ihnen ehrlich, welche Route zu Ihrer Crew, Ihrer Segelerfahrung und Ihrem Reisetermin passt. Rufen Sie an oder schreiben Sie uns.",
+  "ctaText": "Wir sagen dir ehrlich, welche Route zu deiner Crew, deiner Segelerfahrung und deinem Reisetermin passt. Ruf an oder schreib uns.",
   "ctaBtn": "Angebot anfragen →",
   "ctaWa": "WhatsApp +43 660 2652481",
   "ctaPhone": "Telefon +43 1 997 15 82 · Mo–Fr 10–19 Uhr, Sa 13–17 Uhr",
