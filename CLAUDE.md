@@ -267,7 +267,7 @@ So geht es (Details und Begründungen in den Kopfkommentaren der Dateien):
 **bewusst ohne deutsches Gegenstueck** (kein `routePairs`-Eintrag, kein hreflang, nur `sitemap-en.xml`; auf yacht-urlaub.net leitet die generierte `_redirects` um).
 Eigener Kopf und Fuss (Fuss: nur Terms, Imprint und "organized by" mit Yacht-Holiday-Logo); Navbar, Footer, Anfrage-Sektion, Schnellkontakt, WhatsApp und Popup
 werden ueber `STANDALONE_PAGES` in `App.tsx` ausgeblendet (Cookie-Hinweis bleibt). Eigenes Design (Montserrat + Source Sans 3, selbst gehostet unter `public/fonts/`),
-Preise aus einer Quelle (`COST`), Formular `jci-sailing-anfrage` (`sendForm`, englische Eingangsbestaetigung in `netlify/functions/contact.mjs`), Event-Schema ohne Offer
+Preise aus einer Quelle (`COST`; Hostess EUR 250/Tag x 7 Tage: bei Kabinenbuchung automatisch im Preis pro Person enthalten (Yacht + Hostess, durch 10), bei der ganzen Yacht optional per Checkbox), Formular `jci-sailing-anfrage` (`sendForm`, englische Eingangsbestaetigung in `netlify/functions/contact.mjs`), Event-Schema ohne Offer
 (Ausnahme in `EXCLUDE` von `check-schema.cjs`). Aenderungen an Text oder Preisen: nur EN, kein DE-Pendant anlegen.
 
 ## SEO-, AEO- und GEO-Standard (verbindlich, alle 14 Tage prüfen)
