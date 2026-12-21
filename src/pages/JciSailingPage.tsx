@@ -5,7 +5,7 @@
  * Bewusst abweichend vom restlichen Auftritt (Betreiber-Vorgabe):
  * - Kein Deutsch, kein Sprachumschalter, kein hreflang (kein Eintrag in routePairs). Steht nur in sitemap-en.xml;
  *   auf yacht-urlaub.net leitet public/_redirects (generiert) auf die EN-Domain um.
- * - Eigener Kopf (JCI-Logo + Anker-Navigation) und eigener Fuss (nur Terms, Imprint und "organized by"-Link mit Yacht-Holiday-Logo):
+ * - Eigener Kopf (JCI-Logo + Anker-Navigation) und eigener Fuss (nur Terms, Imprint und "organized by"-Link mit Yacht-Holiday-Logo, daneben JCI-Logo + "JCI Austria Sail Retreat"):
  *   Navbar, Footer, "Anfrage"-Sektion, Schnellkontakt, WhatsApp und Popup werden in App.tsx fuer diese Route ausgeblendet.
  * - Design 1:1 aus der Vorlage jci-sailing.netlify.app (Montserrat + Source Sans 3, selbst gehostet unter /fonts, keine Google-Fonts-Anfrage).
  * - Preise: eine Quelle (COST), daraus rechnen sich Karten, Kostenaufstellung, Pro-Kopf-Preis und Formular-Summe.
@@ -111,8 +111,8 @@ const faqs = [
   { q: 'What if a boat isn’t full?', a: 'Not your problem. The shared-cabin price per person is fixed, even if fewer than 10 guests end up on your boat.' },
 ]
 
-type Form = { first: string; last: string; email: string; country: string; lom: string; berths: string; mode: 'cabin' | 'yacht'; group: string; exp: string; twin: boolean; msg: string }
-const EMPTY: Form = { first: '', last: '', email: '', country: '', lom: '', berths: '1', mode: 'cabin', group: '10', exp: 'none', twin: false, msg: '' }
+type Form = { first: string; last: string; email: string; phone: string; country: string; lom: string; berths: string; mode: 'cabin' | 'yacht'; group: string; exp: string; twin: boolean; msg: string }
+const EMPTY: Form = { first: '', last: '', email: '', phone: '', country: '', lom: '', berths: '1', mode: 'cabin', group: '10', exp: 'none', twin: false, msg: '' }
 const EXP_LABEL: Record<string, string> = { none: 'None, first time', some: 'Some', skipper: 'Licensed skipper' }
 
 function goBook() {
@@ -161,7 +161,7 @@ export default function JciSailingPage() {
     { label: 'All obligatory extras', note: 'Service pack, cleaning, dinghy with outboard' },
     { label: 'Programme & networking evenings', note: 'Masterminds, pitch night, fleet dinners' },
     ...(hsY ? [{ label: 'Hostess', note: 'Breakfast, lunch and boat upkeep, ' + eur(HOSTESS_PER_DAY) + ' a day · ' + eur(COST.hostess) + ' per yacht' }] : []),
-    ...(isCabin ? [{ label: 'Hostess on board', note: 'Included in every shared-cabin price: breakfast, lunch and boat upkeep, ' + eur(COST.hostess / FULL) + ' of your price' }] : []),
+    ...(isCabin ? [{ label: 'Hostess on board', note: 'Included in every shared-cabin price: breakfast, lunch and boat upkeep' }] : []),
   ]
   const hostOpts = [false, true].map(v => ({ label: v ? 'With hostess' : 'Without hostess', ...pill(hostess === v), pick: () => setHostess(v) }))
   const guestOpts = [10, 9, 8].map(x => ({ label: x + ' guests', ...pill(guests === x), pick: () => setGuests(x) }))
@@ -172,9 +172,9 @@ export default function JciSailingPage() {
     { label: 'Epidaurus excursion', note: 'Taxi or bus from the harbour and entrance ticket to the ancient site', amount: 'own cost' },
     { label: 'Dinners ashore & travel insurance', note: 'As you like', amount: 'own cost' },
   ]
-  const onText = (k: 'first' | 'last' | 'email' | 'country' | 'lom' | 'berths' | 'group' | 'exp' | 'msg') =>
+  const onText = (k: 'first' | 'last' | 'email' | 'phone' | 'country' | 'lom' | 'berths' | 'group' | 'exp' | 'msg') =>
     (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => set(k, e.target.value)
-  const on = { first: onText('first'), last: onText('last'), email: onText('email'), country: onText('country'), lom: onText('lom'), berths: onText('berths'), group: onText('group'), exp: onText('exp'), msg: onText('msg') }
+  const on = { first: onText('first'), last: onText('last'), email: onText('email'), phone: onText('phone'), country: onText('country'), lom: onText('lom'), berths: onText('berths'), group: onText('group'), exp: onText('exp'), msg: onText('msg') }
   const toggleTwin = (e: ChangeEvent<HTMLInputElement>) => set('twin', e.target.checked)
   const trainerContact = () => { set('msg', 'I am a certified JCI trainer and would like to deliver a course on board. My course(s): '); goBook() }
   const addHostessToYacht = () => { set('mode', 'yacht'); setHostess(true); goBook() }
@@ -190,6 +190,7 @@ export default function JciSailingPage() {
       vorname: form.first.trim(),
       nachname: form.last.trim(),
       email: form.email.trim(),
+      telefon: form.phone.trim(),
       land: form.country.trim(),
       lom: form.lom.trim(),
       jciBuchung: yacht ? 'Whole yacht' : 'Shared cabin',
@@ -404,7 +405,7 @@ export default function JciSailingPage() {
       </div>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "2px", flex: "0 0 auto" }}>
       <span style={{ fontFamily: "Montserrat,sans-serif", fontWeight: 800, fontSize: "22px" }}>{eur(HOSTESS_PER_DAY)} a day</span>
-      <span style={{ fontSize: "14px", color: "#5A5775" }}>{eur(COST.hostess)} per yacht ({HOSTESS_DAYS} days) · {eur(COST.hostess / FULL)} p.p. with 10 guests</span>
+      <span style={{ fontSize: "14px", color: "#5A5775" }}>{eur(COST.hostess)} per yacht ({HOSTESS_DAYS} days)</span>
       <button type="button" onClick={addHostessToYacht} style={{ marginTop: "8px", border: "0", background: "none", padding: "0", cursor: "pointer", fontWeight: 600, fontSize: "15px", color: "#0079AD", textDecoration: "underline" }}>Add to a whole yacht →</button>
       </div>
       </div>
@@ -615,6 +616,7 @@ export default function JciSailingPage() {
       <label style={{ display: "flex", flexDirection: "column", gap: "8px", fontFamily: "Montserrat,sans-serif", fontWeight: 700, fontSize: "14px" }}>Last name<input required value={form.last} onChange={on.last} style={{ fontWeight: 400, fontSize: "16px", padding: "14px 16px", border: "1px solid #D5D8E2", borderRadius: "12px", outlineColor: "#0097D7" }} /></label>
       </div>
       <label style={{ display: "flex", flexDirection: "column", gap: "8px", fontFamily: "Montserrat,sans-serif", fontWeight: 700, fontSize: "14px" }}>Email<input required type="email" value={form.email} onChange={on.email} style={{ fontWeight: 400, fontSize: "16px", padding: "14px 16px", border: "1px solid #D5D8E2", borderRadius: "12px", outlineColor: "#0097D7" }} /></label>
+      <label style={{ display: "flex", flexDirection: "column", gap: "8px", fontFamily: "Montserrat,sans-serif", fontWeight: 700, fontSize: "14px" }}>WhatsApp number (optional)<input type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={on.phone} placeholder="e.g. +43 660 1234567" style={{ fontWeight: 400, fontSize: "16px", padding: "14px 16px", border: "1px solid #D5D8E2", borderRadius: "12px", outlineColor: "#0097D7" }} /></label>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,200px),1fr))", gap: "16px" }}>
       <label style={{ display: "flex", flexDirection: "column", gap: "8px", fontFamily: "Montserrat,sans-serif", fontWeight: 700, fontSize: "14px" }}>Country<input required value={form.country} onChange={on.country} style={{ fontWeight: 400, fontSize: "16px", padding: "14px 16px", border: "1px solid #D5D8E2", borderRadius: "12px", outlineColor: "#0097D7" }} /></label>
       <label style={{ display: "flex", flexDirection: "column", gap: "8px", fontFamily: "Montserrat,sans-serif", fontWeight: 700, fontSize: "14px" }}>Local organisation<input value={form.lom} onChange={on.lom} placeholder="e.g. JCI Munich" style={{ fontWeight: 400, fontSize: "16px", padding: "14px 16px", border: "1px solid #D5D8E2", borderRadius: "12px", outlineColor: "#0097D7" }} /></label>
@@ -629,11 +631,11 @@ export default function JciSailingPage() {
       {isYacht && (<>
       <label style={{ display: "flex", alignItems: "flex-start", gap: "12px", fontSize: "16px", lineHeight: "1.5", cursor: "pointer", background: "#EAF6FC", borderRadius: "12px", padding: "14px 16px" }}>
       <input type="checkbox" checked={hostess} onChange={e => setHostess(e.target.checked)} style={{ width: "20px", height: "20px", marginTop: "2px", accentColor: "#0097D7" }} />
-      <span>Add a <strong>hostess</strong> for the week: {eur(HOSTESS_PER_DAY)} a day, {eur(COST.hostess)} per yacht ({eur(COST.hostess / FULL)} per person with 10 guests). Breakfast, lunch and boat upkeep.</span>
+      <span>Add a <strong>hostess</strong> for the week: {eur(HOSTESS_PER_DAY)} a day, {eur(COST.hostess)} per yacht. Breakfast, lunch and boat upkeep.</span>
       </label>
       </>)}
       {isCabin && (<>
-      <span style={{ fontSize: "15px", lineHeight: "1.5", color: "#4A4766", background: "#EAF6FC", borderRadius: "12px", padding: "14px 16px" }}>A hostess is on board and already included in your price ({eur(COST.hostess / FULL)} of it).</span>
+      <span style={{ fontSize: "15px", lineHeight: "1.5", color: "#4A4766", background: "#EAF6FC", borderRadius: "12px", padding: "14px 16px" }}>A hostess is on board and already included in your price.</span>
       </>)}
       <label style={{ display: "flex", alignItems: "flex-start", gap: "12px", fontSize: "16px", lineHeight: "1.5", cursor: "pointer" }}>
       <input type="checkbox" checked={form.twin} onChange={toggleTwin} style={{ width: "20px", height: "20px", marginTop: "2px", accentColor: "#0097D7" }} />
@@ -689,10 +691,16 @@ export default function JciSailingPage() {
       <a href={linkHref('/en/terms')} style={{ color: "#C9C7DC" }}>Terms</a>
       <a href={linkHref('/en/imprint')} style={{ color: "#C9C7DC" }}>Imprint</a>
       </nav>
+      <div style={{ display: "flex", alignItems: "center", gap: "16px 32px", flexWrap: "wrap" }}>
+      <span style={{ display: "inline-flex", alignItems: "center", gap: "12px", color: "#C9C7DC", fontSize: "14px", fontFamily: "Montserrat,sans-serif", fontWeight: 700 }}>
+      <img src="/images/jci-sailing/jci-logo.png" width={200} height={81} alt="JCI" loading="lazy" style={{ height: "30px", width: "auto", display: "block", filter: "brightness(0) invert(1) opacity(0.85)" }} />
+      <span>JCI Austria Sail Retreat</span>
+      </span>
       <a href={BASE_EN + '/'} aria-label="Organized by Yacht-Holiday" style={{ display: "inline-flex", alignItems: "center", gap: "12px", color: "#A9A6C4", fontSize: "13px" }}>
       <span>organized by</span>
       <img src="/logo-en.webp" width={490} height={136} alt="Yacht-Holiday" loading="lazy" style={{ height: "26px", width: "auto", display: "block", filter: "brightness(0) invert(1) opacity(0.85)" }} />
       </a>
+      </div>
       </div>
       <span style={{ fontSize: "13px", color: "#8C89A8", borderTop: "1px solid #3A3664", paddingTop: "18px" }}>JCI and the JCI logo are trademarks of Junior Chamber International.</span>
       </div>
