@@ -68,7 +68,7 @@ const toernData: Record<string, ToernPage> = {
         heading: 'Segelurlaub für Einsteiger – entspannt, sicher & ohne Vorkenntnisse',
         paragraphs: [
           'Ein Segelurlaub für Einsteiger ist viel mehr als nur Segeln. Für die meisten Gäste bedeutet er Urlaub am Wasser, traumhafte Buchten, türkisblaues Meer, Baden, Schnorcheln und das Entdecken von Küsten, Inseln und Kulturen – und nicht das aktive Segelsetzen.',
-          'Tatsächlich besteht ein Segelurlaub nur zu etwa 5 % aus echtem "Segeln". Die restliche Zeit genießen Sie entspannte Tage an Bord, schwimmen in kristallklarem Wasser, gehen an Land essen oder erkunden charmante Hafenstädte. Gesegelt wird, wenn Wind und Route es zulassen – ganz entspannt und immer sicher begleitet.',
+          'Tatsächlich besteht ein Segelurlaub nur zu etwa 5 % aus echtem "Segeln". Die restliche Zeit genießt du entspannte Tage an Bord, schwimmst in kristallklarem Wasser, gehst an Land essen oder erkundest charmante Hafenstädte. Gesegelt wird, wenn Wind und Route es zulassen – ganz entspannt und immer sicher begleitet.',
           'Gerade für Einsteiger ist ein Segelurlaub die ideale Art zu reisen: jeden Tag ein neuer Ort, kein Kofferpacken, kein Hotelwechsel – und dennoch maximaler Komfort und Erholung.',
         ],
         img: '/images/Zielgruppen/einsteiger-rovinj-1000.webp',
@@ -77,7 +77,7 @@ const toernData: Record<string, ToernPage> = {
       {
         heading: 'Segelurlaub mit Skipper – perfekt für Anfänger',
         paragraphs: [
-          'Für Einsteiger empfehlen wir einen Segelurlaub mit erfahrenem Skipper. Der Skipper übernimmt Navigation, Sicherheit und das Handling der Yacht – Sie genießen den Urlaub.',
+          'Für Einsteiger empfehlen wir einen Segelurlaub mit erfahrenem Skipper. Der Skipper übernimmt Navigation, Sicherheit und das Handling der Yacht – du genießt den Urlaub.',
         ],
         listTitle: 'Vorteile für Anfänger:',
         list: [
@@ -88,7 +88,7 @@ const toernData: Record<string, ToernPage> = {
           'Entspannter Urlaub ohne Verantwortung',
         ],
         afterList: [
-          'Auf Wunsch erklärt der Skipper gerne die Grundlagen des Segelns – ganz ohne Druck. So können Sie erste Erfahrungen sammeln oder einfach nur entspannen und genießen.',
+          'Auf Wunsch erklärt der Skipper gerne die Grundlagen des Segelns – ganz ohne Druck. So kannst du erste Erfahrungen sammeln oder einfach nur entspannen und genießen.',
           'Ein Segelurlaub für Einsteiger ist damit eine der komfortabelsten und abwechslungsreichsten Urlaubsformen, die es gibt – egal ob in Kroatien, Griechenland oder anderen Segelrevieren.',
         ],
         img: '/images/packages/dalmatien/gallery/dalmatien-galerie-800.webp',
@@ -109,7 +109,7 @@ const toernData: Record<string, ToernPage> = {
           'Sonnenuntergang im Hafen oder vor Anker',
         ],
         afterList: [
-          'Ob Katamaran oder Segelyacht – Sie bestimmen das Tempo. Wer möchte, darf gerne beim Segeln mithelfen. Wer lieber entspannt, lässt sich treiben. Alles kann, nichts muss.',
+          'Ob Katamaran oder Segelyacht – du bestimmst das Tempo. Wer möchte, darf gerne beim Segeln mithelfen. Wer lieber entspannt, lässt sich treiben. Alles kann, nichts muss.',
           'Gerade für Paare, Freunde, Familien oder kleine Gruppen ist Segelurlaub eine perfekte Kombination aus Natur, Kultur, Erholung und Freiheit – und damit ideal für Segel-Einsteiger.',
         ],
         img: '/images/Zielgruppen/keine_zuordnung.jpg',
@@ -186,17 +186,17 @@ const toernData: Record<string, ToernPage> = {
     packageTeasers: ['griechenland', 'kornaten', 'istrien'],
     banner: {
       img: '/images/partner/Club15.webp',
-      title: 'Entdecken Sie den Club der 15 % – Exklusive Vorteile für Familien!',
-      text: 'Segeln Sie durch Kroatien und genießen Sie 15 % Rabatt auf zahlreiche Yachthäfen, Bojenfelder, Restaurants, Nationalparks und mehr. Diese exklusive mySea-Initiative wurde gemeinsam mit kroatischen Liegeplatzpartnern ins Leben gerufen, um Familien den Traum vom Segelurlaub noch erschwinglicher zu machen. Wir als Yacht-Urlaub machen Ihnen den Zugang zu der Aktion ohne weiteren Aufwand möglich.',
+      title: 'Entdecke den Club der 15 % – exklusive Vorteile für Familien!',
+      text: 'Segle durch Kroatien und genieß 15 % Rabatt auf zahlreiche Yachthäfen, Bojenfelder, Restaurants, Nationalparks und mehr. Diese exklusive mySea-Initiative wurde gemeinsam mit kroatischen Liegeplatzpartnern ins Leben gerufen, um Familien den Traum vom Segelurlaub noch erschwinglicher zu machen. Wir als Yacht-Urlaub machen dir den Zugang zu der Aktion ganz ohne Aufwand möglich.',
       footer: 'Weil unvergessliche Abenteuer auf dem Wasser für alle leistbar bleiben sollten!',
     },
     sections: [
       {
         heading: 'Der perfekte Familienurlaub auf dem Wasser',
         paragraphs: [
-          'Ein Familienurlaub sollte unvergesslich sein – voller Abenteuer, Entspannung und gemeinsamer Erlebnisse. Mit unseren familienfreundlichen Segeltörns entdecken Sie die schönsten Strände, spannende Städte und faszinierende Unterwasserwelten. Kleine Piraten dürfen das Steuer übernehmen, während die Eltern die Seele baumeln lassen.',
-          'Buchen Sie Ihren Familienurlaub bei Yacht-Urlaub, weil wir wissen worauf es ankommt. Unsere erfahrenen Skipper führen Sie an jene Orte, die Sie immer schon mal sehen wollten. Dabei achten wir auf das Wohlbefinden jeder Altersgruppe.',
-          'Genießen Sie unbeschwerte Tage auf dem Meer mit Yacht-Urlaub – denn wir wissen, worauf es beim Familiensegeln ankommt. Lassen Sie den Alltag hinter sich und starten Sie in Ihr nächstes großes Abenteuer!',
+          'Ein Familienurlaub sollte unvergesslich sein – voller Abenteuer, Entspannung und gemeinsamer Erlebnisse. Mit unseren familienfreundlichen Segeltörns entdeckt ihr die schönsten Strände, spannende Städte und faszinierende Unterwasserwelten. Kleine Piraten dürfen das Steuer übernehmen, während die Eltern die Seele baumeln lassen.',
+          'Buch deinen Familienurlaub bei Yacht-Urlaub, weil wir wissen, worauf es ankommt. Unsere erfahrenen Skipper führen euch an jene Orte, die ihr immer schon mal sehen wolltet. Dabei achten wir auf das Wohlbefinden jeder Altersgruppe.',
+          'Genießt unbeschwerte Tage auf dem Meer mit Yacht-Urlaub – denn wir wissen, worauf es beim Familiensegeln ankommt. Lasst den Alltag hinter euch und startet in euer nächstes großes Abenteuer!',
           'Yachturlaub - ist mit Kindern der perfekte Urlaub! Spaß, Abenteuer, Erholung und Genuß inklusive!',
           'Jetzt Familien-Segeltörn planen und einzigartige Erinnerungen schaffen!',
         ],
@@ -210,8 +210,8 @@ const toernData: Record<string, ToernPage> = {
         list: [
           'Erlebnis pur: Schwimmen in versteckten Buchten, spannende Landgänge und kinderfreundliche Ausflüge.',
           'Sicherheit & Komfort: Unsere erfahrenen Skipper sorgen für eine entspannte Reise – für Groß und Klein.',
-          'Flexibilität & Individualität: Wir passen die Route Ihren Wünschen an, damit jeder auf seine Kosten kommt.',
-          'Kulinarische Vielfalt: Kochen an Bord oder ein Besuch in handverlesenen Restaurants – ganz nach Ihrem Geschmack.',
+          'Flexibilität & Individualität: Wir passen die Route an deine Wünsche an, damit jeder auf seine Kosten kommt.',
+          'Kulinarische Vielfalt: Kochen an Bord oder ein Besuch in handverlesenen Restaurants – ganz nach deinem Geschmack.',
         ],
         img: '/images/Zielgruppen/Familie 1.jpg',
         imgAlt: 'Familie auf dem Segelboot',
@@ -243,24 +243,24 @@ const toernData: Record<string, ToernPage> = {
       {
         heading: 'Luxury Yachtreise für Genießer',
         paragraphs: [
-          'Willkommen bei Ihrem Luxury Yachting Partner!',
-          'Erleben Sie die unberührte Schönheit der adriatischen Küste mit unserem exklusiven Motoryachtcharter. Entdecken Sie malerische Buchten, erleben Sie die vielfältige Kulinarik und entspannen Sie am Strand oder an Bord während Sie die atemberaubende Natur Kroatiens genießen.',
-          'Mit mehr als 1.200 Inseln vor der Küste Kroatiens zählt dieses Gebiet zu den schönsten und attraktivsten in ganz Europa. Tauchen Sie ein in azurblaues Meer, das zum Schnorcheln einlädt und erkunden Sie malerische Riffe sowie eine Vielzahl an traumhaften Buchten.',
+          'Willkommen bei deinem Luxury Yachting Partner!',
+          'Erlebe die unberührte Schönheit der adriatischen Küste mit unserem exklusiven Motoryachtcharter. Entdecke malerische Buchten und die vielfältige Kulinarik und entspann am Strand oder an Bord, während du die atemberaubende Natur Kroatiens genießt.',
+          'Mit mehr als 1.200 Inseln vor der Küste Kroatiens zählt dieses Gebiet zu den schönsten und attraktivsten in ganz Europa. Tauch ein in azurblaues Meer, das zum Schnorcheln einlädt, und erkunde malerische Riffe sowie eine Vielzahl an traumhaften Buchten.',
         ],
       },
       {
         heading: 'Erstklassige Motoryachtvermietung',
         paragraphs: [
-          'Bei uns können Sie eine Luxus-Motoryacht chartern, die keinerlei Wünsche offen lässt, um die beeindruckende Küstenlandschaft und unvergleichliche Schönheit Kroatiens in vollen Zügen genießen.',
-          'Unsere Yachtvermietung bietet Ihnen exklusiven Luxus und Komfort, um ein individuell zugeschnittenes Chartererlebnis zu ermöglichen.',
-          'Lehnen Sie sich entspannt zurück und genießen Sie die atemberaubende Natur, die kulturellen Highlights, das pulsierende Nachtleben und die unzähligen kulinarischen Delikatessen Kroatiens.',
+          'Bei uns kannst du eine Luxus-Motoryacht chartern, die keine Wünsche offen lässt, und die beeindruckende Küste Kroatiens in vollen Zügen genießen.',
+          'Unsere Yachtvermietung bietet dir exklusiven Luxus und Komfort, um ein individuell zugeschnittenes Chartererlebnis zu ermöglichen.',
+          'Lehn dich entspannt zurück und genieß die atemberaubende Natur, die kulturellen Highlights, das pulsierende Nachtleben und die unzähligen kulinarischen Delikatessen Kroatiens.',
         ],
       },
       {
         heading: 'Einzigartige Urlaubsstimmung',
         paragraphs: [
-          'Genießen Sie Luxus und Komfort auf einer unserer erstklassigen Motoryachten. Unsere erfahrene Crew kümmert sich um Ihr Wohlergehen und Ihr Captain führt Sie zu den verborgenen Schätzen Kroatiens, während Sie sich an Bord in exklusiver Atmosphäre entspannen.',
-          'Buchen Sie noch heute Ihren nächsten Urlaub voller Entspannung, Abenteuer und Kulinarik umgeben von einem luxuriösen Ambiente. Ein Urlaubserlebnis ganz nach Ihren Wünschen wartet auf Sie!',
+          'Genieß Luxus und Komfort auf einer unserer erstklassigen Motoryachten. Unsere erfahrene Crew kümmert sich um dein Wohlergehen, und dein Captain führt dich zu den verborgenen Schätzen Kroatiens, während du an Bord in exklusiver Atmosphäre entspannst.',
+          'Buch noch heute deinen nächsten Urlaub voller Entspannung, Abenteuer und Kulinarik umgeben von einem luxuriösen Ambiente. Ein Urlaubserlebnis ganz nach deinen Wünschen wartet auf dich!',
         ],
       },
     ],
@@ -654,7 +654,7 @@ export default function ToernDetailPage() {
                   </h2>
                 )}
                 {section.paragraphs.map(p => (
-                  <p key={p} style={{ color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.85, marginBottom: '0.9rem', fontWeight: ['Erstklassige Motoryachtvermietung', 'Einzigartige Urlaubsstimmung', 'Willkommen bei Ihrem Luxury Yachting Partner!', 'Hoch die Gläser und ab ins Abenteuer!', 'Jetzt Familien-Segeltörn planen und einzigartige Erinnerungen schaffen!'].includes(p) ? 700 : 400 }}>
+                  <p key={p} style={{ color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.85, marginBottom: '0.9rem', fontWeight: ['Erstklassige Motoryachtvermietung', 'Einzigartige Urlaubsstimmung', 'Willkommen bei deinem Luxury Yachting Partner!', 'Hoch die Gläser und ab ins Abenteuer!', 'Jetzt Familien-Segeltörn planen und einzigartige Erinnerungen schaffen!'].includes(p) ? 700 : 400 }}>
                     {p}
                   </p>
                 ))}

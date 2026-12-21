@@ -7,9 +7,9 @@ import { enableAnalytics, disableAnalytics } from '../analytics'
 const cb = {
   de: {
     titel: '🍪 Wir verwenden Cookies',
-    text: 'Wir setzen Cookies ein, um Ihnen die beste Erfahrung auf unserer Website zu bieten, die Nutzung zu analysieren (Google Analytics) und unsere Werbung zu messen und zu verbessern (Google Ads, Meta (Facebook/Instagram), Remarketing). Ihre Wahl können Sie jederzeit über „Cookie-Einstellungen“ im Footer ändern oder widerrufen.',
+    text: 'Wir setzen Cookies ein, um dir die beste Erfahrung auf unserer Website zu bieten, die Nutzung zu analysieren (Google Analytics) und unsere Werbung zu messen und zu verbessern (Google Ads, Meta (Facebook/Instagram), Remarketing). Deine Wahl kannst du jederzeit über „Cookie-Einstellungen“ im Footer ändern oder widerrufen.',
     detailsAn: 'Details anzeigen', detailsAus: 'Details verbergen',
-    weiter: 'Weitere Informationen finden Sie in unserer', datenschutz: 'Datenschutzerklärung',
+    weiter: 'Weitere Informationen findest du in unserer', datenschutz: 'Datenschutzerklärung',
     nurNotwendig: 'Nur notwendige', alleAkzeptieren: 'Alle akzeptieren',
     erforderlich: 'Erforderlich', optional: 'Optional',
     kategorien: [

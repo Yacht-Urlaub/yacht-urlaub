@@ -24,7 +24,7 @@ export default function YachtenOverview() {
           <div>
             <p className="section-label">Unsere Flotte</p>
             <h2 className="section-title">Yachten</h2>
-            <p className="section-subtitle">Von der klassischen Segelyacht bis zum Luxus-Katamaran — wir finden die richtige Yacht für Ihren Törn.</p>
+            <p className="section-subtitle">Von der klassischen Segelyacht bis zum Luxus-Katamaran — wir finden die richtige Yacht für deinen Törn.</p>
           </div>
           <button onClick={() => navigate('/yachten')} className="btn btn-ghost" style={{ flexShrink: 0 }}>
             Alle Yachten ansehen →

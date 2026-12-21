@@ -29,7 +29,7 @@ export default function NotFoundPage() {
           {en ? 'This page does not exist' : 'Diese Seite gibt es nicht'}
         </h1>
         <p style={{ marginBottom: '1.5rem' }}>
-          {en ? 'The content may have moved or been removed. Please continue from the home page.' : 'Der Inhalt wurde verschoben oder entfernt. Über die Startseite finden Sie alles Weitere.'}
+          {en ? 'The content may have moved or been removed. Please continue from the home page.' : 'Der Inhalt wurde verschoben oder entfernt. Über die Startseite findest du alles Weitere.'}
         </p>
         <Link to="/" className="btn btn-primary">{en ? 'To the home page' : 'Zur Startseite'}</Link>
       </div>

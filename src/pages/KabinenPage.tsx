@@ -32,7 +32,7 @@ const angebote = [
     plaetze: '4 Plätze noch übrig!',
     plaetzeColor: '#16a34a',
     bord: false,
-    desc: 'Erleben Sie eine unvergessliche Woche auf einer gemütlichen Einrumpf-Segelyacht! Perfekt für Meeresliebhaber.',
+    desc: 'Erlebe eine unvergessliche Woche auf einer gemütlichen Einrumpf-Segelyacht! Perfekt für Meeresliebhaber.',
     img: '/images/packages/Kornaten/kornaten-bucht-card.webp',
   },
   {
@@ -46,7 +46,7 @@ const angebote = [
     plaetze: 'Nur noch 2 Plätze übrig!',
     plaetzeColor: '#dc2626',
     bord: true,
-    desc: 'Erleben Sie eine unvergessliche Woche auf einer gemütlichen Einrumpf-Segelyacht! Perfekt für Meeresliebhaber. Inklusive: Bord-Service (Frühstück, Mittagssnack).',
+    desc: 'Erlebe eine unvergessliche Woche auf einer gemütlichen Einrumpf-Segelyacht! Perfekt für Meeresliebhaber. Inklusive: Bord-Service (Frühstück, Mittagssnack).',
     img: '/images/packages/Kornaten/gallery/Mono Kornaten.webp',
   },
 ]
@@ -60,16 +60,16 @@ const reiseOptionen = [
 
 const kl = {
   de: { tag: 'Für Alleinreisende & kleine Gruppen', h1: 'Kabinen Angebote',
-    sub: 'Buchen Sie eine einzelne Kabine auf einer Gemeinschaftsyacht — und teilen Sie sich die Yacht mit einer netten Crew.',
+    sub: 'Buch dir eine einzelne Kabine auf einer Gemeinschaftsyacht — und teil dir die Yacht mit einer netten Crew.',
     current: 'Aktuelle Termine', avail: 'Verfügbare Kabinen-Angebote', dep: 'Abfahrt', book: 'JETZT BUCHEN →',
-    formH: 'Buchungsformular', choose: 'Wählen Sie Ihre Reise *', pax: 'Personen *', contact: 'Kontaktdaten',
+    formH: 'Buchungsformular', choose: 'Wähle deine Reise *', pax: 'Personen *', contact: 'Kontaktdaten',
     vn: 'Vorname *', nn: 'Nachname *', adr: 'Adresse *', plz: 'PLZ *', ort: 'Ort *',
     tel: 'Telefon/Handy *', telHint: '(+43, +49, ..)', mail: 'E-Mail *', notes: 'Anmerkungen',
     pay: 'Zahlungsart *', trans: 'Überweisung', cc: 'Kreditkarte',
     bind: 'gelesen und buche verbindlich zu oben angegebenen Wunschdaten!', agb: 'AGB', agbPre: 'Ich habe die',
     ask: 'Ich frage nur an und benötige mehr Infos', send: 'Senden', sending: 'wird gesendet …',
     thanks: 'Vielen Dank!', interest: 'Interesse an einem Kabinentörn?',
-    interestSub: 'Fragen Sie uns einfach — wir finden das passende Angebot für Sie.', start: 'Anfrage starten →',
+    interestSub: 'Frag uns einfach — wir finden das passende Angebot für dich.', start: 'Anfrage starten →',
     wahl: 'Bitte wählen …',
     altHint: 'Falls die aktuellen Angebote nicht passen:',
     noOffersCta: 'Zu unseren Packages →', packagesHref: '/buchen' },
@@ -177,7 +177,7 @@ export default function KabinenPage() {
         title={lang === 'en' ? "Cabin offers – book a single cabin | Yacht-Holiday" : "Kabinen-Angebote – Einzelne Kabine buchen"}
         description={lang === 'en'
           ? 'Book a single cabin on a shared yacht. Current cabin offers for the British Virgin Islands (Caribbean), Dubrovnik (Croatia) and Phuket (Thailand). Ideal for solo travellers and couples.'
-          : 'Buchen Sie eine einzelne Kabine auf einer Gemeinschaftsyacht. Aktuelle Kabinen-Angebote für die British Virgin Islands (Karibik), Dubrovnik (Kroatien) und Phuket (Thailand). Ideal für Alleinreisende und Paare.'}
+          : 'Buch eine einzelne Kabine auf einer Gemeinschaftsyacht. Aktuelle Kabinen-Angebote für die British Virgin Islands (Karibik), Dubrovnik (Kroatien) und Phuket (Thailand). Ideal für Alleinreisende und Paare.'}
         image="/images/kabinen/kornaten-bucht-hd.jpg"
         product={cabinProduct}
       />
@@ -325,7 +325,7 @@ export default function KabinenPage() {
               <p style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>✅</p>
               <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', marginBottom: '0.5rem' }}>{s.thanks}</h3>
               <p style={{ color: 'var(--gray)', fontSize: '0.92rem' }}>
-                Ihre {form.modus === 'buchen' ? 'Buchung' : 'Anfrage'} wurde erfolgreich übermittelt. Wir melden uns schnellstmöglich bei Ihnen.
+                Deine {form.modus === 'buchen' ? 'Buchung' : 'Anfrage'} wurde erfolgreich übermittelt. Wir melden uns schnellstmöglich bei dir.
               </p>
             </div>
           ) : (
@@ -424,7 +424,7 @@ export default function KabinenPage() {
 
                     ? `Your request could not be sent. Please try again or email us at ${MAIL.en}.`
 
-                    : 'Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@yacht-urlaub.net.'}
+                    : 'Deine Anfrage konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib an info@yacht-urlaub.net.'}
 
                 </p>
 

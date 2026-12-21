@@ -34,26 +34,26 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
   de: {
     answerLabel: 'Kurz gesagt',
     answer:
-      'Für einen ersten Segeltörn eignen sich Anbieter, die einen erfahrenen Skipper stellen, einzelne Kabinen oder Kojen statt nur ganzer Yachten anbieten, ruhige Reviere mit kurzen Tagesetappen fahren und vorab klar sagen, was inklusive ist. Ein Segelschein ist dann nicht nötig – mitsegeln dürfen Sie, müssen aber nicht.',
-    critH: 'Segeltörn für Anfänger: Woran erkennen Sie einen geeigneten Anbieter?',
+      'Für einen ersten Segeltörn eignen sich Anbieter, die einen erfahrenen Skipper stellen, einzelne Kabinen oder Kojen statt nur ganzer Yachten anbieten, ruhige Reviere mit kurzen Tagesetappen fahren und vorab klar sagen, was inklusive ist. Ein Segelschein ist dann nicht nötig – mitsegeln darfst du, musst aber nicht.',
+    critH: 'Segeltörn für Anfänger: Woran erkennst du einen guten Anbieter?',
     critHead: ['Kriterium', 'Warum es wichtig ist', 'So machen wir es'],
     crit: [
       {
         k: 'Skipper an Bord',
-        why: 'Der Skipper trägt die Verantwortung für Yacht und Sicherheit. Sie brauchen weder Schein noch Vorkenntnisse.',
-        we: 'Handverlesene Vertrauens-Skipper von Yacht-Urlaub: Wir wählen den Skipper gezielt für Ihre Crew aus, schulen und briefen ihn vorab. Keine kurzfristig vor Ort angeheuerten Skipper, keine Fremdfirmen.',
+        why: 'Der Skipper trägt die Verantwortung für Yacht und Sicherheit. Du brauchst weder Schein noch Vorkenntnisse.',
+        we: 'Handverlesene Vertrauens-Skipper von Yacht-Urlaub: Wir wählen den Skipper gezielt für deine Crew aus, schulen und briefen ihn vorab. Keine kurzfristig vor Ort angeheuerten Skipper, keine Fremdfirmen.',
         link: { to: '/charter/skipper-und-bord-service', label: 'Skipper und Bordservice »' },
       },
       {
         k: 'Kabine oder Koje einzeln buchbar',
-        why: 'Ohne eigene Gruppe müssen Sie nicht gleich eine ganze Yacht chartern.',
-        we: 'Ausgewählte Routen gibt es als Kojenreise: Sie buchen einzelne Plätze in einer Kabine und segeln mit anderen Gästen. Aktuelle Termine finden Sie bei den Kabinen-Angeboten.',
+        why: 'Ohne eigene Gruppe musst du nicht gleich eine ganze Yacht chartern.',
+        we: 'Ausgewählte Routen gibt es als Kojenreise: Du buchst einzelne Plätze in einer Kabine und segelst mit anderen Gästen. Aktuelle Termine findest du bei den Kabinen-Angeboten.',
         link: { to: '/kabinen', label: 'Kabinen-Angebote »' },
       },
       {
         k: 'Ruhiges Revier, kurze Etappen',
         why: 'Kurze Tagesetappen lassen Zeit für Badestopps, Landgänge und Pausen.',
-        we: 'Auf unseren Kroatien-Routen sind Sie meist 10 bis 25 Seemeilen am Tag unterwegs, mit vielen geschützten Buchten und Häfen, die schnell erreichbar sind. Ihr Skipper passt die Etappen an Wind, Wetter und Ihre Wünsche an.',
+        we: 'Auf unseren Kroatien-Routen bist du meist 10 bis 25 Seemeilen am Tag unterwegs, mit vielen geschützten Buchten und Häfen, die schnell erreichbar sind. Dein Skipper passt die Etappen an Wind, Wetter und deine Wünsche an.',
       },
       {
         k: 'Kleine Gruppe',
@@ -62,18 +62,18 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
       },
       {
         k: 'Klare Inklusivleistungen und Bordkasse',
-        why: 'Sie sollten vorab wissen, was im Preis steckt und was vor Ort zusätzlich anfällt.',
+        why: 'Du solltest vorab wissen, was im Preis steckt und was vor Ort zusätzlich anfällt.',
         we: 'Im Package enthalten: alle Nächtigungen auf der Yacht, deutschsprachiger Skipper, fixe Route mit Häfen und Buchten, Tipps für Restaurants und Aktivitäten, ausführliche Reiseunterlagen. Nicht im Basis-Preis: unter anderem Endreinigung, Sprit, Hafengebühren, Proviant und die Anreise.',
       },
       {
         k: 'Mitsegeln möglich, aber keine Pflicht',
-        why: 'Sie bestimmen das Tempo: mithelfen, wenn Sie möchten, sonst entspannen.',
+        why: 'Du bestimmst das Tempo: mithelfen, wenn du magst, sonst entspannen.',
         we: 'Mithelfen ist willkommen, aber kein Muss: Alles kann, nichts muss. Auf Wunsch erklärt der Skipper die Grundlagen des Segelns – ganz ohne Druck.',
       },
       {
         k: 'Kontakt mit dem Skipper vor der Abreise',
-        why: 'Fragen zu Route und Wünschen lassen sich klären, bevor Sie an Bord gehen.',
-        we: 'Vor der Abreise meldet sich Ihr Skipper, um die Route mit Ihnen zu planen. Auf Wunsch gibt es zusätzlich eine Törnbesprechung zum persönlichen Kennenlernen.',
+        why: 'Fragen zu Route und Wünschen lassen sich klären, bevor du an Bord gehst.',
+        we: 'Vor der Abreise meldet sich dein Skipper, um die Route mit dir zu planen. Auf Wunsch gibt es zusätzlich eine Törnbesprechung zum persönlichen Kennenlernen.',
       },
     ],
     vsH: 'Kvarner oder Kornaten – was ist besser für Einsteiger?',
@@ -81,7 +81,7 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
       'Beide Reviere eignen sich gut für einen ersten Törn: kurze Wege, viele geschützte Buchten und Häfen, die schnell erreichbar sind. Die Kvarner Bucht ab Krk oder Pula ist aus Österreich und Deutschland am schnellsten erreichbar und führt zu kleinen, autofreien Inseln wie Ilovik und Silba. Die Kornaten ab Zadar bieten den Nationalpark Kornati, den Naturpark Telašćica und einsame Buchten.',
     vsHead: ['', 'Kvarner Bucht (ab Krk oder Pula)', 'Kornaten (ab Zadar)'],
     vs: [
-      { k: 'Windverhältnisse', both: 'Für beide Reviere gilt: Im Frühsommer weht tagsüber meist der angenehme Maestral. Die Route entscheidet Ihr Skipper je nach Wind und Wetter.' },
+      { k: 'Windverhältnisse', both: 'Für beide Reviere gilt: Im Frühsommer weht tagsüber meist der angenehme Maestral. Über die Route entscheidet dein Skipper je nach Wind und Wetter.' },
       { k: 'Etappenlängen', kvarner: 'ca. 10 bis 32 Seemeilen pro Tag, Wochenroute ca. 140 Seemeilen', kornaten: 'ca. 8 bis 35 Seemeilen pro Tag, Wochenroute ca. 150 Seemeilen' },
       { k: 'Häfen, Bojen, Ankerbuchten', kvarner: 'Marina Punat auf Krk (Start), Stadthafen Cres, Marina mitten im Ort in Mali Lošinj, zwei geschützte Buchten bei Ilovik', kornaten: 'Marina Piškera mitten im Nationalpark, geschützter Hafen in Sali, Ankern in der großen Bucht von Telašćica, einsame Buchten' },
       { k: 'Versorgung und Landgänge', kvarner: 'Altstadt von Cres mit venezianischen Stadttoren, Konobas und Bars in Mali Lošinj, Rab mit vier Glockentürmen', kornaten: 'Altstadt von Zadar mit Meeresorgel, Restaurants in der Marina Piškera, Restaurants am Hafenkai von Sali' },
@@ -89,7 +89,7 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
     ],
     vsLink: { to: '/destinationen/kroatien', label: 'Alle Routen und Reviere in Kroatien »' },
     routesH: 'Anfängerfreundliche Routen',
-    routesIntro: 'Diese drei Packages sind für Einsteiger markiert. Alle fahren mit deutschsprachigem Skipper und fester Route mit Häfen und Buchten. Wählen Sie Ihr Revier, die Details stehen im jeweiligen Package.',
+    routesIntro: 'Diese drei Packages sind für Einsteiger markiert. Alle fahren mit deutschsprachigem Skipper und fester Route mit Häfen und Buchten. Wähle dein Revier, die Details stehen im jeweiligen Package.',
     dauerLabel: 'Dauer',
     dauer: '7, 10 oder 14 Tage',
     vsPkgLinks: [
@@ -97,11 +97,11 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
       { id: 'kornaten', label: 'Package Kornaten ab Zadar »' },
     ],
     faq: [
-      { q: 'Brauche ich einen Segelschein für einen Segeltörn?', a: 'Nein. Bei einem Segeltörn mit Skipper brauchen Sie weder Segelschein noch Segelerfahrung. Der Skipper ist für die Yacht verantwortlich und navigiert.' },
-      { q: 'Muss ich an Bord mithelfen?', a: 'Nein. Mithelfen und Mitsegeln ist gern gesehen, aber kein Muss. Sie können Leinen und Steuer übernehmen oder einfach entspannen.' },
+      { q: 'Brauche ich einen Segelschein für einen Segeltörn?', a: 'Nein. Bei einem Segeltörn mit Skipper brauchst du weder Segelschein noch Segelerfahrung. Der Skipper ist für die Yacht verantwortlich und navigiert.' },
+      { q: 'Muss ich an Bord mithelfen?', a: 'Nein. Mithelfen und Mitsegeln ist gern gesehen, aber kein Muss. Du kannst Leinen und Steuer übernehmen oder einfach entspannen.' },
       { q: 'Was ist, wenn ich seekrank werde?', a: 'Seekrankheit ist selten, kann aber vorkommen, vor allem in den ersten Tagen an Bord. Es hilft, den Horizont im Blick zu behalten, an Deck zu bleiben, selbst das Ruder zu übernehmen und schwere Mahlzeiten und Alkohol zu meiden. Rezeptfreie Mittel gibt es in jeder Apotheke. Halten die Beschwerden an, passt der Skipper die Fahrt an.' },
       { q: 'Katamaran oder Einrumpfyacht – was ist für Anfänger besser?', a: 'Beide eignen sich mit Skipper. Ein Katamaran bietet mehr Platz und mehr Ruhe im Seegang, liegt vor Anker ruhig und neigt sich kaum zur Seite. Die Einrumpfyacht bringt das klassische Segelgefühl und ist meist günstiger. Bei unseren Packages gilt für Katamarane eine Mindestteilnehmerzahl von 6 Personen, sonst 4.' },
-      { q: 'Kann ich als Alleinreisender eine Kabine buchen?', a: 'Ja. Auf Kojenreisen buchen Sie einzelne Plätze in einer Kabine und segeln mit anderen Gästen. Die aktuellen Termine finden Sie bei unseren Kabinen-Angeboten.' },
+      { q: 'Kann ich als Alleinreisender eine Kabine buchen?', a: 'Ja. Auf Kojenreisen buchst du einzelne Plätze in einer Kabine und segelst mit anderen Gästen. Die aktuellen Termine findest du bei unseren Kabinen-Angeboten.' },
     ],
   },
   en: {

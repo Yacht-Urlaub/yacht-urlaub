@@ -145,7 +145,7 @@ export default function Footer() {
               name="EMAIL"
               id="mce-EMAIL"
               required
-              placeholder={lang === 'en' ? 'Your e-mail address' : 'Ihre E-Mail-Adresse'}
+              placeholder={lang === 'en' ? 'Your e-mail address' : 'Deine E-Mail-Adresse'}
               style={{ padding: '10px 16px', borderRadius: '3px', border: 'none', fontSize: '0.85rem', flex: '1 1 180px', minWidth: 0, outline: 'none', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}
             />
             {/* Honeypot gegen Formular-Bots — darf nicht ausgefüllt werden */}
