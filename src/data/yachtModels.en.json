@@ -1726,11 +1726,8 @@
 "Bali Catspace: Küche": "Bali Catspace: galley",
 "Bali Catspace: Kabine": "Bali Catspace: cabin",
 "Bali Catspace: Salon": "Bali Catspace: saloon",
-"Bali 4.2: Deck": "Bali 4.2: deck",
-"Bali 4.2: Außenansicht": "Bali 4.2: exterior view",
 "Bali 4.2: Salon": "Bali 4.2: saloon",
 "Bali 4.2: Kabine": "Bali 4.2: cabin",
-"Bali 4.2: Innenraum": "Bali 4.2: interior",
 "Bali 4.3: Außenansicht als Werft-Visualisierung": "Bali 4.3: exterior as a yard visualisation",
 "Bali 4.3: Innenraum als Werft-Visualisierung": "Bali 4.3: interior as a yard visualisation",
 "Bali 4.4: unter Segeln": "Bali 4.4: under sail",
@@ -2015,5 +2012,11 @@
 "Bali 4.8: Salon": "Bali 4.8: saloon",
 "Bali 4.8: Küche": "Bali 4.8: galley",
 "Bali 4.8: Kabine": "Bali 4.8: cabin",
-"Bali 4.8: Bad": "Bali 4.8: bathroom"
+"Bali 4.8: Bad": "Bali 4.8: bathroom",
+"Bali 4.2: Ansicht von oben": "Bali 4.2: aerial view",
+"Bali 4.2: unter Segeln": "Bali 4.2: under sail",
+"Bali 4.2: Vordeck mit Sitzecke": "Bali 4.2: foredeck lounge",
+"Bali 4.2: Anstoßen auf dem Vordeck": "Bali 4.2: toasting on the foredeck",
+"Bali 4.2: Pantry": "Bali 4.2: galley",
+"Bali 4.2: Pantry und Navigationsplatz": "Bali 4.2: galley and navigation station"
 }

@@ -2365,38 +2365,50 @@
   "badges": [],
   "images": [
    {
-    "src": "/images/yachtmodelle/gallery/bali-4-2-1.webp",
-    "alt": "Bali 4.2: Deck",
+    "src": "/images/yachtmodelle/gallery/bali-4-2-s1.webp",
+    "alt": "Bali 4.2: Ansicht von oben",
     "w": 1260,
     "h": 840
    },
    {
-    "src": "/images/yachtmodelle/gallery/bali-4-2-2.webp",
-    "alt": "Bali 4.2: Außenansicht",
+    "src": "/images/yachtmodelle/gallery/bali-4-2-s2.webp",
+    "alt": "Bali 4.2: unter Segeln",
     "w": 1260,
     "h": 840
    },
    {
-    "src": "/images/yachtmodelle/gallery/bali-4-2-3.webp",
+    "src": "/images/yachtmodelle/gallery/bali-4-2-s3.webp",
+    "alt": "Bali 4.2: Vordeck mit Sitzecke",
+    "w": 1260,
+    "h": 840
+   },
+   {
+    "src": "/images/yachtmodelle/gallery/bali-4-2-s4.webp",
+    "alt": "Bali 4.2: Anstoßen auf dem Vordeck",
+    "w": 1260,
+    "h": 840
+   },
+   {
+    "src": "/images/yachtmodelle/gallery/bali-4-2-s5.webp",
     "alt": "Bali 4.2: Salon",
     "w": 1260,
     "h": 840
    },
    {
-    "src": "/images/yachtmodelle/gallery/bali-4-2-4.webp",
-    "alt": "Bali 4.2: Kabine",
+    "src": "/images/yachtmodelle/gallery/bali-4-2-s6.webp",
+    "alt": "Bali 4.2: Pantry",
     "w": 1260,
     "h": 840
    },
    {
-    "src": "/images/yachtmodelle/gallery/bali-4-2-5.webp",
-    "alt": "Bali 4.2: Kabine",
+    "src": "/images/yachtmodelle/gallery/bali-4-2-s7.webp",
+    "alt": "Bali 4.2: Pantry und Navigationsplatz",
     "w": 1260,
     "h": 840
    },
    {
-    "src": "/images/yachtmodelle/gallery/bali-4-2-6.webp",
-    "alt": "Bali 4.2: Innenraum",
+    "src": "/images/yachtmodelle/gallery/bali-4-2-s8.webp",
+    "alt": "Bali 4.2: Kabine",
     "w": 1260,
     "h": 840
    }
@@ -2412,8 +2424,8 @@
     "by": "AndreaMcc, Tortola (BVI)"
    }
   ],
-  "poster": "/images/yachtmodelle/bali-4-2-foto.jpg",
-  "card": "/images/yachtmodelle/bali-4-2-foto-card.jpg",
+  "poster": "/images/yachtmodelle/bali-4-2-foto2.jpg",
+  "card": "/images/yachtmodelle/bali-4-2-foto2-card.jpg",
   "plans": [
    {
     "img": "/images/yachtmodelle/plans/bali-4-2-1-n.webp",
