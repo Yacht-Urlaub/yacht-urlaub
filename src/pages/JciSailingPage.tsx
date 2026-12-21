@@ -591,7 +591,7 @@ export default function JciSailingPage() {
       <form data-form-name="jci-sailing-anfrage" onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
       <h3 style={{ margin: "0", fontFamily: "Montserrat,sans-serif", fontWeight: 800, fontSize: "24px" }}>Reserve: {modeLabel}</h3>
-      <span style={{ fontSize: "15px", lineHeight: "1.5", color: "#5A5775" }}>Non-binding request. Once we confirm, you pay 50 % now and 50 % six weeks before departure.</span>
+      <span style={{ fontSize: "15px", lineHeight: "1.5", color: "#5A5775" }}>Non-binding request. We confirm your place first.</span>
       </div>
       {isCabin && (<>
       <label style={{ display: "flex", flexDirection: "column", gap: "8px", fontFamily: "Montserrat,sans-serif", fontWeight: 700, fontSize: "14px" }}>Berths
@@ -651,6 +651,7 @@ export default function JciSailingPage() {
       </div>
       <button type="submit" style={{ border: "0", cursor: "pointer", background: "#0097D7", color: "#fff", padding: "17px 30px", borderRadius: "999px", fontFamily: "Montserrat,sans-serif", fontWeight: 700, fontSize: "16px" }} className="jh6" disabled={sending}>{sending ? "Sending…" : "Send request"}</button>
       </div>
+      <span style={{ fontSize: "14px", lineHeight: "1.5", color: "#5A5775", marginTop: "-8px" }}>No payment yet. You will receive the payment information (50/50) with our booking confirmation.</span>
       <label style={{ display: "flex", alignItems: "flex-start", gap: "12px", fontSize: "14px", lineHeight: 1.5, color: "#4A4766", cursor: "pointer" }}>
       <input type="checkbox" required checked={consent} onChange={e => setConsent(e.target.checked)} style={{ width: "20px", height: "20px", marginTop: "1px", accentColor: "#0097D7", flex: "0 0 auto" }} />
       <span>I have read the <a href={linkHref('/en/data-privacy')} target="_blank" rel="noopener noreferrer" style={{ color: "#0079AD", textDecoration: "underline" }}>privacy policy</a> and agree that my details are used to answer this request.</span>
