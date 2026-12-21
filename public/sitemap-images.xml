@@ -286,6 +286,7 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/yachtbauer/bali-catamarans-2018.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/bali-catsmart-foto-card.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/bali-catspace-foto-card.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/bali-4-2-foto2-card.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/bali-4-4-foto-card.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/bali-4-3-foto-card.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/bali-4-6-foto-card.jpg</image:loc></image:image>
@@ -470,6 +471,7 @@
   </url>
   <url>
     <loc>https://www.yacht-urlaub.net/yachtmodelle/bali-4-2/</loc>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/bali-4-2-foto2.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/gallery/bali-4-2-s1.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/gallery/bali-4-2-s2.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/gallery/bali-4-2-s3.webp</image:loc></image:image>
@@ -484,7 +486,6 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/plans/bali-4-2-4-n.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/plans/bali-4-2-5-n.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/plans/bali-4-2-6-n.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachtmodelle/bali-4-2-foto2.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.yacht-urlaub.net/yachtmodelle/bali-4-3/</loc>
