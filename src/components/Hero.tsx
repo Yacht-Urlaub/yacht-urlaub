@@ -113,7 +113,7 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 1.0 }}
           style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}
         >
-          <Link to={lang === 'en' ? '/en/holiday-planner' : '/urlaubsplaner'} className="btn btn-gold" style={{ fontSize: '0.82rem', padding: '14px 32px' }}>
+          <Link to={lang === 'en' ? '/en/holiday-planner' : '/urlaubsplaner'} className="btn btn-gold btn-flat" style={{ fontSize: '0.82rem', padding: '14px 32px' }}>
             {lang === 'en' ? 'Plan your holiday →' : 'Urlaub planen →'}
           </Link>
           <a href="#toerns" className="btn btn-outline" style={{ fontSize: '0.82rem', padding: '14px 32px' }}>

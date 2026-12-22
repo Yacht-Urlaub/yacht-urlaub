@@ -188,6 +188,17 @@ body {
   transform: translateY(-2px);
 }
 
+/* Entwurf ohne Schein: flaches Gold, dunkle Schrift (vorerst nur auf der Startseite) */
+.btn-gold.btn-flat,
+.btn-gold.btn-flat:hover {
+  background: var(--gold);
+  color: var(--navy);
+  box-shadow: none;
+  text-shadow: none;
+  transform: none;
+}
+.btn-gold.btn-flat:hover { background: var(--gold-light); }
+
 /* ── Links ── */
 a { text-decoration: none; color: inherit; }
 
