@@ -5,6 +5,9 @@ Formular, SEO-Angabe, Sitemap, llms.txt) gilt für **beide Sprachen**: Deutsch a
 auf yacht-holiday.net. Das ist der Normalfall und wird ohne Nachfrage so umgesetzt – auch bei kleinen Korrekturen
 im Nachgang, nicht nur beim ersten Anlegen.
 
+- **„EN-Seite bleibt“ meint die Adresse.** Steht in einem Briefing, die englische Seite bleibe, ist die URL gemeint,
+  nicht der Inhalt: den englischen Inhalt trotzdem mitziehen. Nur ein ausdrückliches „EN nicht ändern“ gilt anders,
+  im Zweifel fragen.
 - **Nie nur eine Sprache liefern.** Ein Fix oder Inhalt nur auf der deutschen Seite gilt als unfertig.
 - **Im Zweifel fragen.** Ist nicht zu 100 % klar, ob etwas in beiden Sprachen angelegt werden soll (z. B. Inhalt,
   der nur für den deutschen Markt gilt, rechtliche Texte, Angebote ohne englisches Pendant), **vor dem Umsetzen

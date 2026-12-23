@@ -1,10 +1,11 @@
 /**
- * Skipper und Bordservice – Yachturlaub mit Crew (nur Deutsch)
+ * Skipper und Bordservice – Yachturlaub mit Crew (DE + EN, eine Komponente)
  * DE https://www.yacht-urlaub.net/charter/skipper-und-bord-service/  (vorher /skipper/, siehe netlify.toml)
- * EN (hreflang-Gegenstueck, unveraendert): /charter/crew-charter -> SkipperPage.tsx
+ * EN https://www.yacht-holiday.net/charter/crew-charter/
  *
  * Inhalt und Aufbau laut Entwurf "Skipper-Seite neu" (Landingpage fuer "Yachturlaub mit Crew"): Hero mit Kurzantwort,
  * Sprungleiste, Optionen, Skipper, Bordservice, Inklusive-Tabelle, Kinder, Ablauf, FAQ, Anfrage.
+ * Alle Texte stehen in T (de/en); Aenderungen immer in beiden Sprachen.
  * - Keine Preise und keine Ab-Preise auf der Seite, deshalb kein Offer-/Product-Schema (Service, FAQPage, BreadcrumbList, WebPage).
  * - Kurzantwort, Tabelle und FAQ stehen im prerenderten HTML (kein Nachladen, <details> ist ok).
  * - Formular: unveraendert das bisherige 'skipper-anfrage' (gleiche Felder, gleicher Versand ueber sendForm, gleiche Events).
@@ -15,103 +16,330 @@ import type { FormEvent } from 'react'
 import SEO from '../components/SEO'
 import RecaptchaHinweis from '../components/RecaptchaHinweis'
 import { Link } from '../router'
-import { BASE_DE, withSlash } from '../i18n'
+import { BASE_DE, BASE_EN, MAIL, useLang, withSlash } from '../i18n'
 import { sendForm } from '../lib/sendForm'
 
 const IMG = '/images/charter'
-const PAGE_PATH = '/charter/skipper-und-bord-service'
-// Datum der letzten inhaltlichen Aenderung (WebPage.dateModified); bei Textaenderungen mitziehen
-const DATE_MODIFIED = '2026-12-20'
+type Option = { top?: boolean; who: string; name: string; text: string; list: string[]; toerns?: boolean }
 
-const OPTIONS = [
-  {
-    top: true, who: 'Für Einsteiger & Entspannte', name: 'Nur Skipper',
-    text: 'Der Skipper segelt, du genießt. Kochen und Einkaufen organisiert ihr als Gruppe selbst, oder ihr geht abends essen.',
-    list: ['Sicheres Navigieren, An- & Ablegen', 'Revier- und Restauranttipps', 'Mitsegeln möglich, nie Pflicht'],
+const T = {
+  de: {
+    path: '/charter/skipper-und-bord-service',
+    modified: '2026-12-23',
+    site: 'Yacht-Urlaub',
+    home: '/',
+    charter: '/charter',
+    toerns: '/toerns',
+    crew: '/crew',
+    family: '/toerns/familien',
+    contact: '/kontakt',
+    contactLabel: 'yacht-urlaub.net/kontakt',
+    crumbHome: 'Start',
+    crumbHere: 'Skipper und Bordservice',
+    pageName: 'Skipper und Bordservice: Yachturlaub mit Crew',
+    serviceName: 'Yachturlaub mit Crew: Skipper, Hostess und Bordservice',
+    serviceDesc: 'Skipper, Hostess oder Koch zu einer Charteryacht oder zu einem Crew-Törn dazubuchen. Der Skipper navigiert, der Bordservice kocht und hält die Gemeinschaftsräume sauber.',
+    title: 'Skipper und Bordservice: Yachturlaub mit Crew | YACHT-URLAUB',
+    desc: 'Skipper, Hostess oder Koch zubuchen – auch zur eigenen Charteryacht. Was die Crew an Bord macht, was inklusive ist und wie die Buchung abläuft.',
+    crumbLabel: 'Brotkrumen',
+    h1: 'Skipper und Bordservice – Yachturlaub mit Crew',
+    answerTitle: 'Kurz gesagt',
+    answer: 'Bei einem Yachturlaub mit Crew übernimmt ein professioneller Skipper Navigation, An- und Ablegen. Auf Wunsch kauft eine Hostess bzw. ein Koch ein, kocht und hält Küche und Salon sauber. Du brauchst keinen Segelschein und musst nicht mitsegeln. Die Crew kannst du zu einem unserer Törns oder zu einer bereits gecharterten Yacht dazubuchen.',
+    ctaAsk: 'Crew anfragen',
+    ctaCompare: 'Optionen vergleichen',
+    fact1t: 'Skipper, denen wir vertrauen',
+    fact1: 'Handverlesen, gezielt für dich ausgewählt & gebrieft',
+    fact2t: 'Kontakt vor Abreise',
+    fact2: 'Routenplanung mit dem Skipper',
+    fact3t: 'Auch zur eigenen Yacht',
+    fact3: 'Personal einzeln zubuchbar',
+    heroAlt: 'Crew auf dem Vorschiff einer Segelyacht auf Kurs zur Küste',
+    jumpLabel: 'Inhalt',
+    optTitle: 'Welche Crew-Option passt zu dir?',
+    optLead: 'Drei Varianten, je nachdem, wie viel ihr an Bord selbst machen wollt. Personal kannst du auch zu einer Yacht buchen, die du bereits gechartert hast.',
+    toursLink: 'Zu unseren Törn-Angeboten »',
+    extrasTitle: 'Zusätzlich buchbar:',
+    skipperTitle: 'Was macht der Skipper an Bord?',
+    skipperP1: 'Der Skipper navigiert die Yacht sicher von Hafen zu Hafen, legt selbstständig an und ab und kennt das Revier aus erster Hand. Mithelfen und Mitsegeln ist willkommen, aber kein Muss: Du kannst Leinen und Steuer übernehmen oder dich einfach zurücklehnen.',
+    skipperP2: 'Schon vor der Abreise meldet sich dein Skipper, um die Route mit dir zu planen. Auf Wunsch gibt es zusätzlich eine Törnbesprechung zum persönlichen Kennenlernen.',
+    trustTitle: 'Handverlesen: Skipper, denen wir vertrauen',
+    trust: 'Kein Zufallsskipper, der wenige Tage vorher vor Ort angeheuert wird. Wir wählen deinen Skipper gezielt für deine Crew aus, schulen ihn und briefen ihn vorab zu Route, Wünschen und Erfahrung an Bord. Keine Fremdfirmen, keine Vermittlung über Dritte.',
+    skipperP3: 'Der Skipper belegt eine eigene Kabine und wird nach seemännischem Brauch aus der Bordkasse mitverpflegt.',
+    crewLink: 'Unser Stamm-Personal kennenlernen »',
+    skipperAlt: 'Yacht-Urlaub-Skipper am Steuer einer Segelyacht vor der istrischen Küste',
+    skipperYesTitle: 'Der Skipper …',
+    skipperNoTitle: 'Der Skipper … nicht',
+    hostessAlt: 'Hostess serviert das Essen an Bord',
+    bordTitle: 'Hostess & Koch: der Bordservice',
+    bordP: 'Mit Bordservice musst du dich um nichts kümmern, was mit Essen zu tun hat. Die Hostess bzw. der Koch erledigt den Einkauf vor dem Start, bereitet Frühstück und Mittagssnack zu und kocht nach Absprache das Abendessen. Danach wird gespült und die Küche aufgeräumt. Der Skipper bleibt am Steuer, du hast Urlaub.',
+    bordYesTitle: 'Der Bordservice …',
+    bordNoTitle: 'Der Bordservice … nicht',
+    bordNote: 'Der Bordservice braucht einen eigenen Schlafplatz an Bord. Plan bei der Yachtwahl also eine Kabine mehr ein.',
+    inklTitle: 'All-inclusive mit Crew: Was ist drin, was nicht?',
+    inklLead: 'Die Grundfrage hinter „Katamaran mit Skipper und Hostess all inclusive“: Was zahlst du im Angebot, was über die Bordkasse vor Ort?',
+    thItem: 'Posten',
+    thOffer: 'Im Crew-Angebot',
+    thKitty: 'Bordkasse vor Ort',
+    thNote: 'Hinweis',
+    kidsTitle: 'Yachturlaub mit Crew und Kindern',
+    kidsP1: 'Gerade Familien profitieren von einer Crew: Der Skipper wählt geschützte Buchten und kurze Etappen, und die Eltern müssen nicht gleichzeitig segeln und auf die Kinder achten. Wichtig ist, dass weder Skipper noch Bordservice die Kinderbetreuung übernehmen. Dafür kannst du eine Nanny dazubuchen.',
+    kidsP2: 'Für Familien eignet sich meist ein Segelkatamaran: Er liegt ruhig im Wasser, krängt kaum und bietet viel Platz an Deck.',
+    kidsLink: 'Familientörns ansehen »',
+    goodTitle: 'Gut zu wissen',
+    good1: 'Rettungswesten in Kindergrößen vorab anfragen',
+    good2: 'Nanny bzw. Kinderbetreuung an Bord zubuchbar',
+    good3: 'Route und Etappenlänge planst du gemeinsam mit dem Skipper vor der Abreise',
+    good4: 'Katamaran: getrennte Kabinen, große Netze am Bug, stabil vor Anker',
+    stepsTitle: 'So buchst du deine Crew – in 4 Schritten',
+    faqTitle: 'Häufige Fragen zum Yachturlaub mit Crew',
+    formTitle: 'Crew für deinen Yachturlaub anfragen',
+    formP: 'Sag uns, wann und wo es hingehen soll. Wir melden uns mit einem passenden Vorschlag für Yacht und Crew. Du hast schon eine Yacht gechartert? Dann buchen wir nur das Personal dazu.',
+    direct: 'Lieber direkt sprechen? Kontakt über',
+    thanks: 'Vielen Dank! Deine Anfrage wurde übermittelt — wir melden uns schnellstmöglich.',
+    fName: 'Name *',
+    fMail: 'E-Mail *',
+    fTel: 'Telefonnummer',
+    fMsg: 'Nachricht *',
+    placeholder: 'Revier, Zeitraum, Personenzahl, gewünschte Crew, Kinder dabei?',
+    failed: 'Deine Anfrage konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib an',
+    sending: 'wird gesendet …',
+    send: 'Anfrage senden',
+    gallery: [{ src: `${IMG}/tacos-800.webp`, w: 477, h: 600, alt: 'Typisches Essen an Bord – Tacos' }, { src: `${IMG}/fruehstueck-an-bord-800.webp`, w: 800, h: 533, alt: 'Frühstück an Bord' }, { src: `${IMG}/essen-an-bord-800.webp`, w: 800, h: 536, alt: 'Essen an Bord' }, { src: `${IMG}/typisches-fruehstueck-800.webp`, w: 800, h: 450, alt: 'Typisches Frühstück an Bord' }, { src: `${IMG}/bordservice-800.webp`, w: 800, h: 579, alt: 'Unser Bordservice' }],
+    options: [
+      {
+        top: true, who: 'Für Einsteiger & Entspannte', name: 'Nur Skipper',
+        text: 'Der Skipper segelt, du genießt. Kochen und Einkaufen organisiert ihr als Gruppe selbst, oder ihr geht abends essen.',
+        list: ['Sicheres Navigieren, An- & Ablegen', 'Revier- und Restauranttipps', 'Mitsegeln möglich, nie Pflicht'],
+      },
+      {
+        who: 'Für Familien & Genießer', name: 'Skipper + Hostess / Koch',
+        text: 'Die Komfortvariante: Neben dem Skipper kümmert sich der Bordservice um Einkauf, Frühstück, Mittagssnack und auf Wunsch das Abendessen.',
+        list: ['Alles aus „Nur Skipper“', 'Einkauf, Kochen, Abwasch', 'Gemeinschaftsräume sauber'],
+      },
+      {
+        who: 'Für Paare & Alleinreisende', name: 'Kabine auf einem Crew-Törn',
+        text: 'Du buchst nicht die ganze Yacht, sondern eine Kabine bzw. Koje auf einem unserer Törns. Skipper und Route sind schon dabei.',
+        list: ['Ideal ohne eigene Gruppe', 'Feste Termine und Routen'], toerns: true,
+      },
+    ] as Option[],
+    extras: ['Yoga-Instruktor', 'Kite-Instruktor', 'Nanny / Kinderbetreuung', 'Moderator für Team- & Business-Events'],
+    skipperYes: [
+      'navigiert die Yacht sicher entlang der Route',
+      'gibt Tipps zu Buchten, Orten und Revier',
+      'hilft beim Reservieren von Restaurants und Aktivitäten',
+      'reinigt die Außenseite der Yacht',
+      'schläft in einer eigenen Kabine an Bord',
+    ],
+    skipperNo: [
+      'reinigt keine Innenräume',
+      'kocht nicht',
+      'kauft keine Lebensmittel ein',
+      'passt nicht auf Kinder auf',
+      'geht keine unnötigen Risiken ein',
+    ],
+    bordYes: [
+      'übernimmt den Lebensmittel-Einkauf',
+      'macht Frühstück und Mittagssnack, Abendessen nach Absprache',
+      'spült und räumt die Küche auf',
+      'reinigt die Gemeinschaftsräume',
+      'empfiehlt und reserviert Restaurants',
+    ],
+    bordNo: [
+      'reinigt keine Kabinen',
+      'navigiert die Yacht nicht',
+      'reinigt nicht die Außenseite',
+      'passt nicht auf Kinder auf',
+    ],
+    inklusive: [
+      ['Yacht (Charter)', 'ja, bei Buchung über uns', '–', 'Alternativ eigene Yacht, dann nur Crew'],
+      ['Skipper-Honorar', 'ja', '–', 'Tagessatz je nach Revier und Saison'],
+      ['Hostess / Koch', 'ja, wenn gebucht', '–', 'braucht eigenen Schlafplatz'],
+      ['Verpflegung der Crew', '–', 'ja', 'nach seemännischem Brauch aus der Bordkasse'],
+      ['Lebensmittel & Getränke', '–', 'ja', 'Einkauf übernimmt der Bordservice'],
+      ['Hafen-/Marinagebühren, Bojen', '–', 'ja', 'je nach Route'],
+      ['Diesel', 'optional als Diesel-Pauschale', 'ja, ohne Pauschale', 'Mit unserer Diesel-Pauschale ist der Treibstoff fix kalkuliert, sonst Abrechnung nach Verbrauch'],
+      ['Endreinigung, Kurtaxe, Kaution', 'je nach Angebot', '–', 'im Angebot ausgewiesen'],
+    ] as [string, string, string, string][],
+    steps: [
+      ['Anfrage senden', 'Revier, Termin, Personenzahl und gewünschte Crew angeben, mit oder ohne eigene Yacht.'],
+      ['Angebot erhalten', 'Wir schlagen Yacht und Crew vor und schicken das Angebot mit allen Leistungen.'],
+      ['Skipper kennenlernen', 'Vor der Abreise meldet sich dein Skipper und plant die Route mit dir. Eine Törnbesprechung ist optional.'],
+      ['Ablegen', 'Einchecken, Bordkasse einrichten, los geht’s. Die Crew kümmert sich um den Rest.'],
+    ] as [string, string][],
+    faq: [
+      ['Brauche ich einen Segelschein, wenn ich einen Skipper buche?', 'Nein. Der Skipper ist für die Yacht verantwortlich und navigiert. Du brauchst weder Schein noch Segelerfahrung.'],
+      ['Muss ich beim Segeln mithelfen?', 'Nein. Mithelfen und Mitsegeln ist gern gesehen, aber kein Muss. Du kannst Leinen und Steuer übernehmen oder einfach entspannen.'],
+      ['Wo schläft der Skipper?', 'Der Skipper belegt eine eigene Kabine an Bord. So bleibt der Salon für eure Gruppe frei. Auch der Bordservice braucht einen eigenen Schlafplatz.'],
+      ['Kocht der Skipper?', 'Nein. Kochen, Einkaufen und Abwasch übernimmt der Bordservice (Hostess oder Koch), den du dazubuchen kannst.'],
+      ['Kann ich Skipper oder Hostess zu meiner eigenen Charteryacht buchen?', 'Ja. Du kannst Personal auch zu einer Yacht buchen, die du bereits gechartert hast.'],
+      ['Woher kommen eure Skipper?', 'Unsere Skipper sind handverlesen, wir vertrauen ihnen: Wir wählen sie gezielt für jede Crew aus, schulen und briefen sie vorab und entsenden sie direkt. Kein kurzfristig vor Ort angeheuerter Skipper, keine Fremdfirmen oder Dritte.'],
+      ['Wer passt auf die Kinder auf?', 'Weder Skipper noch Bordservice übernehmen die Kinderbetreuung. Dafür kannst du eine Nanny dazubuchen.'],
+      ['Was kostet ein Skipper pro Tag?', 'Das hängt von Revier, Saison und Dauer ab. Die Verpflegung des Skippers läuft über die Bordkasse. Ein genaues Angebot bekommst du über die Anfrage.'],
+    ] as [string, string][],
+    jump: [
+      ['optionen', 'Optionen'], ['skipper', 'Skipper'], ['bordservice', 'Bordservice'], ['inklusive', 'Was ist inklusive?'],
+      ['kinder', 'Mit Kindern'], ['ablauf', 'Ablauf'], ['faq', 'FAQ'], ['anfrage', 'Anfrage'],
+    ] as [string, string][],
   },
-  {
-    who: 'Für Familien & Genießer', name: 'Skipper + Hostess / Koch',
-    text: 'Die Komfortvariante: Neben dem Skipper kümmert sich der Bordservice um Einkauf, Frühstück, Mittagssnack und auf Wunsch das Abendessen.',
-    list: ['Alles aus „Nur Skipper“', 'Einkauf, Kochen, Abwasch', 'Gemeinschaftsräume sauber'],
+  en: {
+    path: '/charter/crew-charter',
+    modified: '2026-12-23',
+    site: 'Yacht-Holiday',
+    home: '/en',
+    charter: '/en/charter/yacht-charter',
+    toerns: '/en/cruises',
+    crew: '/en/contact/crew',
+    family: '/en/cruises/for-families',
+    contact: '/en/contact',
+    contactLabel: 'yacht-holiday.net/contact',
+    crumbHome: 'Home',
+    crumbHere: 'Skipper and board service',
+    pageName: 'Crew charter: skipper and board service',
+    serviceName: 'Crewed sailing holiday: skipper, hostess and board service',
+    serviceDesc: 'Add a skipper, hostess or cook to a charter yacht or join a crewed cruise. The skipper navigates, the board service cooks and keeps the common areas clean.',
+    title: 'Crew Charter: Skipper & Hostess on Board | Yacht-Holiday',
+    desc: 'Book a skipper, hostess or cook – also for your own charter yacht. What the crew does on board, what is included and how booking works.',
+    crumbLabel: 'Breadcrumb',
+    h1: 'Skipper and board service – your crewed sailing holiday',
+    answerTitle: 'In short',
+    answer: 'On a crewed sailing holiday, a professional skipper takes care of navigation, casting off and mooring. If you like, a hostess or cook does the shopping, cooks and keeps the galley and saloon clean. You don’t need a sailing licence and you don’t have to help with sailing. You can add the crew to one of our cruises or to a yacht you have already chartered.',
+    ctaAsk: 'Request a crew',
+    ctaCompare: 'Compare options',
+    fact1t: 'Trustworthy skippers',
+    fact1: 'Hand-picked, chosen and briefed for your crew',
+    fact2t: 'Contact before departure',
+    fact2: 'Plan the route with your skipper',
+    fact3t: 'For your own yacht, too',
+    fact3: 'Book staff individually',
+    heroAlt: 'Crew on the foredeck of a sailing yacht heading for the coast',
+    jumpLabel: 'On this page',
+    optTitle: 'Which crew option suits you?',
+    optLead: 'Three options, depending on how much you want to do yourselves on board. You can also book staff for a yacht you have already chartered.',
+    toursLink: 'See our cruises »',
+    extrasTitle: 'Also bookable:',
+    skipperTitle: 'What does the skipper do on board?',
+    skipperP1: 'The skipper navigates the yacht safely from harbour to harbour, handles mooring and casting off single-handed and knows the sailing area first-hand. Helping and sailing along is welcome, but not a must: take the lines and the helm, or simply sit back.',
+    skipperP2: 'Your skipper gets in touch before departure to plan the route with you. If you like, you can also arrange a briefing meeting to get to know each other in person.',
+    trustTitle: 'Trustworthy skippers, hand-picked by Yacht-Holiday',
+    trust: 'No random skipper hired locally a few days before your trip. We choose your skipper specifically for your crew, train them and brief them in advance on your route, wishes and experience on board. No third-party companies, no middlemen.',
+    skipperP3: 'The skipper has their own cabin and, by maritime custom, eats from the ship’s kitty.',
+    crewLink: 'Meet our regular crew »',
+    skipperAlt: 'Yacht-Holiday skipper at the helm of a sailing yacht off the Istrian coast',
+    skipperYesTitle: 'The skipper …',
+    skipperNoTitle: 'The skipper does not …',
+    hostessAlt: 'Hostess serving a meal on board',
+    bordTitle: 'Hostess & cook: the board service',
+    bordP: 'With the board service you don’t have to think about anything to do with food. The hostess or cook does the shopping before you set off, prepares breakfast and a light lunch and cooks dinner by arrangement. Afterwards they wash up and tidy the galley. The skipper stays at the helm, you are on holiday.',
+    bordYesTitle: 'The board service …',
+    bordNoTitle: 'The board service does not …',
+    bordNote: 'The board service needs their own place to sleep on board, so plan one extra cabin when you choose your yacht.',
+    inklTitle: 'All-inclusive with crew: what is included and what isn’t?',
+    inklLead: 'The real question behind an “all-inclusive catamaran with skipper and hostess”: what is part of your quote, and what do you pay on site from the ship’s kitty?',
+    thItem: 'Item',
+    thOffer: 'In the crew quote',
+    thKitty: 'Kitty on site',
+    thNote: 'Note',
+    kidsTitle: 'Crewed sailing holidays with children',
+    kidsP1: 'Families in particular benefit from a crew: the skipper picks sheltered bays and short legs, and parents don’t have to sail and watch the children at the same time. Please note that neither the skipper nor the board service provides childcare. You can book a nanny for that.',
+    kidsP2: 'A sailing catamaran usually suits families best: it sits calmly in the water, hardly heels and offers plenty of space on deck.',
+    kidsLink: 'See family cruises »',
+    goodTitle: 'Good to know',
+    good1: 'Ask for children’s life jackets in advance',
+    good2: 'A nanny or childcare on board can be booked',
+    good3: 'Plan the route and leg lengths with your skipper before departure',
+    good4: 'Catamaran: separate cabins, large nets at the bow, stable at anchor',
+    stepsTitle: 'How to book your crew – in 4 steps',
+    faqTitle: 'Frequently asked questions about crewed sailing holidays',
+    formTitle: 'Request a crew for your sailing holiday',
+    formP: 'Tell us when and where you want to go. We’ll get back to you with a suitable yacht and crew. Already chartered a yacht? Then we just add the staff.',
+    direct: 'Prefer to talk to us directly? Contact us at',
+    thanks: 'Thank you! Your enquiry has been sent — we will get back to you shortly.',
+    fName: 'Name *',
+    fMail: 'Email *',
+    fTel: 'Phone number',
+    fMsg: 'Message *',
+    placeholder: 'Sailing area, dates, group size, crew you want, children on board?',
+    failed: 'Your enquiry could not be sent. Please try again or email us at',
+    sending: 'sending …',
+    send: 'Send enquiry',
+    gallery: [{ src: `${IMG}/tacos-800.webp`, w: 477, h: 600, alt: 'Typical food on board – tacos' }, { src: `${IMG}/fruehstueck-an-bord-800.webp`, w: 800, h: 533, alt: 'Breakfast on board' }, { src: `${IMG}/essen-an-bord-800.webp`, w: 800, h: 536, alt: 'Meal on board' }, { src: `${IMG}/typisches-fruehstueck-800.webp`, w: 800, h: 450, alt: 'Typical breakfast on board' }, { src: `${IMG}/bordservice-800.webp`, w: 800, h: 579, alt: 'Our board service' }],
+    options: [
+      {
+        top: true, who: 'For first-timers & easy-going crews', name: 'Skipper only',
+        text: 'The skipper sails, you enjoy. You organise cooking and shopping as a group, or you eat out in the evening.',
+        list: ['Safe navigation, casting off & mooring', 'Tips on the sailing area and restaurants', 'Joining in is welcome, never a must'],
+      },
+      {
+        who: 'For families & food lovers', name: 'Skipper + hostess / cook',
+        text: 'The comfort option: alongside the skipper, the board service takes care of shopping, breakfast, a light lunch and, if you like, dinner.',
+        list: ['Everything in “Skipper only”', 'Shopping, cooking, washing up', 'Common areas kept clean'],
+      },
+      {
+        who: 'For couples & solo travellers', name: 'Cabin on a crewed cruise',
+        text: 'You don’t book the whole yacht but a cabin or berth on one of our cruises. Skipper and route are already included.',
+        list: ['Ideal without a group of your own', 'Fixed dates and routes'], toerns: true,
+      },
+    ] as Option[],
+    extras: ['Yoga instructor', 'Kite instructor', 'Nanny / childcare', 'Host for team & business events'],
+    skipperYes: [
+      'navigates the yacht safely along the route',
+      'gives tips on bays, places and the sailing area',
+      'helps you book restaurants and activities',
+      'cleans the outside of the yacht',
+      'sleeps in their own cabin on board',
+    ],
+    skipperNo: [
+      'clean the inside of the yacht',
+      'cook',
+      'buy groceries',
+      'look after children',
+      'take unnecessary risks',
+    ],
+    bordYes: [
+      'does the grocery shopping',
+      'makes breakfast and a light lunch, dinner by arrangement',
+      'washes up and tidies the galley',
+      'cleans the common areas',
+      'recommends and books restaurants',
+    ],
+    bordNo: [
+      'clean the cabins',
+      'navigate the yacht',
+      'clean the outside',
+      'look after children',
+    ],
+    inklusive: [
+      ['Yacht (charter)', 'yes, if booked through us', '–', 'Or bring your own charter yacht and book crew only'],
+      ['Skipper’s fee', 'yes', '–', 'daily rate depends on sailing area and season'],
+      ['Hostess / cook', 'yes, if booked', '–', 'needs their own place to sleep'],
+      ['Crew meals', '–', 'yes', 'by maritime custom paid from the ship’s kitty'],
+      ['Food & drinks', '–', 'yes', 'the board service does the shopping'],
+      ['Harbour and marina fees, mooring buoys', '–', 'yes', 'depending on the route'],
+      ['Diesel', 'optional flat rate', 'yes, without flat rate', 'With our diesel flat rate, fuel is a fixed cost; otherwise you pay for what you use'],
+      ['Final cleaning, tourist tax, deposit', 'depending on the offer', '–', 'shown in your quote'],
+    ] as [string, string, string, string][],
+    steps: [
+      ['Send your request', 'Tell us the sailing area, dates, group size and the crew you want, with or without your own yacht.'],
+      ['Get your offer', 'We suggest a yacht and crew and send you the quote with all services.'],
+      ['Meet your skipper', 'Before departure your skipper gets in touch and plans the route with you. A briefing meeting is optional.'],
+      ['Cast off', 'Check in, set up the ship’s kitty, off you go. The crew takes care of the rest.'],
+    ] as [string, string][],
+    faq: [
+      ['Do I need a sailing licence if I book a skipper?', 'No. The skipper is responsible for the yacht and navigates. You need neither a licence nor sailing experience.'],
+      ['Do I have to help with sailing?', 'No. You’re welcome to help and sail along, but you don’t have to. Take the lines and the helm, or simply relax.'],
+      ['Where does the skipper sleep?', 'The skipper has their own cabin on board, so the saloon stays free for your group. The board service also needs a place to sleep.'],
+      ['Does the skipper cook?', 'No. Cooking, shopping and washing up are done by the board service (hostess or cook), which you can add to your booking.'],
+      ['Can I book a skipper or hostess for my own charter yacht?', 'Yes. You can also book staff for a yacht you have already chartered.'],
+      ['Where do your skippers come from?', 'Our skippers are hand-picked and trustworthy: we choose them specifically for each crew, train and brief them in advance and send them ourselves. No skipper hired locally at short notice, no third-party companies.'],
+      ['Who looks after the children?', 'Neither the skipper nor the board service provides childcare. You can book a nanny for that.'],
+      ['What does a skipper cost per day?', 'That depends on the sailing area, season and length of your trip. The skipper’s meals are paid from the ship’s kitty. Send us a request for an exact quote.'],
+    ] as [string, string][],
+    jump: [
+      ['optionen', 'Options'], ['skipper', 'Skipper'], ['bordservice', 'Board service'], ['inklusive', 'What’s included?'],
+      ['kinder', 'With children'], ['ablauf', 'How it works'], ['faq', 'FAQ'], ['anfrage', 'Enquiry'],
+    ] as [string, string][],
   },
-  {
-    who: 'Für Paare & Alleinreisende', name: 'Kabine auf einem Crew-Törn',
-    text: 'Du buchst nicht die ganze Yacht, sondern eine Kabine bzw. Koje auf einem unserer Törns. Skipper und Route sind schon dabei.',
-    list: ['Ideal ohne eigene Gruppe', 'Feste Termine und Routen'], toerns: true,
-  },
-]
-
-const EXTRAS = ['Yoga-Instruktor', 'Kite-Instruktor', 'Nanny / Kinderbetreuung', 'Moderator für Team- & Business-Events']
-
-const SKIPPER_YES = [
-  'navigiert die Yacht sicher entlang der Route',
-  'gibt Tipps zu Buchten, Orten und Revier',
-  'hilft beim Reservieren von Restaurants und Aktivitäten',
-  'reinigt die Außenseite der Yacht',
-  'schläft in einer eigenen Kabine an Bord',
-]
-const SKIPPER_NO = [
-  'reinigt keine Innenräume',
-  'kocht nicht',
-  'kauft keine Lebensmittel ein',
-  'passt nicht auf Kinder auf',
-  'geht keine unnötigen Risiken ein',
-]
-const BORD_YES = [
-  'übernimmt den Lebensmittel-Einkauf',
-  'macht Frühstück und Mittagssnack, Abendessen nach Absprache',
-  'spült und räumt die Küche auf',
-  'reinigt die Gemeinschaftsräume',
-  'empfiehlt und reserviert Restaurants',
-]
-const BORD_NO = [
-  'reinigt keine Kabinen',
-  'navigiert die Yacht nicht',
-  'reinigt nicht die Außenseite',
-  'passt nicht auf Kinder auf',
-]
-
-const GALLERY = [
-  { src: `${IMG}/tacos-800.webp`, w: 477, h: 600, alt: 'Typisches Essen an Bord – Tacos' },
-  { src: `${IMG}/fruehstueck-an-bord-800.webp`, w: 800, h: 533, alt: 'Frühstück an Bord' },
-  { src: `${IMG}/essen-an-bord-800.webp`, w: 800, h: 536, alt: 'Essen an Bord' },
-  { src: `${IMG}/typisches-fruehstueck-800.webp`, w: 800, h: 450, alt: 'Typisches Frühstück an Bord' },
-  { src: `${IMG}/bordservice-800.webp`, w: 800, h: 579, alt: 'Unser Bordservice' },
-]
-
-const INKLUSIVE: [string, string, string, string][] = [
-  ['Yacht (Charter)', 'ja, bei Buchung über uns', '–', 'Alternativ eigene Yacht, dann nur Crew'],
-  ['Skipper-Honorar', 'ja', '–', 'Tagessatz je nach Revier und Saison'],
-  ['Hostess / Koch', 'ja, wenn gebucht', '–', 'braucht eigenen Schlafplatz'],
-  ['Verpflegung der Crew', '–', 'ja', 'nach seemännischem Brauch aus der Bordkasse'],
-  ['Lebensmittel & Getränke', '–', 'ja', 'Einkauf übernimmt der Bordservice'],
-  ['Hafen-/Marinagebühren, Bojen', '–', 'ja', 'je nach Route'],
-  ['Diesel', 'optional als Diesel-Pauschale', 'ja, ohne Pauschale', 'Mit unserer Diesel-Pauschale ist der Treibstoff fix kalkuliert, sonst Abrechnung nach Verbrauch'],
-  ['Endreinigung, Kurtaxe, Kaution', 'je nach Angebot', '–', 'im Angebot ausgewiesen'],
-]
-
-const STEPS: [string, string][] = [
-  ['Anfrage senden', 'Revier, Termin, Personenzahl und gewünschte Crew angeben, mit oder ohne eigene Yacht.'],
-  ['Angebot erhalten', 'Wir schlagen Yacht und Crew vor und schicken das Angebot mit allen Leistungen.'],
-  ['Skipper kennenlernen', 'Vor der Abreise meldet sich dein Skipper und plant die Route mit dir. Eine Törnbesprechung ist optional.'],
-  ['Ablegen', 'Einchecken, Bordkasse einrichten, los geht’s. Die Crew kümmert sich um den Rest.'],
-]
-
-const FAQ: [string, string][] = [
-  ['Brauche ich einen Segelschein, wenn ich einen Skipper buche?', 'Nein. Der Skipper ist für die Yacht verantwortlich und navigiert. Du brauchst weder Schein noch Segelerfahrung.'],
-  ['Muss ich beim Segeln mithelfen?', 'Nein. Mithelfen und Mitsegeln ist gern gesehen, aber kein Muss. Du kannst Leinen und Steuer übernehmen oder einfach entspannen.'],
-  ['Wo schläft der Skipper?', 'Der Skipper belegt eine eigene Kabine an Bord. So bleibt der Salon für eure Gruppe frei. Auch der Bordservice braucht einen eigenen Schlafplatz.'],
-  ['Kocht der Skipper?', 'Nein. Kochen, Einkaufen und Abwasch übernimmt der Bordservice (Hostess oder Koch), den du dazubuchen kannst.'],
-  ['Kann ich Skipper oder Hostess zu meiner eigenen Charteryacht buchen?', 'Ja. Du kannst Personal auch zu einer Yacht buchen, die du bereits gechartert hast.'],
-  ['Woher kommen eure Skipper?', 'Unsere Vertrauens-Skipper sind handverlesen: Wir wählen sie gezielt für jede Crew aus, schulen und briefen sie vorab und entsenden sie direkt. Kein kurzfristig vor Ort angeheuerter Skipper, keine Fremdfirmen oder Dritte.'],
-  ['Wer passt auf die Kinder auf?', 'Weder Skipper noch Bordservice übernehmen die Kinderbetreuung. Dafür kannst du eine Nanny dazubuchen.'],
-  ['Was kostet ein Skipper pro Tag?', 'Das hängt von Revier, Saison und Dauer ab. Die Verpflegung des Skippers läuft über die Bordkasse. Ein genaues Angebot bekommst du über die Anfrage.'],
-]
-
-const JUMP: [string, string][] = [
-  ['optionen', 'Optionen'], ['skipper', 'Skipper'], ['bordservice', 'Bordservice'], ['inklusive', 'Was ist inklusive?'],
-  ['kinder', 'Mit Kindern'], ['ablauf', 'Ablauf'], ['faq', 'FAQ'], ['anfrage', 'Anfrage'],
-]
+}
 
 const CSS = `
 .sk .sk-w{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -177,9 +405,9 @@ const CSS = `
 .sk .sk-steps span{color:var(--gray);font-size:.95rem}
 .sk .sk-faq{max-width:820px}
 .sk .sk-faq details{background:#fff;border:1px solid var(--gray-mid);margin-bottom:10px}
-.sk .sk-faq summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:1.05rem;list-style:none;min-height:44px}
+.sk .sk-faq summary{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;cursor:pointer;padding:16px 20px;font-weight:700;font-size:1.05rem;list-style:none;min-height:44px}
 .sk .sk-faq summary::-webkit-details-marker{display:none}
-.sk .sk-faq summary::after{content:"+";float:right;color:var(--blue);font-size:1.4rem;line-height:1}
+.sk .sk-faq summary::after{content:"+";flex:none;color:var(--blue);font-size:1.4rem;line-height:1}
 .sk .sk-faq details[open] summary::after{content:"–"}
 .sk .sk-faq details p{margin:0;padding:0 20px 18px;color:var(--gray)}
 .sk #anfrage{background:var(--navy);color:#fff}
@@ -228,6 +456,9 @@ function DoDont({ yesTitle, yes, noTitle, no }: { yesTitle: string; yes: string[
 }
 
 export default function SkipperServicePage() {
+  const lang = useLang()
+  const t = T[lang]
+  const base = lang === 'en' ? BASE_EN : BASE_DE
   const [form, setForm] = useState({ name: '', email: '', telefon: '', nachricht: '' })
   const [sent, setSent] = useState(false)
   const [sending, setSending] = useState(false)
@@ -245,51 +476,51 @@ export default function SkipperServicePage() {
     else setFailed(true)
   }
 
-  const url = `${BASE_DE}${withSlash(PAGE_PATH)}`
-  const org = { '@type': 'Organization', name: 'Yacht-Urlaub', url: `${BASE_DE}/` }
+  const url = `${base}${withSlash(t.path)}`
+  const org = { '@type': 'Organization', name: t.site, url: `${base}/` }
   const schema = [
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Start', item: `${BASE_DE}/` },
-        { '@type': 'ListItem', position: 2, name: 'Charter', item: `${BASE_DE}/charter/` },
-        { '@type': 'ListItem', position: 3, name: 'Skipper und Bordservice', item: url },
+        { '@type': 'ListItem', position: 1, name: t.crumbHome, item: `${base}/` },
+        { '@type': 'ListItem', position: 2, name: 'Charter', item: `${base}${withSlash(t.charter.replace(/^\/en/, ''))}` },
+        { '@type': 'ListItem', position: 3, name: t.crumbHere, item: url },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: 'Skipper und Bordservice: Yachturlaub mit Crew',
+      name: t.pageName,
       url,
-      inLanguage: 'de',
-      dateModified: DATE_MODIFIED,
-      isPartOf: { '@type': 'WebSite', name: 'Yacht-Urlaub', url: `${BASE_DE}/` },
-      primaryImageOfPage: `${BASE_DE}${IMG}/skipper-hd.jpg`,
+      inLanguage: lang,
+      dateModified: t.modified,
+      isPartOf: { '@type': 'WebSite', name: t.site, url: `${base}/` },
+      primaryImageOfPage: `${base}${IMG}/skipper-hd.jpg`,
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: 'Yachturlaub mit Crew: Skipper, Hostess und Bordservice',
+      name: t.serviceName,
       serviceType: 'Crewed Yacht Charter',
-      description: 'Skipper, Hostess oder Koch zu einer Charteryacht oder zu einem Crew-Törn dazubuchen. Der Skipper navigiert, der Bordservice kocht und hält die Gemeinschaftsräume sauber.',
+      description: t.serviceDesc,
       url,
       provider: org,
-      areaServed: ['Kroatien', 'Griechenland', 'Karibik', 'Seychellen'].map(name => ({ '@type': 'Place', name })),
+      areaServed: (lang === 'en' ? ['Croatia', 'Greece', 'Caribbean', 'Seychelles'] : ['Kroatien', 'Griechenland', 'Karibik', 'Seychellen']).map(name => ({ '@type': 'Place', name })),
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     },
   ]
 
   return (
     <main className="sk" style={{ paddingTop: '72px' }}>
       <SEO
-        title="Skipper und Bordservice: Yachturlaub mit Crew | YACHT-URLAUB"
+        title={t.title}
         brandSuffix={false}
-        description="Skipper, Hostess oder Koch zubuchen – auch zur eigenen Charteryacht. Was die Crew an Bord macht, was inklusive ist und wie die Buchung abläuft."
+        description={t.desc}
         image={`${IMG}/skipper-hd.jpg`}
         schema={schema}
       />
@@ -299,19 +530,19 @@ export default function SkipperServicePage() {
       <header className="sk-hero">
         <div className="sk-w">
           <div>
-            <nav className="sk-crumb" aria-label="Brotkrumen">
-              <Link to="/">Start</Link> › <Link to="/charter">Charter</Link> › Skipper und Bordservice
+            <nav className="sk-crumb" aria-label={t.crumbLabel}>
+              <Link to={t.home}>{t.crumbHome}</Link> › <Link to={t.charter}>Charter</Link> › {t.crumbHere}
             </nav>
-            <h1>Skipper und Bordservice – Yachturlaub mit Crew</h1>
-            <div className="sk-answer"><b>Kurz gesagt</b>Bei einem Yachturlaub mit Crew übernimmt ein professioneller Skipper Navigation, An- und Ablegen. Auf Wunsch kauft eine Hostess bzw. ein Koch ein, kocht und hält Küche und Salon sauber. Du brauchst keinen Segelschein und musst nicht mitsegeln. Die Crew kannst du zu einem unserer Törns oder zu einer bereits gecharterten Yacht dazubuchen.</div>
+            <h1>{t.h1}</h1>
+            <div className="sk-answer"><b>{t.answerTitle}</b>{t.answer}</div>
             <div className="sk-cta">
-              <a className="btn btn-primary" href="#anfrage">Crew anfragen</a>
-              <a className="btn btn-outline" href="#optionen">Optionen vergleichen</a>
+              <a className="btn btn-primary" href="#anfrage">{t.ctaAsk}</a>
+              <a className="btn btn-outline" href="#optionen">{t.ctaCompare}</a>
             </div>
             <div className="sk-facts">
-              <span><b>Handverlesene Skipper von Yacht-Urlaub</b>„Vertrauens-Skipper“: gezielt für dich ausgewählt &amp; gebrieft</span>
-              <span><b>Kontakt vor Abreise</b>Routenplanung mit dem Skipper</span>
-              <span><b>Auch zur eigenen Yacht</b>Personal einzeln zubuchbar</span>
+              <span><b>{t.fact1t}</b>{t.fact1}</span>
+              <span><b>{t.fact2t}</b>{t.fact2}</span>
+              <span><b>{t.fact3t}</b>{t.fact3}</span>
             </div>
           </div>
           <div className="sk-pic">
@@ -320,37 +551,37 @@ export default function SkipperServicePage() {
               srcSet={`${IMG}/skipper-header-800.webp 800w, ${IMG}/skipper-header-1600.webp 1600w`}
               sizes="(max-width: 860px) 100vw, 560px"
               width={1600} height={1004} fetchPriority="high" decoding="async"
-              alt="Crew auf dem Vorschiff einer Segelyacht auf Kurs zur Küste"
+              alt={t.heroAlt}
             />
           </div>
         </div>
       </header>
 
-      <nav className="sk-jump" aria-label="Inhalt">
+      <nav className="sk-jump" aria-label={t.jumpLabel}>
         <div className="sk-w">
-          {JUMP.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+          {t.jump.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
         </div>
       </nav>
 
       {/* Optionen */}
       <section id="optionen" className="sk-sea">
         <div className="sk-w">
-          <h2>Welche Crew-Option passt zu dir?</h2>
-          <p className="sk-lead">Drei Varianten, je nachdem, wie viel ihr an Bord selbst machen wollt. Personal kannst du auch zu einer Yacht buchen, die du bereits gechartert hast.</p>
+          <h2>{t.optTitle}</h2>
+          <p className="sk-lead">{t.optLead}</p>
           <div className="sk-opts">
-            {OPTIONS.map(o => (
+            {t.options.map(o => (
               <div key={o.name} className={`sk-opt${o.top ? ' top' : ''}`}>
                 <div className="for">{o.who}</div>
                 <h3>{o.name}</h3>
                 <p>{o.text}</p>
                 <ul>
                   {o.list.map(x => <li key={x}>{x}</li>)}
-                  {o.toerns && <li><Link to="/toerns" style={{ color: 'var(--blue)' }}>Zu unseren Törn-Angeboten »</Link></li>}
+                  {o.toerns && <li><Link to={t.toerns} style={{ color: 'var(--blue)' }}>{t.toursLink}</Link></li>}
                 </ul>
               </div>
             ))}
           </div>
-          <div className="sk-extras"><b>Zusätzlich buchbar:</b>{EXTRAS.map(x => <span key={x}>{x}</span>)}</div>
+          <div className="sk-extras"><b>{t.extrasTitle}</b>{t.extras.map(x => <span key={x}>{x}</span>)}</div>
         </div>
       </section>
 
@@ -358,17 +589,17 @@ export default function SkipperServicePage() {
       <section id="skipper">
         <div className="sk-w sk-two">
           <div>
-            <h2>Was macht der Skipper an Bord?</h2>
-            <p>Der Skipper navigiert die Yacht sicher von Hafen zu Hafen, legt selbstständig an und ab und kennt das Revier aus erster Hand. Mithelfen und Mitsegeln ist willkommen, aber kein Muss: Du kannst Leinen und Steuer übernehmen oder dich einfach zurücklehnen.</p>
-            <p>Schon vor der Abreise meldet sich dein Skipper, um die Route mit dir zu planen. Auf Wunsch gibt es zusätzlich eine Törnbesprechung zum persönlichen Kennenlernen.</p>
-            <div className="sk-trust"><b>Vertrauens-Skipper: handverlesen von Yacht-Urlaub</b><p>Kein Zufallsskipper, der wenige Tage vorher vor Ort angeheuert wird. Wir wählen deinen Skipper gezielt für deine Crew aus, schulen ihn und briefen ihn vorab zu Route, Wünschen und Erfahrung an Bord. Keine Fremdfirmen, keine Vermittlung über Dritte.</p></div>
-            <p>Der Skipper belegt eine eigene Kabine und wird nach seemännischem Brauch aus der Bordkasse mitverpflegt. <Link to="/crew" style={{ color: 'var(--blue)' }}>Unser Stamm-Personal kennenlernen »</Link></p>
+            <h2>{t.skipperTitle}</h2>
+            <p>{t.skipperP1}</p>
+            <p>{t.skipperP2}</p>
+            <div className="sk-trust"><b>{t.trustTitle}</b><p>{t.trust}</p></div>
+            <p>{t.skipperP3} <Link to={t.crew} style={{ color: 'var(--blue)' }}>{t.crewLink}</Link></p>
           </div>
           <div>
             <figure className="sk-ph" style={{ marginBottom: 16 }}>
-              <img src={`${IMG}/skipper-hd-1200.webp`} width={1200} height={675} loading="lazy" decoding="async" alt="Yacht-Urlaub-Skipper am Steuer einer Segelyacht vor der istrischen Küste" />
+              <img src={`${IMG}/skipper-hd-1200.webp`} width={1200} height={675} loading="lazy" decoding="async" alt={t.skipperAlt} />
             </figure>
-            <DoDont yesTitle="Der Skipper …" yes={SKIPPER_YES} noTitle="Der Skipper … nicht" no={SKIPPER_NO} />
+            <DoDont yesTitle={t.skipperYesTitle} yes={t.skipperYes} noTitle={t.skipperNoTitle} no={t.skipperNo} />
           </div>
         </div>
       </section>
@@ -378,10 +609,10 @@ export default function SkipperServicePage() {
         <div className="sk-w sk-two">
           <div>
             <figure className="sk-ph">
-              <img src={`${IMG}/hostess-an-bord.webp`} width={1000} height={667} loading="lazy" decoding="async" alt="Hostess serviert das Essen an Bord" />
+              <img src={`${IMG}/hostess-an-bord.webp`} width={1000} height={667} loading="lazy" decoding="async" alt={t.hostessAlt} />
             </figure>
             <div className="sk-gal">
-              {GALLERY.map(g => (
+              {t.gallery.map(g => (
                 <figure key={g.src}>
                   <img src={g.src} width={g.w} height={g.h} loading="lazy" decoding="async" alt={g.alt} />
                   <figcaption>{g.alt}</figcaption>
@@ -390,10 +621,10 @@ export default function SkipperServicePage() {
             </div>
           </div>
           <div>
-            <h2>Hostess &amp; Koch: der Bordservice</h2>
-            <p>Mit Bordservice musst du dich um nichts kümmern, was mit Essen zu tun hat. Die Hostess bzw. der Koch erledigt den Einkauf vor dem Start, bereitet Frühstück und Mittagssnack zu und kocht nach Absprache das Abendessen. Danach wird gespült und die Küche aufgeräumt. Der Skipper bleibt am Steuer, du hast Urlaub.</p>
-            <DoDont yesTitle="Der Bordservice …" yes={BORD_YES} noTitle="Der Bordservice … nicht" no={BORD_NO} />
-            <p style={{ fontSize: '.9rem', color: 'var(--gray)' }}>Der Bordservice braucht einen eigenen Schlafplatz an Bord. Plan bei der Yachtwahl also eine Kabine mehr ein.</p>
+            <h2>{t.bordTitle}</h2>
+            <p>{t.bordP}</p>
+            <DoDont yesTitle={t.bordYesTitle} yes={t.bordYes} noTitle={t.bordNoTitle} no={t.bordNo} />
+            <p style={{ fontSize: '.9rem', color: 'var(--gray)' }}>{t.bordNote}</p>
           </div>
         </div>
       </section>
@@ -401,18 +632,18 @@ export default function SkipperServicePage() {
       {/* Inklusive */}
       <section id="inklusive">
         <div className="sk-w">
-          <h2>All-inclusive mit Crew: Was ist drin, was nicht?</h2>
-          <p className="sk-lead">Die Grundfrage hinter „Katamaran mit Skipper und Hostess all inclusive“: Was zahlst du im Angebot, was über die Bordkasse vor Ort?</p>
+          <h2>{t.inklTitle}</h2>
+          <p className="sk-lead">{t.inklLead}</p>
           <div className="sk-scroll">
             <table className="sk-stack">
-              <thead><tr><th>Posten</th><th>Im Crew-Angebot</th><th>Bordkasse vor Ort</th><th>Hinweis</th></tr></thead>
+              <thead><tr><th>{t.thItem}</th><th>{t.thOffer}</th><th>{t.thKitty}</th><th>{t.thNote}</th></tr></thead>
               <tbody>
-                {INKLUSIVE.map(r => (
+                {t.inklusive.map(r => (
                   <tr key={r[0]}>
-                    <td data-l="Posten"><b>{r[0]}</b></td>
-                    <td data-l="Im Crew-Angebot">{r[1]}</td>
-                    <td data-l="Bordkasse vor Ort">{r[2]}</td>
-                    <td data-l="Hinweis">{r[3]}</td>
+                    <td data-l={t.thItem}><b>{r[0]}</b></td>
+                    <td data-l={t.thOffer}>{r[1]}</td>
+                    <td data-l={t.thKitty}>{r[2]}</td>
+                    <td data-l={t.thNote}>{r[3]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -425,18 +656,18 @@ export default function SkipperServicePage() {
       <section id="kinder" className="sk-sea">
         <div className="sk-w sk-two">
           <div>
-            <h2>Yachturlaub mit Crew und Kindern</h2>
-            <p>Gerade Familien profitieren von einer Crew: Der Skipper wählt geschützte Buchten und kurze Etappen, und die Eltern müssen nicht gleichzeitig segeln und auf die Kinder achten. Wichtig ist, dass weder Skipper noch Bordservice die Kinderbetreuung übernehmen. Dafür kannst du eine Nanny dazubuchen.</p>
-            <p>Für Familien eignet sich meist ein Segelkatamaran: Er liegt ruhig im Wasser, krängt kaum und bietet viel Platz an Deck. <Link to="/toerns/familien" style={{ color: 'var(--blue)' }}>Familientörns ansehen »</Link></p>
+            <h2>{t.kidsTitle}</h2>
+            <p>{t.kidsP1}</p>
+            <p>{t.kidsP2} <Link to={t.family} style={{ color: 'var(--blue)' }}>{t.kidsLink}</Link></p>
           </div>
           <div className="sk-dos" style={{ gridTemplateColumns: 'minmax(0,1fr)' }}>
             <div className="sk-yes">
-              <h3>Gut zu wissen</h3>
+              <h3>{t.goodTitle}</h3>
               <ul>
-                <li>Rettungswesten in Kindergrößen vorab anfragen</li>
-                <li>Nanny bzw. Kinderbetreuung an Bord zubuchbar</li>
-                <li>Route und Etappenlänge planst du gemeinsam mit dem Skipper vor der Abreise</li>
-                <li>Katamaran: getrennte Kabinen, große Netze am Bug, stabil vor Anker</li>
+                <li>{t.good1}</li>
+                <li>{t.good2}</li>
+                <li>{t.good3}</li>
+                <li>{t.good4}</li>
               </ul>
             </div>
           </div>
@@ -446,9 +677,9 @@ export default function SkipperServicePage() {
       {/* Ablauf */}
       <section id="ablauf">
         <div className="sk-w">
-          <h2>So buchst du deine Crew – in 4 Schritten</h2>
+          <h2>{t.stepsTitle}</h2>
           <ol className="sk-steps">
-            {STEPS.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}
+            {t.steps.map(([h, d]) => <li key={h}><b>{h}</b><span>{d}</span></li>)}
           </ol>
         </div>
       </section>
@@ -456,9 +687,9 @@ export default function SkipperServicePage() {
       {/* FAQ */}
       <section id="faq" className="sk-sea">
         <div className="sk-w">
-          <h2>Häufige Fragen zum Yachturlaub mit Crew</h2>
+          <h2>{t.faqTitle}</h2>
           <div className="sk-faq">
-            {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+            {t.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
           </div>
         </div>
       </section>
@@ -467,21 +698,21 @@ export default function SkipperServicePage() {
       <section id="anfrage">
         <div className="sk-w sk-two">
           <div>
-            <h2>Crew für deinen Yachturlaub anfragen</h2>
-            <p>Sag uns, wann und wo es hingehen soll. Wir melden uns mit einem passenden Vorschlag für Yacht und Crew. Du hast schon eine Yacht gechartert? Dann buchen wir nur das Personal dazu.</p>
-            <p>Lieber direkt sprechen? Kontakt über <Link to="/kontakt">yacht-urlaub.net/kontakt</Link></p>
+            <h2>{t.formTitle}</h2>
+            <p>{t.formP}</p>
+            <p>{t.direct} <Link to={t.contact}>{t.contactLabel}</Link></p>
           </div>
           {sent ? (
-            <div className="sk-ok" role="status">Vielen Dank! Deine Anfrage wurde übermittelt — wir melden uns schnellstmöglich.</div>
+            <div className="sk-ok" role="status">{t.thanks}</div>
           ) : (
             <form className="sk-form" onSubmit={handleSubmit} data-form-name="skipper-anfrage">
-              <label>Name *<input id="skp-name" required name="name" autoComplete="name" value={form.name} onChange={e => set('name', e.target.value)} /></label>
-              <label>E-Mail *<input id="skp-email" required type="email" name="email" autoComplete="email" value={form.email} onChange={e => set('email', e.target.value)} /></label>
-              <label className="full">Telefonnummer<input id="skp-telefon" type="tel" name="telefon" autoComplete="tel" value={form.telefon} onChange={e => set('telefon', e.target.value)} /></label>
-              <label className="full">Nachricht *<textarea id="skp-nachricht" required name="nachricht" rows={5} placeholder="Revier, Zeitraum, Personenzahl, gewünschte Crew, Kinder dabei?" value={form.nachricht} onChange={e => set('nachricht', e.target.value)} /></label>
-              {failed && <p className="sk-err full" role="alert">Deine Anfrage konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib an info@yacht-urlaub.net.</p>}
+              <label>{t.fName}<input id="skp-name" required name="name" autoComplete="name" value={form.name} onChange={e => set('name', e.target.value)} /></label>
+              <label>{t.fMail}<input id="skp-email" required type="email" name="email" autoComplete="email" value={form.email} onChange={e => set('email', e.target.value)} /></label>
+              <label className="full">{t.fTel}<input id="skp-telefon" type="tel" name="telefon" autoComplete="tel" value={form.telefon} onChange={e => set('telefon', e.target.value)} /></label>
+              <label className="full">{t.fMsg}<textarea id="skp-nachricht" required name="nachricht" rows={5} placeholder={t.placeholder} value={form.nachricht} onChange={e => set('nachricht', e.target.value)} /></label>
+              {failed && <p className="sk-err full" role="alert">{t.failed} {MAIL[lang]}.</p>}
               <div className="full">
-                <button type="submit" disabled={sending} className="btn btn-primary" style={{ opacity: sending ? 0.6 : 1 }}>{sending ? 'wird gesendet …' : 'Anfrage senden'}</button>
+                <button type="submit" disabled={sending} className="btn btn-primary" style={{ opacity: sending ? 0.6 : 1 }}>{sending ? t.sending : t.send}</button>
                 <RecaptchaHinweis />
               </div>
             </form>

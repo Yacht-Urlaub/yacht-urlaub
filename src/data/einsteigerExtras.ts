@@ -41,7 +41,7 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
       {
         k: 'Skipper an Bord',
         why: 'Der Skipper trägt die Verantwortung für Yacht und Sicherheit. Du brauchst weder Schein noch Vorkenntnisse.',
-        we: 'Handverlesene Vertrauens-Skipper von Yacht-Urlaub: Wir wählen den Skipper gezielt für deine Crew aus, schulen und briefen ihn vorab. Keine kurzfristig vor Ort angeheuerten Skipper, keine Fremdfirmen.',
+        we: 'Handverlesene Skipper von Yacht-Urlaub, denen wir vertrauen: Wir wählen den Skipper gezielt für deine Crew aus, schulen und briefen ihn vorab. Keine kurzfristig vor Ort angeheuerten Skipper, keine Fremdfirmen.',
         link: { to: '/charter/skipper-und-bord-service', label: 'Skipper und Bordservice »' },
       },
       {
@@ -114,7 +114,7 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
       {
         k: 'Skipper on board',
         why: 'The skipper is responsible for the yacht and for safety. You need neither a licence nor prior experience.',
-        we: 'Hand-picked skippers we trust, from Yacht-Holiday: we choose the skipper specifically for your crew, train and brief them in advance. No skippers hired locally at short notice, no third-party companies.',
+        we: 'Trustworthy skippers, hand-picked by Yacht-Holiday: we choose the skipper specifically for your crew, train and brief them in advance. No skippers hired locally at short notice, no third-party companies.',
         link: { to: '/en/charter/crew-charter', label: 'Crew charter »' },
       },
       {
