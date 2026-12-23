@@ -1,6 +1,8 @@
 # SEO-, AEO- und GEO-Standard für yacht-urlaub.net / yacht-holiday.net
 
 **Stand: 23. Dezember 2026 · nächste Prüfung: spätestens 6. Januar 2027 (alle 2 Wochen, siehe unten).**
+Umfang der Prüfung vom 23.12.2026: nur Googles Änderungsprotokoll und der KI-Leitfaden. Die übrigen Quellen der Tabelle und neue GEO-Studien
+(Schritt 2 in Abschnitt 6) sind noch offen.
 
 Gilt für jede neue oder geänderte Seite, jeden Text und jedes Bild. Ergänzt die Regeln in `CLAUDE.md`
 (Snapshot-Ablauf, beide Domains prüfen). Der Standard ist bewusst kurz und belegt; Marketing-Floskeln, die
