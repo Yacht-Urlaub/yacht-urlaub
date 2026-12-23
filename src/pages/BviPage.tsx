@@ -204,7 +204,8 @@ const CSS = `
 .bv .side .btn{width:100%;margin-top:18px}
 .bv .side .from{margin-top:16px;font-size:13px;color:rgba(255,255,255,.75)}
 .bv .side .from b{display:block;font-size:26px;color:#fff;line-height:1.2}
-.bv .side img.logo2{width:120px;height:auto;display:block;margin-bottom:14px;background:#fff;border-radius:3px;padding:6px}
+.bv .side .bvilogo{background:#fff;margin:-24px -24px 20px;padding:22px 24px;border-radius:3px 3px 0 0;border-bottom:4px solid var(--gold)}
+.bv .side .bvilogo img{display:block;width:100%;max-width:210px;height:auto;margin:0 auto}
 .bv .txt figure{margin:22px 0;position:relative}
 .bv .txt figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;display:block}
 .bv .txt figcaption{font-size:13px;color:var(--mut);margin-top:6px}
@@ -298,7 +299,7 @@ const CSS = `
 .bv .fform .btn{min-height:46px;padding:12px 16px}
 .bv .fly small{font-size:13px;color:rgba(255,255,255,.75);display:block}
 @media (prefers-reduced-motion:reduce){.bv *,.bv *::before,.bv *::after{animation:none!important;transition:none!important}}
-@media(max-width:960px){.bv .side{position:static}}
+@media(max-width:960px),(max-height:860px){.bv .side{position:static}}
 .bv .stops li:last-child{padding-bottom:0}
 @media(max-width:620px){
 .bv .t.stack,.bv .t.stack tbody,.bv .t.stack tr,.bv .t.stack td{display:block}
