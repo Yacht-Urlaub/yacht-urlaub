@@ -275,6 +275,14 @@ So geht es (Details und Begründungen in den Kopfkommentaren der Dateien):
   von Google ist aus der Sandbox nicht erreichbar: `check-schema.cjs` prüft die Pflichtfelder lokal; nach dem Deploy
   stichprobenartig im Rich Results Test gegenprüfen.
 
+## BVI-Seite (`/destinationen/karibik-bvi`, EN `/destinations/caribbean-british-virgin-islands`)
+
+Eigene Seite `src/pages/BviPage.tsx` (nicht die generische `DestinationPage`). Texte je Sprache in `src/data/bvi/de.html`
+und `en.html` (Aufbau bewusst verschieden), interne Links dort als `href="@/pfad"`. **Preise nur in
+`src/data/bvi/prices.ts`** (Platzhalter `{{price:...}}`; EN in US-Dollar aus `BVI_RATE`, verbindlich bleibt Euro). Die Preise
+stammen 1:1 aus der Artefakt-Vorlage des Betreibers und werden nicht automatisch mit Planyo oder der Package-Seite
+abgeglichen. Das FAQ-Schema entsteht aus den `<details>` der HTML-Dateien. Kein Product-/Offer-Schema.
+
 ## JCI-Landingpage (`/jci-sailing`, nur Englisch)
 
 `src/pages/JciSailingPage.tsx`: eigenstaendige Event-Landingpage "JCI Sail Retreat 2027" nur auf yacht-holiday.net (`/jci-sailing`, intern `/en/jci-sailing`),
