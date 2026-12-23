@@ -31,7 +31,7 @@ const T = {
     proviant: 'Proviant & Essen', proviantFaq: 'je nach Crew, Richtwert',
     proYacht: (b: string) => `${b} pro Yacht, geteilt`, proPerson: 'pro Person',
     summe: 'Deine Woche, realistisch', pp: 'pro Person', bei: (n: number) => `bei ${n} Personen an Bord`,
-    hinweis: 'Richtwerte aus den Hinweisen dieses Packages und unseren FAQ. Verbindlich ist der Preis bei der Buchung. Sprit, Liegegebühren und Proviant zahlt ihr gemeinsam über die Bordkasse, außer ihr bucht die Pauschalen. Nicht enthalten: Anreise, Ausflüge, lokale Abgaben und Trinkgeld.',
+    hinweis: 'Richtwerte aus den Hinweisen dieses Packages und unseren FAQ. Verbindlich ist der Preis bei der Buchung. Sprit, Liegegebühren und Proviant zahlt ihr gemeinsam über die Bordkassa, außer ihr bucht die Pauschalen. Nicht enthalten: Anreise, Ausflüge, lokale Abgaben und Trinkgeld.',
     alleFaq: 'Alle Kosten im Detail (FAQ)', faqPfad: '/faq',
     schritteTitel: 'So einfach geht’s',
     schritte: (direkt: boolean): [string, string][] => [

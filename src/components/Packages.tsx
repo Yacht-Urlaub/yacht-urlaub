@@ -137,7 +137,7 @@ export const packages: Package[] = [
     included: [
       'alle Nächtigungen auf komfortabler Yacht',
       'deutschsprachiger YACHT-URLAUB Skipper mit langjähriger Erfahrung',
-      'fixe Route mit Häfen und Buchten',
+      'feste Route mit Häfen und Buchten (Reihenfolge je nach Wind und Wetter)',
       'Tipps für Restaurants und Aktivitäten',
       'ausführliche Reiseunterlagen',
     ],
@@ -156,11 +156,11 @@ export const packages: Package[] = [
         stops: [
           {
             name: 'Split',
-            text: 'Split ist Hauptstadt Dalmatiens und die zweitgrößte Stadt Kroatiens. Sie zählt etwa 170.000 Einwohner und ist Verkehrsknotenpunkt für alle wichtigen Fährverbindungen der mittleren Adria. Der Hafen ist ebenso imposant und geschäftig wie das historische Zentrum der Stadt, welches zum UNESCO Weltkulturerbe gehört. Das Wahrzeichen dabei ist der Diokletianspalast aus dem 2. Jhdt. Shoppen und Bummeln, am Hafen einen Kaffee genießen, den täglich geöffneten Markt besuchen, die Sehenswürdigkeiten der Altstadt entdecken oder an einen der zahlreichen Veranstaltungen teilnehmen, Split hat für jeden Geschmack etwas zu bieten.',
+            text: 'Split ist Hauptstadt Dalmatiens und die zweitgrößte Stadt Kroatiens. Sie zählt etwa 170.000 Einwohner und ist Verkehrsknotenpunkt für alle wichtigen Fährverbindungen der mittleren Adria. Der Hafen ist ebenso imposant und geschäftig wie das historische Zentrum der Stadt, welches zum UNESCO-Weltkulturerbe gehört. Das Wahrzeichen dabei ist der Diokletianspalast aus der Zeit um 300 n. Chr. Shoppen und Bummeln, am Hafen einen Kaffee genießen, den täglich geöffneten Markt besuchen, die Sehenswürdigkeiten der Altstadt entdecken oder an einer der zahlreichen Veranstaltungen teilnehmen, Split hat für jeden Geschmack etwas zu bieten.',
           },
           {
             name: 'Brač: Milna und Bol mit dem Goldenen Horn',
-            text: 'Auf Brač bietet die Stadt Milna einen attraktiven Zwischenstop für Genießer und Bummler. Bei Bol liegt das goldene Horn. Der schönste Strand der Adria, so sagt man, bei dem geankert wird. Wer möchte kann von der Segelyacht direkt zum Strand schwimmen und kleinen Spaziergang wagen.',
+            text: 'Auf Brač bietet die Stadt Milna einen attraktiven Zwischenstopp für Genießer und Bummler. Bei Bol liegt das Goldene Horn. Hier ankert ihr vor dem angeblich schönsten Strand der Adria. Wer möchte, kann von der Segelyacht direkt zum Strand schwimmen und einen kleinen Spaziergang machen.',
           },
           {
             name: 'Hvar',
@@ -168,15 +168,15 @@ export const packages: Package[] = [
           },
           {
             name: 'Korčula',
-            text: 'Die Stadt Korčula ist für viele das Juwel Kroatiens. Imposant liegt die Altstadt auf einer Halbinsel gegenüber eines hohen Gebirgsmassivs (ca. 1000m). Laut Überlieferungen wurde Marco Polo in Korčula geboren, dem zu seinem Ehren ein Museum und ein Turm gewidmet ist. Eines der Wahrzeichen Korčulas ist die im 15. Jhdt. errichtete Kathedrale Sv. Marko. Über die Sommermonate gibt es unzählige Veranstaltungen und Events. Besonderes Highlight bieten dabei die kirchlichen Prozessionen, die speziell in Korčula einen hohen Stellenwert besitzen.',
+            text: 'Die Stadt Korčula ist für viele das Juwel Kroatiens. Imposant liegt die Altstadt auf einer Halbinsel gegenüber einem hohen Gebirgsmassiv (ca. 1.000 m). Laut Überlieferungen wurde Marco Polo in Korčula geboren, zu dessen Ehren ein Museum und ein Turm gewidmet sind. Eines der Wahrzeichen Korčulas ist die im 15. Jhdt. errichtete Kathedrale Sv. Marko. Über die Sommermonate gibt es unzählige Veranstaltungen und Events. Besonderes Highlight bieten dabei die kirchlichen Prozessionen, die speziell in Korčula einen hohen Stellenwert besitzen.',
           },
           {
             name: 'Vis',
-            text: 'Die ehemalige Militärinsel ist heute eines der beliebtesten Reiseziele in der Adria. Vis wurde erst 1989 dem Tourismus zugänglich gemacht. Die zwei großen Orte am Meer sind die Stadt Vis auf der Nordseite und Komiža auf der Westseite. Vis Stadt besitzt neben einem Militärmuseum auch einen ehemaligen U-Boot Bunker. Erkundet mit einem Motorroller die gesamte Insel auf den gut ausgebauten Straßen. Vis war auch Schauplatz der berühmten Seeschlacht von Lissa zwischen Italien und Österreich im 19. Jhdt. Tauchschulen auf Vis bieten Ausflüge zu Schiffswracks und anderen spektakulären Unterwasserobjekten an.',
+            text: 'Die ehemalige Militärinsel ist heute eines der beliebtesten Reiseziele in der Adria. Vis wurde erst 1989 dem Tourismus zugänglich gemacht. Die zwei großen Orte am Meer sind die Stadt Vis auf der Nordseite und Komiža auf der Westseite. Vis Stadt besitzt neben einem Militärmuseum auch einen ehemaligen U-Boot-Bunker. Erkundet mit einem Motorroller die gesamte Insel auf den gut ausgebauten Straßen. Vis war auch Schauplatz der berühmten Seeschlacht von Lissa zwischen Italien und Österreich im 19. Jhdt. Tauchschulen auf Vis bieten Ausflüge zu Schiffswracks und anderen spektakulären Unterwasserobjekten an.',
           },
           {
             name: 'Biševo: Blaue Grotte (wetterabhängig)',
-            text: 'Auf Biševo befindet sich eines der schönsten Naturattraktionen der Route - die blaue Grotte. Fahr mit dem Beiboot in die Naturhöhle, die ein seltenes Farbschauspiel bietet. Das Sonnenlicht scheint durch das kristallklare Wasser in die Höhle. Die Höhle ist bis zu 15 Meter hoch, der Eingang jedoch nur wenige Meter, sodass du die Höhle mit dem Beiboot selbst erkunden und das bläuliche Farbenspiel bestaunen kannst. Ob die Grotte angefahren werden kann, hängt von Wind und Wellen ab.',
+            text: 'Auf Biševo befindet sich eine der schönsten Naturattraktionen der Route: die Blaue Grotte. Fahr mit dem Beiboot in die Naturhöhle, die ein seltenes Farbschauspiel bietet. Das Sonnenlicht scheint durch das kristallklare Wasser in die Höhle. Die Höhle ist bis zu 15 Meter hoch, der Eingang jedoch nur wenige Meter, sodass du die Höhle mit dem Beiboot selbst erkunden und das bläuliche Farbenspiel bestaunen kannst. Ob die Grotte angefahren werden kann, hängt von Wind und Wellen ab.',
           },
           {
             name: 'Šolta',
@@ -209,7 +209,7 @@ export const packages: Package[] = [
         baseIncludes: ['Yacht', 'Skipper'],
         notes: [
           '*Mindestteilnehmer zur Durchführung: 4 Personen (6 für Katamarane). Für Einzelreisende oder 2 Personen: Mitsegler in der Yacht-Urlaub Törnbörse finden oder Kabinenangebote ansehen.',
-          'Ohne gebuchte Zusatzpakete sind Endreinigung (50 € pro Person) und Sprit nach Verbrauch über die Bordkasse vor Ort zu zahlen. Der Skipper wird über die Bordkasse mitverpflegt.',
+          'Ohne gebuchte Zusatzpakete sind Endreinigung (50 € pro Person) und Sprit nach Verbrauch über die Bordkassa vor Ort zu zahlen. Der Skipper wird über die Bordkasse mitverpflegt.',
         ],
         zusatz: [
           { name: 'Spritpauschale', price: '40', details: ['inkludiert den Spritverbrauch'] },

@@ -26,7 +26,7 @@ const T = {
     a3: { einsteiger: 'Erstes Mal segeln', entdecken: 'Inseln entdecken', luxus: 'Komfort & Luxus' },
     ergebnis: 'Das passt zu dir', neu: 'Neu starten', zurueck: 'Zurück', ab: 'ab', pp: 'p. P.', ansehen: 'Ansehen',
     art: { familie: 'Alle Familientörns', freunde: 'Alle Törns mit Freunden', einsteiger: 'Törns für Einsteiger', luxus: 'Luxury-Törns', zweit: 'Kabinenangebote ansehen' },
-    zweitHinweis: 'Die Packages starten ab 4 Personen. Allein oder zu zweit buchst du einzelne Plätze in unseren Kabinenangeboten oder segeln mit anderen Gästen mit.',
+    zweitHinweis: 'Die Packages starten ab 4 Personen. Allein oder zu zweit buchst du einzelne Plätze in unseren Kabinenangeboten oder segelst mit anderen Gästen mit.',
     pfade: { familie: '/toerns/familien', freunde: '/toerns/freunde', einsteiger: '/toerns/einsteiger', luxus: '/toerns/luxury', zweit: '/kabinen' },
   },
   en: {

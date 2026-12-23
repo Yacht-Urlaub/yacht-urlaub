@@ -265,7 +265,7 @@ const L = {
     preiseTitel: 'Preise & Leistungen', yachtTitel: 'Deine Yacht', routeTitel: 'Die Route', ablaufTitel: 'So läuft deine Reise ab',
     bewTitel: 'Das sagen unsere Gäste', highTitel: 'Die Highlights deiner Woche',
     fragenTitel: 'Noch Fragen oder eigene Wünsche?', fragenSub: 'Schau dir freie Termine an oder schreib uns, wir beraten dich gern.',
-    anfragen: 'Unverbindlich anfragen', fotoAussen: 'außen', fotoSalon: 'Salon',
+    anfragen: 'Unverbindlich anfragen', fotoAussen: 'Außen', fotoSalon: 'Salon',
     bandTitel: (land: string) => `So fühlt sich eine Woche ${land.startsWith('Karibik') ? 'in der Karibik' : `in ${land}`} an` },
   en: { included: 'included:', facts: 'Facts:', route: 'The route', detail: 'Your journey details',
     map: 'Route map', maps: 'Route maps', impressions: 'Gallery', prices: 'Prices', base: 'Base price',
@@ -288,7 +288,7 @@ const L = {
     preiseTitel: 'Prices & inclusions', yachtTitel: 'Your yacht', routeTitel: 'The route', ablaufTitel: 'How your trip works',
     bewTitel: 'What our guests say', highTitel: 'Highlights of your week',
     fragenTitel: 'Questions or special wishes?', fragenSub: 'Check the available dates or drop us a line, we’re happy to help.',
-    anfragen: 'Ask without obligation', fotoAussen: 'outside', fotoSalon: 'saloon',
+    anfragen: 'Ask us – no obligation', fotoAussen: 'Outside', fotoSalon: 'Saloon',
     bandTitel: (land: string) => `What a week ${land.startsWith('Caribbean') ? 'in the Caribbean' : `in ${land}`} feels like` },
 }
 

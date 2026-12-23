@@ -82,6 +82,7 @@ const optEn: Record<string, Record<string, string>> = {
     'Luxuriöse Motoryacht': 'Luxurious motor yacht', [BERATEN_ID]: 'Advice wanted',
   },
   reviere: {
+    [REVIER_BERATEN]: 'Not sure yet – please advise me',
     Kroatien: 'Croatia', Griechenland: 'Greece', 'Italien (Festland)': 'Italy (mainland)', Sardinien: 'Sardinia',
     Sizilien: 'Sicily', Karibik: 'Caribbean', Thailand: 'Thailand', Seychellen: 'Seychelles',
     'Balearen (Spanien)': 'Balearic Islands (Spain)', 'Kanaren (Spanien)': 'Canary Islands (Spain)',
@@ -194,12 +195,12 @@ const pl = {
     s2h: 'Wo willst du den Urlaub verbringen?',
     s2sub: 'Habt ihr euch in der Crew schon Gedanken über ein Urlaubsziel gemacht? Es gibt viele schöne Yacht-Urlaubsreviere auf dieser Welt. Wenn dein Wunschziel nicht dabei ist, trag deine Ideen einfach unter Sonstiges ein.',
     beratenRevier: 'Weiß ich noch nicht – bitte beraten',
-    flexibel: 'Zeitraum noch flexibel (Monat statt Tag)', beginMonat: 'Wunschmonat *',
+    flexibel: 'Zeitraum noch flexibel (Monat statt Tag)', beginMonat: 'Wunschmonat *', wahlMonat: 'Monat wählen …',
     startInfo: '5 kurze Schritte · kostenlos und unverbindlich',
     kontaktZweck: 'Deine Kontaktdaten brauchen wir nur, um dir persönliche Vorschläge zu schicken; mit dem Absenden buchst oder kaufst du nichts.',
     multi: '(Mehrfachauswahl möglich)', other: 'Sonstiges:', otherPh: 'Dein Wunschziel oder Gedanken dazu …',
     s3h: 'Terminplanung',
-    s3sub: 'Wann willst du mit deiner Crew in den Urlaub fahren? Gib bitte deinen Wunsch-Anreisetag an. Noch kein fixer Termin? Dann trag einfach einen beliebigen Tag im Wunschmonat ein und schreib uns deine Gedanken ins Feld „Anmerkung/Wünsche"!',
+    s3sub: 'Wann willst du mit deiner Crew in den Urlaub fahren? Gib bitte deinen Wunsch-Anreisetag an. Noch kein fixer Termin? Dann setz das Häkchen „Zeitraum noch flexibel“ und wähl den Monat.',
     begin: 'Beginn deines Urlaubs *',
     beginHint: 'In der Hauptsaison Juni–Sept. gilt in Europa grundsätzlich Samstag oder Mittwoch Anreise, Mindestdauer 7 Tage. Kurztrips nur in den Monaten März bis Mai bzw. Oktober möglich.',
     dauer: 'Und die Dauer in Tagen *', wish: 'Ich möchte meine Reise ... *',
@@ -237,12 +238,12 @@ const pl = {
     s2h: 'Where do you want to spend your holiday?',
     s2sub: 'Have you and your crew already thought about a destination? There are many beautiful yacht sailing areas in this world. If your dream destination is not listed, just enter your thoughts under Other.',
     beratenRevier: 'Not sure yet – please advise me',
-    flexibel: 'Dates still flexible (month instead of day)', beginMonat: 'Preferred month *',
+    flexibel: 'Dates still flexible (month instead of day)', beginMonat: 'Preferred month *', wahlMonat: 'Choose a month …',
     startInfo: '5 short steps · free and non-binding',
     kontaktZweck: 'We only need your contact details to send you personal suggestions; submitting does not book or buy anything.',
     multi: '(multiple selection possible)', other: 'Other:', otherPh: 'Your dream destination or thoughts …',
     s3h: 'Schedule',
-    s3sub: 'When do you want to go on holiday with your crew? Please state your preferred arrival day. Without a fixed date, simply enter any day of the desired month and share your thoughts in the "Notes" field!',
+    s3sub: 'When do you want to go on holiday with your crew? Please state your preferred arrival day. No fixed date yet? Tick “Dates still flexible” and choose a month.',
     begin: 'Start of your holiday *',
     beginHint: 'In high season June–Sept. in Europe arrival is generally Saturday or Wednesday, minimum duration 7 days. Short trips only possible March to May and October.',
     dauer: 'And the duration in days *', wish: 'I would like to book my trip ... *',
@@ -660,9 +661,21 @@ export default function UrlaubsplanerPage() {
                 <div style={{ background: '#fff', borderRadius: '8px', padding: '2.5rem', boxShadow: '0 2px 20px rgba(0,0,0,0.07)', maxWidth: '560px', margin: '0 auto' }}>
                   <div style={{ marginBottom: '1.25rem' }}>
                     <label htmlFor="urp-beginn" style={labelStyle}>{form.flexibel ? s.beginMonat : s.begin}</label>
-                    <input id="urp-beginn" key={form.flexibel ? 'monat' : 'tag'} type={form.flexibel ? 'month' : 'date'} required min={form.flexibel ? today.slice(0, 7) : today}
-                      placeholder={form.flexibel ? 'JJJJ-MM' : undefined} value={form.beginn} onChange={e => update('beginn', e.target.value)}
-                      aria-invalid={!!form.beginn && !beginnOk} aria-describedby="urp-beginn-hint" style={inputStyle} />
+                    {form.flexibel ? (
+                      // Monatsauswahl als Liste: type="month" fehlt in Safari/Firefox am Desktop
+                      <select id="urp-beginn" required value={form.beginn} onChange={e => update('beginn', e.target.value)}
+                        aria-describedby="urp-beginn-hint" style={inputStyle}>
+                        <option value="">{s.wahlMonat}</option>
+                        {Array.from({ length: 18 }, (_, i) => {
+                          const d = new Date(now.getFullYear(), now.getMonth() + i, 1)
+                          const v = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+                          return <option key={v} value={v}>{new Intl.DateTimeFormat(en ? 'en-GB' : 'de-AT', { month: 'long', year: 'numeric' }).format(d)}</option>
+                        })}
+                      </select>
+                    ) : (
+                      <input id="urp-beginn" type="date" required min={today} value={form.beginn} onChange={e => update('beginn', e.target.value)}
+                        aria-invalid={!!form.beginn && !beginnOk} aria-describedby="urp-beginn-hint" style={inputStyle} />
+                    )}
                     <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.86rem', color: '#444', cursor: 'pointer', marginTop: '0.6rem' }}>
                       <input type="checkbox" checked={form.flexibel} onChange={e => setForm(f => ({ ...f, flexibel: e.target.checked, beginn: e.target.checked ? f.beginn.slice(0, 7) : '' }))} />
                       {s.flexibel}
@@ -764,7 +777,7 @@ export default function UrlaubsplanerPage() {
                   </div>
                   <div>
                     <span style={{ color: 'var(--gold)', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase' }}>{s.termin}</span>
-                    <p style={{ color: '#fff', fontWeight: 600, fontSize: '0.9rem', marginTop: '2px' }}>{form.flexibel ? `${s.flexibel.split(' (')[0]}: ${form.beginn}` : form.beginn} · {form.dauer} {s.tage}</p>
+                    <p style={{ color: '#fff', fontWeight: 600, fontSize: '0.9rem', marginTop: '2px' }}>{form.flexibel && /^\d{4}-\d{2}$/.test(form.beginn) ? `${s.flexibel.split(' (')[0]}: ${new Intl.DateTimeFormat(en ? 'en-GB' : 'de-AT', { month: 'long', year: 'numeric' }).format(new Date(+form.beginn.slice(0, 4), +form.beginn.slice(5, 7) - 1, 1))}` : form.beginn} · {form.dauer} {s.tage}</p>
                   </div>
                   <div>
                     <span style={{ color: 'var(--gold)', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase' }}>{s.gruppe}</span>
@@ -834,7 +847,7 @@ export default function UrlaubsplanerPage() {
                     type="submit"
                     disabled={!canNext() || sending}
                     className="btn btn-primary"
-                    style={{ width: '100%', fontSize: '0.85rem', padding: '14px', opacity: canNext() && !sending ? 1 : 0.5, cursor: canNext() && !sending ? 'pointer' : 'not-allowed' }}
+                    style={{ width: '100%', fontSize: '0.85rem', padding: '14px', whiteSpace: 'normal', lineHeight: 1.3, opacity: canNext() && !sending ? 1 : 0.5, cursor: canNext() && !sending ? 'pointer' : 'not-allowed' }}
                   >
                     {sending ? '…' : s.submit}
                   </button>

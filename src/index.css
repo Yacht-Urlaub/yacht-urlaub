@@ -799,7 +799,7 @@ img {
 .dz-subnav-links a:hover { background: var(--blue-pale); }
 .dz-subnav-links a.aktiv { background: var(--navy); color: #fff; }
 .dz-subnav-preis { white-space: nowrap; color: var(--navy); font-weight: 700; font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; }
-.dz-seite section[id], .dz-seite [id="kosten"], #buchen { scroll-margin-top: 150px; }
+.dz-seite section[id], .dz-seite [id="kosten"], .dz-seite #buchen { scroll-margin-top: 150px; }
 .dz-abschnitt { margin: 0 0 4rem; }
 .dz-fakten { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; margin-bottom: 3rem; }
 .dz-fakten > div { border-right: 1px solid var(--gray-mid); border-bottom: 1px solid var(--gray-mid) !important; margin: 0 -1px -1px 0; }
@@ -858,3 +858,9 @@ img {
 .planer-startinfo { display: inline-block; margin: 1rem 0 0; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #fff; font-size: 0.85rem; font-weight: 600; }
 .planer-zweck { max-width: 620px; margin: -1.25rem auto 2rem; text-align: center; color: var(--navy); font-size: 0.88rem; font-weight: 600; line-height: 1.55; }
 @media (max-width: 767px) { .pv-hero-zeile > div { flex: 1 1 100%; min-width: 0; } }
+
+/* Feinschliff PR 108: Faktenzeile mobil ohne leere Zelle, Kartentitel ohne Versalien, Ersatz-Knöpfe gleich breit */
+@media (max-width: 767px) {
+  .dz-fakten > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .pv-termine-anfrage .btn, .bs-hinweis .btn { flex: 1 1 100%; text-align: center; }
+}

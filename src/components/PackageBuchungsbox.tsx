@@ -118,7 +118,8 @@ export function BuchungsLeiste({ pkg, ab }: { pkg: string; ab: string }) {
   const [sichtbar, setSichtbar] = useState(false)
   useEffect(() => {
     const pruefen = () => {
-      const el = document.getElementById('buchen')
+      // Direktseite: ganzer Abschnitt „Preise & Leistungen“, damit nie zwei Preise gleichzeitig sichtbar sind (Briefing Nr. 26)
+      const el = document.querySelector('.dz-seite #preise') || document.getElementById('buchen')
       if (!el) return setSichtbar(false)
       const r = el.getBoundingClientRect()
       const hero = document.querySelector('.pl-hero')

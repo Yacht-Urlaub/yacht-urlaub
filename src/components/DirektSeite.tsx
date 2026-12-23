@@ -10,7 +10,7 @@ import type { Package } from './Packages'
 
 const DIREKT_ABSCHNITTE = [
   { id: 'highlights', de: 'Highlights', en: 'Highlights' },
-  { id: 'fuer-wen', de: 'Für wen', en: 'Who it suits' },
+  { id: 'fuer-wen', de: 'Für Einsteiger', en: 'First time?' },
   { id: 'belegung', de: 'Belegung', en: 'Group size' },
   { id: 'yacht', de: 'Yacht', en: 'Yacht' },
   { id: 'route', de: 'Route', en: 'Route' },
@@ -35,7 +35,7 @@ const T = {
     ] as [string, string][],
     belTitel: 'Wer ist an Bord?',
     belText: 'Ab 4 Personen gehört die Yacht nur eurer Gruppe, sie wird nicht mit anderen Gästen geteilt. Segelyachten fahren ab 4 Personen, Katamarane ab 6.',
-    belKlein: 'Ihr seid nur zu zweit oder allein? Dann findest du Mitsegler über unsere Törnbörse oder buchst einzelne Plätze in den',
+    belKlein: 'Ihr seid weniger als vier? Dann findet ihr Mitsegler über unsere Törnbörse oder bucht einzelne Plätze in den',
     belKabinen: 'Kabinenangeboten', kabinenPfad: '/kabinen',
     belTab: ['Ihr seid', 'Passende Yacht'],
     belZeilen: [
@@ -46,7 +46,7 @@ const T = {
     ] as [string, string][],
     belPreis: (upgrade: string | null) => `Den Preis für Segelyacht oder Katamaran siehst du für deinen Termin unter „Termine & Preise“.${upgrade ? ` Neuwertige Yacht (max. 3 Jahre): zzgl. ${upgrade} € pro Person.` : ''}`,
     nkTitel: 'Was noch dazukommt',
-    nkFix: 'Fix, vorab bekannt', nkOffen: 'Offen, vor Ort über die Bordkasse',
+    nkFix: 'Fix, vorab bekannt', nkOffen: 'Offen, vor Ort über die Bordkassa',
     fix: (rein: number, sprit: string | null, comfort: string | null) => [
       `Endreinigung: ${rein} € pro Person${comfort ? ` (im Comfort-Package für ${comfort} € enthalten, dazu Beibootmotor, WLAN und Bettwäsche)` : ''}`,
       ...(sprit ? [`Spritpauschale: ${sprit} € pro Person, optional bei der Buchung`] : []),
@@ -54,18 +54,18 @@ const T = {
     offen: [
       'Sprit nach Verbrauch, wenn du keine Pauschale buchst',
       'Liegegebühren in Marina, Hafen oder Bucht: ca. 0–120 € pro Nacht und Yacht, geteilt',
-      'Essen und Getränke, die Verpflegung des Skippers inklusive',
+      'Essen und Getränke, auch die Verpflegung des Skippers',
       'Ausflüge und Trinkgeld',
     ],
-    nkNicht: 'Nicht enthalten sind außerdem Anreise und Reiseversicherung.',
+    nkNicht: 'Nicht enthalten sind außerdem Anreise und Reiserücktrittsversicherung.',
     stTitel: 'Stornierung und Mindestteilnehmer',
     st: [
       'Trittst du bis 8 Wochen vor Reisebeginn zurück, bleiben die bis dahin geleisteten Zahlungen bei uns; danach ist der volle Betrag fällig, oder 30 %, wenn wir deinen Platz neu vergeben können.',
       'Die Reise findet ab 4 Personen statt, auf dem Katamaran ab 6.',
-      'Ob die Reise stattfindet, steht spätestens 6 Wochen vor Reisestart fest.',
+      'Ob die Reise stattfindet, steht spätestens 6 Wochen vor Reisebeginn fest.',
     ],
     stVers: 'Wir empfehlen eine Reise-Stornoversicherung.', agb: 'AGB', agbPfad: '/agb',
-    unterlagen: 'Alles Weitere zu Anreise, Gepäck und Bordleben bekommst du nach der Buchung per E-Mail mit deinen Reiseunterlagen.',
+    unterlagen: 'Alles Weitere zu Anreise, Gepäck und Bordleben bekommst du per E-Mail mit deinen Reiseunterlagen.',
     subnav: 'Abschnitte dieser Seite',
   },
   en: {
@@ -82,7 +82,7 @@ const T = {
     ] as [string, string][],
     belTitel: 'Who’s on board?',
     belText: 'From 4 people the yacht belongs to your group only; it is never shared with other guests. Sailing yachts go from 4 people, catamarans from 6.',
-    belKlein: 'Only two of you, or travelling alone? Find fellow sailors through our crew exchange or book single berths in our',
+    belKlein: 'Fewer than four of you? Find fellow sailors through our crew exchange or book single berths in our',
     belKabinen: 'cabin offers', kabinenPfad: '/en/cabin-offers',
     belTab: ['Your group', 'Suitable yacht'],
     belZeilen: [
@@ -104,7 +104,7 @@ const T = {
       'Food and drinks, including the skipper’s meals',
       'Excursions and tips',
     ],
-    nkNicht: 'Travel and travel insurance are not included either.',
+    nkNicht: 'Also not included: getting there and travel insurance.',
     stTitel: 'Cancellation and minimum group size',
     st: [
       'If you withdraw up to 8 weeks before departure, the payments made so far are kept; after that the full amount is due, or 30 % if we can re-sell your place.',
@@ -112,7 +112,7 @@ const T = {
       'Whether the trip goes ahead is confirmed no later than 6 weeks before departure.',
     ],
     stVers: 'We recommend travel cancellation insurance.', agb: 'Terms and conditions', agbPfad: '/en/terms',
-    unterlagen: 'Everything else about getting there, luggage and life on board comes by email with your travel documents after booking.',
+    unterlagen: 'Everything else about getting there, luggage and life on board comes by email with your travel documents.',
     subnav: 'Sections of this page',
   },
 }
@@ -206,8 +206,11 @@ export function DirektSubnav({ ab, cta }: { ab: string; cta: React.ReactNode }) 
   const lang = useLang()
   const [an, setAn] = useState(false)
   const [aktiv, setAktiv] = useState<string>('')
+  const [preisImBild, setPreisImBild] = useState(false)
   useEffect(() => {
-    const pruefen = () => {
+    let rahmen = 0
+    const messen = () => {
+      rahmen = 0
       const hero = document.querySelector('.pl-hero')
       setAn(!!hero && hero.getBoundingClientRect().bottom < 90)
       // aktiver Abschnitt: der letzte, dessen Oberkante über der Leiste liegt
@@ -217,28 +220,32 @@ export function DirektSubnav({ ab, cta }: { ab: string; cta: React.ReactNode }) 
         if (el && el.getBoundingClientRect().top < 170) akt = a.id
       }
       setAktiv(akt)
+      const p = document.getElementById('preise')?.getBoundingClientRect()
+      setPreisImBild(!!p && p.top < window.innerHeight && p.bottom > 0)
     }
-    pruefen()
+    // höchstens eine Messung pro Bild
+    const pruefen = () => { if (!rahmen) rahmen = requestAnimationFrame(messen) }
+    messen()
     window.addEventListener('scroll', pruefen, { passive: true })
     window.addEventListener('resize', pruefen)
-    return () => { window.removeEventListener('scroll', pruefen); window.removeEventListener('resize', pruefen) }
+    return () => { cancelAnimationFrame(rahmen); window.removeEventListener('scroll', pruefen); window.removeEventListener('resize', pruefen) }
   }, [])
   // aktiven Reiter am Handy in den sichtbaren Bereich der Leiste schieben
   useEffect(() => {
     if (!aktiv) return
     const link = document.querySelector<HTMLElement>(`.dz-subnav a[href="#${aktiv}"]`)
     const leiste = link?.parentElement
-    if (link && leiste) leiste.scrollTo({ left: link.offsetLeft - 16, behavior: 'smooth' })
+    if (link && leiste) leiste.scrollTo({ left: link.offsetLeft - leiste.offsetLeft - 16, behavior: 'smooth' })
   }, [aktiv])
   return (
-    <nav className={`dz-subnav${an ? ' an' : ''}`} aria-label={T[lang].subnav} aria-hidden={!an}>
+    <nav className={`dz-subnav${an ? ' an' : ''}`} aria-label={T[lang].subnav} inert={!an}>
       <div className="container dz-subnav-innen">
         <div className="dz-subnav-links">
           {DIREKT_ABSCHNITTE.map(a => (
-            <a key={a.id} href={`#${a.id}`} tabIndex={an ? 0 : -1} className={aktiv === a.id ? 'aktiv' : undefined} aria-current={aktiv === a.id ? 'location' : undefined}>{a[lang]}</a>
+            <a key={a.id} href={`#${a.id}`} className={aktiv === a.id ? 'aktiv' : undefined} aria-current={aktiv === a.id ? 'location' : undefined}>{a[lang]}</a>
           ))}
         </div>
-        <span className="dz-subnav-preis">{lang === 'en' ? 'from' : 'ab'} € {ab},-</span>
+        <span className="dz-subnav-preis" style={preisImBild ? { visibility: 'hidden' } : undefined}>{lang === 'en' ? 'from' : 'ab'} € {ab},-</span>
         {cta}
       </div>
     </nav>

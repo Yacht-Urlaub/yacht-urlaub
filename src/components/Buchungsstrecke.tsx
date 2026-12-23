@@ -439,7 +439,8 @@ function SchrittTermin({ lang, kal, kalFehler, onNochmal, z, setZ, setA, hinweis
 }) {
   const t = T[lang]
   const a = z.auswahl
-  if (kalFehler) return <div className="bs-hinweis"><p>{t.fehlerLaden}</p><div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}><a href="#kontakt" className="btn btn-primary">{t.anfragen}</a><a href="tel:+4319971582" className="btn btn-ghost">+43 1 997 15 82</a><a href="https://wa.me/436602652481" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">WhatsApp</a><button type="button" className="btn btn-ghost" onClick={onNochmal}>{t.nochmal}</button></div></div>
+  // Briefing Nr. 2: Kalender geladen, aber keine Starttage → derselbe Hinweis wie bei einem Ladefehler
+  if (kalFehler || (kal && Object.keys(kal.tage).length === 0)) return <div className="bs-hinweis"><p>{t.fehlerLaden}</p><div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}><a href="#kontakt" className="btn btn-primary">{t.anfragen}</a><a href="tel:+4319971582" className="btn btn-ghost">+43 1 997 15 82</a><a href="https://wa.me/436602652481" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">WhatsApp</a><button type="button" className="btn btn-ghost" onClick={onNochmal}>{t.nochmal}</button></div></div>
   if (!kal || !z.monat) return <p className="bs-laedt">{t.laden}</p>
 
   const monate = [...new Set(Object.keys(kal.tage).map((d) => d.slice(0, 7)))].sort()

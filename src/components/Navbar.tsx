@@ -218,11 +218,11 @@ export default function Navbar() {
         </nav>
 
         {/* Mobile: Menü-Knopf, Sprachumschalter ganz rechts (Briefing PR 108 Nr. 29) */}
-        <div className="mobile-nav-toggle" style={{ display: 'none', alignItems: 'center', gap: '10px' }}>
+        <div className="mobile-nav-toggle" style={{ display: 'none', alignItems: 'center', gap: '8px' }}>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={lang === 'en' ? 'Menu' : 'Menü'} aria-expanded={mobileOpen}
-            style={{ background: 'none', border: 'none', color: '#fff', fontSize: '1.5rem', cursor: 'pointer' }}
+            style={{ background: 'none', border: 'none', color: '#fff', fontSize: '1.5rem', cursor: 'pointer', minWidth: '40px', minHeight: '40px', padding: '0 6px' }}
           >
             {mobileOpen ? '✕' : '☰'}
           </button>
@@ -270,6 +270,9 @@ export default function Navbar() {
         @media (max-width: 1024px) {
           .desktop-nav { display: none !important; }
           .mobile-nav-toggle { display: flex !important; }
+        }
+        @media (max-width: 380px) {
+          .logo-full { height: 50px !important; }
         }
         @media (max-width: 1150px) and (min-width: 1025px) {
           .logo-full { display: none !important; }
