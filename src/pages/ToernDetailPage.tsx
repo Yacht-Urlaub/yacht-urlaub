@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useParams, useLocation } from 'react-router-dom'
-import { Link, Navigate } from '../router'
+import { Link } from '../router'
+import NotFoundPage from './NotFoundPage'
 import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { packages } from '../components/Packages'
@@ -10,6 +11,7 @@ import { selectItemAttrs, pkgCategory } from '../engagement'
 import { useLang, enPkgSlugs, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
 import { LUXURY_PRICES, luxuryCard } from '../data/luxuryPrices'
 import { eurDe, type ProductInput } from '../lib/productSchema'
+import { einsteigerExtras, EINSTEIGER_MODIFIED } from '../data/einsteigerExtras'
 
 const enPkgPath: Record<string, string> = Object.fromEntries(Object.entries(enPkgSlugs).map(([slug, id]) => [id, slug]))
 
@@ -66,7 +68,7 @@ const toernData: Record<string, ToernPage> = {
         heading: 'Segelurlaub für Einsteiger – entspannt, sicher & ohne Vorkenntnisse',
         paragraphs: [
           'Ein Segelurlaub für Einsteiger ist viel mehr als nur Segeln. Für die meisten Gäste bedeutet er Urlaub am Wasser, traumhafte Buchten, türkisblaues Meer, Baden, Schnorcheln und das Entdecken von Küsten, Inseln und Kulturen – und nicht das aktive Segelsetzen.',
-          'Tatsächlich besteht ein Segelurlaub nur zu etwa 5 % aus echtem "Segeln". Die restliche Zeit genießen Sie entspannte Tage an Bord, schwimmen in kristallklarem Wasser, gehen an Land essen oder erkunden charmante Hafenstädte. Gesegelt wird, wenn Wind und Route es zulassen – ganz entspannt und immer sicher begleitet.',
+          'Tatsächlich besteht ein Segelurlaub nur zu etwa 5 % aus echtem "Segeln". Die restliche Zeit genießt du entspannte Tage an Bord, schwimmst in kristallklarem Wasser, gehst an Land essen oder erkundest charmante Hafenstädte. Gesegelt wird, wenn Wind und Route es zulassen – ganz entspannt und immer sicher begleitet.',
           'Gerade für Einsteiger ist ein Segelurlaub die ideale Art zu reisen: jeden Tag ein neuer Ort, kein Kofferpacken, kein Hotelwechsel – und dennoch maximaler Komfort und Erholung.',
         ],
         img: '/images/Zielgruppen/einsteiger-rovinj-1000.webp',
@@ -75,7 +77,7 @@ const toernData: Record<string, ToernPage> = {
       {
         heading: 'Segelurlaub mit Skipper – perfekt für Anfänger',
         paragraphs: [
-          'Für Einsteiger empfehlen wir einen Segelurlaub mit erfahrenem Skipper. Der Skipper übernimmt Navigation, Sicherheit und das Handling der Yacht – Sie genießen den Urlaub.',
+          'Für Einsteiger empfehlen wir einen Segelurlaub mit erfahrenem Skipper. Der Skipper übernimmt Navigation, Sicherheit und das Handling der Yacht – du genießt den Urlaub.',
         ],
         listTitle: 'Vorteile für Anfänger:',
         list: [
@@ -86,7 +88,7 @@ const toernData: Record<string, ToernPage> = {
           'Entspannter Urlaub ohne Verantwortung',
         ],
         afterList: [
-          'Auf Wunsch erklärt der Skipper gerne die Grundlagen des Segelns – ganz ohne Druck. So können Sie erste Erfahrungen sammeln oder einfach nur entspannen und genießen.',
+          'Auf Wunsch erklärt der Skipper gerne die Grundlagen des Segelns – ganz ohne Druck. So kannst du erste Erfahrungen sammeln oder einfach nur entspannen und genießen.',
           'Ein Segelurlaub für Einsteiger ist damit eine der komfortabelsten und abwechslungsreichsten Urlaubsformen, die es gibt – egal ob in Kroatien, Griechenland oder anderen Segelrevieren.',
         ],
         img: '/images/packages/dalmatien/gallery/dalmatien-galerie-800.webp',
@@ -107,7 +109,7 @@ const toernData: Record<string, ToernPage> = {
           'Sonnenuntergang im Hafen oder vor Anker',
         ],
         afterList: [
-          'Ob Katamaran oder Segelyacht – Sie bestimmen das Tempo. Wer möchte, darf gerne beim Segeln mithelfen. Wer lieber entspannt, lässt sich treiben. Alles kann, nichts muss.',
+          'Ob Katamaran oder Segelyacht – du bestimmst das Tempo. Wer möchte, darf gerne beim Segeln mithelfen. Wer lieber entspannt, lässt sich treiben. Alles kann, nichts muss.',
           'Gerade für Paare, Freunde, Familien oder kleine Gruppen ist Segelurlaub eine perfekte Kombination aus Natur, Kultur, Erholung und Freiheit – und damit ideal für Segel-Einsteiger.',
         ],
         img: '/images/Zielgruppen/keine_zuordnung.jpg',
@@ -184,17 +186,17 @@ const toernData: Record<string, ToernPage> = {
     packageTeasers: ['griechenland', 'kornaten', 'istrien'],
     banner: {
       img: '/images/partner/Club15.webp',
-      title: 'Entdecken Sie den Club der 15 % – Exklusive Vorteile für Familien!',
-      text: 'Segeln Sie durch Kroatien und genießen Sie 15 % Rabatt auf zahlreiche Yachthäfen, Bojenfelder, Restaurants, Nationalparks und mehr. Diese exklusive mySea-Initiative wurde gemeinsam mit kroatischen Liegeplatzpartnern ins Leben gerufen, um Familien den Traum vom Segelurlaub noch erschwinglicher zu machen. Wir als Yacht-Urlaub machen Ihnen den Zugang zu der Aktion ohne weiteren Aufwand möglich.',
+      title: 'Entdecke den Club der 15 % – exklusive Vorteile für Familien!',
+      text: 'Segle durch Kroatien und genieß 15 % Rabatt auf zahlreiche Yachthäfen, Bojenfelder, Restaurants, Nationalparks und mehr. Diese exklusive mySea-Initiative wurde gemeinsam mit kroatischen Liegeplatzpartnern ins Leben gerufen, um Familien den Traum vom Segelurlaub noch erschwinglicher zu machen. Wir als Yacht-Urlaub machen dir den Zugang zu der Aktion ganz ohne Aufwand möglich.',
       footer: 'Weil unvergessliche Abenteuer auf dem Wasser für alle leistbar bleiben sollten!',
     },
     sections: [
       {
         heading: 'Der perfekte Familienurlaub auf dem Wasser',
         paragraphs: [
-          'Ein Familienurlaub sollte unvergesslich sein – voller Abenteuer, Entspannung und gemeinsamer Erlebnisse. Mit unseren familienfreundlichen Segeltörns entdecken Sie die schönsten Strände, spannende Städte und faszinierende Unterwasserwelten. Kleine Piraten dürfen das Steuer übernehmen, während die Eltern die Seele baumeln lassen.',
-          'Buchen Sie Ihren Familienurlaub bei Yacht-Urlaub, weil wir wissen worauf es ankommt. Unsere erfahrenen Skipper führen Sie an jene Orte, die Sie immer schon mal sehen wollten. Dabei achten wir auf das Wohlbefinden jeder Altersgruppe.',
-          'Genießen Sie unbeschwerte Tage auf dem Meer mit Yacht-Urlaub – denn wir wissen, worauf es beim Familiensegeln ankommt. Lassen Sie den Alltag hinter sich und starten Sie in Ihr nächstes großes Abenteuer!',
+          'Ein Familienurlaub sollte unvergesslich sein – voller Abenteuer, Entspannung und gemeinsamer Erlebnisse. Mit unseren familienfreundlichen Segeltörns entdeckt ihr die schönsten Strände, spannende Städte und faszinierende Unterwasserwelten. Kleine Piraten dürfen das Steuer übernehmen, während die Eltern die Seele baumeln lassen.',
+          'Buch deinen Familienurlaub bei Yacht-Urlaub, weil wir wissen, worauf es ankommt. Unsere erfahrenen Skipper führen euch an jene Orte, die ihr immer schon mal sehen wolltet. Dabei achten wir auf das Wohlbefinden jeder Altersgruppe.',
+          'Genießt unbeschwerte Tage auf dem Meer mit Yacht-Urlaub – denn wir wissen, worauf es beim Familiensegeln ankommt. Lasst den Alltag hinter euch und startet in euer nächstes großes Abenteuer!',
           'Yachturlaub - ist mit Kindern der perfekte Urlaub! Spaß, Abenteuer, Erholung und Genuß inklusive!',
           'Jetzt Familien-Segeltörn planen und einzigartige Erinnerungen schaffen!',
         ],
@@ -208,8 +210,8 @@ const toernData: Record<string, ToernPage> = {
         list: [
           'Erlebnis pur: Schwimmen in versteckten Buchten, spannende Landgänge und kinderfreundliche Ausflüge.',
           'Sicherheit & Komfort: Unsere erfahrenen Skipper sorgen für eine entspannte Reise – für Groß und Klein.',
-          'Flexibilität & Individualität: Wir passen die Route Ihren Wünschen an, damit jeder auf seine Kosten kommt.',
-          'Kulinarische Vielfalt: Kochen an Bord oder ein Besuch in handverlesenen Restaurants – ganz nach Ihrem Geschmack.',
+          'Flexibilität & Individualität: Wir passen die Route an deine Wünsche an, damit jeder auf seine Kosten kommt.',
+          'Kulinarische Vielfalt: Kochen an Bord oder ein Besuch in handverlesenen Restaurants – ganz nach deinem Geschmack.',
         ],
         img: '/images/Zielgruppen/Familie 1.jpg',
         imgAlt: 'Familie auf dem Segelboot',
@@ -241,24 +243,24 @@ const toernData: Record<string, ToernPage> = {
       {
         heading: 'Luxury Yachtreise für Genießer',
         paragraphs: [
-          'Willkommen bei Ihrem Luxury Yachting Partner!',
-          'Erleben Sie die unberührte Schönheit der adriatischen Küste mit unserem exklusiven Motoryachtcharter. Entdecken Sie malerische Buchten, erleben Sie die vielfältige Kulinarik und entspannen Sie am Strand oder an Bord während Sie die atemberaubende Natur Kroatiens genießen.',
-          'Mit mehr als 1.200 Inseln vor der Küste Kroatiens zählt dieses Gebiet zu den schönsten und attraktivsten in ganz Europa. Tauchen Sie ein in azurblaues Meer, das zum Schnorcheln einlädt und erkunden Sie malerische Riffe sowie eine Vielzahl an traumhaften Buchten.',
+          'Willkommen bei deinem Luxury Yachting Partner!',
+          'Erlebe die unberührte Schönheit der adriatischen Küste mit unserem exklusiven Motoryachtcharter. Entdecke malerische Buchten und die vielfältige Kulinarik und entspann am Strand oder an Bord, während du die atemberaubende Natur Kroatiens genießt.',
+          'Mit mehr als 1.200 Inseln vor der Küste Kroatiens zählt dieses Gebiet zu den schönsten und attraktivsten in ganz Europa. Tauch ein in azurblaues Meer, das zum Schnorcheln einlädt, und erkunde malerische Riffe sowie eine Vielzahl an traumhaften Buchten.',
         ],
       },
       {
         heading: 'Erstklassige Motoryachtvermietung',
         paragraphs: [
-          'Bei uns können Sie eine Luxus-Motoryacht chartern, die keinerlei Wünsche offen lässt, um die beeindruckende Küstenlandschaft und unvergleichliche Schönheit Kroatiens in vollen Zügen genießen.',
-          'Unsere Yachtvermietung bietet Ihnen exklusiven Luxus und Komfort, um ein individuell zugeschnittenes Chartererlebnis zu ermöglichen.',
-          'Lehnen Sie sich entspannt zurück und genießen Sie die atemberaubende Natur, die kulturellen Highlights, das pulsierende Nachtleben und die unzähligen kulinarischen Delikatessen Kroatiens.',
+          'Bei uns kannst du eine Luxus-Motoryacht chartern, die keine Wünsche offen lässt, und die beeindruckende Küste Kroatiens in vollen Zügen genießen.',
+          'Unsere Yachtvermietung bietet dir exklusiven Luxus und Komfort, um ein individuell zugeschnittenes Chartererlebnis zu ermöglichen.',
+          'Lehn dich entspannt zurück und genieß die atemberaubende Natur, die kulturellen Highlights, das pulsierende Nachtleben und die unzähligen kulinarischen Delikatessen Kroatiens.',
         ],
       },
       {
         heading: 'Einzigartige Urlaubsstimmung',
         paragraphs: [
-          'Genießen Sie Luxus und Komfort auf einer unserer erstklassigen Motoryachten. Unsere erfahrene Crew kümmert sich um Ihr Wohlergehen und Ihr Captain führt Sie zu den verborgenen Schätzen Kroatiens, während Sie sich an Bord in exklusiver Atmosphäre entspannen.',
-          'Buchen Sie noch heute Ihren nächsten Urlaub voller Entspannung, Abenteuer und Kulinarik umgeben von einem luxuriösen Ambiente. Ein Urlaubserlebnis ganz nach Ihren Wünschen wartet auf Sie!',
+          'Genieß Luxus und Komfort auf einer unserer erstklassigen Motoryachten. Unsere erfahrene Crew kümmert sich um dein Wohlergehen, und dein Captain führt dich zu den verborgenen Schätzen Kroatiens, während du an Bord in exklusiver Atmosphäre entspannst.',
+          'Buch noch heute deinen nächsten Urlaub voller Entspannung, Abenteuer und Kulinarik umgeben von einem luxuriösen Ambiente. Ein Urlaubserlebnis ganz nach deinen Wünschen wartet auf dich!',
         ],
       },
     ],
@@ -416,13 +418,16 @@ export default function ToernDetailPage() {
   const s = tdl[lang]
   const data = id ? (lang === 'en' ? (cruisesEn[id] as unknown as ToernPage) : toernData[id]) : null
 
-  if (!data) return <Navigate to={s.toernsHref} replace />
+  if (!data) return <NotFoundPage />
 
   const pkgList = lang === 'en' ? packagesEn : packages
   const pkgHref = (pid: string) => lang === 'en' ? `/en/cruises/${enPkgPath[pid] ?? pid}` : `/packages/${pid}`
   const teaserPackages = data.packageTeasers
     .map(pid => pkgList.find(p => p.id === pid))
     .filter((p): p is NonNullable<typeof p> => !!p)
+
+  // Einsteiger-Seite (DE einsteiger / EN for-beginners): zusaetzliche Abschnitte, bestehende Inhalte bleiben unveraendert
+  const extras = data.id === 'einsteiger' || data.id === 'for-beginners' ? einsteigerExtras[lang] : null
 
   const { pathname } = useLocation()
   const base = isEnHost() ? BASE_EN : BASE_DE
@@ -439,11 +444,22 @@ export default function ToernDetailPage() {
       ],
     },
   ]
-  if (data.faq && data.faq.length > 0) {
+  if (extras) {
+    schema.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: data.h1,
+      url: pageUrl,
+      inLanguage: lang,
+      dateModified: EINSTEIGER_MODIFIED,
+    })
+  }
+  const allFaq = [...(data.faq ?? []), ...(extras?.faq ?? [])]
+  if (allFaq.length > 0) {
     schema.push({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: data.faq.map(f => ({
+      mainEntity: allFaq.map(f => ({
         '@type': 'Question',
         name: f.q,
         acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -468,20 +484,30 @@ export default function ToernDetailPage() {
     },
   } : undefined
 
-  const faqBlock = data.faq && (
+  const faqBlock = (data.faq || extras) && (
         <section className="section" style={{ background: 'var(--gray-light)' }}>
           <div className="container" style={{ maxWidth: '760px' }}>
             <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.4rem', color: 'var(--navy)', marginBottom: '1.5rem' }}>
               {data.faqHeading ?? s.faqH}
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
-              {data.faq.map(f => (
+              {(data.faq ?? []).map(f => (
                 <div key={f.q} style={{ background: '#fff', borderRadius: '6px', padding: '1.25rem 1.5rem' }}>
                   <p style={{ color: 'var(--navy)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.35rem' }}>{f.q}</p>
                   <p style={{ color: 'var(--gray)', fontSize: '0.9rem', lineHeight: 1.6 }}>{f.a}</p>
                 </div>
               ))}
             </div>
+            {extras && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
+                {extras.faq.map(f => (
+                  <details key={f.q} className="ex-faq" style={{ background: '#fff', borderRadius: '6px' }}>
+                    <summary style={{ cursor: 'pointer', color: 'var(--navy)', fontWeight: 700, fontSize: '0.95rem', padding: '1.25rem 1.5rem', minHeight: '44px' }}>{f.q}</summary>
+                    <p style={{ color: 'var(--gray)', fontSize: '0.9rem', lineHeight: 1.6, margin: 0, padding: '0 1.5rem 1.25rem' }}>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            )}
             <Link to={s.faqHref} style={{ color: 'var(--blue)', fontWeight: 700, fontSize: '0.9rem' }}>{s.faqAll}</Link>
           </div>
         </section>
@@ -543,6 +569,12 @@ export default function ToernDetailPage() {
       {teaserPackages.length > 0 && (
         <section style={{ background: 'var(--gray-light)', padding: '3.5rem 0' }}>
           <div className="container">
+            {extras && (
+              <div style={{ maxWidth: '860px', marginBottom: '1.75rem' }}>
+                <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '0.75rem', lineHeight: 1.3 }}>{extras.routesH}</h2>
+                <p style={{ color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.75, margin: 0 }}>{extras.routesIntro}</p>
+              </div>
+            )}
             <div className="teaser-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(teaserPackages.length + (data.extraTeaser ? 1 : 0), 4)}, 1fr)`, gap: '1.5rem' }}>
               {teaserPackages.map(pkg => (
                 <div key={pkg.id} style={{ background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 2px 14px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column' }}>
@@ -555,6 +587,7 @@ export default function ToernDetailPage() {
                       {pkg.title}
                     </h3>
                     <p style={{ color: '#555', fontSize: '0.8rem', lineHeight: 1.55, flex: 1, marginBottom: '1rem' }}>{pkg.subtitle}</p>
+                    {extras && <p style={{ color: 'var(--gray)', fontSize: '0.8rem', lineHeight: 1.55, marginTop: '-0.5rem', marginBottom: '1rem' }}><strong style={{ color: 'var(--navy)' }}>{extras.dauerLabel}:</strong> {extras.dauer}</p>}
                     <Link to={pkgHref(pkg.id)} {...selectItemAttrs('toern_packages', pkg.id, pkg.title, pkgCategory(pkg.id))} className="btn btn-primary" style={{ fontSize: '0.72rem', padding: '9px 16px', alignSelf: 'flex-start' }}>
                       {s.offer}
                     </Link>
@@ -621,7 +654,7 @@ export default function ToernDetailPage() {
                   </h2>
                 )}
                 {section.paragraphs.map(p => (
-                  <p key={p} style={{ color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.85, marginBottom: '0.9rem', fontWeight: ['Erstklassige Motoryachtvermietung', 'Einzigartige Urlaubsstimmung', 'Willkommen bei Ihrem Luxury Yachting Partner!', 'Hoch die Gläser und ab ins Abenteuer!', 'Jetzt Familien-Segeltörn planen und einzigartige Erinnerungen schaffen!'].includes(p) ? 700 : 400 }}>
+                  <p key={p} style={{ color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.85, marginBottom: '0.9rem', fontWeight: ['Erstklassige Motoryachtvermietung', 'Einzigartige Urlaubsstimmung', 'Willkommen bei deinem Luxury Yachting Partner!', 'Hoch die Gläser und ab ins Abenteuer!', 'Jetzt Familien-Segeltörn planen und einzigartige Erinnerungen schaffen!'].includes(p) ? 700 : 400 }}>
                     {p}
                   </p>
                 ))}
@@ -662,6 +695,64 @@ export default function ToernDetailPage() {
           </div>
         </section>
       ))}
+
+      {/* Einsteiger: Kriterien-Tabelle, Kvarner vs. Kornaten, Routenkarten (nur ergaenzt, nichts ersetzt) */}
+      {extras && (
+        <>
+          <section className="section" style={{ background: 'var(--gray-light)' }}>
+            <div className="container">
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1.25rem', lineHeight: 1.3 }}>{extras.critH}</h2>
+              <div className="ex-scroll">
+                <table className="ex-table ex-stack">
+                  <thead><tr>{extras.critHead.map(h => <th key={h}>{h}</th>)}</tr></thead>
+                  <tbody>
+                    {extras.crit.map(r => (
+                      <tr key={r.k}>
+                        <td data-l={extras.critHead[0]}><strong>{r.k}</strong></td>
+                        <td data-l={extras.critHead[1]}>{r.why}</td>
+                        <td data-l={extras.critHead[2]}>{r.we}{r.link && <> <Link to={r.link.to} style={{ color: 'var(--blue)', fontWeight: 600 }}>{r.link.label}</Link></>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div style={{ background: '#fff', borderLeft: '4px solid var(--blue)', borderRadius: '4px', padding: '1.25rem 1.5rem', maxWidth: '860px', marginTop: '1.75rem' }}>
+                <p style={{ color: 'var(--blue)', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>{extras.answerLabel}</p>
+                <p style={{ color: 'var(--navy)', fontSize: '1.02rem', lineHeight: 1.7, margin: 0 }}>{extras.answer}</p>
+              </div>
+            </div>
+          </section>
+
+          <section className="section" style={{ background: '#fff' }}>
+            <div className="container">
+              <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', color: 'var(--navy)', marginBottom: '1.25rem', lineHeight: 1.3 }}>{extras.vsH}</h2>
+              <p style={{ color: 'var(--gray)', fontSize: '0.97rem', lineHeight: 1.85, maxWidth: '860px', marginBottom: '1.5rem' }}>{extras.vsAnswer}</p>
+              <div className="ex-scroll">
+                <table className="ex-table ex-stack">
+                  <thead><tr>{extras.vsHead.map((h, i) => <th key={i}>{h || (lang === 'en' ? 'Topic' : 'Thema')}</th>)}</tr></thead>
+                  <tbody>
+                    {extras.vs.map(r => (
+                      <tr key={r.k}>
+                        <td data-l={extras.vsHead[0] || (lang === 'en' ? 'Topic' : 'Thema')}><strong>{r.k}</strong></td>
+                        {r.both
+                          ? <td colSpan={2} className="ex-both">{r.both}</td>
+                          : <>
+                              <td data-l={extras.vsHead[1]}>{r.kvarner}</td>
+                              <td data-l={extras.vsHead[2]}>{r.kornaten}</td>
+                            </>}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p style={{ marginTop: '1.25rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.75rem' }}>
+                {extras.vsPkgLinks.map(l => <Link key={l.id} to={pkgHref(l.id)} style={{ color: 'var(--blue)', fontWeight: 700, fontSize: '0.92rem' }}>{l.label}</Link>)}
+                <Link to={extras.vsLink.to} style={{ color: 'var(--blue)', fontWeight: 700, fontSize: '0.92rem' }}>{extras.vsLink.label}</Link>
+              </p>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* FAQ (Einsteiger; bei Luxury hinter den Daten, siehe unten) */}
       {!data.luxury && faqBlock}
@@ -749,7 +840,7 @@ export default function ToernDetailPage() {
               </div>
               <p style={{ textAlign: 'center', marginTop: '2rem', color: 'var(--gray)', fontSize: '0.9rem' }}>
                 {s.more}:{' '}
-                <Link to={en ? '/en/yachts?tab=motoryacht' : '/yachten?tab=motoryacht'} style={{ color: 'var(--blue)', fontWeight: 600 }}>{s.moreMotor}</Link>
+                <Link to={en ? '/en/yachts#motoryacht' : '/yachten#motoryacht'} style={{ color: 'var(--blue)', fontWeight: 600 }}>{s.moreMotor}</Link>
                 {' · '}
                 <Link to={en ? '/en/destinations/croatia' : '/destinationen/kroatien'} style={{ color: 'var(--blue)', fontWeight: 600 }}>{s.moreHr}</Link>
               </p>
@@ -761,7 +852,20 @@ export default function ToernDetailPage() {
       {data.luxury && faqBlock}
 
       <style>{`
+        .ex-scroll { overflow-x: auto; }
+        .ex-table { border-collapse: collapse; width: 100%; background: #fff; }
+        .ex-table th, .ex-table td { text-align: left; vertical-align: top; padding: 14px 14px; border-bottom: 1px solid var(--gray-mid); font-size: 0.92rem; line-height: 1.6; color: var(--gray); }
+        .ex-table th { color: var(--navy); font-size: 0.85rem; background: var(--gray-light); }
+        .ex-table td strong { color: var(--navy); }
+        .ex-faq summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
         @media (max-width: 1000px) { .teaser-grid { grid-template-columns: 1fr 1fr !important; } }
+        @media (max-width: 600px) {
+          .ex-stack thead { display: none; }
+          .ex-stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--gray-mid); }
+          .ex-stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 7.5em; }
+          .ex-stack td::before { content: attr(data-l); float: inline-start; width: 7em; margin-inline-start: -7.5em; font-size: 0.78rem; color: var(--navy); font-weight: 700; }
+          .ex-stack td.ex-both { padding-inline-start: 0; }
+        }
         @media (max-width: 900px) {
           .content-grid { grid-template-columns: 1fr !important; direction: ltr !important; }
           .luxury-grid { grid-template-columns: 1fr !important; }

@@ -46,7 +46,7 @@ const packagesListDe = [
   {
     title: 'Karibik-Package (BVI)',
     region: 'Karibik · Britische Jungferninseln',
-    text: 'Ihr Traum-Segelurlaub auf einer Segelyacht oder Katamaran in den britischen Jungferninseln.',
+    text: 'Dein Traum-Segelurlaub auf einer Segelyacht oder Katamaran in den britischen Jungferninseln.',
     img: '/images/packages-grid/karibik-bvi.webp',
     alt: 'Katamaran vor einer Sandinsel mit türkisem Wasser in den Britischen Jungferninseln',
     href: '/packages/karibik-bvi',

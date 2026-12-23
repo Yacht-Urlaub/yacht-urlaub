@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Navigate, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import NotFoundPage from '../NotFoundPage'
 import SEO from '../../components/SEO'
 import { Link } from '../../router'
 import { MAIL, useLang, type Lang } from '../../i18n'
@@ -113,7 +114,7 @@ export default function YachtModellDetailPage() {
   const root = basePath(lang)
   const { id } = useParams<{ id: string }>()
   const m = MODELS.find(x => x.id === id)
-  if (!m) return <Navigate to={root} replace />
+  if (!m) return <NotFoundPage />
 
   const typ = typLabel(m.typ, lang)
   const v0 = m.videos[0]

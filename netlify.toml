@@ -145,19 +145,19 @@
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/yachts/sailing-yacht-monohull/"
-  to = "/yachts/?tab=monohull"
+  to = "https://www.yacht-holiday.net/yachts/#monohull"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/yachts/sailing-yacht-monohull/sailing-yacht-monohull/"
-  to = "/yachts/?tab=monohull"
+  to = "https://www.yacht-holiday.net/yachts/#monohull"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.yacht-holiday.net/yachts/sailing-catamaran/"
-  to = "/yachts/?tab=katamaran"
+  to = "https://www.yacht-holiday.net/yachts/#katamaran"
   status = 301
   force = true
 
@@ -605,9 +605,29 @@
   status = 301
   force = true
 
+# Skipper-Seite ist von /skipper/ auf die alte Adresse /charter/skipper-und-bord-service/ umgezogen (einzelner Hop).
+# Host-gebunden an die deutsche Domain, damit /skipper auf yacht-holiday.net nicht ueber einen Zwischenschritt laeuft.
 [[redirects]]
-  from = "/charter/skipper-und-bord-service/"
-  to = "/skipper/"
+  from = "https://www.yacht-urlaub.net/skipper"
+  to = "https://www.yacht-urlaub.net/charter/skipper-und-bord-service/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.yacht-urlaub.net/skipper/"
+  to = "https://www.yacht-urlaub.net/charter/skipper-und-bord-service/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://yacht-urlaub.net/skipper"
+  to = "https://www.yacht-urlaub.net/charter/skipper-und-bord-service/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://yacht-urlaub.net/skipper/"
+  to = "https://www.yacht-urlaub.net/charter/skipper-und-bord-service/"
   status = 301
   force = true
 
@@ -648,32 +668,32 @@
   force = true
 
 [[redirects]]
-  from = "/yachten/segelyacht-monohull/"
-  to = "/yachten/?tab=monohull"
+  from = "https://www.yacht-urlaub.net/yachten/segelyacht-monohull/"
+  to = "https://www.yacht-urlaub.net/yachten/#monohull"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/yachten/segelyacht-monohull/segelyacht-monohull/"
-  to = "/yachten/?tab=monohull"
+  from = "https://www.yacht-urlaub.net/yachten/segelyacht-monohull/segelyacht-monohull/"
+  to = "https://www.yacht-urlaub.net/yachten/#monohull"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/yachten/segel-katamaran/"
-  to = "/yachten/?tab=katamaran"
+  from = "https://www.yacht-urlaub.net/yachten/segel-katamaran/"
+  to = "https://www.yacht-urlaub.net/yachten/#katamaran"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/yachten/motoryacht-monohull/"
-  to = "/yachten/?tab=motoryacht"
+  from = "https://www.yacht-urlaub.net/yachten/motoryacht-monohull/"
+  to = "https://www.yacht-urlaub.net/yachten/#motoryacht"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/yachten/motor-katamaran/"
-  to = "/yachten/?tab=motorkat"
+  from = "https://www.yacht-urlaub.net/yachten/motor-katamaran/"
+  to = "https://www.yacht-urlaub.net/yachten/#motorkat"
   status = 301
   force = true
 
@@ -911,6 +931,12 @@
 # URL als 200er-Kopie der Startseite. Alle gueltigen Routen (DE und EN, auch
 # alle Detailseiten per ID) haben einen Prerender-Snapshot; vorhandene Dateien
 # gehen dieser Regel (nicht erzwungen) vor. Muss die LETZTE Regel bleiben.
+# Englische Domain: eigene 404-Seite (lang="en"), Status bleibt 404. Nicht erzwungen: vorhandene Dateien gehen vor.
+[[redirects]]
+  from = "https://www.yacht-holiday.net/*"
+  to = "/__en/404.html"
+  status = 404
+
 [[redirects]]
   from = "/*"
   to = "/404.html"
@@ -951,10 +977,13 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# CORS: Bilder duerfen von anderen Origins per Browser geladen werden (z. B. Google Ads Asset-Auswahl). Nur fuer /images/*.
+# Der Header gilt fuer beide Domains (yacht-urlaub.net und yacht-holiday.net), weil beide dasselbe dist/ ausliefern.
 [[headers]]
   for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+    Access-Control-Allow-Origin = "*"
 
 [[headers]]
   for = "/logo.png"

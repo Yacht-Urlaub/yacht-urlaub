@@ -16,6 +16,20 @@ im Nachgang, nicht nur beim ersten Anlegen.
 - **Yachtmodelle:** Texte-Änderung in `src/data/yachtModels.json` → `src/data/yachtModels.en.json` mitpflegen und
   `node scripts/check-yachtmodelle-en.cjs` laufen lassen (siehe `docs/yachtmodelle.md`).
 
+# Ansprache auf Deutsch: „du“ (verbindlich)
+
+Die deutsche Website spricht Besucher mit **du** an, gilt auch für alle künftigen Texte: Seiten, SEO-Title/
+Description, Schema, Formulare, Fehlermeldungen, Cookie-Banner, Checkboxen und Bestätigungs-Mails an Kunden.
+
+- „du“, „dein“, „dir“, „dich“ **klein** (groß nur am Satzanfang). Spricht man eine Gruppe an, „ihr/euch/euer“.
+- Nicht nur Pronomen tauschen: Sätze so formulieren, wie man sie im du natürlich sagen würde. Achtung bei
+  Stichpunktlisten unter Überschriften wie „Ja, wenn du …“ (`fitYes`/`fitNo` in `yachtModels.json`): das Verb steht
+  dort ohne Pronomen und muss zur du-Form passen („mit 6 Personen reist“).
+- **Beim „Sie“ bleiben:** Rechtstexte (Datenschutzerklärung, AGB-Seite und -PDF) und die Reisebüro-Seite
+  (`/reisebuero`, Geschäftskunden). Kundenzitate und Bewertungen werden nie umgeschrieben.
+- Bei geänderten Texten in `yachtModels.json` die deutschen Schlüssel in `yachtModels.en.json` mitziehen.
+- Der Chat mit dem Betreiber läuft ebenfalls per du.
+
 # Bildraster: keine leeren Plätze (verbindlich)
 
 Bei Bilder- und Kartenrastern (Galerien, Kachelreihen) darf kein Platz leer bleiben. Die Bildanzahl muss zur
@@ -169,6 +183,28 @@ Wenn unklar ist, ob eine Änderung einen Snapshot ungültig macht: lieber
 einmal zu oft neu generieren. Der Lauf dauert für alle ~99 Seiten rund
 3–4 Minuten.
 
+## Domain-Trennung: eine Bereitstellung, zwei Hosts (verbindlich)
+
+`dist/` wird von yacht-urlaub.net **und** yacht-holiday.net ausgeliefert. Dateien (Snapshots) gewinnen gegen nicht
+erzwungene Netlify-Regeln, deshalb waren deutsche Pfade auf der EN-Domain (und umgekehrt) erreichbar: Status 200,
+SPA hydratisiert mit dem Startseiten-Fallback, selbstreferenzierender Canonical -> Duplikate in der Search Console.
+
+- **`public/_redirects` ist generiert** (`npx --yes tsx scripts/generate-host-redirects.ts`), nicht von Hand pflegen:
+  je Pfad, der nur in einer Sprache existiert, eine erzwungene 301 auf der falschen Domain (DE-Pfad auf EN-Domain ->
+  passende EN-Seite laut `langPair()` in `src/i18n.ts`, ohne EN-Gegenstueck -> deutsche Seite; EN-Pfad auf DE-Domain ->
+  EN-Domain). `/`, `/faq`, `/yoga` existieren auf beiden Domains und bleiben unberuehrt. Quelle sind i18n-Tabelle und
+  Sitemaps: **neue Route, neuer Slug oder neues Angebot => Skript neu laufen lassen und `public/_redirects` committen.**
+- **Unbekannte Pfade = echter 404** (letzte Regel in `netlify.toml`, `/404.html`); die SPA hat keinen Startseiten-Fallback
+  mehr, sondern `src/pages/NotFoundPage.tsx` (noindex). Auch unbekannte Slugs auf Detailseiten zeigen diese Ansicht unter der
+  aufgerufenen URL (kein `<Navigate>` auf Uebersicht oder `/en/...`; `Navigate`/`Link` nie direkt aus `react-router-dom`, sondern
+  aus `src/router.tsx`). Die EN-Domain liefert `public/__en/404.html` (host-gebundene 404-Regel vor der letzten Regel).
+- **Live-Test nach dem Deploy:** `docs/live-test-domain-trennung.md`.
+- **Pruefung:** `node scripts/check-redirects.cjs` (simuliert Netlifys Regelreihenfolge; benoetigt
+  `npm i --prefix /tmp/nlr @netlify/redirect-parser netlify-redirector`). Host-gebundene Regeln lassen sich weder auf
+  Deploy-Previews (netlify.app-Host) noch von der Sandbox aus live testen; nach dem Deploy stichprobenartig mit `curl -I` pruefen.
+- **Tabs auf /yachten** laufen ueber den Hash (`/yachten/#monohull`, `#katamaran`, `#motoryacht`, `#motorkat`), nicht ueber
+  `?tab=` (sonst Query-Varianten der Seite in der Search Console). Neue interne Links und Redirect-Ziele immer mit Hash.
+
 ## Porto-Heli-Seite: Preise und Termine aktualisieren
 
 Die Seite `/toerns/porto-heli` (EN `/cruises/porto-heli`,
@@ -206,6 +242,16 @@ So geht es (Details und Begründungen in den Kopfkommentaren der Dateien):
   `src/data/portoHeli.ts`, `src/data/luxuryPrices.ts`, Paket-`priceBlocks`, `YOGA_PRICES`) und daraus sowohl den sichtbaren
   Text (`eurDe()`/`eurEn()`) als auch das Schema erzeugen. Nie dieselbe Zahl zusätzlich als Literal im Schema ablegen.
   Hat ein Angebot schon ein Ende (ausgebucht, Datum vorbei), kommt es nicht mehr ins Schema.
+- **`validFrom` und `priceValidUntil` (Google-Hinweis „Feld validFrom fehlt“ bei Händlereinträgen):** Jedes Offer bekommt, wenn die
+  Daten es hergeben, `validFrom` (ISO `YYYY-MM-DD`, Datum, ab dem der Preis gilt, z. B. Preisstand des Booking-Manager-Imports
+  `PH_CONFIG.stand`; **nicht** der Abreisetag) und `priceValidUntil` (Ende der Preisgültigkeit: Saisonende, letzte Abreise, Abreisetag
+  eines Einzelangebots). Beides kommt über die zentrale Funktion (`<SEO product={{ …, validFrom, priceValidUntil }} />` bzw. je
+  Einzelangebot `offers[].validFrom/validUntil`), gilt für DE und EN und stammt aus **derselben Datenquelle** wie die sichtbare Anzeige
+  (z. B. das Stand-Datum, das auch auf der Seite steht). **Nie ein Datum erfinden** (kein „heute“, kein geratener Saisonstart): gibt
+  die Datenquelle keins her, bleibt das Feld weg, die Seite steht in `NO_VALID_FROM` in `scripts/check-schema.cjs` mit Begründung und
+  im Bericht wird dem Betreiber gemeldet, welche Seiten betroffen sind. Eine neue Seite mit Preis braucht entweder `validFrom` oder
+  diesen Eintrag, sonst bricht `check-schema.cjs` ab; das Skript prüft außerdem ISO-Format und `validFrom` ≤ `priceValidUntil`.
+  Neue Preisdaten daher möglichst gleich mit Stand-/Gültigkeitsdatum pflegen (wie `PH_CONFIG.stand`), damit die Seite es bekommt.
 - **Bilder:** `images` = Fotos der Seite (Hero zuerst, dann Galerie), je mindestens 1200 px breit (das erste ≥ ca. 1000 px hoch
   für 1:1). Panorama-Heros (z. B. Paket-Header) taugen nicht, dann handverlesene Fotos nehmen (Pakete:
   `src/data/packageSchemaImages.ts`). Die Zuschnitte `*-1200x675.jpg`, `*-1200x900.jpg`, `*-1200x1200.jpg` erzeugt
@@ -228,6 +274,15 @@ So geht es (Details und Begründungen in den Kopfkommentaren der Dateien):
   stehen mit Begründung in `EXCLUDE` im Skript; eine neue Ausnahme braucht dort eine Begründung. Die Rich-Results-Test-URL
   von Google ist aus der Sandbox nicht erreichbar: `check-schema.cjs` prüft die Pflichtfelder lokal; nach dem Deploy
   stichprobenartig im Rich Results Test gegenprüfen.
+
+## JCI-Landingpage (`/jci-sailing`, nur Englisch)
+
+`src/pages/JciSailingPage.tsx`: eigenstaendige Event-Landingpage "JCI Sail Retreat 2027" nur auf yacht-holiday.net (`/jci-sailing`, intern `/en/jci-sailing`),
+**bewusst ohne deutsches Gegenstueck** (kein `routePairs`-Eintrag, kein hreflang, nur `sitemap-en.xml`; auf yacht-urlaub.net leitet die generierte `_redirects` um).
+Eigener Kopf und Fuss (Fuss: nur Terms, Imprint und "organized by" mit Yacht-Holiday-Logo); Navbar, Footer, Anfrage-Sektion, Schnellkontakt, WhatsApp und Popup
+werden ueber `STANDALONE_PAGES` in `App.tsx` ausgeblendet (Cookie-Hinweis bleibt). Eigenes Design (Montserrat + Source Sans 3, selbst gehostet unter `public/fonts/`),
+Preise aus einer Quelle (`COST`; Hostess EUR 250/Tag x 7 Tage: bei Kabinenbuchung automatisch im Preis pro Person enthalten (Yacht + Hostess, durch 10), bei der ganzen Yacht optional per Checkbox), Formular `jci-sailing-anfrage` (`sendForm`, englische Eingangsbestaetigung in `netlify/functions/contact.mjs`), Event-Schema ohne Offer
+(Ausnahme in `EXCLUDE` von `check-schema.cjs`). Aenderungen an Text oder Preisen: nur EN, kein DE-Pendant anlegen.
 
 ## SEO-, AEO- und GEO-Standard (verbindlich, alle 14 Tage prüfen)
 

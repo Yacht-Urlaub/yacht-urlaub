@@ -43,7 +43,7 @@ export default function Destinationen() {
                   Destinationen
                 </h2>
                 <p style={{ color: 'rgba(255,255,255,0.6)', maxWidth: '560px', margin: '0 auto', fontSize: '0.92rem', lineHeight: 1.8 }}>
-                  Von der kroatischen Küste bis zu den paradiesischen Seychellen — klicken Sie auf eine Destination für mehr Details.
+                  Von der kroatischen Küste bis zu den paradiesischen Seychellen — klick auf ein Reiseziel für mehr Details.
                 </p>
               </m.div>
 

@@ -28,7 +28,7 @@ export default function FaqPage() {
         title={lang === 'en' ? "FAQ – frequently asked questions | Yacht-Holiday" : "FAQ – Häufige Fragen zum Yacht-Urlaub"}
         description={lang === 'en'
           ? 'All the answers about your sailing holiday: booking, getting there, life on board, the onboard kitty, deposit, catering, costs and more.'
-          : 'Alle Antworten rund um Ihren Segelurlaub: Buchung, Anreise, Leben an Bord, Bordkassa, Kaution, Verpflegung, Kosten und mehr.'}
+          : 'Alle Antworten rund um deinen Segelurlaub: Buchung, Anreise, Leben an Bord, Bordkassa, Kaution, Verpflegung, Kosten und mehr.'}
         schema={schema}
       />
 
@@ -40,7 +40,7 @@ export default function FaqPage() {
           </p>
           <h1 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 5vw, 3rem)', color: '#fff', marginBottom: '0.75rem' }}>FAQ</h1>
           <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.95rem', maxWidth: '480px', margin: '0 auto' }}>
-            {lang === 'en' ? 'Frequently asked questions about your yacht holiday — and our answers.' : 'Häufig gestellte Fragen rund um Ihren Yacht-Urlaub — und unsere Antworten.'}
+            {lang === 'en' ? 'Frequently asked questions about your yacht holiday — and our answers.' : 'Häufig gestellte Fragen rund um deinen Yacht-Urlaub — und unsere Antworten.'}
           </p>
         </div>
       </div>
@@ -80,10 +80,10 @@ export default function FaqPage() {
           {/* Noch Fragen? */}
           <div style={{ marginTop: '3rem', background: 'var(--navy)', borderRadius: '6px', padding: '2.5rem', textAlign: 'center' }}>
             <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: '1.3rem', marginBottom: '0.5rem' }}>
-              {lang === 'en' ? 'Still have questions? We are happy to hear from you!' : 'Bei noch offenen Fragen freuen wir uns über Ihre Nachricht!'}
+              {lang === 'en' ? 'Still have questions? We are happy to hear from you!' : 'Bei noch offenen Fragen freuen wir uns über deine Nachricht!'}
             </h2>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
-              {lang === 'en' ? 'Call us or write to us — we reply personally.' : 'Rufen Sie uns an oder schreiben Sie uns — wir antworten persönlich.'}
+              {lang === 'en' ? 'Call us or write to us — we reply personally.' : 'Ruf uns an oder schreib uns — wir antworten persönlich.'}
             </p>
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <a href="tel:+43199715820" className="btn btn-outline">+43 1 997 15 82</a>

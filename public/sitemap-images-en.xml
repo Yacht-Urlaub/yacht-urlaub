@@ -121,6 +121,22 @@
     <image:image><image:loc>https://www.yacht-holiday.net/images/urlaubsplaner/og-urlaubsplaner.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.yacht-holiday.net/jci-sailing/</loc>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/jci-logo.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/hero-bali48.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/deck-cockpit.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/bali48-sailing.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/networking-deck.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/bali48-deck-crew.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/route-map.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/bali48-lounge.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/bali48-saloon.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/team-manuel.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/team-julian.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/team-mauricio.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/jci-sailing/team-rebecca.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.yacht-holiday.net/news/charter-models-2027/</loc>
     <image:image><image:loc>https://www.yacht-holiday.net/images/news/charter-modelle-2027.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/news/charter-modelle-2027.jpg</image:loc></image:image>
@@ -300,11 +316,26 @@
   </url>
   <url>
     <loc>https://www.yacht-holiday.net/destinations/canaries/</loc>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/header_M71_7842_.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/Playa-francesca_-La-graciosa_-Kanaren..webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/Anaga-Gebirge_-Tenerife.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/M71_5950_.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/Tenerife.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-gigantes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-yuwelle-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-teresitas-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-sansebastian-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-dunas-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-vgr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-grindwal-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-gigantes-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-teide-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-garajonay-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-mogan-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-segel-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-vgr-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-santiago-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-agando-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-vegueta-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-yuanaga-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-sonne-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-yusonne-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kanaren/kn-grindwal.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.yacht-holiday.net/destinations/caribbean-british-virgin-islands/</loc>
@@ -328,17 +359,41 @@
   </url>
   <url>
     <loc>https://www.yacht-holiday.net/destinations/croatia/</loc>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/header-makarska.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/packages/dalmatien/gallery/segeln-in-dalmatien-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/packages/Kornaten/kornaten-bucht-card.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/kroatien-logo-en.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/stari-grad-hvar-optimiert-fuer-den-druck-vjeko-begovic.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/zadar-bei-yacht-urlaub.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/Dubrovnik1.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/Hvar.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/Korcula.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/landkarte_europa_Kroatien_gross.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/header_panorma_makarska.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-losinj-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-kornati-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-split-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-dubrovnik-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-sunset-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-dubrovnik3-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-telascica-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-freunde-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-peka-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-katbug-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-hero-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-korcula-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-mljet-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-starigrad-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-trogir-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-kornatbucht-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-insel-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-milna-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-zadar-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-kat2-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-pinien-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-dugiotok-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-dubmauer-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-ankerbucht-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-blau-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-makarska-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-diokletian-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-istrien-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-krka-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-steg-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-dubrovnik4-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-pula-s.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-korcula.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/kroatien/hr-kornati.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.yacht-holiday.net/destinations/greece/</loc>
@@ -758,7 +813,7 @@
     <image:image><image:loc>https://www.yacht-holiday.net/images/yachten/yachtbauer/bali-catamarans-2018.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/bali-catsmart-foto-card.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/bali-catspace-foto-card.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/bali-4-2-foto-card.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/bali-4-2-foto2-card.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/bali-4-4-foto-card.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/bali-4-3-foto-card.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/bali-4-6-foto-card.jpg</image:loc></image:image>
@@ -943,13 +998,15 @@
   </url>
   <url>
     <loc>https://www.yacht-holiday.net/yacht-models/bali-4-2/</loc>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/bali-4-2-foto.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-1.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-2.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-3.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-4.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-5.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/bali-4-2-foto2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-s1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-s2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-s3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-s4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-s5.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-s6.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-s7.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-2-s8.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/plans/bali-4-2-1-n.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/plans/bali-4-2-2-n.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/plans/bali-4-2-3-n.webp</image:loc></image:image>
@@ -1050,6 +1107,14 @@
   <url>
     <loc>https://www.yacht-holiday.net/yacht-models/bali-4-8/</loc>
     <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/bali-4-8-foto.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-8-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-8-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-8-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-8-4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-8-5.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-8-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-8-7.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/yachtmodelle/gallery/bali-4-8-8.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.yacht-holiday.net/yacht-models/sun-odyssey-380/</loc>

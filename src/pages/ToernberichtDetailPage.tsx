@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
-import { Link, Navigate } from '../router'
+import { Link } from '../router'
+import NotFoundPage from './NotFoundPage'
 import { useState, useEffect } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
@@ -10,8 +11,8 @@ import { useLang, isEnHost, BASE_DE, BASE_EN } from '../i18n'
 const dd = {
   de: {
     base: '/toernberichte', home: 'Start', list: 'Törnberichte',
-    ctaHeading: 'Lust auf Ihren eigenen Törn?',
-    ctaText: 'Starten Sie jetzt Ihre unverbindliche Anfrage — oder stöbern Sie weiter in unseren Törnberichten.',
+    ctaHeading: 'Lust auf deinen eigenen Törn?',
+    ctaText: 'Starte jetzt deine unverbindliche Anfrage — oder stöbere weiter in unseren Törnberichten.',
     ctaRequest: 'ANFRAGE STARTEN', ctaBack: '← Alle Törnberichte', planer: '/urlaubsplaner',
     seoSuffix: 'Törnbericht',
   },
@@ -39,7 +40,7 @@ export default function ToernberichtDetailPage() {
     return () => document.removeEventListener('keydown', onKey)
   }, [lightbox])
 
-  if (!tb) return <Navigate to={s.base} replace />
+  if (!tb) return <NotFoundPage />
 
   const images = tb.blocks.filter(b => b.t === 'i')
 

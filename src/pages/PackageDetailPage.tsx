@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { trackEvent } from '../analytics'
+import NotFoundPage from './NotFoundPage'
 import { Link } from '../router'
 import { useState, useEffect } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
@@ -236,13 +237,13 @@ function PriceBlockSection({ block, bookingUrl, track }: { block: PriceBlock; bo
 }
 
 const L = {
-  de: { included: 'inkludiert sind:', facts: 'Reise-Facts:', route: 'Die Route', detail: 'Ihre Reise im Detail',
+  de: { included: 'inkludiert sind:', facts: 'Reise-Facts:', route: 'Die Route', detail: 'Deine Reise im Detail',
     map: 'Routenkarte', maps: 'Routenkarten', impressions: 'Eindrücke', prices: 'Preise', base: 'Basis-Preis',
     sailing: 'Segelurlaub', pp: 'pro Person', from: 'ab', zusatz: 'Diese ZUSATZpakete sind optional bei Buchung wählbar',
     premium: 'Diese PREMIUMpakete sind optional bei Buchung wählbar', plus: 'zzgl.',
     hints: 'Generelle Hinweise', faqQ: '„Was kostet mich die gesamte Reise?" –', faqL: 'Verweis zu den FAQs »',
     book: '▶ JETZT BUCHEN!', dates: '▶ FREIE TERMINE & PREISE', indiv: 'Individueller Törn?',
-    indivSub: 'Sie möchten lieber eine eigene Route, andere Termine oder ein individuelles Angebot?',
+    indivSub: 'Du möchtest lieber eine eigene Route, andere Termine oder ein individuelles Angebot?',
     start: 'ANFRAGE STARTEN', notFound: 'Package nicht gefunden', home: 'Zur Startseite',
     buchen: '/buchen', planer: '/urlaubsplaner', faq: '/faq',
     termine: 'Termine & Preise', dauer: 'Reisedauer', dauerW: '7, 10 oder 14 Tage', gruppe: 'Gruppe',
@@ -306,16 +307,7 @@ export default function PackageDetailPage() {
     return () => document.removeEventListener('keydown', onKey)
   }, [lightbox])
 
-  if (!pkg) {
-    return (
-      <main style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ textAlign: 'center' }}>
-          <h1 style={{ color: 'var(--navy)' }}>{s.notFound}</h1>
-          <Link to="/" className="btn btn-primary" style={{ marginTop: '1rem', display: 'inline-block' }}>{s.home}</Link>
-        </div>
-      </main>
-    )
-  }
+  if (!pkg) return <NotFoundPage />
 
   const direkt = DIREKTBUCHUNG.has(pkg.id)
   const landing = PACKAGE_LANDING[pkg.id]

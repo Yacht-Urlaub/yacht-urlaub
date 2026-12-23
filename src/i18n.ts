@@ -103,6 +103,8 @@ export function stripEn(pathname: string): string {
 
 export function langFromPath(pathname: string): Lang {
   if (isEnHost()) return 'en'
+  // Landingpage nur auf Englisch; auf Netlify-Previews (kein EN-Host) liegt sie unter /jci-sailing, siehe App.tsx
+  if (pathname === '/jci-sailing' || pathname === '/jci-sailing/') return 'en'
   return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'de'
 }
 
@@ -156,7 +158,7 @@ export const routePairs: [de: string, en: string][] = [
   ['/yachten', '/en/yachts'],
   ['/yachtmodelle', '/en/yacht-models'],
   ['/charter', '/en/charter/yacht-charter'],
-  ['/skipper', '/en/charter/crew-charter'],
+  ['/charter/skipper-und-bord-service', '/en/charter/crew-charter'],
   ['/crew', '/en/contact/crew'],
   ['/reisebuero', '/en/contact/travel-agencies'],
   ['/faq', '/en/faq'],

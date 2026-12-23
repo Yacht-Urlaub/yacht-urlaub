@@ -10,7 +10,7 @@ const categories = [
   {
     id: 'einsteiger',
     title: 'Segeln ohne Vorkenntnisse',
-    text: 'Ein erfahrener Skipper ist an Bord, erklärt, was Sie wissen möchten, und kümmert sich um Navigation und Sicherheit. Sie legen Hand an, wenn Sie möchten – und genießen den Rest.',
+    text: 'Ein erfahrener Skipper ist an Bord, erklärt, was du wissen möchtest, und kümmert sich um Navigation und Sicherheit. Du legst Hand an, wenn du magst – und genießt den Rest.',
     img: '/images/toerns/card-einsteiger.webp',
     cta: 'Einsteiger-Törns',
   },
@@ -31,7 +31,7 @@ const categories = [
   {
     id: 'luxury',
     title: 'Luxury',
-    text: 'Gönnen Sie sich Meer mit Stil. An Bord unserer Luxusyachten wird jeder Sonnenuntergang zur Privataufführung.',
+    text: 'Gönn dir Meer mit Stil. An Bord unserer Luxusyachten wird jeder Sonnenuntergang zur Privataufführung.',
     img: '/images/toerns/card-luxury.webp',
     cta: 'Luxury-Törns',
   },
@@ -45,10 +45,10 @@ const highlights = [
 ]
 
 const tol = {
-  de: { tag: 'Unsere Törns', h1: 'Ihr perfekter Segeltörn',
-    sub: 'Von der ersten Segelstunde bis zum Luxuserlebnis — wir haben den passenden Törn für Sie.',
-    forAll: 'Für jeden der Richtige', choose: 'Wählen Sie Ihren Törn',
-    chooseSub: 'Egal ob Sie zum ersten Mal auf See gehen oder erfahrener Segler sind — bei uns finden Sie den Törn, der perfekt zu Ihnen passt.',
+  de: { tag: 'Unsere Törns', h1: 'Dein perfekter Segeltörn',
+    sub: 'Von der ersten Segelstunde bis zum Luxuserlebnis — wir haben den passenden Törn für dich.',
+    forAll: 'Für jeden der Richtige', choose: 'Wähle deinen Törn',
+    chooseSub: 'Egal, ob du zum ersten Mal auf See gehst oder schon erfahren segelst — bei uns findest du den Törn, der perfekt zu dir passt.',
     hl: [
       { label: 'Skipper inklusive', desc: 'Erfahrene, mehrsprachige Skipper' },
       { label: 'Alle Reviere', desc: 'Kroatien, Griechenland, Karibik, Seychellen' },
@@ -97,9 +97,9 @@ const hubFaq: Record<'de' | 'en', { q: string; a: string }[]> = {
   de: [
     { q: 'Brauche ich Segelerfahrung für einen Törn?', a: 'Nein, es werden keine Vorkenntnisse im Segeln vorausgesetzt. Wer möchte, kann jederzeit selbst das Steuer übernehmen und die Segel trimmen – es besteht aber keine Verpflichtung dazu.' },
     { q: 'Benötige ich einen Bootsführerschein?', a: 'Nein. Für unsere Segeltörns mit Skipper ist kein Bootsführerschein erforderlich – der Skipper übernimmt die gesamte Navigation und Verantwortung an Bord.' },
-    { q: 'Wer begleitet uns an Bord?', a: 'An Bord sind die mitreisenden Personen laut Buchung sowie der Skipper, der für Ihre Sicherheit und das Wohl aller Gäste verantwortlich ist und Ihnen rund um die Uhr zur Verfügung steht.' },
-    { q: 'Können Kinder mitreisen?', a: 'Ja, Kinder sind herzlich willkommen. Ein festes Mindestalter gibt es nicht – die Einschätzung, ob die Reise für das jeweilige Kind passt, liegt bei den Eltern. Bei Fragen zur passenden Route und Reisezeit für Familien beraten wir Sie gerne.' },
-    { q: 'Wie buche ich einen Törn?', a: 'Entweder buchen Sie ein Törn-Package direkt online, oder Sie nutzen den Urlaubsplaner bzw. das Anfrageformular für einen individuellen Törn. Bei einer Anfrage erhalten Sie ein Angebot und können Ihre Wunschyacht sieben Tage lang unverbindlich reservieren (Option).' },
+    { q: 'Wer begleitet uns an Bord?', a: 'An Bord sind die mitreisenden Personen laut Buchung sowie der Skipper, der für deine Sicherheit und das Wohl aller Gäste verantwortlich ist und rund um die Uhr für dich da ist.' },
+    { q: 'Können Kinder mitreisen?', a: 'Ja, Kinder sind herzlich willkommen. Ein festes Mindestalter gibt es nicht – die Einschätzung, ob die Reise für das jeweilige Kind passt, liegt bei den Eltern. Bei Fragen zur passenden Route und Reisezeit für Familien beraten wir dich gerne.' },
+    { q: 'Wie buche ich einen Törn?', a: 'Entweder buchst du ein Törn-Package direkt online, oder du nutzt den Urlaubsplaner bzw. das Anfrageformular für einen individuellen Törn. Bei einer Anfrage erhältst du ein Angebot und kannst deine Wunschyacht sieben Tage lang unverbindlich reservieren (Option).' },
   ],
   en: [
     { q: 'Do I need sailing experience for a cruise?', a: 'No, no prior sailing experience is required. If you like, you can take the helm and trim the sails yourself at any time – but there is no obligation to do so.' },
@@ -117,7 +117,7 @@ export default function ToernsPage() {
   const base = isEnHost() ? BASE_EN : BASE_DE
   const brand = en ? 'Yacht-Holiday' : 'Yacht-Urlaub'
   const hubUrl = `${base}${en ? '/cruises/' : '/toerns/'}`
-  const catUrl = (id: string) => `${hubUrl}/${en ? enCruiseIds[id] : id}`
+  const catUrl = (id: string) => `${hubUrl}${en ? enCruiseIds[id] : id}/`
   const metaDescription = en
     ? 'Skippered sailing cruises for everyone: beginner, friends, family and luxury cruises in Croatia, Greece, the Caribbean and beyond – no sailing experience needed.'
     : 'Segeltörns mit Skipper für jeden: Einsteiger-, Freunde-, Familien- und Luxury-Törns in Kroatien, Griechenland, der Karibik und mehr – ohne Vorkenntnisse buchbar.'
@@ -319,10 +319,10 @@ export default function ToernsPage() {
               {en ? 'No suitable cruise for you?' : 'Kein passender Törn dabei?'}
             </p>
             <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', color: '#fff', marginBottom: '1.25rem' }}>
-              {en ? 'Your bespoke cruise, tailor-made' : 'Ihr individueller Törn nach Maß'}
+              {en ? 'Your bespoke cruise, tailor-made' : 'Dein individueller Törn nach Maß'}
             </h2>
             <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '1rem', lineHeight: 1.8, marginBottom: '2rem' }}>
-              {en ? 'We plan your dream cruise entirely to your wishes — travel time, destination, yacht and crew. Contact us for a personal quote.' : 'Wir planen Ihren Traumtörn ganz nach Ihren Wünschen — Reisezeit, Zielgebiet, Yacht und Crew. Kontaktieren Sie uns für ein persönliches Angebot.'}
+              {en ? 'We plan your dream cruise entirely to your wishes — travel time, destination, yacht and crew. Contact us for a personal quote.' : 'Wir planen deinen Traumtörn ganz nach deinen Wünschen — Reisezeit, Zielgebiet, Yacht und Crew. Schreib uns für ein persönliches Angebot.'}
             </p>
             <a href="#kontakt" className="btn btn-primary">{en ? 'Get a quote' : 'Jetzt anfragen'}</a>
           </m.div>
