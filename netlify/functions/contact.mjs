@@ -22,6 +22,9 @@ const FORM_LABELS = {
   'crew-anfrage': 'Anfrage an die Crew',
   'porto-heli-buchung': 'Verbindliche Buchungsanfrage Porto Heli',
   'tuerkei-anfrage': 'Anfrage Segelreise Türkei',
+  'kroatien-anfrage': 'Anfrage Segelurlaub Kroatien',
+  'kanaren-anfrage': 'Anfrage Segelurlaub Kanaren',
+  'jci-sailing-anfrage': 'JCI Sail Retreat 2027 (Landingpage, EN)',
   'yachtmodell-anfrage': 'Yachtmodell-Anfrage',
 }
 
@@ -56,6 +59,9 @@ const LABELS = {
   operationsFee: 'Nebenkosten / Operations-Fee (EUR)', skipper: 'Skipper (EUR)',
   rundung: 'Rundung (EUR)', preisstand: 'Preisstand', sprache: 'Sprache der Seite',
   // Tuerkei-Anfrage
+  // JCI Sail Retreat 2027
+  land: 'Land', lom: 'Local organisation (LOM)', jciBuchung: 'Buchung', jciPlaetze: 'Plätze (Kabine)', jciGruppe: 'Gruppengröße (Yacht)',
+  jciHostess: 'Hostess', jciErfahrung: 'Segelerfahrung', jciTwinning: 'Twinning gewünscht', geschaetzterPreis: 'Geschätzte Summe',
   ausgangshafen: 'Ausgangshafen', crew: 'Crew', anreise: 'Anreise ab', reisedauer: 'Dauer', erwachsene: 'Erwachsene', kinder: 'Kinder',
 }
 
@@ -255,11 +261,11 @@ function kundenMail(data) {
     }
   }
   return {
-    subject: 'Ihre Buchungsanfrage für Porto Heli – wir haben sie erhalten',
+    subject: 'Deine Buchungsanfrage für Porto Heli – wir haben sie erhalten',
     text: [
-      `Guten Tag ${vorname},`,
+      `Hallo ${vorname},`,
       '',
-      'vielen Dank für Ihre Buchungsanfrage. Das haben wir erhalten:',
+      'vielen Dank für deine Buchungsanfrage. Das haben wir erhalten:',
       '',
       'Destination: Porto Heli, Peloponnes',
       `Yacht: ${data.yacht} (mit Skipper)`,
@@ -267,12 +273,12 @@ function kundenMail(data) {
       `Gäste: ${data.gaeste}`,
       `Gesamtpreis: ${euro(data.endpreisKunde, lang)} inklusive Skipper`,
       '',
-      'So geht es weiter: Wir prüfen die Verfügbarkeit und bestätigen Ihnen die Buchung innerhalb von 24 Stunden. Erst mit unserer Buchungsbestätigung kommt der Vertrag zustande. Sie enthält alle Vertrags- und Zahlungsinformationen (50 % bei Buchung, 50 % sechs Wochen vor Reiseantritt). Ist die Woche nicht mehr verfügbar, informieren wir Sie und unterbreiten Ihnen auf Wunsch eine Alternative. Sie zahlen nichts, solange keine Buchung bestätigt wurde.',
+      'So geht es weiter: Wir prüfen die Verfügbarkeit und bestätigen dir die Buchung innerhalb von 24 Stunden. Erst mit unserer Buchungsbestätigung kommt der Vertrag zustande. Sie enthält alle Vertrags- und Zahlungsinformationen (50 % bei Buchung, 50 % sechs Wochen vor Reiseantritt). Ist die Woche nicht mehr verfügbar, sagen wir dir Bescheid und schlagen dir auf Wunsch eine Alternative vor. Du zahlst nichts, solange keine Buchung bestätigt wurde.',
       '',
-      'Fragen? Antworten Sie einfach auf diese E-Mail oder rufen Sie uns an: +43 1 997 15 82.',
+      'Fragen? Antworte einfach auf diese E-Mail oder ruf uns an: +43 1 997 15 82.',
       '',
       'Herzliche Grüße',
-      'Ihr Yacht-Urlaub-Team',
+      'Dein Yacht-Urlaub-Team',
     ].join('\n'),
   }
 }
@@ -310,33 +316,168 @@ function tuerkeiMail(data) {
     }
   }
   return {
-    subject: 'Ihre Anfrage für eine Segelreise in der Türkei – wir haben sie erhalten',
+    subject: 'Deine Anfrage für eine Segelreise in der Türkei – wir haben sie erhalten',
     text: [
-      `Guten Tag ${vorname},`,
+      `Hallo ${vorname},`,
       '',
-      'vielen Dank für Ihre Anfrage. Das haben wir erhalten:',
+      'vielen Dank für deine Anfrage. Das haben wir erhalten:',
       '',
       `Ausgangshafen: ${data.ausgangshafen}`,
       `Yacht: ${data.yachtTyp}, ${data.crew}`,
       `Anreise ab: ${wann} (${data.reisedauer})`,
       `Gäste: ${gaeste}`,
       '',
-      'So geht es weiter: Wir schicken Ihnen innerhalb von 24 Stunden passende Yachten mit Endpreis. Ihre Anfrage ist kostenlos und unverbindlich; ein Vertrag kommt erst zustande, wenn Sie ein Angebot bestätigen.',
+      'So geht es weiter: Wir schicken dir innerhalb von 24 Stunden passende Yachten mit Endpreis. Deine Anfrage ist kostenlos und unverbindlich; ein Vertrag kommt erst zustande, wenn du ein Angebot bestätigst.',
       '',
-      'Fragen? Antworten Sie einfach auf diese E-Mail oder rufen Sie uns an: +43 1 997 15 82.',
+      'Fragen? Antworte einfach auf diese E-Mail oder ruf uns an: +43 1 997 15 82.',
       '',
       'Herzliche Grüße',
-      'Ihr Yacht-Urlaub-Team',
+      'Dein Yacht-Urlaub-Team',
+    ].join('\n'),
+  }
+}
+
+// Eingangsbestaetigung fuer die Kroatien-Anfrage (unverbindliche Anfrage, kein Preis)
+function kroatienMail(data) {
+  const lang = data.sprache === 'en' ? 'en' : 'de'
+  const vorname = String(pick(data, ['name'])).split(/\s+/)[0] || ''
+  const wann = data.anreise ? datum(data.anreise, lang) : (lang === 'en' ? 'still open' : 'noch offen')
+  const gaeste = `${data.erwachsene || '?'}${data.kinder && data.kinder !== '0' ? ` + ${data.kinder}` : ''}`
+  const dauerEn = { '7 Nächte': '7 nights', '10 Nächte': '10 nights', '14 Nächte': '14 nights', Flexibel: 'flexible' }
+  const typEn = { Katamaran: 'catamaran', Segelyacht: 'sailing yacht', Motoryacht: 'motor yacht', Offen: 'open' }
+  const crewEn = { 'Mit Skipper': 'with skipper', 'Skipper + Hostess': 'skipper + hostess', 'Ohne Skipper (mit Schein)': 'without skipper (licence required)', Kojenreise: 'cabin (berth) cruise' }
+  const revierEn = { 'Istrien & Kvarner (Krk/Pula)': 'Istria & Kvarner (Krk/Pula)', 'Kornaten (Zadar)': 'Kornati (Zadar)', 'Dalmatien (Split)': 'Dalmatia (Split)', 'Bitte beraten': 'please advise me' }
+  if (lang === 'en') {
+    return {
+      subject: 'Your enquiry for a sailing holiday in Croatia – we have received it',
+      text: [
+        `Hello ${vorname},`,
+        '',
+        'thank you for your enquiry. This is what we received:',
+        '',
+        `Sailing area: ${revierEn[data.revier] || data.revier}`,
+        `Yacht: ${typEn[data.yachtTyp] || data.yachtTyp}, ${crewEn[data.crew] || data.crew}`,
+        `Arrival from: ${wann} (${dauerEn[data.reisedauer] || data.reisedauer})`,
+        `Guests: ${gaeste}`,
+        '',
+        'What happens next: we will send you suitable yachts with a final price within 24 hours. Your enquiry is free and non-binding; a contract only comes into being once you confirm an offer.',
+        '',
+        'Questions? Simply reply to this e-mail or call us on +43 1 997 15 82.',
+        '',
+        'Kind regards',
+        'Your Yacht-Holiday team',
+      ].join('\n'),
+    }
+  }
+  return {
+    subject: 'Deine Anfrage für einen Segelurlaub in Kroatien – wir haben sie erhalten',
+    text: [
+      `Hallo ${vorname},`,
+      '',
+      'vielen Dank für deine Anfrage. Das haben wir erhalten:',
+      '',
+      `Revier: ${data.revier}`,
+      `Yacht: ${data.yachtTyp}, ${data.crew}`,
+      `Anreise ab: ${wann} (${data.reisedauer})`,
+      `Gäste: ${gaeste}`,
+      '',
+      'So geht es weiter: Wir schicken dir innerhalb von 24 Stunden passende Yachten mit Endpreis. Deine Anfrage ist kostenlos und unverbindlich; ein Vertrag kommt erst zustande, wenn du ein Angebot bestätigst.',
+      '',
+      'Fragen? Antworte einfach auf diese E-Mail oder ruf uns an: +43 1 997 15 82.',
+      '',
+      'Herzliche Grüße',
+      'Dein Yacht-Urlaub-Team',
+    ].join('\n'),
+  }
+}
+
+// Eingangsbestaetigung fuer die Kanaren-Anfrage (unverbindliche Anfrage, kein Preis, Winterrevier)
+function kanarenMail(data) {
+  const lang = data.sprache === 'en' ? 'en' : 'de'
+  const vorname = String(pick(data, ['name'])).split(/\s+/)[0] || ''
+  const wann = data.anreise ? datum(data.anreise, lang) : (lang === 'en' ? 'still open' : 'noch offen')
+  const gaeste = `${data.erwachsene || '?'}${data.kinder && data.kinder !== '0' ? ` + ${data.kinder}` : ''}`
+  const dauerEn = { '7 Nächte': '7 nights', '10 Nächte': '10 nights', '14 Nächte': '14 nights', Flexibel: 'flexible' }
+  const typEn = { Katamaran: 'catamaran', Segelyacht: 'sailing yacht', Motoryacht: 'motor yacht', Offen: 'open' }
+  const crewEn = { 'Mit Skipper': 'with skipper', 'Skipper + Hostess': 'skipper + hostess', 'Ohne Skipper (mit Schein)': 'without skipper (licence required)' }
+  const hafenEn = { 'Teneriffa Ost (Radazul / Santa Cruz)': 'Tenerife East (Radazul / Santa Cruz)', 'Teneriffa Süd (Las Galletas / San Miguel)': 'Tenerife South (Las Galletas / San Miguel)', 'Gran Canaria (Pasito Blanco / Las Palmas)': 'Gran Canaria (Pasito Blanco / Las Palmas)', 'Bitte beraten': 'please advise me' }
+  const abflugEn = { Wien: 'Vienna', München: 'Munich', Zürich: 'Zurich', Anderer: 'other' }
+  if (lang === 'en') {
+    return {
+      subject: 'Your enquiry for a sailing holiday in the Canary Islands – we have received it',
+      text: [
+        `Hello ${vorname},`,
+        '',
+        'thank you for your enquiry. This is what we received:',
+        '',
+        `Departure port: ${hafenEn[data.hafen] || data.hafen}`,
+        `Yacht: ${typEn[data.yachtTyp] || data.yachtTyp}, ${crewEn[data.crew] || data.crew}`,
+        `Arrival from: ${wann} (${dauerEn[data.reisedauer] || data.reisedauer})`,
+        `Guests: ${gaeste}`,
+        `Departure airport: ${abflugEn[data.abflug] || data.abflug}`,
+        '',
+        'What happens next: we will send you suitable yachts with a final price within 24 hours. Your enquiry is free and non-binding; a contract only comes into being once you confirm an offer.',
+        '',
+        'Questions? Simply reply to this e-mail or call us on +43 1 997 15 82.',
+        '',
+        'Kind regards',
+        'Your Yacht-Holiday team',
+      ].join('\n'),
+    }
+  }
+  return {
+    subject: 'Deine Anfrage für einen Segelurlaub auf den Kanaren – wir haben sie erhalten',
+    text: [
+      `Hallo ${vorname},`,
+      '',
+      'vielen Dank für deine Anfrage. Das haben wir erhalten:',
+      '',
+      `Ausgangshafen: ${data.hafen}`,
+      `Yacht: ${data.yachtTyp}, ${data.crew}`,
+      `Anreise ab: ${wann} (${data.reisedauer})`,
+      `Gäste: ${gaeste}`,
+      `Abflughafen: ${data.abflug}`,
+      '',
+      'So geht es weiter: Wir schicken dir innerhalb von 24 Stunden passende Yachten mit Endpreis. Deine Anfrage ist kostenlos und unverbindlich; ein Vertrag kommt erst zustande, wenn du ein Angebot bestätigst.',
+      '',
+      'Fragen? Antworte einfach auf diese E-Mail oder ruf uns an: +43 1 997 15 82.',
+      '',
+      'Herzliche Grüße',
+      'Dein Yacht-Urlaub-Team',
+    ].join('\n'),
+  }
+}
+
+// Eingangsbestaetigung fuer die JCI-Sail-Retreat-Anfrage (nur Englisch, unverbindliche Anfrage; Zahlung erst nach Bestaetigung)
+function jciMail(data) {
+  const vorname = String(pick(data, ['vorname', 'name'])).split(/\s+/)[0] || ''
+  const was = data.jciBuchung === 'Whole yacht' ? 'a whole yacht' : (String(data.jciPlaetze || '').startsWith('2') ? 'a shared cabin for two' : 'a berth in a shared cabin')
+  return {
+    subject: 'JCI Sail Retreat 2027 – we have received your request',
+    text: [
+      `Hello ${vorname},`,
+      '',
+      'thank you for your request for the JCI Sail Retreat (11–18 September 2027, Athens, Greece). This is what we received:',
+      '',
+      `Booking: ${was}`,
+      `Estimated total: ${data.geschaetzterPreis || '-'}`,
+      '',
+      'What happens next: your request is non-binding. We will get back to you shortly to confirm your place. Once confirmed, you pay 50 % right away and the remaining 50 % six weeks before departure.',
+      '',
+      'Questions? Simply reply to this e-mail.',
+      '',
+      'Kind regards',
+      'Your Yacht-Holiday team',
     ].join('\n'),
   }
 }
 
 async function sendeKundenbestaetigung(formKey, data, email) {
-  if (formKey !== 'porto-heli-buchung' && formKey !== 'tuerkei-anfrage') return
+  if (!['porto-heli-buchung', 'tuerkei-anfrage', 'kroatien-anfrage', 'kanaren-anfrage', 'jci-sailing-anfrage'].includes(formKey)) return
   try {
     const apiKey = process.env.RESEND_API_KEY
     if (!apiKey) return
-    const { subject, text } = formKey === 'tuerkei-anfrage' ? tuerkeiMail(data) : kundenMail(data)
+    const { subject, text } = formKey === 'tuerkei-anfrage' ? tuerkeiMail(data) : formKey === 'kroatien-anfrage' ? kroatienMail(data) : formKey === 'kanaren-anfrage' ? kanarenMail(data) : formKey === 'jci-sailing-anfrage' ? jciMail(data) : kundenMail(data)
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
@@ -378,7 +519,7 @@ export default async (req) => {
     console.log(`[recaptcha] ${formKey}: ${captcha.grund}${enforce ? ' → abgewiesen' : ' → durchgelassen (monitor)'}`)
     if (enforce) {
       await meldeAbgewiesen(formKey, data, captcha.grund)
-      return json({ error: 'Ihre Anfrage konnte nicht geprüft werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut.' }, 403)
+      return json({ error: 'Deine Anfrage konnte nicht geprüft werden. Bitte lade die Seite neu und versuch es noch einmal.' }, 403)
     }
   } else {
     console.log(`[recaptcha] ${formKey}: ${captcha.grund}${captcha.score != null ? `, Score ${captcha.score}, Host ${captcha.hostname}` : ''}`)

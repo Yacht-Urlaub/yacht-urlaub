@@ -79,8 +79,8 @@ const colsDe = [
       { label: 'Unsere Yachten', href: '/yachten' },
       { label: 'Yachtmodelle', href: '/yachtmodelle' },
       { label: 'Yacht-Charter', href: '/charter' },
-      { label: 'Skipper- & Bord-Service', href: '/skipper' },
-      { label: 'Crew-Charter', href: '/charter' },
+      { label: 'Skipper- & Bord-Service', href: '/charter/skipper-und-bord-service' },
+      { label: 'Crew-Charter', href: '/charter/skipper-und-bord-service' },
     ],
   },
   {
@@ -135,6 +135,7 @@ export default function Footer() {
             action="https://yacht-urlaub.us10.list-manage.com/subscribe/post?u=cefebb6fcf8136469892f293c&amp;id=13f58451c3"
             method="post"
             id="mc-embedded-subscribe-form"
+            data-form-name="newsletter"
             name="mc-embedded-subscribe-form"
             target="_blank"
             style={{ display: 'flex', gap: '0.75rem', flex: '1 1 280px', maxWidth: '420px', flexWrap: 'wrap' }}
@@ -144,7 +145,7 @@ export default function Footer() {
               name="EMAIL"
               id="mce-EMAIL"
               required
-              placeholder={lang === 'en' ? 'Your e-mail address' : 'Ihre E-Mail-Adresse'}
+              placeholder={lang === 'en' ? 'Your e-mail address' : 'Deine E-Mail-Adresse'}
               style={{ padding: '10px 16px', borderRadius: '3px', border: 'none', fontSize: '0.85rem', flex: '1 1 180px', minWidth: 0, outline: 'none', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}
             />
             {/* Honeypot gegen Formular-Bots — darf nicht ausgefüllt werden */}

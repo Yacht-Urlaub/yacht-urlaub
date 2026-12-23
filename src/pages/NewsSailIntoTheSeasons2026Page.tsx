@@ -3,6 +3,8 @@ import { m } from 'framer-motion'
 import { BASE_DE, yachtModelPath } from '../i18n'
 import { Link } from '../router'
 import SEO from '../components/SEO'
+import { CABIN_OFFERS } from '../data/cabinOffers'
+import { eurDe } from '../lib/productSchema'
 
 // Rueckblick auf das Event "Sail into the Seasons – Vienna Edition"
 // (14.11.2026, District Living Vienna). Das Event richtete sich nur an den
@@ -29,7 +31,7 @@ const GALLERY: { src: string; alt: string }[] = [
 
 const programm = [
   { time: '13:30', title: 'Einlass & Ankommen', text: 'Erste Gespräche, Flyer und Törn-Fotos an unseren zwei Infotischen und in der BVI-Corner.' },
-  { time: '14:00', title: 'Ihr erster Yacht-Urlaub', text: 'Manuel Göschl, Inhaber von Yacht-Urlaub, erklärte Einsteigern, wie ein Segelurlaub mit Skipper abläuft – ganz ohne Vorkenntnisse.' },
+  { time: '14:00', title: 'Dein erster Yacht-Urlaub', text: 'Manuel Göschl, Inhaber von Yacht-Urlaub, erklärte Einsteigern, wie ein Segelurlaub mit Skipper abläuft – ganz ohne Vorkenntnisse.' },
   { time: '15:00', title: 'British Virgin Islands hautnah', text: 'Fragerunde und persönlicher Austausch mit dem offiziellen Tourismusboard der Britischen Jungferninseln.' },
   { time: 'ab 15:00', title: 'Rum & Wein', text: 'Internationale Rumsorten von Rumzentrum.at und Weine von DER EINZIGE.' },
   { time: '16:00', title: 'Sail-Off 2027: Adria oder Karibik?', text: 'Zwei Reviere, zwei Arten zu segeln: Dubrovnik & Montenegro oder die British Virgin Islands – mit je einem Kojen-Törn zum Mitsegeln.' },
@@ -45,7 +47,7 @@ const angebote = [
     date: '05.–12.06.2027',
     facts: ['Katamaran Bali 4.1 mit Skipper Manuel', 'ACI Marina Dubrovnik', 'Altstadt vom Wasser, Austern in Ston, Nationalpark Mljet'],
     old: '€ 1.980,–',
-    price: '€ 1.390,–',
+    price: eurDe(CABIN_OFFERS.dubrovnik.price),
     href: '/kabinen#dubrovnik',
   },
   {
@@ -58,7 +60,7 @@ const angebote = [
     model: { id: 'bali-4-2', label: 'Bali 4.2' },
     facts: ['Katamaran Bali 4.2 mit Skipper Manuel', 'Start ab Tortola', 'The Baths, Anegada-Hummer, Painkiller an der White Bay'],
     old: '€ 2.910,–',
-    price: '€ 2.330,–',
+    price: eurDe(CABIN_OFFERS.bvi.price),
     href: '/kabinen#bvi',
   },
 ]
@@ -194,7 +196,7 @@ export default function NewsSailIntoTheSeasons2026Page() {
           <div className="container" style={{ maxWidth: '1100px' }}>
             <p style={kicker}>Galerie</p>
             <h2 style={h2}>Die schönsten Momente</h2>
-            <p style={{ maxWidth: '64ch', color: 'var(--text)', marginBottom: '2rem' }}>Klicken Sie auf ein Foto, um es groß anzusehen. Fotos: Lukas Fuchs sowie Lisa & Enya.</p>
+            <p style={{ maxWidth: '64ch', color: 'var(--text)', marginBottom: '2rem' }}>Klick auf ein Foto, um es groß anzusehen. Fotos: Lukas Fuchs sowie Lisa & Enya.</p>
             <div className="sits-gallery" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gridAutoRows: '190px', gap: '10px' }}>
               {GALLERY.map((g, i) => (
                 <button key={g.src} onClick={() => setOpen(i)} aria-label={`Foto vergrößern: ${g.alt}`}
@@ -227,7 +229,7 @@ export default function NewsSailIntoTheSeasons2026Page() {
           <p style={kicker}>Die Angebote vom Abend</p>
           <h2 style={h2}>Sommer oder Winter? Am besten beides.</h2>
           <p style={{ maxWidth: '64ch', color: 'var(--text)', marginBottom: '2rem' }}>
-            Beim Sail-Off haben wir zwei Kojen-Törns 2027 vorgestellt. Sie buchen eine einzelne Koje auf einer Gemeinschaftsyacht, Skipper Manuel ist an Bord – ideal für Alleinreisende, Paare und kleine Gruppen. Keine Segelkenntnisse nötig.
+            Beim Sail-Off haben wir zwei Kojen-Törns 2027 vorgestellt. Du buchst eine einzelne Koje auf einer Gemeinschaftsyacht, Skipper Manuel ist an Bord – ideal für Alleinreisende, Paare und kleine Gruppen. Keine Segelkenntnisse nötig.
           </p>
           <div className="sits-offer-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1.5rem' }}>
             {angebote.map((a, i) => (
@@ -288,7 +290,7 @@ export default function NewsSailIntoTheSeasons2026Page() {
           <div style={{ background: 'var(--navy)', color: '#fff', borderRadius: '4px', padding: '2.25rem', display: 'flex', flexWrap: 'wrap', gap: '2rem', alignItems: 'center', justifyContent: 'space-between' }}>
             <div>
               <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: '#fff', fontSize: '1.4rem', fontWeight: 700, marginBottom: '0.5rem' }}>Nicht dabei gewesen?</h2>
-              <p style={{ color: 'rgba(255,255,255,0.85)', maxWidth: '52ch' }}>Kein Problem – wir beraten Sie gern persönlich zu Ihrem Segelurlaub 2027. Oder Sie stellen sich Ihren Törn gleich selbst im Urlaubsplaner zusammen.</p>
+              <p style={{ color: 'rgba(255,255,255,0.85)', maxWidth: '52ch' }}>Kein Problem – wir beraten dich gern persönlich zu deinem Segelurlaub 2027. Oder du stellst dir deinen Törn gleich selbst im Urlaubsplaner zusammen.</p>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: '240px' }}>
               <Link to="/urlaubsplaner" className="btn btn-primary" style={{ textAlign: 'center' }}>Zum Urlaubsplaner →</Link>

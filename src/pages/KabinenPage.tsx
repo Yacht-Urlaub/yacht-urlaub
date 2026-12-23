@@ -4,7 +4,7 @@ import { m } from 'framer-motion'
 import { Link } from '../router'
 import SEO from '../components/SEO'
 import HeroImage from '../components/HeroImage'
-import { useLang, MAIL, isEnHost, BASE_DE, BASE_EN } from '../i18n'
+import { useLang, MAIL } from '../i18n'
 import { sendForm } from '../lib/sendForm'
 import { SparklesIcon } from '../components/Icons'
 import RecaptchaHinweis from '../components/RecaptchaHinweis'
@@ -12,6 +12,8 @@ import KohChangOffer from '../components/KohChangOffer'
 import PhuketOffer from '../components/PhuketOffer'
 import DubrovnikOffer from '../components/DubrovnikOffer'
 import BviOffer from '../components/BviOffer'
+import { CABIN_OFFERS } from '../data/cabinOffers'
+import type { ProductInput } from '../lib/productSchema'
 
 // Angebote 1:1 von der Originalseite (yacht-urlaub.net/kabinenangebote)
 // Aktuell keine gültigen Angebote — Karten bleiben im Code erhalten (Design/Struktur),
@@ -30,7 +32,7 @@ const angebote = [
     plaetze: '4 Plätze noch übrig!',
     plaetzeColor: '#16a34a',
     bord: false,
-    desc: 'Erleben Sie eine unvergessliche Woche auf einer gemütlichen Einrumpf-Segelyacht! Perfekt für Meeresliebhaber.',
+    desc: 'Erlebe eine unvergessliche Woche auf einer gemütlichen Einrumpf-Segelyacht! Perfekt für Meeresliebhaber.',
     img: '/images/packages/Kornaten/kornaten-bucht-card.webp',
   },
   {
@@ -44,7 +46,7 @@ const angebote = [
     plaetze: 'Nur noch 2 Plätze übrig!',
     plaetzeColor: '#dc2626',
     bord: true,
-    desc: 'Erleben Sie eine unvergessliche Woche auf einer gemütlichen Einrumpf-Segelyacht! Perfekt für Meeresliebhaber. Inklusive: Bord-Service (Frühstück, Mittagssnack).',
+    desc: 'Erlebe eine unvergessliche Woche auf einer gemütlichen Einrumpf-Segelyacht! Perfekt für Meeresliebhaber. Inklusive: Bord-Service (Frühstück, Mittagssnack).',
     img: '/images/packages/Kornaten/gallery/Mono Kornaten.webp',
   },
 ]
@@ -58,16 +60,16 @@ const reiseOptionen = [
 
 const kl = {
   de: { tag: 'Für Alleinreisende & kleine Gruppen', h1: 'Kabinen Angebote',
-    sub: 'Buchen Sie eine einzelne Kabine auf einer Gemeinschaftsyacht — und teilen Sie sich die Yacht mit einer netten Crew.',
+    sub: 'Buch dir eine einzelne Kabine auf einer Gemeinschaftsyacht — und teil dir die Yacht mit einer netten Crew.',
     current: 'Aktuelle Termine', avail: 'Verfügbare Kabinen-Angebote', dep: 'Abfahrt', book: 'JETZT BUCHEN →',
-    formH: 'Buchungsformular', choose: 'Wählen Sie Ihre Reise *', pax: 'Personen *', contact: 'Kontaktdaten',
+    formH: 'Buchungsformular', choose: 'Wähle deine Reise *', pax: 'Personen *', contact: 'Kontaktdaten',
     vn: 'Vorname *', nn: 'Nachname *', adr: 'Adresse *', plz: 'PLZ *', ort: 'Ort *',
     tel: 'Telefon/Handy *', telHint: '(+43, +49, ..)', mail: 'E-Mail *', notes: 'Anmerkungen',
     pay: 'Zahlungsart *', trans: 'Überweisung', cc: 'Kreditkarte',
     bind: 'gelesen und buche verbindlich zu oben angegebenen Wunschdaten!', agb: 'AGB', agbPre: 'Ich habe die',
     ask: 'Ich frage nur an und benötige mehr Infos', send: 'Senden', sending: 'wird gesendet …',
     thanks: 'Vielen Dank!', interest: 'Interesse an einem Kabinentörn?',
-    interestSub: 'Fragen Sie uns einfach — wir finden das passende Angebot für Sie.', start: 'Anfrage starten →',
+    interestSub: 'Frag uns einfach — wir finden das passende Angebot für dich.', start: 'Anfrage starten →',
     wahl: 'Bitte wählen …',
     altHint: 'Falls die aktuellen Angebote nicht passen:',
     noOffersCta: 'Zu unseren Packages →', packagesHref: '/buchen' },
@@ -146,38 +148,28 @@ export default function KabinenPage() {
   } as const
   const labelStyle = { fontSize: '0.78rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '5px', display: 'block' } as const
 
-  const base = isEnHost() ? BASE_EN : BASE_DE
-  const kabinenUrl = `${base}${lang === 'en' ? '/cabin-offers/' : '/kabinen/'}`
-  const brand = lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'
-  const schema = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: lang === 'en' ? 'Phuket: 11 nights island-hopping in Phang Nga Bay' : 'Phuket: 11 Nächte Inselhüpfen in der Phang-Nga-Bucht',
-      image: `${base}/images/kabinen/phuket/hero.webp`,
-      url: kabinenUrl,
-      brand: { '@type': 'Brand', name: brand },
-      offers: { '@type': 'Offer', price: '5600', priceCurrency: 'EUR', availability: 'https://schema.org/LimitedAvailability', url: kabinenUrl },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: lang === 'en' ? 'British Virgin Islands: 10 nights between Tortola, Jost Van Dyke, Anegada and Virgin Gorda' : 'British Virgin Islands: 10 Nächte zwischen Tortola, Jost Van Dyke, Anegada und Virgin Gorda',
-      image: `${base}/images/kabinen/karibik-bvi/hero.webp`,
-      url: kabinenUrl,
-      brand: { '@type': 'Brand', name: brand },
-      offers: { '@type': 'Offer', price: '2330', priceCurrency: 'EUR', availability: 'https://schema.org/LimitedAvailability', url: kabinenUrl },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: lang === 'en' ? 'Dubrovnik: 7 nights between the Elaphiti Islands, Korčula and Mljet' : 'Dubrovnik: 7 Nächte zwischen Elaphiten, Korčula und Mljet',
-      image: `${base}/images/kabinen/dubrovnik/hero.webp`,
-      url: kabinenUrl,
-      brand: { '@type': 'Brand', name: brand },
-      offers: { '@type': 'Offer', price: '1390', priceCurrency: 'EUR', availability: 'https://schema.org/LimitedAvailability', url: kabinenUrl },
-    },
-  ]
+  // Produkt-Snippet: EIN Product mit AggregateOffer aus den buchbaren Kabinen-Angeboten (Preise = CABIN_OFFERS, dieselbe
+  // Quelle wie die sichtbare Anzeige). Ausgebuchte Angebote (Koh Chang) bekommen kein Offer.
+  const cabinNames = {
+    phuket: lang === 'en' ? 'Phuket: 11 nights island-hopping in Phang Nga Bay' : 'Phuket: 11 Nächte Inselhüpfen in der Phang-Nga-Bucht',
+    bvi: lang === 'en' ? 'British Virgin Islands: 10 nights between Tortola, Jost Van Dyke, Anegada and Virgin Gorda' : 'British Virgin Islands: 10 Nächte zwischen Tortola, Jost Van Dyke, Anegada und Virgin Gorda',
+    dubrovnik: lang === 'en' ? 'Dubrovnik: 7 nights between the Elaphiti Islands, Korčula and Mljet' : 'Dubrovnik: 7 Nächte zwischen Elaphiten, Korčula und Mljet',
+  } as const
+  const cabinProduct: ProductInput = {
+    name: lang === 'en' ? 'Single cabin on a shared yacht: Phuket, British Virgin Islands, Dubrovnik' : 'Einzelne Kabine auf einer Gemeinschaftsyacht: Phuket, British Virgin Islands, Dubrovnik',
+    description: lang === 'en'
+      ? 'Book a single cabin or berth on a shared yacht: Phuket (Thailand), British Virgin Islands (Caribbean) and Dubrovnik (Croatia). Prices per cabin or berth, skipper and crew included.'
+      : 'Einzelne Kabine bzw. Koje auf einer Gemeinschaftsyacht buchen: Phuket (Thailand), British Virgin Islands (Karibik) und Dubrovnik (Kroatien). Preise pro Kabine bzw. Koje, Skipper und Crew inklusive.',
+    images: [
+      '/images/kabinen/karibik-bvi/gallery/g-palmenstrand.webp',
+      '/images/kabinen/phuket/gallery/g-longtail-pileh.webp',
+      '/images/kabinen/dubrovnik/gallery/g-dubrovnik-lovrijenac.webp',
+    ],
+    availability: 'LimitedAvailability',
+    offers: (['phuket', 'bvi', 'dubrovnik'] as const)
+      .filter(id => !CABIN_OFFERS[id].soldOut)
+      .map(id => ({ name: cabinNames[id], price: CABIN_OFFERS[id].price, validUntil: CABIN_OFFERS[id].from })),
+  }
 
   return (
     <main style={{ paddingTop: '72px' }}>
@@ -185,9 +177,9 @@ export default function KabinenPage() {
         title={lang === 'en' ? "Cabin offers – book a single cabin | Yacht-Holiday" : "Kabinen-Angebote – Einzelne Kabine buchen"}
         description={lang === 'en'
           ? 'Book a single cabin on a shared yacht. Current cabin offers for the British Virgin Islands (Caribbean), Dubrovnik (Croatia) and Phuket (Thailand). Ideal for solo travellers and couples.'
-          : 'Buchen Sie eine einzelne Kabine auf einer Gemeinschaftsyacht. Aktuelle Kabinen-Angebote für die British Virgin Islands (Karibik), Dubrovnik (Kroatien) und Phuket (Thailand). Ideal für Alleinreisende und Paare.'}
+          : 'Buch eine einzelne Kabine auf einer Gemeinschaftsyacht. Aktuelle Kabinen-Angebote für die British Virgin Islands (Karibik), Dubrovnik (Kroatien) und Phuket (Thailand). Ideal für Alleinreisende und Paare.'}
         image="/images/kabinen/kornaten-bucht-hd.jpg"
-        schema={schema}
+        product={cabinProduct}
       />
 
       {/* Hero */}
@@ -333,11 +325,11 @@ export default function KabinenPage() {
               <p style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>✅</p>
               <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', marginBottom: '0.5rem' }}>{s.thanks}</h3>
               <p style={{ color: 'var(--gray)', fontSize: '0.92rem' }}>
-                Ihre {form.modus === 'buchen' ? 'Buchung' : 'Anfrage'} wurde erfolgreich übermittelt. Wir melden uns schnellstmöglich bei Ihnen.
+                Deine {form.modus === 'buchen' ? 'Buchung' : 'Anfrage'} wurde erfolgreich übermittelt. Wir melden uns schnellstmöglich bei dir.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} data-form-name="kabinen-buchung">
 
               {/* Reise + Personen */}
               <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
@@ -432,7 +424,7 @@ export default function KabinenPage() {
 
                     ? `Your request could not be sent. Please try again or email us at ${MAIL.en}.`
 
-                    : 'Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@yacht-urlaub.net.'}
+                    : 'Deine Anfrage konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib an info@yacht-urlaub.net.'}
 
                 </p>
 

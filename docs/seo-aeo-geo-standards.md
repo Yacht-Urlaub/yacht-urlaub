@@ -23,7 +23,7 @@ niemand prüfen kann, stehen hier nicht.
 3. **Eine H1 pro Seite**, Hierarchie ohne Sprünge (H1 → H2 → H3). Überschriften als Fragen oder Nutzenversprechen, die den Suchbegriff natürlich enthalten.
 4. **Antwort zuerst.** Jeder Abschnitt beantwortet die Frage in den ersten ein bis zwei Sätzen, Details danach. FAQ-Antworten beginnen mit der Kernaussage.
 5. **Nur belegte Fakten.** Zahlen und Eigenschaften aus Werftseite, Datenblatt oder eigener Prüfung; nicht erfinden, keine Superlative ohne Beleg. Wo Angaben fehlen: Bereich oder „je nach Yacht“ statt Raten.
-6. **Eigener Mehrwert vor Wiederholung:** Das haben nur wir: Einordnung für Crews („Ist die Yacht das Richtige für Sie?“), Charter-Praxis, Vergleich ähnlicher Modelle, Beratung. Herstellertexte nicht abschreiben.
+6. **Eigener Mehrwert vor Wiederholung:** Das haben nur wir: Einordnung für Crews („Ist die Yacht das Richtige für dich?“), Charter-Praxis, Vergleich ähnlicher Modelle, Beratung. Herstellertexte nicht abschreiben.
 7. **Strukturierte Daten** (JSON-LD): BreadcrumbList auf allen Unterseiten; `WebPage`/`CollectionPage` mit `ItemList` für Übersichten; `FAQPage` nur für echte, sichtbare FAQ (für Verständlichkeit, nicht für Rich Results); `Product`/`Offer` nur bei sichtbarem Preis. Inhalte müssen mit dem sichtbaren Text übereinstimmen. Kein erfundenes Review-/Rating-Markup.
 8. **Interne Links** mit sprechendem Ankertext; jede neue Seite von mindestens einer thematisch passenden Seite verlinken und in die Sitemap aufnehmen (`lastmod` pflegt `scripts/update-sitemap-lastmod.cjs`).
 9. **robots.txt** darf Suchcrawler und KI-Suchcrawler nicht blockieren (aktuell: alles erlaubt, nur aggressive SEO-Tools gesperrt). Bei CDN-/Hosting-Änderungen prüfen, dass OAI-SearchBot, PerplexityBot, ClaudeBot, Googlebot ankommen.
@@ -41,7 +41,7 @@ niemand prüfen kann, stehen hier nicht.
 
 ## 4. Regeln für Texte (Marketing)
 
-- **Ansprache** durchgehend „Sie“, konkret, kurze Sätze, Nutzen vor Eigenschaft („Salon und Cockpit auf einer Ebene – so sitzt die ganze Crew zusammen“ statt „großer Salon“).
+- **Ansprache** auf Deutsch durchgehend „du“ (klein, außer am Satzanfang; Ausnahmen in `CLAUDE.md`), konkret, kurze Sätze, Nutzen vor Eigenschaft („Salon und Cockpit auf einer Ebene – so sitzt die ganze Crew zusammen“ statt „großer Salon“).
 - **Suchbegriffe natürlich:** „<Modell> chartern“, „Katamaran chartern“, Revier + Yachttyp. Maximal einmal pro Absatz, nie als Aufzählung. Keine Keyword-Listen, keine Text-Varianten nur für KI.
 - **Einzigartig pro Seite:** Tagline, Description und „Leben an Bord“ je Modell eigenständig. Keine Satzbausteine, die auf 50 Seiten identisch stehen (Ausnahme: sachliche Standardantworten in der FAQ).
 - **Glaubwürdigkeit:** nur belegbare Aussagen; Quellen sichtbar (z. B. Quelle des 3D-Rundgangs); Vertrauenssignale nur, wenn echt (Trusted Shops, Google-Bewertungen).

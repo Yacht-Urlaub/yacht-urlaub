@@ -8,6 +8,7 @@ import Kontakt from './components/Kontakt'
 import WhatsApp from './components/WhatsApp'
 import CookieBanner from './components/CookieBanner'
 import { initAnalytics, trackContactClick } from './analytics'
+import { initEngagement } from './engagement'
 import BlackFridayPopup from './components/BlackFridayPopup'
 import SideContact from './components/SideContact'
 import PageLoader from './components/PageLoader'
@@ -18,6 +19,7 @@ import PageLoader from './components/PageLoader'
 // Chunks, daher bleibt das statische HTML fuer Crawler unveraendert
 // vollstaendig).
 const HomePage = lazy(() => import('./pages/HomePage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const DestinationenPage = lazy(() => import('./pages/DestinationenPage'))
 const DestinationPage = lazy(() => import('./pages/DestinationPage'))
 const YachtenPage = lazy(() => import('./pages/YachtenPage'))
@@ -39,14 +41,18 @@ const KabinenPage = lazy(() => import('./pages/KabinenPage'))
 const UrlaubsplanerPage = lazy(() => import('./pages/UrlaubsplanerPage'))
 const CrewPage = lazy(() => import('./pages/CrewPage'))
 const ReisebueroPage = lazy(() => import('./pages/ReisebueroPage'))
-const SkipperPage = lazy(() => import('./pages/SkipperPage'))
+const SkipperPage = lazy(() => import('./pages/SkipperPage')) // nur noch EN (/charter/crew-charter)
+const SkipperServicePage = lazy(() => import('./pages/SkipperServicePage'))
 const SailAwayPage = lazy(() => import('./pages/SailAwayPage'))
+const JciSailingPage = lazy(() => import('./pages/JciSailingPage'))
 const ToernberichtDetailPage = lazy(() => import('./pages/ToernberichtDetailPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const YogaPage = lazy(() => import('./pages/YogaPage'))
 const PortoHeliPage = lazy(() => import('./pages/PortoHeliPage'))
 const SegelurlaubPage = lazy(() => import('./pages/SegelurlaubPage'))
 const TuerkeiPage = lazy(() => import('./pages/TuerkeiPage'))
+const KroatienPage = lazy(() => import('./pages/KroatienPage'))
+const KanarenPage = lazy(() => import('./pages/KanarenPage'))
 
 function LangProvider({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation()
@@ -68,7 +74,11 @@ function Analytics() {
   useEffect(() => {
     initAnalytics()
     document.addEventListener('click', trackContactClick)
-    return () => document.removeEventListener('click', trackContactClick)
+    const stopEngagement = initEngagement()
+    return () => {
+      document.removeEventListener('click', trackContactClick)
+      stopEngagement()
+    }
   }, [])
   return null
 }
@@ -115,6 +125,12 @@ const pageVariants = {
   exit: { opacity: 0, y: -8, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] as [number, number, number, number] } },
 }
 
+// Seiten, die nicht zum normalen Auftritt gehoeren (eigener Kopf/Fuss, kein Navbar/Footer/Schnellkontakt/WhatsApp/Popup).
+// Der Cookie-Hinweis bleibt: Messung laeuft weiter nur nach Einwilligung.
+const STANDALONE_PAGES = ['/en/jci-sailing', '/jci-sailing']
+const isPreviewHost = () => typeof window !== 'undefined' && window.location.hostname.endsWith('.netlify.app')
+const isStandalonePage = (internal: string) => STANDALONE_PAGES.includes(internal)
+
 function AnimatedRoutes() {
   const location = useLocation()
   const internal = toInternal(location.pathname)
@@ -122,6 +138,8 @@ function AnimatedRoutes() {
   // Globale "Anfrage starten"-Sektion auf Seiten ausblenden, die selbst ein Formular sind
   const hideKontakt = ['/urlaubsplaner', '/en/holiday-planner', '/kontakt', '/en/contact'].includes(internal)
   const isYogaPage = internal === '/yoga' || internal === '/en/yoga'
+  // Eigenstaendige Landingpage mit eigenem Kopf und Fuss: kein Standard-Footer, keine Anfrage-Sektion
+  const standalone = isStandalonePage(internal)
   return (
     // Suspense bewusst AUSSERHALB von AnimatePresence/m.div: haengt es
     // innen (pro Seite neu gemountet), spielt beim Seitenwechsel zuerst die
@@ -138,6 +156,8 @@ function AnimatedRoutes() {
           <Route path="/" element={<HomePage />} />
           <Route path="/destinationen" element={<DestinationenPage />} />
           <Route path="/destinationen/tuerkei" element={<TuerkeiPage />} />
+          <Route path="/destinationen/kroatien" element={<KroatienPage />} />
+          <Route path="/destinationen/kanaren" element={<KanarenPage />} />
           <Route path="/destinationen/:id" element={<DestinationPage />} />
           <Route path="/yachten" element={<YachtenPage />} />
           {/* Yachtmodelle: deutsche Fassung; die englische steht unten (/en/yacht-models) */}
@@ -158,7 +178,7 @@ function AnimatedRoutes() {
           <Route path="/urlaubsplaner" element={<UrlaubsplanerPage />} />
           <Route path="/crew" element={<CrewPage />} />
           <Route path="/reisebuero" element={<ReisebueroPage />} />
-          <Route path="/skipper" element={<SkipperPage />} />
+          <Route path="/charter/skipper-und-bord-service" element={<SkipperServicePage />} />
           <Route path="/sailaway" element={<SailAwayPage />} />
           <Route path="/yoga" element={<YogaPage />} />
           <Route path="/faq" element={<FaqPage />} />
@@ -174,6 +194,8 @@ function AnimatedRoutes() {
           <Route path={toHref('/en')} element={<HomePage />} />
           <Route path={toHref("/en/destinations")} element={<DestinationenPage />} />
           <Route path={toHref("/en/destinations/turkey")} element={<TuerkeiPage />} />
+          <Route path={toHref("/en/destinations/croatia")} element={<KroatienPage />} />
+          <Route path={toHref("/en/destinations/canaries")} element={<KanarenPage />} />
           <Route path={toHref("/en/destinations/:id")} element={<DestinationPage />} />
           <Route path={toHref("/en/yachts")} element={<YachtenPage />} />
           <Route path={toHref("/en/yacht-models")} element={<YachtModelleOverviewPage />} />
@@ -195,16 +217,39 @@ function AnimatedRoutes() {
           <Route path={toHref("/en/terms")} element={<AgbPage />} />
           <Route path={toHref("/en/contact")} element={<ContactPage />} />
           <Route path={toHref("/en/yoga")} element={<YogaPage />} />
+          {/* Eigenstaendige Landingpage (nur EN, kein DE-Pendant, eigener Kopf/Fuss): siehe JciSailingPage.tsx */}
+          <Route path={toHref("/en/jci-sailing")} element={<JciSailingPage />} />
+          {/* Nur Netlify-Deploy-Previews (*.netlify.app, kein EN-Host): dort wuerde /jci-sailing/ sonst als "nicht gefunden" erscheinen,
+              weil der Snapshot unter dem EN-Pfad liegt. Auf yacht-urlaub.net leitet eine erzwungene 301 auf die EN-Domain um. */}
+          {!enHost && isPreviewHost() && <Route path="/jci-sailing" element={<JciSailingPage />} />}
           <Route path={toHref("/en/trip-reports")} element={<ToernberichtePage />} />
           <Route path={toHref("/en/trip-reports/:slug")} element={<ToernberichtDetailPage />} />
           <Route path={toHref("/en/news/charter-models-2027")} element={<NewsCharterModelle2027Page />} />
-          <Route path="*" element={<HomePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
-        {!hideKontakt && <Kontakt showYoga={isYogaPage} />}
-        <Footer />
+        {!hideKontakt && !standalone && <Kontakt showYoga={isYogaPage} />}
+        {!standalone && <Footer />}
       </m.div>
     </AnimatePresence>
     </Suspense>
+  )
+}
+
+// Globale Elemente (Navbar, Schnellkontakt, WhatsApp, Popup) ausser auf eigenstaendigen Landingpages
+function Chrome({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation()
+  const standalone = isStandalonePage(toInternal(pathname))
+  return (
+    <>
+      <ScrollToTop />
+      <Analytics />
+      {!standalone && <Navbar />}
+      {children}
+      {!standalone && <SideContact />}
+      {!standalone && <WhatsApp />}
+      <CookieBanner />
+      {!standalone && <BlackFridayPopup />}
+    </>
   )
 }
 
@@ -212,14 +257,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <LangProvider>
-      <ScrollToTop />
-      <Analytics />
-      <Navbar />
-      <AnimatedRoutes />
-      <SideContact />
-      <WhatsApp />
-      <CookieBanner />
-      <BlackFridayPopup />
+      <Chrome>
+        <AnimatedRoutes />
+      </Chrome>
       </LangProvider>
     </BrowserRouter>
   )

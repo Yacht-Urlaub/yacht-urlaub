@@ -49,7 +49,7 @@ const kf = {
   formDe: { whither: 'Wohin soll es gehen?', wahl: 'Bitte wählen', dest: 'Destination *', art: 'Art des Törns',
     pers: 'Personen *', von: 'Abreise *', bis: 'Rückkehr (ca.)', yacht: 'Yacht-Typ', weiter: 'Weiter →',
     name: 'Name *', mail: 'E-Mail *', tel: 'Telefon', nachricht: 'Nachricht', absenden: 'Anfrage senden →',
-    fast: 'Fast geschafft!', check: 'Bitte prüfen Sie Ihre Angaben und senden Sie die Anfrage ab.',
+    fast: 'Fast geschafft!', check: 'Bitte prüf deine Angaben und schick die Anfrage ab.',
     errWahl: 'Bitte wählen', errDatum: 'Datum eingeben', errAnzahl: 'Anzahl eingeben', errName: 'Name eingeben', errMail: 'Gültige E-Mail eingeben',
     grpEU: 'Europa', grpFern: 'Karibik & Fernziele', offen: 'Noch offen / beraten lassen',
     dests: ['Kroatien – Dalmatien', 'Kroatien – Kornaten', 'Kroatien – Istrien', 'Griechenland – Ionische Inseln', 'Griechenland – Kykladen', 'Griechenland – Athen/Peloponnes', 'Italien – Sizilien', 'Italien – Sardinien', 'Balearen – Mallorca', 'Balearen – Ibiza & Formentera', 'Kanaren'],
@@ -62,10 +62,10 @@ const kf = {
       { val: 'info', label: 'Ich erkundige mich vorerst nur.' },
     ],
     yachtWunsch: 'Gewünschter Yachttyp', absicht: 'Buchungsabsicht', kontaktartLabel: 'Gewünschte Kontaktart',
-    reach: 'Wie können wir Sie erreichen?', namePh: 'Ihr Name', mailPh: 'ihre@email.at',
+    reach: 'Wie können wir dich erreichen?', namePh: 'Dein Name', mailPh: 'deine@email.at',
     kontaktarten: ['Telefon', 'E-Mail', 'WhatsApp'],
-    wishes: 'Ihre Wünsche & Fragen', wishesPh: 'Was ist Ihnen besonders wichtig? Haben Sie spezielle Wünsche?',
-    found: 'Wie haben Sie von uns erfahren?',
+    wishes: 'Deine Wünsche & Fragen', wishesPh: 'Was ist dir besonders wichtig? Hast du spezielle Wünsche?',
+    found: 'Wie hast du von uns erfahren?',
     foundOpts: ['Freunde & Bekannte', 'Online-Suche (Google etc.)', 'Facebook', 'Instagram', 'YouTube', 'Reisemesse', 'War bereits Gast', 'Sonstiges'],
     nl: 'Ja, ich möchte den Newsletter mit Angeboten und Neuigkeiten erhalten.', zurueck: '← Zurück' },
   formEn: { whither: 'Where do you want to go?', wahl: 'Please choose', dest: 'Destination *', art: 'Type of cruise',
@@ -94,12 +94,12 @@ const kf = {
 
 const kk = {
   de: { label: 'Kontakt', h2: 'Anfrage starten',
-    sub: 'Wir beraten Sie gerne persönlich. Füllen Sie das Formular aus — wir melden uns innerhalb von 24 Stunden bei Ihnen.',
+    sub: 'Wir beraten dich gerne persönlich. Füll einfach das Formular aus — wir melden uns innerhalb von 24 Stunden bei dir.',
     tel: 'Telefon', wa: 'WhatsApp', mail: 'E-Mail', waSub: 'Schnelle Antwort',
     badges: ['✓ Persönliche Beratung', '✓ Antwort innerhalb 24h', '✓ Kostenlose Erstberatung', '✓ Über 10 Jahre Erfahrung'],
     steps: ['Reisedaten', 'Kontakt', 'Absenden'],
     sentH: 'Anfrage gesendet!', new: 'Neue Anfrage',
-    thanksPre: 'Vielen Dank, ', thanksMid: '! Wir melden uns innerhalb von 24 Stunden bei Ihnen unter ', thanksPost: '.',
+    thanksPre: 'Vielen Dank, ', thanksMid: '! Wir melden uns innerhalb von 24 Stunden bei dir unter ', thanksPost: '.',
     personen: 'Personen' },
   en: { label: 'Contact', h2: 'Get a quote',
     sub: 'We are happy to advise you personally. Fill in the form — we will get back to you within 24 hours.',
@@ -286,7 +286,7 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
                   ))}
                 </div>
 
-                <form onSubmit={submit} style={{ padding: '2rem' }}>
+                <form onSubmit={submit} data-form-name="anfrage" data-track-visible="contact_form" style={{ padding: '2rem' }}>
 
                   {/* Step 0: Reisedaten */}
                   {step === 0 && (
@@ -476,7 +476,7 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
                         <p style={{ fontSize: '0.82rem', color: '#e53e3e', marginBottom: '0.75rem', lineHeight: 1.5 }}>
                           {lang === 'en'
                             ? `Your request could not be sent. Please try again or email us at ${MAIL.en}.`
-                            : 'Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@yacht-urlaub.net.'}
+                            : 'Deine Anfrage konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib an info@yacht-urlaub.net.'}
                         </p>
                       )}
                       <div style={{ display: 'flex', gap: '0.75rem' }}>

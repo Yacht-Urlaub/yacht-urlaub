@@ -10,13 +10,13 @@ import RecaptchaHinweis from '../components/RecaptchaHinweis'
 // Inhalte 1:1 von yacht-urlaub.net/charter/skipper-und-bord-service
 const skl = {
   de: {
-    h1: 'Skipper- und Bord-Service', sub: 'Sie können bei uns auch zu Ihrer bereits bestehenden Yacht einfach Personal zubuchen.',
+    h1: 'Skipper- und Bord-Service', sub: 'Du kannst bei uns auch zu deiner bereits gebuchten Yacht ganz einfach Personal dazubuchen.',
     offer: 'Wir bieten professionell ausgebildete:', skipper: 'Skipper', board: 'Bordservice',
     qS: 'Was macht der Skipper?', doS: 'Der Skipper wird ...', dontS: 'Der Skipper wird nicht ...',
     qB: 'Was macht das Bordservice?', doB: 'Der Bordservice macht ...', dontB: 'Der Bordservice wird nicht ...',
-    staff: 'unser Stamm-Personal »', form: 'Sie suchen Personal für Ihre Yacht? Wir freuen uns auf Ihre Anfrage!',
+    staff: 'unser Stamm-Personal »', form: 'Du suchst Personal für deine Yacht? Wir freuen uns auf deine Anfrage!',
     name: 'Name *', mail: 'E-Mail *', tel: 'Telefonnummer', msg: 'Nachricht *', send: 'Senden', sending: 'wird gesendet …',
-    thanks: 'Vielen Dank! Ihre Anfrage wurde übermittelt — wir melden uns schnellstmöglich.', crewHref: '/crew',
+    thanks: 'Vielen Dank! Deine Anfrage wurde übermittelt — wir melden uns schnellstmöglich.', crewHref: '/crew',
   },
   en: {
     h1: 'Crew-Charter', sub: 'With us you can simply book staff for your existing yacht.',
@@ -80,7 +80,7 @@ const personal = [
   'Yoga-Instruktoren',
   'Kite-Instruktoren',
   'Nanny/Kinderbetreuung an Bord',
-  'Moderatoren für Ihre Team- und Business-Events',
+  'Moderatoren für deine Team- und Business-Events',
 ]
 
 const skipperWird = [
@@ -182,7 +182,7 @@ export default function SkipperPage() {
         title={lang === 'en' ? "Crew charter – skipper & board service | Yacht-Holiday" : "Skipper- und Bord-Service | Yacht-Urlaub"}
         description={en
           ? 'Professionally trained skippers, board service (chef, hostess), yoga and kite instructors, childcare on board — book crew for your yacht.'
-          : 'Professionell ausgebildete Skipper, Bord-Service (Koch, Hostess), Yoga- und Kite-Instruktoren, Kinderbetreuung an Bord – buchen Sie Personal zu Ihrer Yacht.'}
+          : 'Professionell ausgebildete Skipper, Bord-Service (Koch, Hostess), Yoga- und Kite-Instruktoren, Kinderbetreuung an Bord – buch dir Personal zu deiner Yacht.'}
         image="/images/charter/skipper-hd.jpg"
       />
 
@@ -224,13 +224,13 @@ export default function SkipperPage() {
           {en && skipperTextEn.map(p => (<p key={p} style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>{p}</p>))}
           {!en && <>
           <p style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>
-            Unsere professionell geschulten Skipper kümmern sich um die Yacht und bieten Informationen über Ihr gewünschtes Urlaubsziel aus erster Hand.
+            Unsere professionell geschulten Skipper kümmern sich um die Yacht und bieten Informationen über dein gewünschtes Urlaubsziel aus erster Hand.
           </p>
           <p style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>
-            Unser Ziel ist es das Erlebnis eines Segelurlaubs für jedermann zugänglich zu machen. Deswegen sind unsere Skipper Profis, die die Yacht selbstständig An- und Ablegen können und sicher von A nach B navigieren. Natürlich ist auch mithelfen und mitsegeln gerne gesehen, aber kein Muss! Sie können sich am Segelerlebnis beteiligen und mit anpacken oder einfach zurücklehnen und die Entdeckungsreise genießen.
+            Unser Ziel ist es , das Erlebnis eines Segelurlaubs für jedermann zugänglich zu machen. Deswegen sind unsere Skipper Profis, die die Yacht selbstständig An- und Ablegen können und sicher von A nach B navigieren. Natürlich ist auch mithelfen und mitsegeln gerne gesehen, aber kein Muss! Du kannst dich am Segelerlebnis beteiligen und mit anpacken oder dich einfach zurücklehnen und die Entdeckungsreise genießen.
           </p>
           <p style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>
-            Wir wählen unser Personal sorgfältig aus, denn Vertrauen ist uns wichtig. Der Skipper ist ein wesentlicher Faktor für Ihr Urlaubserlebnis, und wir möchten, dass Sie wieder gerne zu uns zurückkommen. Unsere Skipper werden daher von uns direkt entsandt und keinesfalls von Fremdfirmen oder Dritten zugebucht. Die Qualität vor Ort ist unsere oberste Priorität für Sie als unsere Gäste.
+            Wir wählen unser Personal sorgfältig aus, denn Vertrauen ist uns wichtig. Der Skipper ist ein wesentlicher Faktor für dein Urlaubserlebnis, und wir möchten, dass du gerne wieder zu uns kommst. Unsere Skipper werden daher von uns direkt entsandt und keinesfalls von Fremdfirmen oder Dritten zugebucht. Die Qualität vor Ort hat für uns oberste Priorität, denn du bist unser Gast.
           </p>
           </>}
           <figure style={{ margin: '1.75rem 0' }}>
@@ -241,10 +241,10 @@ export default function SkipperPage() {
           </figure>
           {!en && <>
           <p style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>
-            Bereits vor der Abreise kontaktiert Sie der Skipper, um Ihre Reise zu planen und alle Fragen zu beantworten. Ergänzend können Sie auch eine Törnbesprechung buchen, damit Sie Ihren Skipper persönlich kennenlernen und sich die Crew gemeinsam auf die Reise freuen und vorbereiten kann.
+            Bereits vor der Abreise meldet sich der Skipper bei dir, um deine Reise zu planen und alle Fragen zu beantworten. Ergänzend kannst du auch eine Törnbesprechung buchen, damit du deinen Skipper persönlich kennenlernst und sich die Crew gemeinsam auf die Reise freuen und vorbereiten kann.
           </p>
           <p style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>
-            Unsere Skipper sind nicht nur Experten auf ihrem Gebiet, sondern geben auch ihr Wissen gerne weiter, damit Sie das meiste aus Ihrem individuellen Yacht-Urlaub herausholen können.
+            Unsere Skipper sind nicht nur Experten auf ihrem Gebiet, sondern geben auch ihr Wissen gerne weiter, damit du das meiste aus deinem individuellen Yacht-Urlaub herausholen kannst.
           </p>
           <p style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '2.5rem' }}>
             Der Skipper belegt immer eine Kabine an Bord, so bleibt der Salon für die gesamte Crew frei. Der Skipper wird nach altem seemännischen Gebrauch von der Bordkassa mitverpflegt.
@@ -266,10 +266,10 @@ export default function SkipperPage() {
           {en && boardTextEn.map(p => (<p key={p} style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>{p}</p>))}
           {!en && <>
           <p style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>
-            Einfach zurücklehnen und entspannen – denn unser Bordservice kümmert sich um alles rund ums Kochen. Auch die Einkäufe gehören dazu, damit Sie sorgenfrei Ihre Reise beginnen können.
+            Einfach zurücklehnen und entspannen – denn unser Bordservice kümmert sich um alles rund ums Kochen. Auch die Einkäufe gehören dazu, damit du sorgenfrei in deine Reise starten kannst.
           </p>
           <p style={{ color: '#444', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '2rem' }}>
-            Der Skipper kümmert sich um das Navigieren der Yacht, während der Bordservice einkaufen geht, kocht und das Reinigen der Gemeinschaftsräume übernimmt. Somit können Sie sich zurücklehnen und Ihren individuellen Yacht-Urlaub in vollen Zügen genießen.
+            Der Skipper kümmert sich um das Navigieren der Yacht, während der Bordservice einkaufen geht, kocht und das Reinigen der Gemeinschaftsräume übernimmt. So kannst du dich zurücklehnen und deinen individuellen Yacht-Urlaub in vollen Zügen genießen.
           </p>
           </>}
 
@@ -299,7 +299,7 @@ export default function SkipperPage() {
               <p style={{ color: 'var(--gray)', fontSize: '0.92rem' }}>{s.thanks}</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} data-form-name="skipper-anfrage">
               <div className="skipper-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
                 <div>
                   <label htmlFor="skp-name" style={labelStyle}>{s.name}</label>
@@ -322,7 +322,7 @@ export default function SkipperPage() {
                 <p style={{ fontSize: '0.82rem', color: '#e53e3e', marginBottom: '0.75rem', lineHeight: 1.5 }}>
                   {lang === 'en'
                     ? `Your request could not be sent. Please try again or email us at ${MAIL.en}.`
-                    : 'Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@yacht-urlaub.net.'}
+                    : 'Deine Anfrage konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib an info@yacht-urlaub.net.'}
                 </p>
               )}
               <button type="submit" disabled={sending} className="btn btn-primary" style={{ fontSize: '0.95rem', padding: '13px 36px', opacity: sending ? 0.6 : 1 }}>

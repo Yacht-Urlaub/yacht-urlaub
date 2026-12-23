@@ -70,6 +70,8 @@ function normalise(html) {
   html = html
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/\sdata-static-seo="1"/g, '')
+    // einmalige, seitenweite Aenderung der Robots-Direktive (max-image-preview:large, Rich Results) ist kein Seiteninhalt -> auf die alte Fassung normieren
+    .replace(/<meta name="robots" content="index, follow, max-image-preview:large"\s*\/?>/, '<meta name="robots" content="index, follow">')
     .replace(/<script type="text\/javascript">[\s\S]*?<\/script>/g, '')
     .replace(/<img\b[^>]*>/g, t => t.replace(/\s(?:width|height)="\d+"/g, ''))
     // SVG-Beschriftungen (Tuerkei-Karte): Positionen werden zur Laufzeit aus der Textbreite berechnet und haengen vom Schriftzustand ab
@@ -83,6 +85,8 @@ function normalise(html) {
     .replace(/<style\b[\s\S]*?<\/style>/g, '')
     .replace(/\/assets\/[\w.-]*?-[A-Za-z0-9_-]{8}\.(js|css)/g, '/assets/x.$1')
     .replace(/\sdata-rh="true"/g, '')
+    // Mess-Attribute (docs/analytics.md, src/engagement.ts) sind kein Seiteninhalt
+    .replace(/\sdata-(?:track-visible|form-name|select-item|item-(?:list|id|name|category))="[^"]*"/g, '')
     // Domain-Bestaetigung (Meta) steht auf jeder Seite, ist aber kein Seiteninhalt.
     .replace(/<meta name="facebook-domain-verification"[^>]*>/g, '')
     // Cookie-Banner (Titel + Text) steht in jedem Snapshot, ist aber Boilerplate:

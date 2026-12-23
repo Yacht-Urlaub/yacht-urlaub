@@ -1,6 +1,7 @@
 import { m } from 'framer-motion'
 import SEO from '../components/SEO'
 import { useLang, isEnHost, BASE_DE, BASE_EN } from '../i18n'
+import { eurDe, type ProductInput } from '../lib/productSchema'
 
 // Inhalte der Altseite yacht-holiday.net/yoga bzw. yacht-urlaub.net/yoga.
 // Die englische Fassung trug den Text; die deutsche war dort nur ein Stummel
@@ -10,17 +11,17 @@ const yl = {
     label: 'Yoga & Segeln',
     h1: 'Yoga-Retreat mit Yacht-Urlaub',
     heroAlt: 'Yoga-Einheit an Deck in einer ruhigen Bucht vor der kroatischen Küste',
-    sub: 'Segeln Sie über das türkisfarbene Wasser der Adria und verbinden Sie es mit Yoga, Meditation und mediterraner Küche — während Sie die Buchten, Inseln und Küsten Kroatiens erkunden.',
+    sub: 'Segle über das türkisfarbene Wasser der Adria und verbinde es mit Yoga, Meditation und mediterraner Küche — während du die Buchten, Inseln und Küsten Kroatiens erkundest.',
     introH: 'Körper, Geist und Meer',
-    intro: 'Yoga und Segeln zusammen ergeben einen Urlaub, wie es ihn an Land nicht gibt. Kräftigende, zugleich sanfte Übungsfolgen, Atemarbeit und geführte Meditation lassen Sie inmitten der Natur zur Ruhe kommen. Kroatien bietet dafür den passenden Rahmen: über 1200 Inseln, Naturschutzgebiete und eine Küstenlandschaft aus Bergen und stillen Buchten.',
-    hostH: 'Ihre Gastgeberin',
+    intro: 'Yoga und Segeln zusammen ergeben einen Urlaub, wie es ihn an Land nicht gibt. Kräftigende, zugleich sanfte Übungsfolgen, Atemarbeit und geführte Meditation lassen dich inmitten der Natur zur Ruhe kommen. Kroatien bietet dafür den passenden Rahmen: über 1200 Inseln, Naturschutzgebiete und eine Küstenlandschaft aus Bergen und stillen Buchten.',
+    hostH: 'Deine Gastgeberin',
     host: 'Begleitet wird das Retreat von Rebecca — zertifizierte Yoga-Lehrerin und Yacht-Hostess. Die gebürtige Amerikanerin lebt heute in Kroatien, praktiziert seit 2010 Yoga und kocht seit 2017 an Bord. Sie bereitet täglich leichte Frühstücke und Mittagessen zu, hält die Yacht in Ordnung und leitet die Yoga- und Meditationseinheiten.',
     dayH: 'Ein Tag an Bord',
     day: 'Der Tag beginnt mit einer belebenden Yoga-Einheit in den frühen Morgenstunden — an Land, an ausgesuchten Plätzen mit Blick auf das Meer oder die Landschaft. Zum Auftakt eine kurze Atemübung und Meditation, danach fließende Übungsfolgen, bei denen Atem und Bewegung zusammenfinden. Anfänger sind ebenso willkommen wie Geübte: Die Haltungen werden gezeigt, angepasst und begleitet. Zum Abschluss folgt eine geführte Tiefenentspannung im Liegen.',
     foodH: 'Mediterrane Küche an Bord',
-    food: 'Frühstück und Mittagessen kommen als Buffet auf den Tisch, mediterran und leicht. Vegetarisch ist die Empfehlung für die Woche, Fleisch und Geflügel servieren wir aber gerne — Unverträglichkeiten bitte vorab mitteilen. Abends geht es an Land, meist in familiengeführte Lokale mit dem Fang des Tages: Hummer, Oktopussalat, gegrillter Fisch. Unbedingt probieren sollten Sie Peka — stundenlang im gusseisernen Topf über offenem Feuer geschmort, mit Gemüse und Kräutern.',
+    food: 'Frühstück und Mittagessen kommen als Buffet auf den Tisch, mediterran und leicht. Vegetarisch ist die Empfehlung für die Woche, Fleisch und Geflügel servieren wir aber gerne — Unverträglichkeiten bitte vorab mitteilen. Abends geht es an Land, meist in familiengeführte Lokale mit dem Fang des Tages: Hummer, Oktopussalat, gegrillter Fisch. Unbedingt probieren solltest du Peka — stundenlang im gusseisernen Topf über offenem Feuer geschmort, mit Gemüse und Kräutern.',
     actH: 'Zwischen den Einheiten',
-    act: 'Unterwegs empfehlen wir passende Ausflüge und Aktivitäten: Weinverkostungen, Führungen, die Blaue Grotte, Rollerverleih, Kajaktouren, Wassersport. Vor jedem Ziel erfahren Sie, was vor Ort möglich ist. Und wenn Ihnen der Sinn eher nach Ruhe steht: Schnorcheln, im Meer treiben oder einfach in der Sonne liegen geht jeden Tag.',
+    act: 'Unterwegs empfehlen wir passende Ausflüge und Aktivitäten: Weinverkostungen, Führungen, die Blaue Grotte, Rollerverleih, Kajaktouren, Wassersport. Vor jedem Ziel erfährst du, was vor Ort möglich ist. Und wenn dir eher nach Ruhe ist: Schnorcheln, im Meer treiben oder einfach in der Sonne liegen geht jeden Tag.',
     routeH: 'Die Route',
     routeCap: 'Segelroute des Yoga-Retreats in Kroatien',
     pkgH: 'Die beiden Varianten',
@@ -36,8 +37,8 @@ const yl = {
     catAttr: 'All-inclusive an Bord',
     catBest: 'mehr Platz, Yoga auch an Bord',
     catPeople: '6 – 10',
-    ctaH: 'Worauf warten Sie noch?',
-    ctaP: 'Schreiben Sie uns — wir stellen Ihren Törn zusammen.',
+    ctaH: 'Worauf wartest du noch?',
+    ctaP: 'Schreib uns — wir stellen deinen Törn zusammen.',
     ctaBtn: 'Anfrage starten',
   },
   en: {
@@ -76,6 +77,8 @@ const yl = {
   },
 } as const
 
+// Pakete pro Person in EUR: EINE Quelle fuer die sichtbare Anzeige und das Produkt-Schema
+const YOGA_PRICES = { boat: 1850, cat: 2950 } as const
 const HERO = '/images/yoga/Yoga_in_der_Bucht-hd.jpg'
 
 const gallery = [
@@ -104,30 +107,21 @@ export default function YogaPage() {
   const cap = (o: { de: string; en: string }) => (lang === 'en' ? o.en : o.de)
 
   const pakete = [
-    { name: s.boat, img: '/images/yoga/segelyacht.jpg', preis: '€ 1.850,–',
+    { name: s.boat, img: '/images/yoga/segelyacht.jpg', preis: eurDe(YOGA_PRICES.boat),
       attr: s.boatAttr, best: s.boatBest, people: s.boatPeople, fuel: s.boatFuel },
-    { name: s.cat, img: '/images/yoga/katamaran.jpg', preis: '€ 2.950,–',
+    { name: s.cat, img: '/images/yoga/katamaran.jpg', preis: eurDe(YOGA_PRICES.cat),
       attr: s.catAttr, best: s.catBest, people: s.catPeople, fuel: s.boatFuel },
   ]
 
   const base = isEnHost() ? BASE_EN : BASE_DE
   const yogaUrl = `${base}/yoga/`
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
+  // Produkt-Snippet: Preise = YOGA_PRICES (dieselbe Quelle wie die sichtbaren Paketkarten)
+  const product: ProductInput = {
     name: lang === 'en' ? 'Yoga retreat with Yacht-Holiday' : 'Yoga-Retreat mit Yacht-Urlaub',
     description: s.sub,
-    image: `${base}${HERO}`,
+    images: [HERO, '/images/yoga/Yoga_im_Schatten_vor_altem_Gemaeuer.jpg', '/images/yoga/Zitrusfruechte.jpg'],
+    prices: [YOGA_PRICES.boat, YOGA_PRICES.cat],
     url: yogaUrl,
-    brand: { '@type': 'Brand', name: lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub' },
-    offers: {
-      '@type': 'AggregateOffer',
-      lowPrice: '1850',
-      highPrice: '2950',
-      priceCurrency: 'EUR',
-      offerCount: '2',
-      url: yogaUrl,
-    },
   }
 
   return (
@@ -136,7 +130,7 @@ export default function YogaPage() {
         title={lang === 'en' ? 'Yoga retreat with Yacht-Holiday' : 'Yoga-Retreat mit Yacht-Urlaub'}
         description={s.sub}
         image={HERO}
-        schema={schema}
+        product={product}
       />
 
       {/* Hero */}

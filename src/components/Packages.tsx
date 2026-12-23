@@ -2,6 +2,9 @@ import { Link } from '../router'
 import { m } from 'framer-motion'
 import { useLang, enPkgSlugs } from '../i18n'
 import { packagesEn } from '../data/packagesEn'
+import { selectItemAttrs, pkgCategory } from '../engagement'
+import { DIREKTBUCHUNG, ONLINE_BUCHBAR } from '../lib/direktbuchung'
+import { NaechsterTermin } from './PackageBuchungsbox'
 
 export type Stop = { name: string; text: string }
 export type DetailSection = { heading?: string; intro?: string; stops: Stop[] }
@@ -19,6 +22,8 @@ export type Accommodation = {
   paragraphs: string[]
   layouts: { src: string; caption: string }[]
   link?: { label: string; to: string }
+  /** Echte Fotos der Yacht (außen + Salon), neben den Grundrissen */
+  fotos?: GalleryImage[]
 }
 export type GalleryImage = { src: string; alt: string }
 
@@ -64,19 +69,19 @@ const KAT_LAYOUTS = [
 const SEGELYACHT_UNTERKUNFT: Accommodation = {
   title: 'Segelyacht als Unterkunft',
   paragraphs: [
-    'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, größzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche. Die Belegung erfolgt entsprechend den Kabinenplätzen, während der Salon allen Gästen frei zur Verfügung steht!',
+    'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, großzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche. Die Belegung erfolgt entsprechend den Kabinenplätzen, während der Salon allen Gästen frei zur Verfügung steht!',
   ],
   layouts: MONO_LAYOUTS,
-  link: { label: 'Mehr Details zu Segel-Yachten', to: '/yachten?tab=monohull' },
+  link: { label: 'Mehr Details zu Segel-Yachten', to: '/yachten#monohull' },
 }
 const SEGELYACHT_UNTERKUNFT_MONO_ONLY: Accommodation = {
   title: 'Segelyacht als Unterkunft',
   paragraphs: [
-    'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, größzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
+    'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, großzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
     'Bei diesem Package kommen Segel-Monohulls (Einrumpfer-Yachten) zum Einsatz. Die Belegung erfolgt entsprechend den Kabinenplätzen. Der Salon bleibt frei zur Verfügung für alle!',
   ],
   layouts: MONO_LAYOUTS,
-  link: { label: 'Mehr Details zu Segel-Yachten', to: '/yachten?tab=monohull' },
+  link: { label: 'Mehr Details zu Segel-Yachten', to: '/yachten#monohull' },
 }
 const KATAMARAN_UNTERKUNFT: Accommodation = {
   title: 'Segel-Katamaran als Unterkunft',
@@ -86,7 +91,34 @@ const KATAMARAN_UNTERKUNFT: Accommodation = {
     'Die Belegung erfolgt entsprechend den Kabinenplätzen, während der Salon allen Gästen frei zur Verfügung steht!',
   ],
   layouts: KAT_LAYOUTS,
-  link: { label: 'Mehr Details zu Katamaran-Yachten', to: '/yachten?tab=katamaran' },
+  link: { label: 'Mehr Details zu Katamaran-Yachten', to: '/yachten#katamaran' },
+}
+
+// Dalmatien (Briefing PR 108, Nr. 25/40/41): eigene Unterkunftstexte ohne Absprung auf /yachten, mit echten Yachtfotos.
+// Die übrigen Packages behalten SEGELYACHT_UNTERKUNFT / KATAMARAN_UNTERKUNFT unverändert (Übertrag erst nach Freigabe).
+const DALMATIEN_SEGELYACHT: Accommodation = {
+  title: 'Segelyacht',
+  paragraphs: [
+    'Innen: Salon mit vollwertiger Küche und großem Esstisch, Doppelkabinen, Bad mit Dusche und WC. Außen: Cockpit mit Esstisch, Liegefläche und Badeplattform mit Außendusche.',
+    'Belegt wird nach Kabinenplätzen, der Salon ist für alle da.',
+  ],
+  layouts: MONO_LAYOUTS,
+  fotos: [
+    { src: '/images/yachten-original/monohull/51er_vor_Split.jpg', alt: 'Segelyacht unter Segeln vor der Altstadt von Split' },
+    { src: '/images/yachten-original/monohull/Saloontisch.jpg', alt: 'Salon einer Segelyacht mit Esstisch und Sitzbank' },
+  ],
+}
+const DALMATIEN_KATAMARAN: Accommodation = {
+  title: 'Segel-Katamaran',
+  paragraphs: [
+    'Mehr Platz und weniger Schräglage: großer Salon mit Küche und Esstisch, helle Doppelkabinen, in jedem Rumpf eigene Bäder mit Dusche und WC. Außen: großes Cockpit, Liegeflächen vorn und Badeplattform mit Außendusche.',
+    'Ab acht Personen gibt es zusätzliche Aufenthaltsbereiche. Belegt wird nach Kabinenplätzen, der Salon ist für alle da.',
+  ],
+  layouts: KAT_LAYOUTS,
+  fotos: [
+    { src: '/images/yachten-original/katamaran/bali-4.5-2-.jpg', alt: 'Segel-Katamaran vor Anker mit Gästen auf dem Achterdeck' },
+    { src: '/images/yachten-original/katamaran/Lagoon_400_S2_6.webp', alt: 'Salon eines Segel-Katamarans mit Esstisch und Küche' },
+  ],
 }
 
 export const packages: Package[] = [
@@ -114,25 +146,25 @@ export const packages: Package[] = [
       'ideal für Reisegruppe mit 4 - 12 Personen',
       'Start immer ab Samstag, in der Nebensaison auch ab Mittwoch möglich',
     ],
-    route: 'Start Marina Split (Umgebung) – Brac – Hvar – Korčula – Vis – Solta – Zielort Split (Umgebung)',
+    route: 'Start Marina Split (Umgebung) – Brač – Hvar – Korčula – Vis mit Biševo (Blaue Grotte, wetterabhängig) – Šolta – Ziel Marina Split (Umgebung)',
     routeMaps: [{ src: '/images/packages/dalmatien/dalmatien_route.png', caption: 'Dalmatien Route ab Trogir/Split' }],
     detailSections: [
       {
         heading: 'Details zur Dalmatien-Route',
         intro:
-          "Split bzw. Trogir sind ideale Ausgangshäfen für einen Segeltörn zu den beliebten Inseln Hvar, Korčula und Vis. Unter Kennern auch als 'Kulinarik-Package' bekannt führt die Route zu den besten Konobas mit regionalen Köstlichkeiten Kroatiens. Kulturelle Höhepunkte sind ebenso die namensgleichen Inselhauptstädte Hvar, Korčula und Vis. Ein Ausflug in die blaue Grotte, sowie Relaxen in schönen Buchten auf Brač und Solta stehen ebenfalls am Wochenplan.",
+          'Split bzw. Trogir sind ideale Ausgangshäfen für einen Segeltörn zu den Inseln Brač, Hvar, Korčula, Vis und Šolta. Kulturelle Höhepunkte sind die gleichnamigen Inselhauptstädte Hvar, Korčula und Vis. Dazu kommen ein Ausflug in die Blaue Grotte auf Biševo (wetterabhängig) und ruhige Buchten auf Brač und Šolta.',
         stops: [
           {
             name: 'Split',
             text: 'Split ist Hauptstadt Dalmatiens und die zweitgrößte Stadt Kroatiens. Sie zählt etwa 170.000 Einwohner und ist Verkehrsknotenpunkt für alle wichtigen Fährverbindungen der mittleren Adria. Der Hafen ist ebenso imposant und geschäftig wie das historische Zentrum der Stadt, welches zum UNESCO Weltkulturerbe gehört. Das Wahrzeichen dabei ist der Diokletianspalast aus dem 2. Jhdt. Shoppen und Bummeln, am Hafen einen Kaffee genießen, den täglich geöffneten Markt besuchen, die Sehenswürdigkeiten der Altstadt entdecken oder an einen der zahlreichen Veranstaltungen teilnehmen, Split hat für jeden Geschmack etwas zu bieten.',
           },
           {
-            name: 'Brac / Milna / Bol - das goldene Horn',
-            text: 'Auf Brac bietet die Stadt Milna einen attraktiven Zwischenstop für Genießer und Bummler. Bei Bol liegt das goldene Horn. Der schönste Strand der Adria, so sagt man, bei dem geankert wird. Wer möchte kann von der Segelyacht direkt zum Strand schwimmen und kleinen Spaziergang wagen.',
+            name: 'Brač: Milna und Bol mit dem Goldenen Horn',
+            text: 'Auf Brač bietet die Stadt Milna einen attraktiven Zwischenstop für Genießer und Bummler. Bei Bol liegt das goldene Horn. Der schönste Strand der Adria, so sagt man, bei dem geankert wird. Wer möchte kann von der Segelyacht direkt zum Strand schwimmen und kleinen Spaziergang wagen.',
           },
           {
             name: 'Hvar',
-            text: 'Die Insel Hvar mit ihrer gleichnamigen Stadt ist ein attraktives Reiseziel in Dalmatien. Die erste Siedlung entwickelte sich bereits im 1. Jahrtausend vor Christus. Zentrum von Hvar Stadt ist der Platz Pjaca mit der Kathedrale Sveti Stjepan. Unzählige Konobas, Bars und lokale Geschäfte sind in Hvar zu finden. Erklimmen Sie die byzantinische Festung Španjola, welche einen herrlichen Überblick über die Stadt, den Hafen und die umliegenden Inseln bietet. Die Insel Hvar bietet neben dem Hauptort auch zahlreiche schöne Buchten, die zu einem Badestopp einladen.',
+            text: 'Die Insel Hvar mit ihrer gleichnamigen Stadt ist ein attraktives Reiseziel in Dalmatien. Die erste Siedlung entwickelte sich bereits im 1. Jahrtausend vor Christus. Zentrum von Hvar Stadt ist der Platz Pjaca mit der Kathedrale Sveti Stjepan. Unzählige Konobas, Bars und lokale Geschäfte sind in Hvar zu finden. Steig hinauf zur byzantinischen Festung Španjola und genieße den herrlichen Blick über Stadt, Hafen und die umliegenden Inseln. Die Insel Hvar bietet neben dem Hauptort auch zahlreiche schöne Buchten, die zu einem Badestopp einladen.',
           },
           {
             name: 'Korčula',
@@ -140,27 +172,34 @@ export const packages: Package[] = [
           },
           {
             name: 'Vis',
-            text: 'Die ehemalige Militärinsel ist heute eines der beliebtesten Reiseziele in der Adria. Vis wurde erst 1989 dem Tourismus zugänglich gemacht. Die zwei großen Orte am Meer sind die Stadt Vis auf der Nordseite und Komiza auf der Westseite. Vis Stadt besitzt neben einem Militärmuseum auch einen ehemaligen U-Boot Bunker. Erkundet mit einem Motorroller die gesamte Insel auf den gut ausgebauten Straßen. Vis war auch Schauplatz der berühmten Seeschlacht von Lissa zwischen Italien und Österreich im 19. Jhdt. Tauchschulen auf Vis bieten Ausflüge zu Schiffswracks und anderen spektakulären Unterwasserobjekten an.',
+            text: 'Die ehemalige Militärinsel ist heute eines der beliebtesten Reiseziele in der Adria. Vis wurde erst 1989 dem Tourismus zugänglich gemacht. Die zwei großen Orte am Meer sind die Stadt Vis auf der Nordseite und Komiža auf der Westseite. Vis Stadt besitzt neben einem Militärmuseum auch einen ehemaligen U-Boot Bunker. Erkundet mit einem Motorroller die gesamte Insel auf den gut ausgebauten Straßen. Vis war auch Schauplatz der berühmten Seeschlacht von Lissa zwischen Italien und Österreich im 19. Jhdt. Tauchschulen auf Vis bieten Ausflüge zu Schiffswracks und anderen spektakulären Unterwasserobjekten an.',
           },
           {
-            name: 'Bisevo / Blaue Grotte',
-            text: 'Auf Bisevo befindet sich eines der schönsten Naturattraktionen der Route - die blaue Grotte. Fahren Sie mit dem Beiboot in die Naturhöhle, die ein seltenes Farbschauspiel bietet. Das Sonnenlicht scheint durch das kristallklare Wasser in die Höhle. Die Höhle ist bis zu 15 Metern hoch, der Eingang jedoch nur wenige Meter, sodass Sie mit dem Beiboot die Höhle selbst erkunden und das bläuliche Farbenschauspiel bewundern können. Wetterbedingt kann die Route angepasst werden.',
+            name: 'Biševo: Blaue Grotte (wetterabhängig)',
+            text: 'Auf Biševo befindet sich eines der schönsten Naturattraktionen der Route - die blaue Grotte. Fahr mit dem Beiboot in die Naturhöhle, die ein seltenes Farbschauspiel bietet. Das Sonnenlicht scheint durch das kristallklare Wasser in die Höhle. Die Höhle ist bis zu 15 Meter hoch, der Eingang jedoch nur wenige Meter, sodass du die Höhle mit dem Beiboot selbst erkunden und das bläuliche Farbenspiel bestaunen kannst. Ob die Grotte angefahren werden kann, hängt von Wind und Wellen ab.',
+          },
+          {
+            name: 'Šolta',
+            text: 'Auf dem Rückweg nach Split bleibt Zeit für eine ruhige Bucht auf Šolta: noch einmal baden und den letzten Abend an Bord genießen.',
           },
         ],
       },
     ],
-    accommodations: [SEGELYACHT_UNTERKUNFT, KATAMARAN_UNTERKUNFT],
+    accommodations: [DALMATIEN_SEGELYACHT, DALMATIEN_KATAMARAN],
+    // Nur die Kernfakten (Briefing Nr. 22); alles Weitere zur Anreise kommt nach der Buchung per E-Mail (Nr. 42)
     arrival: {
-      heading: 'Anreise zum Ausgangshafen',
+      heading: 'Anreise',
       paragraphs: [
-        'Die Marinas in der Nähe von Split sind per Flugzeug (Flghf. Split-Trogir) und mit dem Auto durch die nahegelegene Autobahn A1 von Wien (7,5h) / München (9h) oder mit dem Bus bequem zu erreichen. Wir helfen gerne bei der Planung!',
+        'Anreise über den Flughafen Split, von dort sind es höchstens 30 Minuten zur Marina.',
+        'Check-in ist immer um 17 Uhr.',
+        'Ein Transfer vom Flughafen ist zubuchbar.',
       ],
     },
     hints: [
       'In Kroatien gilt der €uro',
-      'Nicht im Basispreis inkludiert sind Endreinigung (ca. €40,- pro Person), Spritverbrauch, fakultative Ausflüge, Anlegegebühren in Fremdhäfen, kroatische Kurtaxe, persönliche Ausgaben und Reiseversicherungen sowie Trinkgelder jeglicher Art.',
+      'Nicht im Basispreis inkludiert sind Endreinigung (50 € pro Person), Spritverbrauch, fakultative Ausflüge, Anlegegebühren in Fremdhäfen, kroatische Kurtaxe, persönliche Ausgaben und Reiseversicherungen sowie Trinkgelder jeglicher Art.',
       'Skipper wird von der Bordkassa mitverpflegt.',
-      'Kroatien ist Teil des Schengen-Raums. Für die Crewliste benötigen Sie einen gültigen Reisepass oder Personalausweis.',
+      'Kroatien ist Teil des Schengen-Raums. Für die Crewliste brauchst du einen gültigen Reisepass oder Personalausweis.',
       'Änderungen vorbehalten',
     ],
     priceBlocks: [
@@ -170,7 +209,7 @@ export const packages: Package[] = [
         baseIncludes: ['Yacht', 'Skipper'],
         notes: [
           '*Mindestteilnehmer zur Durchführung: 4 Personen (6 für Katamarane). Für Einzelreisende oder 2 Personen: Mitsegler in der Yacht-Urlaub Törnbörse finden oder Kabinenangebote ansehen.',
-          'Ohne gebuchte ZUSATZpakete sind Endreinigung (~€200,- pro Yacht) und Sprit nach Verbrauch von der Bordkassa vor Ort zu zahlen. Die Crew wird von Bordkassa mitverpflegt.',
+          'Ohne gebuchte Zusatzpakete sind Endreinigung (50 € pro Person) und Sprit nach Verbrauch über die Bordkasse vor Ort zu zahlen. Der Skipper wird über die Bordkasse mitverpflegt.',
         ],
         zusatz: [
           { name: 'Spritpauschale', price: '40', details: ['inkludiert den Spritverbrauch'] },
@@ -204,7 +243,7 @@ export const packages: Package[] = [
     cardImg: '/images/packages/Karibik-BVI/gallery/sandy-cay-800.webp',
     heroImg: '/images/packages/Karibik-BVI/karibik_header.webp',
     heroIntro:
-      'Stellen Sie sich vor: Sie stehen barfuß am Deck einer Segelyacht, der warme Passatwind streicht durch Ihr Haar, während die Sonne langsam hinter den palmengesäumten Inseln untergeht. Der Duft von frisch gegrilltem Hummer liegt in der Luft, und das türkisfarbene Wasser glitzert im letzten Licht des Tages. Willkommen in Ihrem Karibik-Abenteuer!',
+      'Stell dir vor: Du stehst barfuß an Deck einer Segelyacht, der warme Passatwind streicht dir durchs Haar, während die Sonne langsam hinter den palmengesäumten Inseln untergeht. Der Duft von frisch gegrilltem Hummer liegt in der Luft, und das türkisfarbene Wasser glitzert im letzten Licht des Tages. Willkommen in deinem Karibik-Abenteuer!',
     price: '950',
     priceNote: '7 Tage',
     tags: ['Freunde', 'Entdecker'],
@@ -228,15 +267,15 @@ export const packages: Package[] = [
       {
         heading: 'Segelabenteuer in den Britischen Jungferninseln – Karibik von ihrer schönsten Seite',
         intro:
-          'Weiße Sandstrände, türkisblaues Wasser, eine faszinierende Unterwasserwelt, frisch gegrillter Hummer und ein legendärer Painkiller-Cocktail – die perfekten Zutaten für einen Traumurlaub in einer der schönsten Segelregionen der Welt. Die Britischen Jungferninseln gehören zu den begehrtesten Segelrevieren weltweit und bieten eine hervorragende Infrastruktur für Segelurlauber. Gastfreundlichkeit, exzellente Kulinarik und die entspannte karibische Lebensart machen dieses Segelrevier einzigartig.\nVerbringen Sie 14 Tage auf einer modernen Segelyacht mit abwechslungsreichem Inselhopping. Jeden Morgen erwartet Sie ein neues Paradies mit unberührten Stränden, geschützten Buchten und lebhaften Beach-Bars.',
+          'Weiße Sandstrände, türkisblaues Wasser, eine faszinierende Unterwasserwelt, frisch gegrillter Hummer und ein legendärer Painkiller-Cocktail – die perfekten Zutaten für einen Traumurlaub in einer der schönsten Segelregionen der Welt. Die Britischen Jungferninseln gehören zu den begehrtesten Segelrevieren weltweit und bieten eine hervorragende Infrastruktur für Segelurlauber. Gastfreundlichkeit, exzellente Kulinarik und die entspannte karibische Lebensart machen dieses Segelrevier einzigartig.\nVerbring 14 Tage auf einer modernen Segelyacht mit abwechslungsreichem Inselhopping. Jeden Morgen wartet ein neues Paradies auf dich: mit unberührten Stränden, geschützten Buchten und lebhaften Beach-Bars.',
         stops: [
           {
-            name: 'Road Town – Der Startpunkt Ihres Karibik-Abenteuers',
-            text: 'Die Hauptstadt der Britischen Jungferninseln ist der Ausgangspunkt Ihrer Reise. Nach Ihrer Ankunft am Flughafen und einem kurzen Transfer lernen Sie hier Ihren Skipper kennen und gehen an Bord. Tortola, die größte Insel des Archipels, ist ein lebendiges Zentrum mit zahlreichen Einkaufsmöglichkeiten. Besonders beliebt sind der J.R. O’Neal Botanic Garden sowie die zahlreichen Märkte und Boutiquen.',
+            name: 'Road Town – Der Startpunkt deines Karibik-Abenteuers',
+            text: 'Die Hauptstadt der Britischen Jungferninseln ist der Ausgangspunkt deiner Reise. Nach der Ankunft am Flughafen und einem kurzen Transfer lernst du hier deinen Skipper kennen und gehst an Bord. Tortola, die größte Insel des Archipels, ist ein lebendiges Zentrum mit zahlreichen Einkaufsmöglichkeiten. Besonders beliebt sind der J.R. O’Neal Botanic Garden sowie die zahlreichen Märkte und Boutiquen.',
           },
           {
             name: 'Trellis Bay, Marina Cay & Scrub Island – Karibische Atmosphäre und Luxus',
-            text: 'In Trellis Bay, nur wenige Minuten vom Flughafen entfernt, genießen Sie Ihren ersten karibischen Cocktail mit Blick auf das türkisfarbene Meer. Ein besonderes Highlight ist die monatlich stattfindende Full Moon Party, eine der berühmtesten Veranstaltungen der Region.\nPer Fähre gelangen Sie nach Marina Cay und Scrub Island, wo luxuriöse Resorts, erstklassige Restaurants und entspannte Strandbars auf Sie warten. Eine dieser Marinas kann auch als Startpunkt Ihrer Segelreise dienen.',
+            text: 'In Trellis Bay, nur wenige Minuten vom Flughafen entfernt, genießt du deinen ersten karibischen Cocktail mit Blick auf das türkisfarbene Meer. Ein besonderes Highlight ist die monatlich stattfindende Full Moon Party, eine der berühmtesten Veranstaltungen der Region.\nPer Fähre kommst du nach Marina Cay und Scrub Island, wo luxuriöse Resorts, erstklassige Restaurants und entspannte Strandbars auf dich warten. Eine dieser Marinas kann auch als Startpunkt deiner Segelreise dienen.',
           },
           {
             name: 'Peter Island, Cooper Island & Salt Island – Ein Paradies für Segler und Schnorchler',
@@ -248,7 +287,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Spanish Town – Das Tor zu Virgin Gorda',
-            text: 'Die zweitgrößte Stadt der Britischen Jungferninseln bietet eine moderne Marina mit zahlreichen Einkaufsmöglichkeiten. Von hier aus starten Touren über Virgin Gorda – am komfortabelsten mit einem kleinen Mietwagen bzw. Jeep, den Sie unkompliziert vor Ort mieten können.',
+            text: 'Die zweitgrößte Stadt der Britischen Jungferninseln bietet eine moderne Marina mit zahlreichen Einkaufsmöglichkeiten. Von hier aus starten Touren über Virgin Gorda – am komfortabelsten mit einem kleinen Mietwagen bzw. Jeep, den du unkompliziert vor Ort mieten kannst.',
           },
           {
             name: 'The Baths – Ein Naturwunder der Karibik',
@@ -264,7 +303,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Cane Garden Bay – Ursprüngliches Karibik-Flair auf Tortola',
-            text: 'Diese malerische, noch sehr ursprüngliche Bucht besticht mit feinem Sandstrand sowie gemütlichen Strandbars und Restaurants direkt am Wasser – ein perfekter Ort zum Entspannen und Eintauchen in echtes karibisches Lebensgefühl. Die besten Wellen zum Surfen finden Sie übrigens in der Apple Bay (saisonabhängig) oder der Josiah’s Bay auf der anderen Seite Tortolas.',
+            text: 'Diese malerische, noch sehr ursprüngliche Bucht besticht mit feinem Sandstrand sowie gemütlichen Strandbars und Restaurants direkt am Wasser – ein perfekter Ort zum Entspannen und Eintauchen in echtes karibisches Lebensgefühl. Die besten Wellen zum Surfen findest du übrigens in der Apple Bay (saisonabhängig) oder der Josiah’s Bay auf der anderen Seite Tortolas.',
           },
           {
             name: 'Jost Van Dyke – Die Partyinsel der Karibik',
@@ -279,9 +318,9 @@ export const packages: Package[] = [
     ],
     accommodations: [
       {
-        title: 'Ihre Yacht als Unterkunft',
+        title: 'Deine Yacht als Unterkunft',
         paragraphs: [
-          'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigem Esstisch, größzügigen Doppelbettkabinen sowie Innennassräumen mit Dusche und WC. Das Außencockpit besticht mit Esstisch, Relaxbereich sowie Badeplattform mit Außendusche. Und wie immer gilt bei Yacht-Urlaub: Der Salon bleibt frei zur Verfügung für alle!',
+          'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigem Esstisch, großzügigen Doppelbettkabinen sowie Innennassräumen mit Dusche und WC. Das Außencockpit besticht mit Esstisch, Relaxbereich sowie Badeplattform mit Außendusche. Und wie immer gilt bei Yacht-Urlaub: Der Salon bleibt frei zur Verfügung für alle!',
         ],
         layouts: [],
         link: { label: 'Mehr Details zu Yachten', to: '/yachten' },
@@ -290,14 +329,14 @@ export const packages: Package[] = [
     arrival: {
       heading: 'Anreise',
       paragraphs: [
-        'Road Town auf der Insel Tortola wird bequem per Flugzeug (EIS - Beef Island) angeflogen. Sie können auch auf St. Thomas (STT) auf den amerikansichen Jungferninseln landen und dann mit der Fähre nach Tortola übersetzen. Fragen Sie uns für Details. Wir helfen gerne bei der Planung!',
+        'Road Town auf der Insel Tortola wird bequem per Flugzeug (EIS - Beef Island) angeflogen. Du kannst auch auf St. Thomas (STT) auf den amerikansichen Jungferninseln landen und dann mit der Fähre nach Tortola übersetzen. Frag uns einfach nach den Details. Wir helfen gerne bei der Planung!',
       ],
     },
     hints: [
-      'Die Währung in den britischen Jungferninseln ist US-Dollar: €1 ~ $1,1. Für laufende Ausgaben heben Sie das Geld am besten vor Ort ab (ausreichend Geldautomaten vorhanden) – bringen Sie aber schon ein paar US-Dollar in kleinen Scheinen von zuhause mit, da die Umweltabgabe bei der Einreise (siehe unten) direkt im Ankunftsbereich bar zu bezahlen ist.',
+      'Die Währung in den britischen Jungferninseln ist US-Dollar: €1 ~ $1,1. Für laufende Ausgaben hebst du das Geld am besten vor Ort ab (ausreichend Geldautomaten vorhanden) – bring aber schon ein paar US-Dollar in kleinen Scheinen von zu Hause mit, da die Umweltabgabe bei der Einreise (siehe unten) direkt im Ankunftsbereich bar zu bezahlen ist.',
       'Bei der Einreise ist eine einmalige Umweltabgabe („Environmental Tax“) von $10 pro Person in bar direkt im Ankunftsbereich zu bezahlen – das Geld kommt dem Naturschutz vor Ort zugute.',
       'Ab 72 Stunden vor der Einreise muss online ein Einreiseformular ausgefüllt werden – bitte ausschließlich über das offizielle, kostenlose BVI Online Immigration & Customs Portal (bviedcard.gov.vg), nicht über kommerzielle Drittanbieter. Die Bestätigung bitte ausdrucken und mitnehmen.',
-      'Ihr Reisepass muss als EU-Bürger noch mindestens 6 Monate über das Ende Ihrer Reise hinaus gültig sein.',
+      'Dein Reisepass muss bei EU-Bürgern noch mindestens 6 Monate über das Ende der Reise hinaus gültig sein.',
       'Nicht im Basispreis inkludiert sind Endreinigung (ab €200,- pro Yacht), Spritverbrauch, fakultative Ausflüge, Anlegegebühren außerhalb des Heimathafens, persönliche Ausgaben und Reiseversicherungen, lokale Touristentaxen sowie Trinkgelder jeglicher Art.',
       'Skipper wird von der Bordkassa mitverpflegt.',
       'Für das Einkaufen stehen ausgezeichnet ausgestattete Supermärkte zur Verfügung.',
@@ -397,13 +436,13 @@ export const packages: Package[] = [
       {
         heading: 'Packagebeschreibung',
         intro:
-          'Unser Griechenland-Package umfasst 3 Routen. Route A und B finden in der Ägäis statt. Die Route C hingegen im ionischen Meer, wo Sie gemäßigtere Bedingungen vorfinden. Egal für welche Route Sie sich letztendlich entscheiden: Der griechischen Leichtigkeit und Gastfreundlichkeit werden Sie überall begnegen. Unsere Stammgäste wissen: Griechenland lässt sich nicht in einem Urlaub erkunden. Selbst Erfahrene Griechenland-Urlauber finden immer wieder neue Flecken. Lassen Sie sich von Wind und Wellen und heimischen Kultur treiben, dann sind Sie hier richtig!',
+          'Unser Griechenland-Package umfasst 3 Routen. Route A und B finden in der Ägäis statt. Die Route C führt hingegen ins ionische Meer, wo du gemäßigtere Bedingungen vorfindest. Egal, für welche Route du dich am Ende entscheidest: Der griechischen Leichtigkeit und Gastfreundlichkeit begegnest du überall. Unsere Stammgäste wissen: Griechenland lässt sich nicht in einem Urlaub erkunden. Selbst erfahrene Griechenland-Urlauber finden immer wieder neue Flecken. Wenn du dich gern von Wind, Wellen und heimischer Kultur treiben lässt, bist du hier richtig!',
         stops: [],
       },
       {
         heading: 'Details zur Route A1 ab Lavrion',
         intro:
-          'Die Route A führt Sie in die Kykladen, vorbei an typisch griechische Inseln, wo nur Einheimische Ihren Urlaub verbringen. Lassen Sie sich von der Landschaft der Ägäis faszinieren. Entdecken Sie die griechische Leichtigkeit. Wir bringen Sie zu entlegenen Buchten, einsamen Sandstränden und typisch ursprüngliche Tavernen, wo Sie noch mit dem Wirt persönlich bei einem Glas Wein Geschichten austauschen können.',
+          'Die Route A führt dich in die Kykladen, vorbei an typisch griechischen Inseln, auf denen sonst vor allem Einheimische Urlaub machen. Lass dich von der Landschaft der Ägäis faszinieren und entdecke die griechische Leichtigkeit. Wir bringen dich zu entlegenen Buchten, einsamen Sandstränden und typisch ursprünglichen Tavernen, wo du noch mit dem Wirt persönlich bei einem Glas Wein Geschichten austauschen kannst.',
         stops: [
           {
             name: 'Athen',
@@ -419,7 +458,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Syros',
-            text: 'Diese Insel ist eine Perle der griechischen Kultur. Die kleinen Ortschaften haben ihren traditionellen Charakter beibehalten, dennoch können Sie von erstklassigen Restaurants bis hin zu einer anregenden Abendunterhaltung alles finden. Sogar ein Casino kann hier besucht werden. Die zahlreichen Höhlen und naturbelassenen Strände laden zum Erkunden und Verweilen ein.',
+            text: 'Diese Insel ist eine Perle der griechischen Kultur. Die kleinen Ortschaften haben ihren traditionellen Charakter beibehalten, trotzdem findest du hier alles, von erstklassigen Restaurants bis zur anregenden Abendunterhaltung. Sogar ein Casino kann hier besucht werden. Die zahlreichen Höhlen und naturbelassenen Strände laden zum Erkunden und Verweilen ein.',
           },
           {
             name: 'Mykonos',
@@ -427,7 +466,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Naxos',
-            text: 'Ein weißer Strand, uralte Ruinen, Museen und eine wunderschöne Altstadt erwarten Sie auf Naxos. Die Insel lädt zu einem ausgiebigen Wanderausflug ein und lässt in Sachen Kultur und Geschichte nichts aus. Ein historisches Burgenviertel, welches von der Eroberung durch die Venezianer zeugt, sowie ein gewaltiges Portal eines nicht fertig gestellten Tempels sind nur zwei von vielen Sehenswürdigkeiten, die Sie auf Naxos besichtigen können. Wer sich sportlich betätigen will, kann sich ebenso beim Surfen beweisen.',
+            text: 'Ein weißer Strand, uralte Ruinen, Museen und eine wunderschöne Altstadt erwarten dich auf Naxos. Die Insel lädt zu einem ausgiebigen Wanderausflug ein und lässt in Sachen Kultur und Geschichte nichts aus. Ein historisches Burgenviertel, welches von der Eroberung durch die Venezianer zeugt, sowie ein gewaltiges Portal eines nicht fertig gestellten Tempels sind nur zwei von vielen Sehenswürdigkeiten, die du auf Naxos besichtigen kannst. Wer sich sportlich betätigen will, kann sich ebenso beim Surfen beweisen.',
           },
           {
             name: 'Paros',
@@ -448,54 +487,54 @@ export const packages: Package[] = [
         stops: [
           {
             name: 'Athen',
-            text: 'Die Reise beginnt in der historischen Metropole Athen, wo sich Moderne und Antike vereinen. Nutzen Sie die Gelegenheit, um die Akropolis und die lebendigen Straßen von Plaka zu erkunden, bevor Sie in See stechen. Der Hafen von Athen bietet eine perfekte Ausgangsbasis für Ihre Segeltour durch den Saronischen Golf.',
+            text: 'Die Reise beginnt in der historischen Metropole Athen, wo sich Moderne und Antike vereinen. Nutz die Gelegenheit, um die Akropolis und die lebendigen Straßen von Plaka zu erkunden, bevor du in See stichst. Der Hafen von Athen bietet eine perfekte Ausgangsbasis für deine Segeltour durch den Saronischen Golf.',
           },
           {
             name: 'Ägina',
-            text: 'Die erste Station ist die Insel Ägina, berühmt für ihre Pistazien und den antiken Aphaia-Tempel. Entspannen Sie an einem der schönen Strände oder schlendern Sie durch das charmante Städtchen. Hier können Sie die typische griechische Gastfreundschaft genießen und sich in lokalen Tavernen kulinarisch verwöhnen lassen.',
+            text: 'Die erste Station ist die Insel Ägina, berühmt für ihre Pistazien und den antiken Aphaia-Tempel. Entspann an einem der schönen Strände oder schlendere durch das charmante Städtchen. Hier genießt du die typisch griechische Gastfreundschaft und lässt dich in lokalen Tavernen kulinarisch verwöhnen.',
           },
           {
             name: 'Poros',
-            text: 'Weiter geht es zur Insel Poros, die durch einen schmalen Kanal von der Peloponnes getrennt ist. Die Stadt Poros beeindruckt mit ihrer malerischen Uferpromenade und den traditionellen weißen Häusern. Ein Spaziergang zum Uhrturm der Insel bietet Ihnen einen herrlichen Ausblick über den Hafen und die umliegenden Buchten.',
+            text: 'Weiter geht es zur Insel Poros, die durch einen schmalen Kanal von der Peloponnes getrennt ist. Die Stadt Poros beeindruckt mit ihrer malerischen Uferpromenade und den traditionellen weißen Häusern. Ein Spaziergang zum Uhrturm der Insel belohnt dich mit einem herrlichen Ausblick über den Hafen und die umliegenden Buchten.',
           },
           {
             name: 'Hydra',
-            text: 'Hydra ist eine autofreie Insel, deren malerische Architektur und unberührte Natur Besucher in ihren Bann zieht. Die engen, steingepflasterten Gassen und die vielen Kunstgalerien verleihen Hydra einen einzigartigen Charme. Genießen Sie einen entspannten Nachmittag bei einem Spaziergang oder in einem der Cafés direkt am Wasser.',
+            text: 'Hydra ist eine autofreie Insel, deren malerische Architektur und unberührte Natur Besucher in ihren Bann zieht. Die engen, steingepflasterten Gassen und die vielen Kunstgalerien verleihen Hydra einen einzigartigen Charme. Genieß einen entspannten Nachmittag bei einem Spaziergang oder in einem der Cafés direkt am Wasser.',
           },
           {
             name: 'Dokos',
-            text: 'Die unbewohnte Insel Dokos ist ein idyllischer Ort für eine ruhige Nacht vor Anker. Diese abgeschiedene Insel bietet kristallklares Wasser und eine ruhige Atmosphäre, perfekt zum Schwimmen und Schnorcheln. Hier erleben Sie die Natur Griechenlands in ihrer ursprünglichsten Form.',
+            text: 'Die unbewohnte Insel Dokos ist ein idyllischer Ort für eine ruhige Nacht vor Anker. Diese abgeschiedene Insel bietet kristallklares Wasser und eine ruhige Atmosphäre, perfekt zum Schwimmen und Schnorcheln. Hier erlebst du die Natur Griechenlands in ihrer ursprünglichsten Form.',
           },
           {
             name: 'Spetses',
-            text: 'Die elegante Insel Spetses ist bekannt für ihre neoklassizistische Architektur und ihre reiche maritime Geschichte. Die lebendige Hafenpromenade lädt zum Flanieren ein, und in den zahlreichen Tavernen können Sie fangfrischen Fisch genießen. Spetses ist ein idealer Ort, um den Tag in stilvollem Ambiente ausklingen zu lassen.',
+            text: 'Die elegante Insel Spetses ist bekannt für ihre neoklassizistische Architektur und ihre reiche maritime Geschichte. Die lebendige Hafenpromenade lädt zum Flanieren ein, und in den zahlreichen Tavernen gibt es fangfrischen Fisch. Spetses ist ein idealer Ort, um den Tag in stilvollem Ambiente ausklingen zu lassen.',
           },
           {
             name: 'Optional: Porto Cheli',
-            text: 'Auf Wunsch, oder wenn es das Wetter zulässt, können Sie Ihre Route um Porto Cheli erweitern, eine lebhafte Küstenstadt auf dem Festland. Mit einer modernen Marina und vielen Freizeitmöglichkeiten ist Porto Cheli ein beliebtes Ziel für Segler und bietet eine ausgezeichnete Infrastruktur für Wassersportler.',
+            text: 'Auf Wunsch, oder wenn es das Wetter zulässt, kannst du deine Route um Porto Cheli erweitern, eine lebhafte Küstenstadt auf dem Festland. Mit einer modernen Marina und vielen Freizeitmöglichkeiten ist Porto Cheli ein beliebtes Ziel für Segler und bietet eine ausgezeichnete Infrastruktur für Wassersportler.',
           },
         ],
       },
       {
         heading: 'Details zur Route B ab Kos od. Rhodos',
         intro:
-          'Die Route im Dodekanes bietet perfektes Inselhopping und dabei die Küche und Lokalitäten der Griechen kennenlernen. Als Startpunkt zählt Kos, wo wir sowohl Richtung den Norden als auch gen Süden unsere Tour starten können - wetterabhängig. Weit weg von Maßentourismus können Sie diese traumhafte Inseln entdecken.',
+          'Die Route im Dodekanes bietet perfektes Inselhopping und dabei die Küche und Lokalitäten der Griechen kennenlernen. Als Startpunkt zählt Kos, wo wir sowohl Richtung den Norden als auch gen Süden unsere Tour starten können - wetterabhängig. Weit weg vom Massentourismus entdeckst du diese traumhaften Inseln.',
         stops: [
           {
             name: 'Kos',
-            text: 'Kos ist die drittgrößte der Dodekanes Inseln und dürfte den meisten schon mal zu Ohren gekommen sein. Aufgrund ihrer sehr länglichen Form spielt sich hier viel in Küstennähe ab und lässt dadurch ein pures Urlaubsgefühl aufkommen. Wem die insgesamt 20 km Strandlänge nicht als Grund für einen Besuch ausreichen, der wird spätestens beim Bummeln durch die entzückenden Boutiquen oder bei einem Erfrischungsgetränk in den kleinen Tavernen überzeugt sein, die richtige Wahl getroffen zu haben. Hier bleibt nur zu raten: mischen Sie sich unter das Volk und erleben Sie die griechische Lebensmentalität in vollen Zügen!',
+            text: 'Kos ist die drittgrößte der Dodekanes Inseln und dürfte den meisten schon mal zu Ohren gekommen sein. Aufgrund ihrer sehr länglichen Form spielt sich hier viel in Küstennähe ab und lässt dadurch ein pures Urlaubsgefühl aufkommen. Wem die insgesamt 20 km Strandlänge nicht als Grund für einen Besuch ausreichen, der wird spätestens beim Bummeln durch die entzückenden Boutiquen oder bei einem Erfrischungsgetränk in den kleinen Tavernen überzeugt sein, die richtige Wahl getroffen zu haben. Hier bleibt nur zu raten: misch dich unters Volk und erlebe die griechische Lebensart in vollen Zügen!',
           },
           {
             name: 'Rhodos',
-            text: 'Weiß strahlende Hauser, türkisblaues Meer und malerische Küsten – die griechische Insel Rhodos ist für viele der Inbegriff eines Urlaubsparadieses. Hier warten nicht nur traumhafte Strände auf Sie, sondern zudem kulturelle Vielfalt und Gastfreundlichkeit. Wer den Spuren der Zeit nachgehen möchte, kann hier antike Ruinen und Bauwerke aus der Zeit der Besatzung durch die Ritter des Johanniterordens während der Kreuzzüge bewundern. In der Altstadt Rhodos finden sich darüber hinaus die mittelalterliche Ritterstraße sowie der festungsartige Großmeisterpalast. Bekannt unter dem Namen „Sonneninsel“ der Ägäis, können Sie hier fast ganzjährig mit strahlendem Sonnenschein und sommerlichen Temperaturen rechnen. Als größte der griechischen Dodekanes-Inseln bietet sie gleichermaßen für Erholungssuchende, Abenteurer oder aber auch Genießer genau das Richtige.',
+            text: 'Weiß strahlende Hauser, türkisblaues Meer und malerische Küsten – die griechische Insel Rhodos ist für viele der Inbegriff eines Urlaubsparadieses. Hier warten nicht nur traumhafte Strände auf dich, sondern auch kulturelle Vielfalt und Gastfreundlichkeit. Wer den Spuren der Zeit nachgehen möchte, kann hier antike Ruinen und Bauwerke aus der Zeit der Besatzung durch die Ritter des Johanniterordens während der Kreuzzüge bewundern. In der Altstadt Rhodos finden sich darüber hinaus die mittelalterliche Ritterstraße sowie der festungsartige Großmeisterpalast. Bekannt unter dem Namen „Sonneninsel“ der Ägäis, darfst du hier fast ganzjährig mit strahlendem Sonnenschein und sommerlichen Temperaturen rechnen. Als größte der griechischen Dodekanes-Inseln bietet sie gleichermaßen für Erholungssuchende, Abenteurer oder aber auch Genießer genau das Richtige.',
           },
           {
             name: 'Symi',
-            text: 'Symi befindet sich rund 9 km westlich des türkischen Festlandes und knapp 23 km nördlich der Insel Rhodos. Mit farbenfrohen Häusern entlang der Küste und insgesamt 364 Klöstern und Kapellen hat Symi einiges zu bieten. Das wohl bedeutendste Kloster ist das Panormitis, welches dem heiligen Michael geweiht ist und ein Museum beherbergt. Bis zum Ende des 19. Jahrhunderts waren vor allem der Schiffsbau und die Schwammtaucherei von großer Bedeutung. Tauchen Sie hier also mal in die Tiefe und halten Sie die Augen offen!',
+            text: 'Symi befindet sich rund 9 km westlich des türkischen Festlandes und knapp 23 km nördlich der Insel Rhodos. Mit farbenfrohen Häusern entlang der Küste und insgesamt 364 Klöstern und Kapellen hat Symi einiges zu bieten. Das wohl bedeutendste Kloster ist das Panormitis, welches dem heiligen Michael geweiht ist und ein Museum beherbergt. Bis zum Ende des 19. Jahrhunderts waren vor allem der Schiffsbau und die Schwammtaucherei von großer Bedeutung. Also tauch hier ruhig mal ab und halte die Augen offen!',
           },
           {
             name: 'Tilos',
-            text: 'Die kleine und romantische Insel Tilos bezaubert nicht nur die Besucher, sondern wird als eine Quelle der Inspiration für Poeten und Maler bezeichnet. Unberührte Natur, Hügel und Täler mit sprudelnden Quellen sowie seltene Vogelarten und ein lebhaftes Meeresleben machen die Insel zu einen Naturpark, der durch internationale Verträge geschützt wird. Ebenso befinden sich hier einmalige kulturelle Schätze, darunter byzantinische Monumente, mittelalterliche Befestigungen, Höhlen und Kirchen. Genießen Sie hier einen Moment der Stille und vergessen Sie Ihre Sorgen.',
+            text: 'Die kleine und romantische Insel Tilos bezaubert nicht nur die Besucher, sondern wird als eine Quelle der Inspiration für Poeten und Maler bezeichnet. Unberührte Natur, Hügel und Täler mit sprudelnden Quellen sowie seltene Vogelarten und ein lebhaftes Meeresleben machen die Insel zu einen Naturpark, der durch internationale Verträge geschützt wird. Ebenso befinden sich hier einmalige kulturelle Schätze, darunter byzantinische Monumente, mittelalterliche Befestigungen, Höhlen und Kirchen. Genieß hier einen Moment der Stille und vergiss deine Sorgen.',
           },
           {
             name: 'Mandraki',
@@ -503,7 +542,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Kalymnos',
-            text: 'Die bergige Insel Kalymnos ist ein großartiger Ort für Entdecker. Idyllische Badebuchten, die in das tiefblaue Meer führen, sowie bizarre Grotten und aufragende Kalkfelsen laden die Inselbesucher förmlich zu einer Erkundungstour ein. Verweilen Sie hier an einem der schönen Sand- und Kieselstrände oder gehen Sie auf eine Klettertour und genießen Sie den atemberaubenden Ausblick!',
+            text: 'Die bergige Insel Kalymnos ist ein großartiger Ort für Entdecker. Idyllische Badebuchten, die in das tiefblaue Meer führen, sowie bizarre Grotten und aufragende Kalkfelsen laden die Inselbesucher förmlich zu einer Erkundungstour ein. Bleib an einem der schönen Sand- und Kieselstrände oder geh klettern und genieß den atemberaubenden Ausblick!',
           },
           {
             name: 'Leros',
@@ -511,7 +550,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Lipsi',
-            text: 'Lipsi ist ein kleiner Landstreifen, der von 24 Inselchen umgeben ist. An diesem Ort geht kein Tag vorbei, ohne dass man etwas Neues und Faszinierendes entdeckt. Durchfahren Sie die türkisblauen Meeresengen und erforschen Sie die lebhafte Fauna und Flora des Gebiets. Tauchen Sie unter Wasser und bestaunen Sie den bunten Meeresboden, entdecken Sie versteckte Buchten und Höhlenformationen oder legen Sie an einem der zahlreichen Strände an. Wenn Sie Glück haben, werden Sie dabei von einem Delphin begleitet!',
+            text: 'Lipsi ist ein kleiner Landstreifen, der von 24 Inselchen umgeben ist. An diesem Ort geht kein Tag vorbei, ohne dass man etwas Neues und Faszinierendes entdeckt. Segle durch die türkisblauen Meerengen und erforsche die lebhafte Tier- und Pflanzenwelt. Tauch ab und bestaune den bunten Meeresboden, entdecke versteckte Buchten und Höhlen oder leg an einem der zahlreichen Strände an. Mit etwas Glück begleitet dich dabei ein Delfin!',
           },
           {
             name: 'Patmos',
@@ -526,7 +565,7 @@ export const packages: Package[] = [
         stops: [
           {
             name: 'Korfu',
-            text: 'Die Stadt Korfu, auch Kérkyra genannt, liegt auf der gleichnamigen Insel Korfu und galt schon zu Zeiten der Monarchie als beliebtes Urlaubsziel. Korfu hat eine belebte Geschichte. Als Teil des römischen Reiches und unter der Herrschaft der Venezianer, unterbrochen von osmanischen Belagerungen, war Korfu Hauptstadt der Ionischen Inselrepublik. Erst seit 1864 gehört sie zu Griechenland und ist seit 2007 Teil des UNESCO Weltkulturerbes. Wie Sie vielleicht bereits vermuten, hier gibt es viel zu entdecken! Von der alten Festung über die geschichtsträchtige Altstadt bis hin zum Artemistempel und der neuen Festung. Um einen Segeltörn in das Ionische Meer zu starten, gibt es keinen besseren Start- und Endpunkt.',
+            text: 'Die Stadt Korfu, auch Kérkyra genannt, liegt auf der gleichnamigen Insel Korfu und galt schon zu Zeiten der Monarchie als beliebtes Urlaubsziel. Korfu hat eine belebte Geschichte. Als Teil des römischen Reiches und unter der Herrschaft der Venezianer, unterbrochen von osmanischen Belagerungen, war Korfu Hauptstadt der Ionischen Inselrepublik. Erst seit 1864 gehört sie zu Griechenland und ist seit 2007 Teil des UNESCO Weltkulturerbes. Wie du vielleicht schon ahnst: Hier gibt es viel zu entdecken! Von der alten Festung über die geschichtsträchtige Altstadt bis hin zum Artemistempel und der neuen Festung. Um einen Segeltörn in das Ionische Meer zu starten, gibt es keinen besseren Start- und Endpunkt.',
           },
           {
             name: 'Gaios (Paxos)',
@@ -546,11 +585,11 @@ export const packages: Package[] = [
           },
           {
             name: 'Ithaka',
-            text: 'Obwohl die Insel Ithaka mit seinen 3000 Einwohnern eine der kleinsten im ionischen Meer vor der Westküste Griechenlands ist, ist sie dennoch wohl eine der berühmtesten. Die rund 2800 Jahre alten Werke „Ilias“ und „Odyssee“ von Homer haben diesen grünen Ort zum literarischen Denkmal gemacht. Wandern auch Sie auf den Spuren von Odysseus und entdecken Sie dabei die sagenumwobene Arethusa Quelle oder erforschen Sie die Nymphen-Grotte. Machen Sie Halt auf dem Platia von Stavros und schießen Sie ein Foto vor dem berühmten Odysseus Denkmal. Abends laden Sie die entzückenden Strandtavernen bei einem gemütlichen Miteinander zum Ausruhen ein.',
+            text: 'Obwohl die Insel Ithaka mit seinen 3000 Einwohnern eine der kleinsten im ionischen Meer vor der Westküste Griechenlands ist, ist sie dennoch wohl eine der berühmtesten. Die rund 2800 Jahre alten Werke „Ilias“ und „Odyssee“ von Homer haben diesen grünen Ort zum literarischen Denkmal gemacht. Wandle auch du auf den Spuren von Odysseus, entdecke die sagenumwobene Arethusa-Quelle oder erforsche die Nymphen-Grotte. Mach Halt auf der Platia von Stavros und knips ein Foto vor dem berühmten Odysseus-Denkmal. Abends laden dich die entzückenden Strandtavernen bei einem gemütlichen Miteinander zum Ausruhen ein.',
           },
           {
             name: 'Navagio-Bucht auf Zakynthos',
-            text: 'Ein ganz besonderes Highlight für jedes Auge ist die Navagio-Bucht auf Zakynthos — oft als schönster Strand Griechenlands bezeichnet, hält sie, was sie verspricht! Wie aus einem paradiesischen Postkartenmotiv herausgeschnitten, versteckt sich dieser Ort zwischen hohen Felswänden und gibt dem Erscheinungsbild hierdurch ein noch spektakuläreres Aussehen. Der Strand an sich besteht aus abertausenden Steinchen und ist nur von dem ihn umgebenen türkisblauem Meer zugänglich. Ebenso steht mitten am Strand ein großes hölzernes Wrack, welches wie aus einem Piratenfilm die eigene Fantasie anregt. Entdecken Sie das Geheimnis hinter dem Wrack und werden Sie selbst zum Abenteurer!',
+            text: 'Ein ganz besonderes Highlight für jedes Auge ist die Navagio-Bucht auf Zakynthos — oft als schönster Strand Griechenlands bezeichnet, hält sie, was sie verspricht! Wie aus einem paradiesischen Postkartenmotiv herausgeschnitten, versteckt sich dieser Ort zwischen hohen Felswänden und gibt dem Erscheinungsbild hierdurch ein noch spektakuläreres Aussehen. Der Strand an sich besteht aus abertausenden Steinchen und ist nur von dem ihn umgebenen türkisblauem Meer zugänglich. Ebenso steht mitten am Strand ein großes hölzernes Wrack, welches wie aus einem Piratenfilm die eigene Fantasie anregt. Komm dem Geheimnis des Wracks auf die Spur und werde selbst zum Abenteurer!',
           },
         ],
       },
@@ -559,7 +598,7 @@ export const packages: Package[] = [
       {
         ...SEGELYACHT_UNTERKUNFT,
         paragraphs: [
-          'Unsere Segelyachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, größzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
+          'Unsere Segelyachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, großzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
           'Die Belegung erfolgt entsprechend den Kabinenplätzen. Der Salon bleibt frei zur Verfügung für alle!',
         ],
       },
@@ -572,14 +611,14 @@ export const packages: Package[] = [
         'Route A: Flughafen Athen (ATH)',
         'Route B: Flughäfen Kos (KGS) oder Rhodos (RHO)',
         'Route C: Flughäfen Corfu (CFU) oder Preveza (PVK)',
-        'Mit unseren Partnern vor Ort organisieren wir gerne auch einen Transfer direkt zu Ihrer Yacht.',
+        'Mit unseren Partnern vor Ort organisieren wir gerne auch einen Transfer direkt zu deiner Yacht.',
       ],
     },
     hints: [
       'In Griechenland gilt der €uro als Währung.',
       'Nicht im Basispreis inkludiert sind Endreinigung (ca. €120,- pro Yacht), Spritverbrauch, fakultative Ausflüge, Anlegegebühren, persönliche Ausgaben und Reiseversicherungen sowie Trinkgelder jeglicher Art.',
       'Skipper wird von der Bordkassa mitverpflegt.',
-      'Sie benötigen einen gültigen Reisepass für Einreise und Crewliste.',
+      'Du brauchst einen gültigen Reisepass für Einreise und Crewliste.',
       'Änderungen vorbehalten',
     ],
     priceBlocks: [
@@ -644,9 +683,9 @@ export const packages: Package[] = [
     routeMaps: [{ src: '/images/packages/Karibik-Grenadinen/Grenadinen_Route_v1.3_mit Legende.png', caption: 'Grenadinen-Route' }],
     detailSections: [
       {
-        heading: 'Details zu Ihrer Route',
+        heading: 'Details zu deiner Route',
         intro:
-          'Die Sorgen über Bord werfen, die Zehen in den Sand stecken und das Leben in vollen Zügen auskosten ist das Motto für einen Segelurlaub in den Grenadinen. Die Inselkette zwischen dem Karibischen Meer und dem Atlantik lädt mit ihren weißen Sandstränden und dem tiefblauen Wasser zum Verweilen ein. Für Abenteuer sorgt die geführte Wanderung auf den aktiven Vulkan La Soufrière. Als Erfrischung dienen die frischen Kokosnüsse direkt von der Palme und beim Segeltörn entspannen Sie in der gemütlichen Hängematte am Vordeck. Buchen Sie Ihren Traumurlaub auf unserer komfortablen Yacht und bewundern Sie jeden Tag den atemberaubenden Sonnenuntergang von einer anderen Insel aus. Das Grenadinen-Package ist für Genießer und Entdecker, die die Leichtigkeit der Karibik in vollen Zügen erleben möchten und auch auf den Spuren so mancher Piraten ☠️ aus Fiktion und der Geschichte wandeln wollen.',
+          'Die Sorgen über Bord werfen, die Zehen in den Sand stecken und das Leben in vollen Zügen auskosten ist das Motto für einen Segelurlaub in den Grenadinen. Die Inselkette zwischen dem Karibischen Meer und dem Atlantik lädt mit ihren weißen Sandstränden und dem tiefblauen Wasser zum Verweilen ein. Für Abenteuer sorgt die geführte Wanderung auf den aktiven Vulkan La Soufrière. Als Erfrischung dienen die frischen Kokosnüsse direkt von der Palme und beim Segeltörn entspannst du in der gemütlichen Hängematte am Vordeck. Buch deinen Traumurlaub auf unserer komfortablen Yacht und erlebe jeden Abend den atemberaubenden Sonnenuntergang vor einer anderen Insel. Das Grenadinen-Package ist für Genießer und Entdecker, die die Leichtigkeit der Karibik in vollen Zügen erleben möchten und auch auf den Spuren so mancher Piraten ☠️ aus Fiktion und der Geschichte wandeln wollen.',
         stops: [
           {
             name: "Saint George's (Grenada)",
@@ -711,7 +750,7 @@ export const packages: Package[] = [
       {
         title: 'Unsere Yachten',
         paragraphs: [
-          'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, größzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
+          'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, großzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
         ],
         layouts: [],
         link: { label: 'Mehr Details zu Yachten', to: '/yachten' },
@@ -727,8 +766,8 @@ export const packages: Package[] = [
       'Die Währung in Grenada bzw. in St. Vincent und den Grenadinen ist der ostkaribische Dollar (1 EC$ ~ € 0,33)',
       'Nicht im Basispreis inkludiert sind Endreinigung, Spritverbrauch, fakultative Ausflüge, Anlegegebühren, persönliche Ausgaben sowie Trinkgelder jeglicher Art. Dies kann tlw. durch Buchung div. Pauschalen (Comfort-Package, Spritpauschale,...) abgedeckt werden.',
       'Der Yacht-Urlaub Skipper wird von der Bordkassa mitverpflegt.',
-      'Sie benötigen einen gültigen Reisepass für die Einreise.',
-      'Wir empfehlen den Abschluss einer Reiseversicherung und beraten Sie gerne.',
+      'Du brauchst einen gültigen Reisepass für die Einreise.',
+      'Wir empfehlen den Abschluss einer Reiseversicherung und beraten dich gerne.',
       'Änderungen vorbehalten',
     ],
     priceBlocks: [
@@ -809,17 +848,17 @@ export const packages: Package[] = [
     routeMaps: [{ src: '/images/packages/Kornaten/kornaten-karte-1300.webp', caption: 'Kornaten-Route' }],
     detailSections: [
       {
-        heading: 'Details zu Ihrer Route',
+        heading: 'Details zu deiner Route',
         intro:
-          'Erleben Sie einen unvergesslichen Segelurlaub in der vielfältigen Inselwelt Dalmatiens, in den Kornaten und dem Nationalpark Kornati.\nDer Nationalpark Kornati besteht aus 89 Inseln und ist eine der beliebtesten Urlaubsdestinationen Kroatiens. Einsame Buchten, glasklares Wasser, laue Sommerwinde, Schnorchelparadies und regionale Kulinarik - mit diesen Worten lässt sich unser Kornaten-Package am besten zusammenfassen. Buchen Sie noch heute Ihren Segeltörn auf einer Yacht!',
+          'Erlebe einen unvergesslichen Segelurlaub in der vielfältigen Inselwelt Dalmatiens, in den Kornaten und dem Nationalpark Kornati.\nDer Nationalpark Kornati besteht aus 89 Inseln und ist eine der beliebtesten Urlaubsdestinationen Kroatiens. Einsame Buchten, glasklares Wasser, laue Sommerwinde, Schnorchelparadies und regionale Kulinarik - mit diesen Worten lässt sich unser Kornaten-Package am besten zusammenfassen. Buch noch heute deinen Segeltörn!',
         stops: [
           {
             name: 'Zadar',
-            text: 'Die Universitätsstadt Zadar ist der Ausgangspunkt für die Kornaten-Route. Bevor es in die Natur geht, besichtigen Sie die geschichtsträchtige Altstadt von Zadar. Berühmte Sehenswürdigkeiten sind die Kirche Sveti Donat aus dem 9. Jahrhundert, sowie die romanische Basilika Sveti Stošija. Ein besonderes Highlight ist die Meeresorgel am Hafen, die unverwechselbare Klangbilder verbreitet.',
+            text: 'Die Universitätsstadt Zadar ist der Ausgangspunkt für die Kornaten-Route. Bevor es in die Natur geht, lohnt sich ein Rundgang durch Zadars geschichtsträchtige Altstadt. Berühmte Sehenswürdigkeiten sind die Kirche Sveti Donat aus dem 9. Jahrhundert, sowie die romanische Basilika Sveti Stošija. Ein besonderes Highlight ist die Meeresorgel am Hafen, die unverwechselbare Klangbilder verbreitet.',
           },
           {
             name: 'Murter',
-            text: 'Die Insel Murter ist durch eine kleine Brücke mit dem Festland verbunden und bietet auf ihrer Westseite einen traumhaften Blick auf die Kornaten. Murter ist bekannt für seine Olivenölproduktion, welche bereits am Kaiserschloss in Wien genutzt wurde. Neben dem Olivenöl können Sie auch köstliche lokale Spezialitäten in den verschiedenen Restaurants in Murter genießen. Nicht zu vergessen sind die schönen Buchten auf der Westseite der Insel.',
+            text: 'Die Insel Murter ist durch eine kleine Brücke mit dem Festland verbunden und bietet auf ihrer Westseite einen traumhaften Blick auf die Kornaten. Murter ist bekannt für seine Olivenölproduktion, welche bereits am Kaiserschloss in Wien genutzt wurde. Neben dem Olivenöl warten in den Restaurants von Murter auch köstliche lokale Spezialitäten auf dich. Nicht zu vergessen sind die schönen Buchten auf der Westseite der Insel.',
           },
           {
             name: 'Dugi Otok',
@@ -835,11 +874,11 @@ export const packages: Package[] = [
           },
           {
             name: 'Žirje/Kaprije',
-            text: 'Die Inseln Kaprije und Žirje bieten traumhafte einsame Buchten für Schnorchler und Taucher. Dünn besiedelt bieten sie idyllische Landschaften und eine reiche Unterwasserwelt, die Sie mit der Tauchstation vor Ort erkunden können. In einem geschützten Unterwassermuseum können Sie dabei Antikamphoren bestaunen, die auf einem gesunkenen Antikschiff (2. Jhdt. v.Chr.) gefunden wurden.',
+            text: 'Die Inseln Kaprije und Žirje bieten traumhafte einsame Buchten für Schnorchler und Taucher. Dünn besiedelt bieten sie idyllische Landschaften und eine reiche Unterwasserwelt, die du mit der Tauchstation vor Ort erkunden kannst. Im geschützten Unterwassermuseum bestaunst du dabei antike Amphoren, die auf einem gesunkenen Antikschiff (2. Jhdt. v. Chr.) gefunden wurden.',
           },
           {
             name: 'Vodice',
-            text: "Der belebte Ort Vodice, deutsch übersetzt 'Wässerchen', liegt am Festland und bekam seinen Namen durch die Versorgung der umliegenden Gegenden mit Trinkwasser. Vodice bietet für einen geselligen Abend eine Vielzahl an Bars und Clubs, in der Sie die Nacht zum Tag machen können. Das Ambiente der Stadt ist typisch kroatisch, doch auch sehr touristisch. Ein perfekter Ausgleich für den sonst eher naturbehafteten Törn in den Kornaten und den besuchten Nationalparks.",
+            text: "Der belebte Ort Vodice, deutsch übersetzt 'Wässerchen', liegt am Festland und bekam seinen Namen durch die Versorgung der umliegenden Gegenden mit Trinkwasser. Vodice bietet für einen geselligen Abend eine Vielzahl an Bars und Clubs, in denen du die Nacht zum Tag machen kannst. Das Ambiente der Stadt ist typisch kroatisch, doch auch sehr touristisch. Ein perfekter Ausgleich für den sonst eher naturbehafteten Törn in den Kornaten und den besuchten Nationalparks.",
           },
         ],
       },
@@ -855,7 +894,7 @@ export const packages: Package[] = [
       'In Kroatien gilt der €uro',
       'Nicht im Basispreis inkludiert sind Endreinigung (ca. €40,- pro Person), Spritverbrauch, fakultative Ausflüge, Anlegegebühren in Fremdhäfen, kroatische Kurtaxe, persönliche Ausgaben und Reiseversicherungen sowie Trinkgelder jeglicher Art.',
       'Skipper wird von der Bordkassa mitverpflegt.',
-      'Kroatien ist Teil des Schengen-Raums. Für die Crewliste benötigen Sie einen gültigen Reisepass oder Personalausweis.',
+      'Kroatien ist Teil des Schengen-Raums. Für die Crewliste brauchst du einen gültigen Reisepass oder Personalausweis.',
       'Änderungen vorbehalten',
     ],
     priceBlocks: [
@@ -897,7 +936,7 @@ export const packages: Package[] = [
     id: 'istrien',
     title: 'Segeln ab Pula oder Krk',
     subtitle: 'Segelurlaub in Istrien und in der Kvarner Bucht ab Pula oder Punat auf Krk',
-    cardImg: '/images/packages/Istrien/gallery/istrien-karte-800.webp',
+    cardImg: '/images/packages/Istrien/gallery/istrien-rab-card-800.webp',
     heroImg: '/images/packages/Istrien/20190502_091737.jpg',
     heroWebp: '/images/packages/Istrien/istrien-hero.webp',
     price: '620',
@@ -919,13 +958,13 @@ export const packages: Package[] = [
     routeMaps: [{ src: '/images/packages/Istrien/Istrien mit Legende.png', caption: 'Istrien-Route' }],
     detailSections: [
       {
-        heading: 'Details zu Ihrer Route',
+        heading: 'Details zu deiner Route',
         intro:
-          'Das Istrien-Package führt zu den schönsten Plätzen Istriens und der Kvarner Bucht. Von Krk oder Pula geht die Reise über die Inseln Lošinj und Rab sowie auf die vom Tourismus schon etwas entfernten Kleininseln Ist, Molat, Silba, Olib und Ilovik. Entdecken Sie die bezaubernden Städtchen und Dörfer und tauchen Sie in echte kroatische Traditionen ein. Die Route bietet vorallem für leidenschaftliche Segler schöne Distanzen und abwechslungsreiche Landschaften.',
+          'Das Istrien-Package führt zu den schönsten Plätzen Istriens und der Kvarner Bucht. Von Krk oder Pula geht die Reise über die Inseln Lošinj und Rab sowie auf die vom Tourismus schon etwas entfernten Kleininseln Ist, Molat, Silba, Olib und Ilovik. Entdecke die bezaubernden Städtchen und Dörfer und tauche in echte kroatische Traditionen ein. Die Route bietet vor allem für leidenschaftliche Segler schöne Distanzen und abwechslungsreiche Landschaften.',
         stops: [
           {
             name: 'Pula',
-            text: 'In der größten Stadt Istriens sind zahlreiche römische Sehenswürdigkeiten zu entdecken allen voran das Amphitheater (errichtet 2 v. Chr. bis 14 n. Chr.), welches bereits beim Einlaufen in die Marina zu sehen ist. Besichtigen Sie bei einem Rundgang durch die Stadt den Augustustempel und verweilen Sie in einem der umliegenden Cafes oder Restaurants.',
+            text: 'In der größten Stadt Istriens sind zahlreiche römische Sehenswürdigkeiten zu entdecken allen voran das Amphitheater (errichtet 2 v. Chr. bis 14 n. Chr.), welches bereits beim Einlaufen in die Marina zu sehen ist. Schau dir bei einem Stadtrundgang den Augustustempel an und mach eine Pause in einem der umliegenden Cafes oder Restaurants.',
           },
           {
             name: 'Cres',
@@ -941,19 +980,19 @@ export const packages: Package[] = [
           },
           {
             name: 'Ist',
-            text: 'Die Insel Ist und der gleichnamige Ort bieten gute Ankermöglichkeiten für eine Segelyacht. Mit dem Dinghy (kleines Beiboot) besuchen Sie das kleine Städtchen fernab des Massentourismus. Auf Ist lebt man in erster Linie vom Fischfang. Lernen Sie hier das ursprüngliche Leben und die kroatische Gemütlichkeit kennen.',
+            text: 'Die Insel Ist und der gleichnamige Ort bieten gute Ankermöglichkeiten für eine Segelyacht. Mit dem Dinghy (kleines Beiboot) erreichst du das kleine Städtchen fernab des Massentourismus. Auf Ist lebt man in erster Linie vom Fischfang. Hier lernst du das ursprüngliche Leben und die kroatische Gemütlichkeit kennen.',
           },
           {
             name: 'Molat',
-            text: 'Molat ist die größere Nachbarinsel von Ist und besticht durch seine V-förmige Gestalt, die nach Südosten offen ist. Tief in der Bucht Brgulje finden Sie perfekte Verhältnisse zum Schnorcheln im kristallklaren Wasser. Die Insel Molat zählt nur ca. 200 Einwohner, die meisten im Inselstädtchen Molat. Genießen Sie am Abend in einem der wenigen Restaurants eine der typischen Speisen Kroatiens: Peka vom Lamm oder vom Oktopus.',
+            text: 'Molat ist die größere Nachbarinsel von Ist und besticht durch seine V-förmige Gestalt, die nach Südosten offen ist. Tief in der Bucht Brgulje findest du perfekte Verhältnisse zum Schnorcheln im kristallklaren Wasser. Die Insel Molat zählt nur ca. 200 Einwohner, die meisten im Inselstädtchen Molat. Gönn dir am Abend in einem der wenigen Restaurants eine der typischen Speisen Kroatiens: Peka vom Lamm oder vom Oktopus.',
           },
           {
             name: 'Silba',
-            text: 'Auch bekannt als "Tor zu Dalmatien" ist Silba die nördlichste Insel Dalmatiens. Straßen für Autos gibt es hier nicht, die wichtigsten Läden für den täglichen Bedarf sind jedoch vorhanden. Für Segel-Urlauber bietet Silba türkisblaue Kies- und Sandstrände, welche in einsamen Buchten nur darauf warten, von Ihnen entdeckt zu werden.',
+            text: 'Auch bekannt als "Tor zu Dalmatien" ist Silba die nördlichste Insel Dalmatiens. Straßen für Autos gibt es hier nicht, die wichtigsten Läden für den täglichen Bedarf sind jedoch vorhanden. Für Segel-Urlauber bietet Silba türkisblaue Kies- und Sandstrände, welche in einsamen Buchten nur darauf warten, von dir entdeckt zu werden.',
           },
           {
             name: 'Rab',
-            text: 'Die bekannte und beliebte Insel Rab verzaubert bereits beim Einfahren in den gleichnamigen Ort Rab durch ihren schönen Anblick. Neben einer vollwertigen Marina laden zahlreiche Geschäfte zum Shoppen ein. Besuchen Sie den romanischen Glockenturm (12.Jhdt.) und die Domkirche Sv. Marija, zwei der vielen kulturellen Sehenswürdigkeiten auf Rab. Im nördlichen Teil der Insel befinden sich schöne Badebuchten, die zum Schwimmen und Schnorcheln einladen.',
+            text: 'Die bekannte und beliebte Insel Rab verzaubert bereits beim Einfahren in den gleichnamigen Ort Rab durch ihren schönen Anblick. Neben einer vollwertigen Marina laden zahlreiche Geschäfte zum Shoppen ein. Sehenswert sind der romanische Glockenturm (12. Jhdt.) und die Domkirche Sv. Marija, nur zwei der vielen Kulturschätze auf Rab. Im nördlichen Teil der Insel befinden sich schöne Badebuchten, die zum Schwimmen und Schnorcheln einladen.',
           },
         ],
       },
@@ -970,7 +1009,7 @@ export const packages: Package[] = [
       'In Kroatien gilt der €uro',
       'Nicht im Basispreis inkludiert sind Endreinigung (ca. €40,- pro Person), Spritverbrauch, fakultative Ausflüge, Anlegegebühren in Fremdhäfen, kroatische Kurtaxe, persönliche Ausgaben und Reiseversicherungen sowie Trinkgelder jeglicher Art.',
       'Skipper wird von der Bordkassa mitverpflegt.',
-      'Kroatien ist Teil des Schengen-Raums. Für die Crewliste benötigen Sie einen gültigen Reisepass oder Personalausweis.',
+      'Kroatien ist Teil des Schengen-Raums. Für die Crewliste brauchst du einen gültigen Reisepass oder Personalausweis.',
       'Änderungen vorbehalten',
     ],
     priceBlocks: [
@@ -1016,14 +1055,11 @@ export default function Packages() {
     <section style={{ background: '#f4f6f8', padding: '5rem 0' }}>
       <div className="container">
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <p style={{ color: 'var(--blue)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.6rem' }}>
-            {lang === 'en' ? 'Book directly' : 'Direkt buchbar'}
-          </p>
           <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: 'var(--navy)', marginBottom: '0.75rem' }}>
             {lang === 'en' ? 'All packages at a glance' : 'Alle Packages auf einen Blick'}
           </h2>
           <p style={{ color: 'var(--gray)', fontSize: '1rem', maxWidth: '560px', margin: '0 auto' }}>
-            {lang === 'en' ? 'From Croatia to the Caribbean — pick your dream sailing area and book directly online.' : 'Von Kroatien bis Karibik — wählen Sie Ihr Traumrevier und buchen Sie direkt online.'}
+            {lang === 'en' ? 'From Croatia to the Caribbean — pick your dream sailing area and book directly online.' : 'Von Kroatien bis Karibik — such dir dein Traumrevier aus und buch direkt online.'}
           </p>
         </div>
 
@@ -1038,7 +1074,7 @@ export default function Packages() {
               style={{ background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 2px 16px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column' }}
             >
               {/* Image */}
-              <div style={{ height: '200px', overflow: 'hidden', position: 'relative' }}>
+              <div style={{ aspectRatio: '3 / 2', overflow: 'hidden', position: 'relative' }}>
                 <img
                   src={pkg.cardImg}
                   alt={pkg.title}
@@ -1060,6 +1096,9 @@ export default function Packages() {
                   <span style={{ fontSize: '0.9rem' }}>€ {pkg.price}</span>
                   <span style={{ fontSize: '0.56rem' }}>{lang === 'en' ? 'p. pers.' : 'pro Pers.'}</span>
                 </div>
+                {ONLINE_BUCHBAR.has(pkg.id) && (
+                  <span className="pv-badge">{lang === 'en' ? 'Book online instantly' : 'Direkt online buchbar'}</span>
+                )}
               </div>
 
               {/* Content */}
@@ -1073,12 +1112,16 @@ export default function Packages() {
                 <p style={{ color: '#555', fontSize: '0.85rem', lineHeight: 1.6, flex: 1, marginBottom: '1.25rem' }}>
                   {pkg.subtitle}
                 </p>
+                {DIREKTBUCHUNG.has(pkg.id) && <NaechsterTermin pkg={pkg.id} />}
                 <Link
                   to={pkgHref(pkg.id)}
+                  {...selectItemAttrs('home_packages', pkg.id, pkg.title, pkgCategory(pkg.id))}
                   className="btn btn-primary"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', alignSelf: 'flex-start' }}
                 >
-                  {lang === 'en' ? '▶ TO THE OFFER' : '▶ ZUM ANGEBOT'}
+                  {ONLINE_BUCHBAR.has(pkg.id)
+                    ? (lang === 'en' ? 'Dates & prices' : 'Termine & Preise')
+                    : (lang === 'en' ? 'To the offer' : 'Zum Angebot')}
                 </Link>
               </div>
             </m.div>

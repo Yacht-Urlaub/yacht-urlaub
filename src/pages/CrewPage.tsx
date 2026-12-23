@@ -50,8 +50,8 @@ const skipper = [
     adresse: '1020 Wien, 3970 Weitra, 51410 Opatija',
     kontakt: 'skipper@yacht-urlaub.net',
     img: '/images/crew/Manuel.png',
-    motto: 'Ihre Reise beginnt dort, wo der Horizont kein Ende kennt.',
-    bio: 'Seit über 20 Jahren zieht es mich hinaus aufs Meer – dorthin, wo Freiheit spürbar wird, wo der Wind Geschichten erzählt und jeder Sonnenuntergang ein neues Kapitel beginnt.\nYachturlaub ist nicht nur Urlaub – es ist ein Gefühl. Ein Gefühl von grenzenloser Freiheit, von Sicherheit in erfahrenen Händen und der Gewissheit, dass das nächste Abenteuer nur eine Wende entfernt liegt.\nMit über 30.000 Seemeilen Erfahrung und fast 200 persönlich begleiteten Törns weiß ich, worauf es ankommt: Verlässlichkeit, Qualität, Sicherheit – und das gewisse Etwas, das aus einer Reise ein unvergessliches Erlebnis macht.\nJeder Törn, jede Route und jede Crew trägt meine Handschrift – mit höchstem Anspruch an Professionalität und einem offenen Herzen für die Schönheit der Weltmeere. Ob Sie einsame Buchten entdecken, charmante Hafenstädtchen erkunden oder einfach den Rhythmus der Wellen genießen möchten – Ihre Auszeit auf See ist bei uns in den besten Händen.',
+    motto: 'Deine Reise beginnt dort, wo der Horizont kein Ende kennt.',
+    bio: 'Seit über 20 Jahren zieht es mich hinaus aufs Meer – dorthin, wo Freiheit spürbar wird, wo der Wind Geschichten erzählt und jeder Sonnenuntergang ein neues Kapitel beginnt.\nYachturlaub ist nicht nur Urlaub – es ist ein Gefühl. Ein Gefühl von grenzenloser Freiheit, von Sicherheit in erfahrenen Händen und der Gewissheit, dass das nächste Abenteuer nur eine Wende entfernt liegt.\nMit über 30.000 Seemeilen Erfahrung und fast 200 persönlich begleiteten Törns weiß ich, worauf es ankommt: Verlässlichkeit, Qualität, Sicherheit – und das gewisse Etwas, das aus einer Reise ein unvergessliches Erlebnis macht.\nJeder Törn, jede Route und jede Crew trägt meine Handschrift – mit höchstem Anspruch an Professionalität und einem offenen Herzen für die Schönheit der Weltmeere. Ob du einsame Buchten entdecken, charmante Hafenstädtchen erkunden oder einfach den Rhythmus der Wellen genießen möchtest – deine Auszeit auf See ist bei uns in den besten Händen.',
   },
   {
     name: 'Tharuka Pathirana',
@@ -94,7 +94,7 @@ const personal = [
     adresse: '3970 Weitra',
     kontakt: MAIL.de,
     img: '/images/crew/Jutta-2.jpg',
-    bio: 'Jutta ist unsere gute Seele im Back-Office: Sie stimmt Termine und Unterlagen ab und sorgt dafür, dass Ihr Törn reibungslos beginnt. Bei Anfragen ist sie eine der ersten Ansprechpartnerinnen.',
+    bio: 'Jutta ist unsere gute Seele im Back-Office: Sie stimmt Termine und Unterlagen ab und sorgt dafür, dass dein Törn reibungslos beginnt. Bei Anfragen ist sie eine der ersten Ansprechpartnerinnen.',
   },
 ]
 
@@ -159,9 +159,9 @@ function CrewCard({ p, i }: { p: typeof skipper[number] & { motto?: string }; i:
 const crl = {
   de: { sub: 'Die Crew von Yacht-Urlaub besteht dieses Jahr aus 7 Stamm-Skippern + weiteren Profis, die uns vor allem in der Hochsaison unterstützen. Das sind unter anderem ...',
     h2: 'Unsere Stamm-Skipper', apply: 'Als Profi-Skipper bewerben »', staff: 'Unser Stamm-Personal',
-    need: 'Personal gesucht?', needSub: 'Sie haben bereits eine Yacht und suchen einen Skipper oder anderweitiges Personal? Wir freuen uns auf Ihre Anfrage!',
+    need: 'Personal gesucht?', needSub: 'Du hast schon eine Yacht und suchst einen Skipper oder anderes Personal? Wir freuen uns auf deine Anfrage!',
     name: 'Name *', mail: 'E-Mail *', tel: 'Telefonnummer', msg: 'Nachricht *', send: 'Senden', sending: 'wird gesendet …',
-    thanks: 'Vielen Dank! Ihre Anfrage wurde übermittelt.' },
+    thanks: 'Vielen Dank! Deine Anfrage wurde übermittelt.' },
   en: { sub: 'The crew of Yacht-Holiday consists of 7 regular skippers + further professionals who support us especially in peak season. Among them ...',
     h2: 'Your skipper', apply: 'Apply as professional skipper »', staff: 'Our crew',
     need: 'Need a skipper?', needSub: 'You have a yacht and you need a skipper? We welcome your inquiries!',
@@ -199,7 +199,7 @@ export default function CrewPage() {
         title={lang === 'en' ? "Crew – our skippers & staff | Yacht-Holiday" : "Crew – Unsere Stamm-Skipper & unser Personal | Yacht-Urlaub"}
         description={lang === 'en'
           ? 'The Yacht-Holiday crew: 7 regular skippers and more professionals. Meet Manuel, Tharuka, Freddie, Toni, our onboard staff and our back office.'
-          : 'Die Crew von Yacht-Urlaub: 7 Stamm-Skipper und weitere Profis. Lernen Sie Manuel, Tharuka, Freddie, Toni, unser Bord-Personal und unser Back-Office kennen.'}
+          : 'Die Crew von Yacht-Urlaub: 7 Stamm-Skipper und weitere Profis. Lerne Manuel, Tharuka, Freddie, Toni, unser Bord-Personal und unser Back-Office kennen.'}
         image="/images/crew/Team Ferien-Messe.jpg"
       />
 
@@ -261,7 +261,7 @@ export default function CrewPage() {
               <p style={{ color: 'var(--gray)', fontSize: '0.92rem' }}>{s.thanks}</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} data-form-name="crew-anfrage">
               <div className="crew-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
                 <div>
                   <label htmlFor="crw-name" style={labelStyle}>{s.name}</label>
@@ -284,7 +284,7 @@ export default function CrewPage() {
                 <p style={{ fontSize: '0.82rem', color: '#e53e3e', marginBottom: '0.75rem', lineHeight: 1.5 }}>
                   {lang === 'en'
                     ? `Your request could not be sent. Please try again or email us at ${MAIL.en}.`
-                    : 'Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@yacht-urlaub.net.'}
+                    : 'Deine Anfrage konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib an info@yacht-urlaub.net.'}
                 </p>
               )}
               <button type="submit" disabled={sending} className="btn btn-primary" style={{ fontSize: '0.95rem', padding: '13px 36px', opacity: sending ? 0.6 : 1 }}>

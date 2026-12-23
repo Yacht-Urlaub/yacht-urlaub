@@ -1,4 +1,6 @@
 // English cruise pages verbatim from yacht-holiday.net
+import { LUXURY_PRICES } from './luxuryPrices'
+import { eurEn } from '../lib/productSchema'
 
 export type CruiseSection = {
   heading?: string
@@ -22,6 +24,8 @@ export type CruisePage = {
   heroPos?: string
   ogImg?: string
   heroAlt?: string
+  heroVideo?: string
+  heroMobile?: string
   faqHeading?: string
   faq?: { q: string; a: string }[]
 }
@@ -31,9 +35,11 @@ export const cruisesEn: Record<string, CruisePage> = {
     id: 'for-beginners',
     breadcrumb: 'for beginners',
     h1: 'Cruise for beginners',
-    heroImg: '/images/Zielgruppen/beach-blue-sky-1140.webp',
-    heroSet: '/images/Zielgruppen/beach-blue-sky-800.webp 800w, /images/Zielgruppen/beach-blue-sky-1140.webp 1140w',
-    ogImg: '/images/Zielgruppen/beach-blue-sky-cheerful.jpg',
+    heroImg: '/images/Zielgruppen/einsteiger-header-1280.webp',
+    heroSet: '/images/Zielgruppen/einsteiger-header-800.webp 800w, /images/Zielgruppen/einsteiger-header-1280.webp 1280w, /images/Zielgruppen/einsteiger-header-1672.webp 1672w',
+    heroAlt: 'Sailing yacht under sail in front of the white Miramare Castle on the coast near Trieste',
+    heroVideo: '/videos/header-entdecker',
+    ogImg: '/images/Zielgruppen/og-einsteiger.jpg',
     seoTitle: 'Cruise for beginners – sailing holidays without prior knowledge | Yacht-Holiday',
     seoDesc: 'Join our beginner cruises with experienced skippers: no prior knowledge needed. Beautiful bays, turquoise sea, swimming and snorkelling – we take care of the rest.',
     packageTeasers: ['dalmatien', 'kornaten'],
@@ -45,8 +51,8 @@ export const cruisesEn: Record<string, CruisePage> = {
           'Then join us on one of our sailing trips all over the world! Stern or bow, starboard or port? Whether or not these terms make sense for you, our experienced skippers will give you a warm welcome and introduce you to the tongue of the sailors. You will experience and learn everything there is to know about sailing - and if you fancy it: You can be the captain of the yacht!',
           'So jump on deck and embark on a journey by Yacht-Urlaub, because with us you will have the unique combination of holidays, freedom on a yacht, joy and new experiences. Learn what sailing is all about and acquire the needed skills from our seasoned, experienced skippers. We are happy to welcome you on board and provide you with the little oomph, because on a sailing trip with Yacht-Urlaub you will get to see the most beautiful beaches with waters as clear as the blue sky, lovely harbor towns and extraordinary places to remember. We cast anchor whenever or wherever you want to be. Enjoy an unforgettable holiday experience!',
         ],
-        img: '/images/packages/Einsteiger/gallery/IMG_7874.jpg',
-        imgAlt: 'Sailing holiday for beginners',
+        img: '/images/Zielgruppen/einsteiger-rovinj-1000.webp',
+        imgAlt: 'Guest taking a photo of the old town of Rovinj in Istria from the foredeck of a sailing yacht',
       },
       {
         heading: 'Set the sails with YACHT-HOLIDAY into a new experience!',
@@ -68,6 +74,7 @@ export const cruisesEn: Record<string, CruisePage> = {
     heroSet: '/images/Zielgruppen/freunde-header-800.webp 800w, /images/Zielgruppen/freunde-header-1280.webp 1280w, /images/Zielgruppen/freunde-header-1672.webp 1672w',
     heroPos: '50% 12%',
     heroAlt: 'Four cheerful friends laughing together on the foredeck of a sailing yacht, with blue sea and a rocky coastline behind them',
+    heroVideo: '/videos/header-freunde',
     ogImg: '/images/Zielgruppen/og-freunde.jpg',
     seoTitle: 'Cruise for friends – sail and celebrate together | Yacht-Holiday',
     seoDesc: 'Sailing trips for groups of friends: birthdays, bachelor parties or just a week with friends. Get on deck of one of our dreamlike yachts!',
@@ -97,7 +104,12 @@ export const cruisesEn: Record<string, CruisePage> = {
     id: 'for-families',
     breadcrumb: 'for families',
     h1: 'Cruise for families',
-    heroImg: '/images/Zielgruppen/familie.jpeg',
+    heroImg: '/images/Zielgruppen/familie-header-1280.webp',
+    heroSet: '/images/Zielgruppen/familie-header-800.webp 800w, /images/Zielgruppen/familie-header-1280.webp 1280w, /images/Zielgruppen/familie-header-1920.webp 1920w',
+    heroMobile: '/images/Zielgruppen/familie.jpeg',
+    heroPos: '50% 0%',
+    heroAlt: 'Family on a sailing holiday: parents, children and grandparents smiling aboard a sailing yacht at sea',
+    ogImg: '/images/Zielgruppen/familie.jpeg',
     seoTitle: 'Cruise for families – holidays for the whole family | Yacht-Holiday',
     seoDesc: 'Family sailing trips: little pirates get to stand at the helm and feel like real captains. Safety, fun and shared experiences at sea.',
     packageTeasers: ['griechenland', 'kornaten'],
@@ -134,12 +146,12 @@ export const cruisesEn: Record<string, CruisePage> = {
     heroPos: '50% 58%',
     ogImg: '/images/luxury/og-luxury.jpg',
     seoTitle: 'Luxury yacht trip – luxury yacht trips for connoisseurs | Yacht-Holiday',
-    seoDesc: 'Charter the luxury motor yacht NIKITA (Riva 100 Corsaro, 29.90 m): 5 cabins for 10 guests, 5 crew, water toys on board – from € 100,000 per week.',
+    seoDesc: `Charter the luxury motor yacht NIKITA (Riva 100 Corsaro, 29.90 m): 5 cabins for 10 guests, 5 crew, water toys on board – from ${eurEn(LUXURY_PRICES.off).replace('.–','')} per week.`,
     packageTeasers: [],
     luxury: true,
     faqHeading: 'Frequently asked questions about NIKITA',
     faq: [
-      { q: 'How much does it cost to charter the luxury motor yacht NIKITA?', a: 'In the off-season (1 June – 22 June and 7 September – 21 September) the charter costs € 100,000 per week, in the peak season (22 June – 7 September) € 110,000 per week.' },
+      { q: 'How much does it cost to charter the luxury motor yacht NIKITA?', a: `In the off-season (1 June – 22 June and 7 September – 21 September) the charter costs ${eurEn(LUXURY_PRICES.off).replace('.–','')} per week, in the peak season (22 June – 7 September) ${eurEn(LUXURY_PRICES.peak).replace('.–','')} per week.` },
       { q: 'How many guests does NIKITA accommodate?', a: 'NIKITA offers space for 10 guests in 5 cabins with 5 bathrooms. In addition there are 5 crew members: captain, engineer, hostess, chef and deckhand.' },
       { q: 'What are the technical specifications of the Riva 100 Corsaro?', a: 'Length 29.90 m, beam 6.70 m, draught 2.26 m, engines 2 x MAN R V12 1900 mHP, top speed 28 knots. NIKITA has been in charter since 2022.' },
       { q: 'Which water toys are on board?', a: 'On board and included are a Chase Boat Sacs Strider 10M with 2x Mercury 350, a Waydoo Flyer eFoil, a Seabob F5 rs, a SUP paddle board, a wakeboard and snorkelling equipment.' },
