@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom'
 import NotFoundPage from './NotFoundPage'
 import { useNavigate } from '../navigate'
+import { Navigate } from '../router'
 import SEO from '../components/SEO'
 import DestinationDetail, { destinations } from '../components/DestinationDetail'
 import { destinationsEn } from '../data/destinationenEn'
@@ -52,6 +53,8 @@ export default function DestinationPage() {
   const list = lang === 'en' ? destinationsEn : destinations
   const dest = list.find(d => d.id === resolvedId)
 
+  // Alias /destinationen/karibik: die BVI haben eine eigene Seite (BviPage)
+  if (lang !== 'en' && id === 'karibik') return <Navigate to="/destinationen/karibik-bvi" replace />
   if (!dest) return <NotFoundPage />
 
   const meta = destMeta[dest.id]
