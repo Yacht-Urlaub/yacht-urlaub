@@ -21,6 +21,15 @@ const reviere = [
   'Thailand', 'Seychellen', 'Balearen (Spanien)', 'Kanaren (Spanien)', 'Azoren (Portugal)', 'Südsee',
 ]
 
+// Briefing PR 108 Nr. 33: eigene Option für Unentschlossene + kurze Empfehlung je Revier.
+// Empfehlungen nur aus den Package-Tags (Packages.tsx: Kroatien Einsteiger/Familie, Griechenland Familie, Karibik Freunde).
+const REVIER_BERATEN = 'Weiß ich noch nicht – bitte beraten'
+const REVIER_TIPP: Record<string, { de: string; en: string }> = {
+  Kroatien: { de: 'ideal für Einsteiger und Familien', en: 'ideal for beginners and families' },
+  Griechenland: { de: 'gut für Familien und Freunde', en: 'good for families and friends' },
+  Karibik: { de: 'für Freunde und Entdecker', en: 'for friends and explorers' },
+}
+
 const buchungsAbsichten = [
   '... so bald wie möglich buchen.',
   '... in den nächsten Wochen buchen.',
@@ -52,7 +61,7 @@ const PLANNER_STARTED_KEY = 'yu_planner_started'
 
 /** "Italien (Festland)" -> "italien", "Südsee" -> "suedsee"; mehrere Reviere kommagetrennt. */
 function destinationParam(reviere: string[], sonstiges: string): string | undefined {
-  const keys = reviere.map(r =>
+  const keys = reviere.map(r => r === REVIER_BERATEN ? 'beratung' :
     r.toLowerCase().replace(/\s*\(.*?\)/g, '').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
       .trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))
   if (sonstiges.trim()) keys.push('sonstiges')
@@ -152,6 +161,7 @@ type FormData = {
   reviere: string[]
   revierSonstiges: string
   beginn: string
+  flexibel: boolean
   dauer: string
   buchung: string
   anmerkung: string
@@ -183,6 +193,10 @@ const pl = {
     beraten: 'Beraten lassen', beratenTag: 'Noch nicht sicher?', beratenSub: 'Wir helfen bei der Wahl',
     s2h: 'Wo willst du den Urlaub verbringen?',
     s2sub: 'Habt ihr euch in der Crew schon Gedanken über ein Urlaubsziel gemacht? Es gibt viele schöne Yacht-Urlaubsreviere auf dieser Welt. Wenn dein Wunschziel nicht dabei ist, trag deine Ideen einfach unter Sonstiges ein.',
+    beratenRevier: 'Weiß ich noch nicht – bitte beraten',
+    flexibel: 'Zeitraum noch flexibel (Monat statt Tag)', beginMonat: 'Wunschmonat *',
+    startInfo: '5 kurze Schritte · kostenlos und unverbindlich',
+    kontaktZweck: 'Deine Kontaktdaten brauchen wir nur, um dir persönliche Vorschläge zu schicken; mit dem Absenden buchst oder kaufst du nichts.',
     multi: '(Mehrfachauswahl möglich)', other: 'Sonstiges:', otherPh: 'Dein Wunschziel oder Gedanken dazu …',
     s3h: 'Terminplanung',
     s3sub: 'Wann willst du mit deiner Crew in den Urlaub fahren? Gib bitte deinen Wunsch-Anreisetag an. Noch kein fixer Termin? Dann trag einfach einen beliebigen Tag im Wunschmonat ein und schreib uns deine Gedanken ins Feld „Anmerkung/Wünsche"!',
@@ -222,6 +236,10 @@ const pl = {
     beraten: 'Get advice', beratenTag: 'Not sure yet?', beratenSub: "We'll help you choose",
     s2h: 'Where do you want to spend your holiday?',
     s2sub: 'Have you and your crew already thought about a destination? There are many beautiful yacht sailing areas in this world. If your dream destination is not listed, just enter your thoughts under Other.',
+    beratenRevier: 'Not sure yet – please advise me',
+    flexibel: 'Dates still flexible (month instead of day)', beginMonat: 'Preferred month *',
+    startInfo: '5 short steps · free and non-binding',
+    kontaktZweck: 'We only need your contact details to send you personal suggestions; submitting does not book or buy anything.',
     multi: '(multiple selection possible)', other: 'Other:', otherPh: 'Your dream destination or thoughts …',
     s3h: 'Schedule',
     s3sub: 'When do you want to go on holiday with your crew? Please state your preferred arrival day. Without a fixed date, simply enter any day of the desired month and share your thoughts in the "Notes" field!',
@@ -263,7 +281,7 @@ export default function UrlaubsplanerPage() {
   const [failed, setFailed] = useState(false)
   const [form, setForm] = useState<FormData>({
     yacht: '', reviere: [], revierSonstiges: '',
-    beginn: '', dauer: '7', buchung: '', anmerkung: '',
+    beginn: '', flexibel: false, dauer: '7', buchung: '', anmerkung: '',
     personen: '', kommunikation: [], kommunikationSonstiges: '',
     vorname: '', nachname: '', geburtsjahr: '', email: '', telefon: '',
     newsletter: false, erfahren: '',
@@ -327,7 +345,10 @@ export default function UrlaubsplanerPage() {
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
   const dauerNum = Number(form.dauer)
   const dauerOk = Number.isInteger(dauerNum) && dauerNum >= 3 && dauerNum <= 42
-  const beginnOk = !!form.beginn && form.beginn >= today
+  // Nr. 34: Datum bleibt Pflicht; mit „Zeitraum noch flexibel“ reicht der Monat
+  const beginnOk = form.flexibel
+    ? /^\d{4}-\d{2}$/.test(form.beginn) && form.beginn >= today.slice(0, 7)
+    : /^\d{4}-\d{2}-\d{2}$/.test(form.beginn) && form.beginn >= today
 
   const canNext = () => {
     if (step === 0) return !!form.yacht
@@ -344,7 +365,7 @@ export default function UrlaubsplanerPage() {
     const ok = await sendForm('urlaubsplaner', {
       yacht: form.yacht,
       reviere: [...form.reviere, form.revierSonstiges && `sonstiges: ${form.revierSonstiges}`].filter(Boolean).join(', '),
-      beginn: form.beginn,
+      beginn: form.flexibel ? `flexibel, Monat ${form.beginn}` : form.beginn,
       dauer: form.dauer,
       buchung: form.buchung,
       anmerkung: form.anmerkung,
@@ -412,7 +433,7 @@ export default function UrlaubsplanerPage() {
   ]
 
   return (
-    <main style={{ paddingTop: '72px', minHeight: '100vh', background: 'var(--gray-light)' }}>
+    <main className="seite-klar" style={{ paddingTop: '72px', minHeight: '100vh', background: 'var(--gray-light)' }}>
       <SEO
         title={metaTitle}
         description={metaDesc}
@@ -423,7 +444,7 @@ export default function UrlaubsplanerPage() {
       {/* Hero */}
       <div style={{ background: 'var(--navy)', padding: '3.5rem 0 3rem' }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <p style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
+          <p style={{ color: 'var(--blue-light)', fontSize: '0.95rem', marginBottom: '0.75rem', fontWeight: 600 }}>
             {s.tag}
           </p>
           <h1 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(2rem, 5vw, 3rem)', color: '#fff', marginBottom: '0.75rem' }}>
@@ -432,6 +453,7 @@ export default function UrlaubsplanerPage() {
           <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.95rem', maxWidth: '560px', margin: '0 auto' }}>
             {s.sub}
           </p>
+          <p className="planer-startinfo">{s.startInfo}</p>
         </div>
       </div>
 
@@ -605,9 +627,19 @@ export default function UrlaubsplanerPage() {
                         transition: 'all 0.15s',
                       }}>
                         {form.reviere.includes(r) ? '✓ ' : ''}{loc('reviere', r)}
+                        {REVIER_TIPP[r] && <small style={{ display: 'block', fontSize: '0.72rem', fontWeight: 400, color: 'var(--gray)', marginTop: '2px' }}>{REVIER_TIPP[r][lang]}</small>}
                       </button>
                     ))}
                   </div>
+                  <button type="button" aria-pressed={form.reviere.includes(REVIER_BERATEN)} onClick={() => toggleArr('reviere', REVIER_BERATEN)} style={{
+                    width: '100%', padding: '12px 10px', borderRadius: '4px', border: '2px dashed', marginBottom: '1.5rem',
+                    borderColor: form.reviere.includes(REVIER_BERATEN) ? 'var(--blue)' : 'var(--gray-mid)',
+                    background: form.reviere.includes(REVIER_BERATEN) ? 'var(--blue-pale)' : '#fff',
+                    color: form.reviere.includes(REVIER_BERATEN) ? 'var(--blue)' : 'var(--text)',
+                    fontSize: '0.88rem', fontWeight: 600, cursor: 'pointer', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif',
+                  }}>
+                    {form.reviere.includes(REVIER_BERATEN) ? '✓ ' : ''}{s.beratenRevier}
+                  </button>
                   <label htmlFor="urp-revierSonstiges" style={labelStyle}>{s.other}</label>
                   <input id="urp-revierSonstiges" type="text" value={form.revierSonstiges} onChange={e => update('revierSonstiges', e.target.value)}
                     placeholder={s.otherPh} style={inputStyle} />
@@ -627,9 +659,14 @@ export default function UrlaubsplanerPage() {
 
                 <div style={{ background: '#fff', borderRadius: '8px', padding: '2.5rem', boxShadow: '0 2px 20px rgba(0,0,0,0.07)', maxWidth: '560px', margin: '0 auto' }}>
                   <div style={{ marginBottom: '1.25rem' }}>
-                    <label htmlFor="urp-beginn" style={labelStyle}>{s.begin}</label>
-                    <input id="urp-beginn" type="date" required min={today} value={form.beginn} onChange={e => update('beginn', e.target.value)}
+                    <label htmlFor="urp-beginn" style={labelStyle}>{form.flexibel ? s.beginMonat : s.begin}</label>
+                    <input id="urp-beginn" key={form.flexibel ? 'monat' : 'tag'} type={form.flexibel ? 'month' : 'date'} required min={form.flexibel ? today.slice(0, 7) : today}
+                      placeholder={form.flexibel ? 'JJJJ-MM' : undefined} value={form.beginn} onChange={e => update('beginn', e.target.value)}
                       aria-invalid={!!form.beginn && !beginnOk} aria-describedby="urp-beginn-hint" style={inputStyle} />
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.86rem', color: '#444', cursor: 'pointer', marginTop: '0.6rem' }}>
+                      <input type="checkbox" checked={form.flexibel} onChange={e => setForm(f => ({ ...f, flexibel: e.target.checked, beginn: e.target.checked ? f.beginn.slice(0, 7) : '' }))} />
+                      {s.flexibel}
+                    </label>
                     <p id="urp-beginn-hint" style={{ color: 'var(--gray)', fontSize: '0.74rem', marginTop: '5px', lineHeight: 1.5 }}>
                       {s.beginHint}
                     </p>
@@ -711,6 +748,7 @@ export default function UrlaubsplanerPage() {
                 <p style={{ color: 'var(--gray)', textAlign: 'center', marginBottom: '2rem', fontSize: '0.9rem', maxWidth: '620px', marginLeft: 'auto', marginRight: 'auto' }}>
                   {s.s5sub}
                 </p>
+                <p className="planer-zweck">{s.kontaktZweck}</p>
 
                 {/* Zusammenfassung */}
                 <div style={{ background: 'var(--navy)', borderRadius: '6px', padding: '1.25rem 1.75rem', marginBottom: '2rem', display: 'flex', flexWrap: 'wrap', gap: '1.5rem' }}>
@@ -726,7 +764,7 @@ export default function UrlaubsplanerPage() {
                   </div>
                   <div>
                     <span style={{ color: 'var(--gold)', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase' }}>{s.termin}</span>
-                    <p style={{ color: '#fff', fontWeight: 600, fontSize: '0.9rem', marginTop: '2px' }}>{form.beginn} · {form.dauer} {s.tage}</p>
+                    <p style={{ color: '#fff', fontWeight: 600, fontSize: '0.9rem', marginTop: '2px' }}>{form.flexibel ? `${s.flexibel.split(' (')[0]}: ${form.beginn}` : form.beginn} · {form.dauer} {s.tage}</p>
                   </div>
                   <div>
                     <span style={{ color: 'var(--gold)', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase' }}>{s.gruppe}</span>

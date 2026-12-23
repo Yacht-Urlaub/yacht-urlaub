@@ -68,7 +68,7 @@ function pruefeKontakt(k = {}) {
 }
 
 const UNKLAR = {
-  de: 'Ihre Buchung wird gerade noch geprüft. Bitte nicht erneut buchen: Wir melden uns per E-Mail, oder Sie rufen uns an (+43 1 997 15 82).',
+  de: 'Deine Buchung wird gerade noch geprüft. Bitte nicht erneut buchen: Wir melden uns per E-Mail, oder du rufst uns an (+43 1 997 15 82).',
   en: 'Your booking is still being checked. Please do not book again: we will email you, or call us on +43 1 997 15 82.',
 }
 

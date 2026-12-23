@@ -10,16 +10,16 @@ export type PackageLanding = { claim: Text; gruende: [Grund, Grund, Grund] }
 export const PACKAGE_LANDING: Record<string, PackageLanding> = {
   dalmatien: {
     claim: {
-      de: 'Hvar, Vis, Korčula und die Blaue Grotte: jeden Tag eine andere Insel, abends eine neue Hafenpromenade. Eine Woche Inselhüpfen ab Split.',
-      en: 'Hvar, Vis, Korčula and the Blue Cave: a different island every day and a new harbour promenade every evening. A week of island hopping from Split.',
+      de: 'Hvar, Vis, Korčula und die Blaue Grotte (wetterabhängig): jeden Tag eine andere Insel, abends eine neue Hafenpromenade. Eine Woche Inselhüpfen ab Split.',
+      en: 'Hvar, Vis, Korčula and the Blue Cave (weather permitting): a different island every day and a new harbour promenade every evening. A week of island hopping from Split.',
     },
     gruende: [
       { titel: { de: 'Fünf Inseln in einer Woche', en: 'Five islands in one week' },
         text: { de: 'Brač, Hvar, Korčula, Vis und Šolta liegen nah beieinander. Kurze Etappen, viel Zeit zum Baden und Ankommen.', en: 'Brač, Hvar, Korčula, Vis and Šolta lie close together. Short passages, plenty of time to swim and settle in.' } },
-      { titel: { de: 'Unter Kennern das Kulinarik-Package', en: 'Known as the food lover’s route' },
-        text: { de: 'Die Route führt zu den besten Konobas Dalmatiens: frischer Fisch, Wein von den Inseln, regionale Küche.', en: 'The route takes you to Dalmatia’s best taverns: fresh fish, island wines and regional cooking.' } },
+      { titel: { de: 'Inselstädte und Blaue Grotte', en: 'Island towns and the Blue Cave' },
+        text: { de: 'Abends durch die Altstädte von Hvar und Korčula, mit dem Beiboot in die Blaue Grotte auf Biševo (wetterabhängig).', en: 'Evenings in the old towns of Hvar and Korčula, and by dinghy into the Blue Cave on Biševo (weather permitting).' } },
       { titel: { de: 'Skipper inklusive', en: 'Skipper included' },
-        text: { de: 'Ein erfahrener, deutschsprachiger Skipper segelt die Yacht und kennt die schönsten Buchten. Vorkenntnisse brauchen Sie keine.', en: 'An experienced skipper sails the yacht and knows the best bays. No sailing experience needed.' } },
+        text: { de: 'Ein erfahrener, deutschsprachiger Skipper segelt die Yacht und kennt die schönsten Buchten. Vorkenntnisse brauchst du keine.', en: 'An experienced skipper sails the yacht and knows the best bays. No sailing experience needed.' } },
     ],
   },
   kornaten: {
@@ -29,11 +29,11 @@ export const PACKAGE_LANDING: Record<string, PackageLanding> = {
     },
     gruende: [
       { titel: { de: 'Ein Nationalpark aus Inseln', en: 'A national park made of islands' },
-        text: { de: 'Die Kornaten sind eine der eindrucksvollsten Inselwelten der Adria. Viele Buchten erreichen Sie nur vom Wasser aus.', en: 'The Kornati are one of the most striking island worlds of the Adriatic. Many bays can only be reached by sea.' } },
+        text: { de: 'Die Kornaten sind eine der eindrucksvollsten Inselwelten der Adria. Viele Buchten erreichst du nur vom Wasser aus.', en: 'The Kornati are one of the most striking island worlds of the Adriatic. Many bays can only be reached by sea.' } },
       { titel: { de: 'Krka und Dugi Otok', en: 'Krka and Dugi Otok' },
         text: { de: 'Von Skradin zu den Krka-Wasserfällen, auf Dugi Otok in ruhige Buchten: Natur statt Trubel.', en: 'From Skradin to the Krka waterfalls, quiet bays on Dugi Otok: nature instead of crowds.' } },
       { titel: { de: 'Ideal für Familien und Einsteiger', en: 'Ideal for families and beginners' },
-        text: { de: 'Kurze Strecken zwischen geschützten Inseln. Ihr Skipper segelt, Sie entscheiden, wie viel Sie mithelfen.', en: 'Short hops between sheltered islands. Your skipper sails, you decide how much you want to help.' } },
+        text: { de: 'Kurze Strecken zwischen geschützten Inseln. Dein Skipper segelt, du entscheidest, wie viel du mithilfst.', en: 'Short hops between sheltered islands. Your skipper sails, you decide how much you want to help.' } },
     ],
   },
   istrien: {
@@ -47,7 +47,7 @@ export const PACKAGE_LANDING: Record<string, PackageLanding> = {
       { titel: { de: 'Ruhige Inseln abseits des Trubels', en: 'Quiet islands off the beaten track' },
         text: { de: 'Cres, Lošinj, Ilovik, Molat, Silba und Rab: kleine Häfen, autofreie Orte, viel Natur.', en: 'Cres, Lošinj, Ilovik, Molat, Silba and Rab: small harbours, car-free villages, lots of nature.' } },
       { titel: { de: 'Feste Route, entspanntes Tempo', en: 'Set route, relaxed pace' },
-        text: { de: 'Die Route steht, Ihr Skipper kennt Häfen und Buchten. Sie müssen nichts planen.', en: 'The route is set and your skipper knows the harbours and bays. Nothing for you to plan.' } },
+        text: { de: 'Die Route steht, dein Skipper kennt Häfen und Buchten. Du musst nichts planen.', en: 'The route is set and your skipper knows the harbours and bays. Nothing for you to plan.' } },
     ],
   },
   griechenland: {
@@ -57,11 +57,11 @@ export const PACKAGE_LANDING: Record<string, PackageLanding> = {
     },
     gruende: [
       { titel: { de: 'Vier Routen zur Wahl', en: 'Four routes to choose from' },
-        text: { de: 'Kykladen, Saronischer Golf, Dodekanes oder Ionisches Meer – Sie wählen das Revier, das zu Ihnen passt.', en: 'Cyclades, Saronic Gulf, Dodecanese or Ionian Sea – you pick the area that suits you.' } },
+        text: { de: 'Kykladen, Saronischer Golf, Dodekanes oder Ionisches Meer – du wählst das Revier, das zu dir passt.', en: 'Cyclades, Saronic Gulf, Dodecanese or Ionian Sea – you pick the area that suits you.' } },
       { titel: { de: 'Inseln mit Namen, die man kennt', en: 'Islands you have heard of' },
         text: { de: 'Mykonos, Naxos, Hydra, Rhodos, Patmos, Korfu oder die Navagio-Bucht auf Zakynthos.', en: 'Mykonos, Naxos, Hydra, Rhodes, Patmos, Corfu or Navagio Bay on Zakynthos.' } },
       { titel: { de: 'Skipper inklusive', en: 'Skipper included' },
-        text: { de: 'Ihr Skipper kennt Wind, Häfen und Tavernen. Sie genießen Sonne, Meer und griechische Küche.', en: 'Your skipper knows the winds, harbours and tavernas. You enjoy the sun, the sea and Greek food.' } },
+        text: { de: 'Dein Skipper kennt Wind, Häfen und Tavernen. Du genießt Sonne, Meer und griechische Küche.', en: 'Your skipper knows the winds, harbours and tavernas. You enjoy the sun, the sea and Greek food.' } },
     ],
   },
   'karibik-bvi': {
@@ -94,11 +94,11 @@ export const PACKAGE_LANDING: Record<string, PackageLanding> = {
   },
 }
 
-// Endreinigung je Package, wörtlich aus den „Generellen Hinweisen“ (Packages.tsx, hints). Grenadinen nennt keinen Betrag:
+// Endreinigung je Package, wörtlich aus den „Generellen Hinweisen“ (Packages.tsx, hints); Dalmatien 50 € p. P. laut Briefing PR 108 Nr. 25. Grenadinen nennt keinen Betrag:
 // dort greift die allgemeine FAQ-Spanne (ca. 20–40 € pro Person). Grundlage für „Was kostet meine Woche wirklich?“.
 export type Reinigung = { art: 'person' | 'yacht'; von: number; bis: number; ab?: boolean }
 export const ENDREINIGUNG: Record<string, Reinigung> = {
-  dalmatien: { art: 'person', von: 40, bis: 40 },
+  dalmatien: { art: 'person', von: 50, bis: 50 },
   kornaten: { art: 'person', von: 40, bis: 40 },
   istrien: { art: 'person', von: 40, bis: 40 },
   griechenland: { art: 'yacht', von: 120, bis: 120 },

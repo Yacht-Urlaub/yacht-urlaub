@@ -22,6 +22,8 @@ export type Accommodation = {
   paragraphs: string[]
   layouts: { src: string; caption: string }[]
   link?: { label: string; to: string }
+  /** Echte Fotos der Yacht (außen + Salon), neben den Grundrissen */
+  fotos?: GalleryImage[]
 }
 export type GalleryImage = { src: string; alt: string }
 
@@ -67,7 +69,7 @@ const KAT_LAYOUTS = [
 const SEGELYACHT_UNTERKUNFT: Accommodation = {
   title: 'Segelyacht als Unterkunft',
   paragraphs: [
-    'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, größzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche. Die Belegung erfolgt entsprechend den Kabinenplätzen, während der Salon allen Gästen frei zur Verfügung steht!',
+    'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, großzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche. Die Belegung erfolgt entsprechend den Kabinenplätzen, während der Salon allen Gästen frei zur Verfügung steht!',
   ],
   layouts: MONO_LAYOUTS,
   link: { label: 'Mehr Details zu Segel-Yachten', to: '/yachten#monohull' },
@@ -75,7 +77,7 @@ const SEGELYACHT_UNTERKUNFT: Accommodation = {
 const SEGELYACHT_UNTERKUNFT_MONO_ONLY: Accommodation = {
   title: 'Segelyacht als Unterkunft',
   paragraphs: [
-    'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, größzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
+    'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, großzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
     'Bei diesem Package kommen Segel-Monohulls (Einrumpfer-Yachten) zum Einsatz. Die Belegung erfolgt entsprechend den Kabinenplätzen. Der Salon bleibt frei zur Verfügung für alle!',
   ],
   layouts: MONO_LAYOUTS,
@@ -90,6 +92,33 @@ const KATAMARAN_UNTERKUNFT: Accommodation = {
   ],
   layouts: KAT_LAYOUTS,
   link: { label: 'Mehr Details zu Katamaran-Yachten', to: '/yachten#katamaran' },
+}
+
+// Dalmatien (Briefing PR 108, Nr. 25/40/41): eigene Unterkunftstexte ohne Absprung auf /yachten, mit echten Yachtfotos.
+// Die übrigen Packages behalten SEGELYACHT_UNTERKUNFT / KATAMARAN_UNTERKUNFT unverändert (Übertrag erst nach Freigabe).
+const DALMATIEN_SEGELYACHT: Accommodation = {
+  title: 'Segelyacht',
+  paragraphs: [
+    'Innen: Salon mit vollwertiger Küche und großem Esstisch, Doppelkabinen, Bad mit Dusche und WC. Außen: Cockpit mit Esstisch, Liegefläche und Badeplattform mit Außendusche.',
+    'Belegt wird nach Kabinenplätzen, der Salon ist für alle da.',
+  ],
+  layouts: MONO_LAYOUTS,
+  fotos: [
+    { src: '/images/yachten-original/monohull/51er_vor_Split.jpg', alt: 'Segelyacht unter Segeln vor der Altstadt von Split' },
+    { src: '/images/yachten-original/monohull/Saloontisch.jpg', alt: 'Salon einer Segelyacht mit Esstisch und Sitzbank' },
+  ],
+}
+const DALMATIEN_KATAMARAN: Accommodation = {
+  title: 'Segel-Katamaran',
+  paragraphs: [
+    'Mehr Platz und weniger Schräglage: großer Salon mit Küche und Esstisch, helle Doppelkabinen, in jedem Rumpf eigene Bäder mit Dusche und WC. Außen: großes Cockpit, Liegeflächen vorn und Badeplattform mit Außendusche.',
+    'Ab acht Personen gibt es zusätzliche Aufenthaltsbereiche. Belegt wird nach Kabinenplätzen, der Salon ist für alle da.',
+  ],
+  layouts: KAT_LAYOUTS,
+  fotos: [
+    { src: '/images/yachten-original/katamaran/bali-4.5-2-.jpg', alt: 'Segel-Katamaran vor Anker mit Gästen auf dem Achterdeck' },
+    { src: '/images/yachten-original/katamaran/Lagoon_400_S2_6.webp', alt: 'Salon eines Segel-Katamarans mit Esstisch und Küche' },
+  ],
 }
 
 export const packages: Package[] = [
@@ -117,21 +146,21 @@ export const packages: Package[] = [
       'ideal für Reisegruppe mit 4 - 12 Personen',
       'Start immer ab Samstag, in der Nebensaison auch ab Mittwoch möglich',
     ],
-    route: 'Start Marina Split (Umgebung) – Brac – Hvar – Korčula – Vis – Solta – Zielort Split (Umgebung)',
+    route: 'Start Marina Split (Umgebung) – Brač – Hvar – Korčula – Vis mit Biševo (Blaue Grotte, wetterabhängig) – Šolta – Ziel Marina Split (Umgebung)',
     routeMaps: [{ src: '/images/packages/dalmatien/dalmatien_route.png', caption: 'Dalmatien Route ab Trogir/Split' }],
     detailSections: [
       {
         heading: 'Details zur Dalmatien-Route',
         intro:
-          "Split bzw. Trogir sind ideale Ausgangshäfen für einen Segeltörn zu den beliebten Inseln Hvar, Korčula und Vis. Unter Kennern auch als 'Kulinarik-Package' bekannt führt die Route zu den besten Konobas mit regionalen Köstlichkeiten Kroatiens. Kulturelle Höhepunkte sind ebenso die namensgleichen Inselhauptstädte Hvar, Korčula und Vis. Ein Ausflug in die blaue Grotte, sowie Relaxen in schönen Buchten auf Brač und Solta stehen ebenfalls am Wochenplan.",
+          'Split bzw. Trogir sind ideale Ausgangshäfen für einen Segeltörn zu den Inseln Brač, Hvar, Korčula, Vis und Šolta. Kulturelle Höhepunkte sind die gleichnamigen Inselhauptstädte Hvar, Korčula und Vis. Dazu kommen ein Ausflug in die Blaue Grotte auf Biševo (wetterabhängig) und ruhige Buchten auf Brač und Šolta.',
         stops: [
           {
             name: 'Split',
             text: 'Split ist Hauptstadt Dalmatiens und die zweitgrößte Stadt Kroatiens. Sie zählt etwa 170.000 Einwohner und ist Verkehrsknotenpunkt für alle wichtigen Fährverbindungen der mittleren Adria. Der Hafen ist ebenso imposant und geschäftig wie das historische Zentrum der Stadt, welches zum UNESCO Weltkulturerbe gehört. Das Wahrzeichen dabei ist der Diokletianspalast aus dem 2. Jhdt. Shoppen und Bummeln, am Hafen einen Kaffee genießen, den täglich geöffneten Markt besuchen, die Sehenswürdigkeiten der Altstadt entdecken oder an einen der zahlreichen Veranstaltungen teilnehmen, Split hat für jeden Geschmack etwas zu bieten.',
           },
           {
-            name: 'Brac / Milna / Bol - das goldene Horn',
-            text: 'Auf Brac bietet die Stadt Milna einen attraktiven Zwischenstop für Genießer und Bummler. Bei Bol liegt das goldene Horn. Der schönste Strand der Adria, so sagt man, bei dem geankert wird. Wer möchte kann von der Segelyacht direkt zum Strand schwimmen und kleinen Spaziergang wagen.',
+            name: 'Brač: Milna und Bol mit dem Goldenen Horn',
+            text: 'Auf Brač bietet die Stadt Milna einen attraktiven Zwischenstop für Genießer und Bummler. Bei Bol liegt das goldene Horn. Der schönste Strand der Adria, so sagt man, bei dem geankert wird. Wer möchte kann von der Segelyacht direkt zum Strand schwimmen und kleinen Spaziergang wagen.',
           },
           {
             name: 'Hvar',
@@ -143,25 +172,32 @@ export const packages: Package[] = [
           },
           {
             name: 'Vis',
-            text: 'Die ehemalige Militärinsel ist heute eines der beliebtesten Reiseziele in der Adria. Vis wurde erst 1989 dem Tourismus zugänglich gemacht. Die zwei großen Orte am Meer sind die Stadt Vis auf der Nordseite und Komiza auf der Westseite. Vis Stadt besitzt neben einem Militärmuseum auch einen ehemaligen U-Boot Bunker. Erkundet mit einem Motorroller die gesamte Insel auf den gut ausgebauten Straßen. Vis war auch Schauplatz der berühmten Seeschlacht von Lissa zwischen Italien und Österreich im 19. Jhdt. Tauchschulen auf Vis bieten Ausflüge zu Schiffswracks und anderen spektakulären Unterwasserobjekten an.',
+            text: 'Die ehemalige Militärinsel ist heute eines der beliebtesten Reiseziele in der Adria. Vis wurde erst 1989 dem Tourismus zugänglich gemacht. Die zwei großen Orte am Meer sind die Stadt Vis auf der Nordseite und Komiža auf der Westseite. Vis Stadt besitzt neben einem Militärmuseum auch einen ehemaligen U-Boot Bunker. Erkundet mit einem Motorroller die gesamte Insel auf den gut ausgebauten Straßen. Vis war auch Schauplatz der berühmten Seeschlacht von Lissa zwischen Italien und Österreich im 19. Jhdt. Tauchschulen auf Vis bieten Ausflüge zu Schiffswracks und anderen spektakulären Unterwasserobjekten an.',
           },
           {
-            name: 'Bisevo / Blaue Grotte',
-            text: 'Auf Bisevo befindet sich eines der schönsten Naturattraktionen der Route - die blaue Grotte. Fahr mit dem Beiboot in die Naturhöhle, die ein seltenes Farbschauspiel bietet. Das Sonnenlicht scheint durch das kristallklare Wasser in die Höhle. Die Höhle ist bis zu 15 Meter hoch, der Eingang jedoch nur wenige Meter, sodass du die Höhle mit dem Beiboot selbst erkunden und das bläuliche Farbenspiel bestaunen kannst. Wetterbedingt kann die Route angepasst werden.',
+            name: 'Biševo: Blaue Grotte (wetterabhängig)',
+            text: 'Auf Biševo befindet sich eines der schönsten Naturattraktionen der Route - die blaue Grotte. Fahr mit dem Beiboot in die Naturhöhle, die ein seltenes Farbschauspiel bietet. Das Sonnenlicht scheint durch das kristallklare Wasser in die Höhle. Die Höhle ist bis zu 15 Meter hoch, der Eingang jedoch nur wenige Meter, sodass du die Höhle mit dem Beiboot selbst erkunden und das bläuliche Farbenspiel bestaunen kannst. Ob die Grotte angefahren werden kann, hängt von Wind und Wellen ab.',
+          },
+          {
+            name: 'Šolta',
+            text: 'Auf dem Rückweg nach Split bleibt Zeit für eine ruhige Bucht auf Šolta: noch einmal baden und den letzten Abend an Bord genießen.',
           },
         ],
       },
     ],
-    accommodations: [SEGELYACHT_UNTERKUNFT, KATAMARAN_UNTERKUNFT],
+    accommodations: [DALMATIEN_SEGELYACHT, DALMATIEN_KATAMARAN],
+    // Nur die Kernfakten (Briefing Nr. 22); alles Weitere zur Anreise kommt nach der Buchung per E-Mail (Nr. 42)
     arrival: {
-      heading: 'Anreise zum Ausgangshafen',
+      heading: 'Anreise',
       paragraphs: [
-        'Die Marinas in der Nähe von Split sind per Flugzeug (Flghf. Split-Trogir) und mit dem Auto durch die nahegelegene Autobahn A1 von Wien (7,5h) / München (9h) oder mit dem Bus bequem zu erreichen. Wir helfen gerne bei der Planung!',
+        'Anreise über den Flughafen Split, von dort sind es höchstens 30 Minuten zur Marina.',
+        'Check-in ist immer um 17 Uhr.',
+        'Ein Transfer vom Flughafen ist zubuchbar.',
       ],
     },
     hints: [
       'In Kroatien gilt der €uro',
-      'Nicht im Basispreis inkludiert sind Endreinigung (ca. €40,- pro Person), Spritverbrauch, fakultative Ausflüge, Anlegegebühren in Fremdhäfen, kroatische Kurtaxe, persönliche Ausgaben und Reiseversicherungen sowie Trinkgelder jeglicher Art.',
+      'Nicht im Basispreis inkludiert sind Endreinigung (50 € pro Person), Spritverbrauch, fakultative Ausflüge, Anlegegebühren in Fremdhäfen, kroatische Kurtaxe, persönliche Ausgaben und Reiseversicherungen sowie Trinkgelder jeglicher Art.',
       'Skipper wird von der Bordkassa mitverpflegt.',
       'Kroatien ist Teil des Schengen-Raums. Für die Crewliste brauchst du einen gültigen Reisepass oder Personalausweis.',
       'Änderungen vorbehalten',
@@ -173,7 +209,7 @@ export const packages: Package[] = [
         baseIncludes: ['Yacht', 'Skipper'],
         notes: [
           '*Mindestteilnehmer zur Durchführung: 4 Personen (6 für Katamarane). Für Einzelreisende oder 2 Personen: Mitsegler in der Yacht-Urlaub Törnbörse finden oder Kabinenangebote ansehen.',
-          'Ohne gebuchte ZUSATZpakete sind Endreinigung (~€200,- pro Yacht) und Sprit nach Verbrauch von der Bordkassa vor Ort zu zahlen. Die Crew wird von Bordkassa mitverpflegt.',
+          'Ohne gebuchte Zusatzpakete sind Endreinigung (50 € pro Person) und Sprit nach Verbrauch über die Bordkasse vor Ort zu zahlen. Der Skipper wird über die Bordkasse mitverpflegt.',
         ],
         zusatz: [
           { name: 'Spritpauschale', price: '40', details: ['inkludiert den Spritverbrauch'] },
@@ -284,7 +320,7 @@ export const packages: Package[] = [
       {
         title: 'Deine Yacht als Unterkunft',
         paragraphs: [
-          'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigem Esstisch, größzügigen Doppelbettkabinen sowie Innennassräumen mit Dusche und WC. Das Außencockpit besticht mit Esstisch, Relaxbereich sowie Badeplattform mit Außendusche. Und wie immer gilt bei Yacht-Urlaub: Der Salon bleibt frei zur Verfügung für alle!',
+          'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigem Esstisch, großzügigen Doppelbettkabinen sowie Innennassräumen mit Dusche und WC. Das Außencockpit besticht mit Esstisch, Relaxbereich sowie Badeplattform mit Außendusche. Und wie immer gilt bei Yacht-Urlaub: Der Salon bleibt frei zur Verfügung für alle!',
         ],
         layouts: [],
         link: { label: 'Mehr Details zu Yachten', to: '/yachten' },
@@ -562,7 +598,7 @@ export const packages: Package[] = [
       {
         ...SEGELYACHT_UNTERKUNFT,
         paragraphs: [
-          'Unsere Segelyachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, größzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
+          'Unsere Segelyachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, großzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
           'Die Belegung erfolgt entsprechend den Kabinenplätzen. Der Salon bleibt frei zur Verfügung für alle!',
         ],
       },
@@ -714,7 +750,7 @@ export const packages: Package[] = [
       {
         title: 'Unsere Yachten',
         paragraphs: [
-          'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, größzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
+          'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, großzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
         ],
         layouts: [],
         link: { label: 'Mehr Details zu Yachten', to: '/yachten' },
@@ -1019,9 +1055,6 @@ export default function Packages() {
     <section style={{ background: '#f4f6f8', padding: '5rem 0' }}>
       <div className="container">
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <p style={{ color: 'var(--blue)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.6rem' }}>
-            {lang === 'en' ? 'Book directly' : 'Direkt buchbar'}
-          </p>
           <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: 'var(--navy)', marginBottom: '0.75rem' }}>
             {lang === 'en' ? 'All packages at a glance' : 'Alle Packages auf einen Blick'}
           </h2>
@@ -1087,8 +1120,8 @@ export default function Packages() {
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', alignSelf: 'flex-start' }}
                 >
                   {ONLINE_BUCHBAR.has(pkg.id)
-                    ? (lang === 'en' ? '▶ DATES & PRICES' : '▶ TERMINE & PREISE')
-                    : (lang === 'en' ? '▶ TO THE OFFER' : '▶ ZUM ANGEBOT')}
+                    ? (lang === 'en' ? 'Dates & prices' : 'Termine & Preise')
+                    : (lang === 'en' ? 'To the offer' : 'Zum Angebot')}
                 </Link>
               </div>
             </m.div>

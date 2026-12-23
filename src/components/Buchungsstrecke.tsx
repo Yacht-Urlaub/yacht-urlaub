@@ -56,7 +56,7 @@ const T = {
     schritte: ['Termin', 'Yacht & Extras', 'Kontakt', 'Prüfen'],
     dauer: 'Dauer', tage: 'Tage', personen: 'Personen', person: 'Person',
     proPerson: 'p.P.', ab: 'ab', laden: 'Termine werden geladen …',
-    fehlerLaden: 'Die Termine konnten gerade nicht geladen werden.', nochmal: 'Erneut versuchen',
+    fehlerLaden: 'Termine auf Anfrage: Gerade können wir keine freien Termine anzeigen. Schreib uns, wir finden einen Termin für euch.', nochmal: 'Erneut versuchen', anfragen: 'Unverbindlich anfragen',
     keinTermin: (n: number) => `In diesem Monat gibt es keinen Starttag für ${n} Tage.`,
     nurMit: (l: string) => `nur mit ${l} Tagen`, stattdessen: (n: number) => `Stattdessen ${n} Tage`,
     nichtMit: (d: string, n: number) => `Ab ${d} ist keine Reise mit ${n} Tagen möglich, weil der Abreisetag nicht passt. Mit dieser Dauer geht es:`,
@@ -72,13 +72,13 @@ const T = {
     agb: ['Ich habe die ', 'AGB', ' und die ', 'Datenschutzerklärung', ' gelesen und stimme zu.'],
     pflicht: 'Bitte alle Pflichtfelder ausfüllen.', emailFalsch: 'Bitte eine gültige E-Mail-Adresse eingeben.', agbFehlt: 'Bitte den AGB zustimmen.',
     termin: 'Termin', reise: 'Reisepreis inkl. gewählter Extras', gesamt: 'Gesamtpreis', anzahlung: 'Anzahlung', rest: 'Rest bis 4 Wochen vor Reisebeginn',
-    zahlungHinweis: 'Die Anzahlung zahlen Sie nach der Buchung online mit Karte über Stripe oder per Überweisung. Bei Online-Zahlung kann ein Zahlungsaufschlag anfallen, der vor dem Bezahlen angezeigt wird.',
+    zahlungHinweis: 'Die Anzahlung zahlst du nach der Buchung online mit Karte über Stripe oder per Überweisung. Bei Online-Zahlung kann ein Zahlungsaufschlag anfallen, der vor dem Bezahlen angezeigt wird.',
     gebuchtVon: 'Gebucht von', weiter: 'Weiter', zurueck: 'Zurück', buchen: 'Verbindlich buchen', buchtGerade: 'Buchung läuft …',
     preisLaedt: 'Preis wird berechnet …', teilen: 'Termin mit der Crew teilen', geteilt: 'Link kopiert',
-    danke: (n: string) => `Vielen Dank, ${n}! Ihre Buchung ist eingegangen.`, bestaetigungMail: (e: string) => `Die Bestätigung geht an ${e}.`,
-    buchungsnr: 'Buchungsnummer', bezahlen: 'Anzahlung jetzt bezahlen', ueberweisung: 'Lieber per Überweisung? Schreiben Sie uns kurz, wir schicken Ihnen die Bankdaten.',
-    teilweise: 'Ihre Buchung ist angelegt. Den Zahlungslink schicken wir Ihnen per E-Mail.',
-    fragen: 'Fragen? Wir sind für Sie da.', sandbox: 'Testumgebung: Diese Buchung ging an die Planyo-Sandbox und ist nicht echt.',
+    danke: (n: string) => `Vielen Dank, ${n}! Deine Buchung ist eingegangen.`, bestaetigungMail: (e: string) => `Die Bestätigung geht an ${e}.`,
+    buchungsnr: 'Buchungsnummer', bezahlen: 'Anzahlung jetzt bezahlen', ueberweisung: 'Lieber per Überweisung? Schreib uns kurz, wir schicken dir die Bankdaten.',
+    teilweise: 'Deine Buchung ist angelegt. Den Zahlungslink schicken wir dir per E-Mail.',
+    fragen: 'Fragen? Wir sind für dich da.', sandbox: 'Testumgebung: Diese Buchung ging an die Planyo-Sandbox und ist nicht echt.',
     weitere: 'Neue Buchung beginnen',
     agbPfad: '/agb', dsPfad: '/datenschutz',
   },
@@ -87,7 +87,7 @@ const T = {
     schritte: ['Dates', 'Yacht & extras', 'Contact', 'Review'],
     dauer: 'Duration', tage: 'days', personen: 'Guests', person: 'guest',
     proPerson: 'pp', ab: 'from', laden: 'Loading dates …',
-    fehlerLaden: 'The dates could not be loaded right now.', nochmal: 'Try again',
+    fehlerLaden: 'Dates on request: we can’t show available dates right now. Drop us a line and we’ll find dates for you.', nochmal: 'Try again', anfragen: 'Ask without obligation',
     keinTermin: (n: number) => `No start date for ${n} days in this month.`,
     nurMit: (l: string) => `only ${l} days`, stattdessen: (n: number) => `${n} days instead`,
     nichtMit: (d: string, n: number) => `A ${n}-day trip is not possible from ${d} because the return day does not fit. Available instead:`,
@@ -439,7 +439,7 @@ function SchrittTermin({ lang, kal, kalFehler, onNochmal, z, setZ, setA, hinweis
 }) {
   const t = T[lang]
   const a = z.auswahl
-  if (kalFehler) return <div className="bs-hinweis"><p>{t.fehlerLaden}</p><button type="button" className="btn btn-primary" onClick={onNochmal}>{t.nochmal}</button></div>
+  if (kalFehler) return <div className="bs-hinweis"><p>{t.fehlerLaden}</p><div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}><a href="#kontakt" className="btn btn-primary">{t.anfragen}</a><a href="tel:+4319971582" className="btn btn-ghost">+43 1 997 15 82</a><a href="https://wa.me/436602652481" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">WhatsApp</a><button type="button" className="btn btn-ghost" onClick={onNochmal}>{t.nochmal}</button></div></div>
   if (!kal || !z.monat) return <p className="bs-laedt">{t.laden}</p>
 
   const monate = [...new Set(Object.keys(kal.tage).map((d) => d.slice(0, 7)))].sort()

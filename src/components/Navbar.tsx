@@ -217,29 +217,31 @@ export default function Navbar() {
           </div>
         </nav>
 
-        {/* Mobile hamburger */}
-        <button
-          className="mobile-nav-toggle"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          style={{ display: 'none', background: 'none', border: 'none', color: '#fff', fontSize: '1.5rem', cursor: 'pointer' }}
-        >
-          {mobileOpen ? '✕' : '☰'}
-        </button>
+        {/* Mobile: Menü-Knopf, Sprachumschalter ganz rechts (Briefing PR 108 Nr. 29) */}
+        <div className="mobile-nav-toggle" style={{ display: 'none', alignItems: 'center', gap: '10px' }}>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={lang === 'en' ? 'Menu' : 'Menü'} aria-expanded={mobileOpen}
+            style={{ background: 'none', border: 'none', color: '#fff', fontSize: '1.5rem', cursor: 'pointer' }}
+          >
+            {mobileOpen ? '✕' : '☰'}
+          </button>
+          <div style={{ display: 'flex', gap: '4px' }}>
+            {(['de', 'en'] as const).map(l => (
+              <button key={l} onClick={() => { switchTo(l); setMobileOpen(false) }} aria-label={l === 'de' ? 'Deutsch' : 'English'} style={{
+                background: lang === l ? 'rgba(255,255,255,0.12)' : 'none',
+                border: `1px solid rgba(255,255,255,${lang === l ? 0.5 : 0.2})`,
+                color: lang === l ? '#fff' : 'rgba(255,255,255,0.6)',
+                padding: '4px 8px', fontSize: '0.72rem', cursor: 'pointer', borderRadius: '2px',
+              }}>{l.toUpperCase()}</button>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Mobile menu */}
       {mobileOpen && (
         <div style={{ background: 'var(--navy)', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-          <div style={{ display: 'flex', gap: '8px', padding: '14px 20px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-            {(['de', 'en'] as const).map(l => (
-              <button key={l} onClick={() => { switchTo(l); setMobileOpen(false) }} style={{
-                background: lang === l ? 'rgba(255,255,255,0.12)' : 'none',
-                border: `1px solid rgba(255,255,255,${lang === l ? 0.5 : 0.2})`,
-                color: lang === l ? '#fff' : 'rgba(255,255,255,0.5)',
-                padding: '6px 14px', fontSize: '0.78rem', cursor: 'pointer', borderRadius: '3px',
-              }}>{l.toUpperCase()}</button>
-            ))}
-          </div>
           {nav.map(item => {
             const expanded = mobileCat === item.label
             const closeMenu = () => { setMobileOpen(false); setMobileCat(null) }
@@ -267,7 +269,7 @@ export default function Navbar() {
       <style>{`
         @media (max-width: 1024px) {
           .desktop-nav { display: none !important; }
-          .mobile-nav-toggle { display: block !important; }
+          .mobile-nav-toggle { display: flex !important; }
         }
         @media (max-width: 1150px) and (min-width: 1025px) {
           .logo-full { display: none !important; }

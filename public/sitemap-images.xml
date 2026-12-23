@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.yacht-urlaub.net/</loc>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/segeln-in-dalmatien-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Karibik-BVI/gallery/sandy-cay-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/gallery/navajo-bucht-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Karibik-Grenadinen/gallery/tobago-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Kornaten/kornaten-bucht-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Istrien/gallery/istrien-rab-card-800.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/sehnsucht-durchatmen.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/sehnsucht-freunde.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/sehnsucht-natur.webp</image:loc></image:image>
@@ -12,12 +18,6 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/tag-4-abend.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/startseite/tag-5-sonnenuntergang.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/Bewertungen/Google5star.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/segeln-in-dalmatien-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Karibik-BVI/gallery/sandy-cay-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/gallery/navajo-bucht-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Karibik-Grenadinen/gallery/tobago-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Kornaten/kornaten-bucht-card.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Istrien/gallery/istrien-rab-card-800.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/news/porto-heli-monemvasia.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/events/sail-into-the-seasons-2026/rueckblick-titel-2.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/news/charter-modelle-2027-card.webp</image:loc></image:image>
@@ -1190,7 +1190,6 @@
   <url>
     <loc>https://www.yacht-urlaub.net/packages/dalmatien/</loc>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/split.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/dalmatien_route.png</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/dalmatien_gallery5.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/WP_20150818_003.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/milna.jpg</image:loc></image:image>
@@ -1200,13 +1199,18 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/Split%201.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/Zielgruppen/Freunde%20im%20Wasser.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/Makarska%20Kai.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten-original/monohull/51er_vor_Split.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten-original/monohull/Saloontisch.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/41Cr.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/1515592333.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/55Cr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten-original/katamaran/bali-4.5-2-.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten-original/katamaran/Lagoon_400_S2_6.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20380.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20400%20S2%20skizze.png</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20450-4.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/yachten/Lagoon%20620-6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/dalmatien_route.png</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/Bewertungen/Google5star.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/split-1-1200x675.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/dalmatien/gallery/split-1-1200x900.jpg</image:loc></image:image>

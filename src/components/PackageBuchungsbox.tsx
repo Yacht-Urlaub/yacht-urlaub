@@ -11,7 +11,7 @@ import { ladeKalender, type Kalender } from '../lib/planyo'
 const T = {
   de: {
     ab: 'ab', pp: 'p. P.', tage: 'Tage', personen: 'Personen', gesamt: 'Gesamtpreis', anzahlung: 'Anzahlung',
-    deineReise: 'Ihre Reise', waehlen: 'Termin wählen', weiter: 'Weiter zur Buchung', termine: 'Termine & Preise',
+    deineReise: 'Deine Reise', waehlen: 'Termine & Preise', weiter: 'Weiter zur Buchung', termine: 'Termine & Preise',
     planyo: 'Freie Termine und Preise live aus unserem Buchungssystem',
     v: [
       ['Nur 25 % Anzahlung', 'Rest bis 4 Wochen vor Reisebeginn'],
@@ -20,11 +20,11 @@ const T = {
       ['Persönliche Beratung', 'Mo–Fr 10–19 Uhr, Sa 13–17 Uhr'],
     ],
     tel: 'Anrufen', wa: 'WhatsApp',
-    naechste: 'Nächste freie Termine', woche: '7 Tage', alle: 'Alle Termine', laedt: 'Termine werden geladen …', plaetze: (n: number) => `noch ${n} Plätze`,
+    naechste: 'Nächste freie Termine', woche: '7 Tage', anfrage: 'Termine auf Anfrage', anfrageText: 'Gerade können wir keine freien Termine anzeigen. Schreib uns, wir finden einen Termin für euch.', anfrageKnopf: 'Unverbindlich anfragen', alle: 'Alle Termine', laedt: 'Termine werden geladen …', plaetze: (n: number) => `noch ${n} Plätze`,
   },
   en: {
     ab: 'from', pp: 'p. p.', tage: 'days', personen: 'people', gesamt: 'Total', anzahlung: 'Deposit',
-    deineReise: 'Your trip', waehlen: 'Choose dates', weiter: 'Continue booking', termine: 'Dates & prices',
+    deineReise: 'Your trip', waehlen: 'Dates & prices', weiter: 'Continue booking', termine: 'Dates & prices',
     planyo: 'Available dates and prices live from our booking system',
     v: [
       ['Only 25 % deposit', 'balance due 4 weeks before departure'],
@@ -33,7 +33,7 @@ const T = {
       ['Personal advice', 'Mon–Fri 10am–7pm, Sat 1–5pm (CET)'],
     ],
     tel: 'Call', wa: 'WhatsApp',
-    naechste: 'Next available dates', woche: '7 days', alle: 'All dates', laedt: 'Loading dates …', plaetze: (n: number) => `${n} places left`,
+    naechste: 'Next available dates', woche: '7 days', anfrage: 'Dates on request', anfrageText: 'We can’t show available dates right now. Drop us a line and we’ll find dates for you.', anfrageKnopf: 'Ask without obligation', alle: 'All dates', laedt: 'Loading dates …', plaetze: (n: number) => `${n} places left`,
   },
 }
 
@@ -121,7 +121,9 @@ export function BuchungsLeiste({ pkg, ab }: { pkg: string; ab: string }) {
       const el = document.getElementById('buchen')
       if (!el) return setSichtbar(false)
       const r = el.getBoundingClientRect()
-      setSichtbar(window.scrollY > 320 && (r.bottom < 0 || r.top > window.innerHeight))
+      const hero = document.querySelector('.pl-hero')
+      const nachHero = hero ? hero.getBoundingClientRect().bottom < 0 : window.scrollY > 320
+      setSichtbar(nachHero && (r.bottom < 0 || r.top > window.innerHeight))
     }
     pruefen()
     window.addEventListener('scroll', pruefen, { passive: true })
@@ -151,14 +153,15 @@ const wt = (s: string, lang: Lang) =>
   new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'de-AT', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(s + 'T00:00:00Z'))
 
 /** Oben auf der Seite: die nächsten buchbaren 7-Tage-Termine mit Preis aus Planyo. Klick übernimmt den Termin in die Strecke. */
-export function NaechsteTermine({ pkg }: { pkg: string }) {
+export function NaechsteTermine({ pkg, ohneErsatz = false }: { pkg: string; ohneErsatz?: boolean }) {
   const lang = useLang()
   const t = T[lang]
   const [kal, setKal] = useState<Kalender | null>(null)
+  const [fehler, setFehler] = useState(false)
   useEffect(() => {
     if (window.__PRERENDER__) return
     let aktiv = true
-    ladeKalender(pkg, lang).then((k) => { if (aktiv) setKal(k) }).catch(() => {})
+    ladeKalender(pkg, lang).then((k) => { if (aktiv) setKal(k) }).catch(() => { if (aktiv) setFehler(true) })
     return () => { aktiv = false }
   }, [pkg, lang])
   const heute = new Date().toISOString().slice(0, 10)
@@ -169,7 +172,19 @@ export function NaechsteTermine({ pkg }: { pkg: string }) {
     window.dispatchEvent(new CustomEvent<TerminWahl>(WAHL_EVENT, { detail: { pkg, start, dauer: 7 } }))
     requestAnimationFrame(zurStrecke)
   }
-  if (kal && termine.length === 0) return null
+  // Briefing Nr. 2: lädt das Buchungsmodul keine Termine, steht ein Hinweis mit Kontaktweg statt einer Lücke
+  if (fehler || (kal && termine.length === 0)) {
+    // Steht die Buchungsstrecke direkt darunter, zeigt sie den Hinweis selbst (nicht doppelt)
+    if (ohneErsatz) return null
+    return (
+      <div className="pv-termine pv-termine-anfrage" data-track-visible="dates_on_request">
+        <p>{t.anfrage}</p>
+        <span style={{ color: 'var(--gray)', fontSize: '0.88rem', flex: '1 1 260px' }}>{t.anfrageText}</span>
+        <a href="#kontakt" className="btn btn-primary">{t.anfrageKnopf}</a>
+        <Kontaktwege />
+      </div>
+    )
+  }
   return (
     <div className="pv-termine" data-track-visible="next_dates">
       <p className="pv-termine-titel">{t.naechste} <span>· {t.woche}, {t.pp}</span></p>
@@ -196,6 +211,7 @@ export function NaechsterTermin({ pkg }: { pkg: string }) {
   const lang = useLang()
   const [an, setAn] = useState(false)
   const [kal, setKal] = useState<Kalender | null>(null)
+  const [fehler, setFehler] = useState(false)
   const [el, setEl] = useState<HTMLElement | null>(null)
   useEffect(() => {
     if (!el || window.__PRERENDER__) return
@@ -206,7 +222,7 @@ export function NaechsterTermin({ pkg }: { pkg: string }) {
   useEffect(() => {
     if (!an) return
     let aktiv = true
-    ladeKalender(pkg, lang).then((k) => { if (aktiv) setKal(k) }).catch(() => {})
+    ladeKalender(pkg, lang).then((k) => { if (aktiv) setKal(k) }).catch(() => { if (aktiv) setFehler(true) })
     return () => { aktiv = false }
   }, [an, pkg, lang])
   const heute = new Date().toISOString().slice(0, 10)
@@ -219,7 +235,7 @@ export function NaechsterTermin({ pkg }: { pkg: string }) {
           <span>{lang === 'en' ? 'Next available' : 'Nächster freier Termin'}</span>{' '}
           <strong>{kurz(d, lang)}</strong> · {T[lang].ab} {eur(k.preis, lang)} {T[lang].pp}
         </>
-      ) : ' '}
+      ) : (fehler || kal) ? <span>{T[lang].anfrage}</span> : ' '}
     </p>
   )
 }

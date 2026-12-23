@@ -31,7 +31,7 @@ export default function HomePage() {
     ],
   }
   return (
-    <main>
+    <main className="seite-klar">
       <SEO
         title={lang === 'en' ? "Sailing Holidays & Yacht Trips with Skipper | Yacht-Holiday" : "Segelurlaub & Yachtreisen mit Skipper | Yacht-Urlaub"}
         description={lang === 'en'
@@ -40,11 +40,12 @@ export default function HomePage() {
         schema={homeSchema}
       />
       <Hero />
+      {/* Briefing PR 108 Nr. 6: Package-Karten mit Preis innerhalb von zwei Bildschirmhöhen */}
+      <Packages />
       <Sehnsucht />
       <EinTagAnBord />
       <Bewertungen />
       <ToernFinder />
-      <Packages />
       <News />
       <SektionTeaser />
       <Partner />

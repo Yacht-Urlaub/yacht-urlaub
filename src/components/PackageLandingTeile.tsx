@@ -22,29 +22,29 @@ function waLink(lang: 'de' | 'en', titel: string) {
 const T = {
   de: {
     google: 'Google-Rezension', mehr: 'Weiterlesen', weniger: 'Weniger', station: 'Station',
-    verlauf: 'Ihre Woche Station für Station', verlaufSub: 'So sieht die Route aus. Wind und Wetter bestimmen am Ende die Reihenfolge, Ihr Skipper plant jeden Tag mit Ihnen.',
+    verlauf: 'Deine Woche Station für Station', verlaufSub: 'So sieht die Route aus. Wind und Wetter bestimmen am Ende die Reihenfolge, dein Skipper plant jeden Tag mit euch.',
     kostenTitel: 'Was kostet meine Woche wirklich?',
-    kostenSub: 'Grundpreis plus alles, was vor Ort dazukommt, pro Person gerechnet. Stellen Sie ein, wie viele Sie an Bord sind.',
+    kostenSub: 'Grundpreis plus alles, was vor Ort dazukommt, pro Person gerechnet. Stell ein, wie viele ihr an Bord seid.',
     personen: 'Personen an Bord', grund: 'Grundpreis (Yacht + Skipper)', reinigung: 'Endreinigung',
     sprit: 'Sprit', spritPausch: 'Spritpauschale, vorab buchbar', spritFaq: 'Richtwert bei Segelyachten',
     liege: 'Liegegebühren', liegePausch: 'Gebühren-Package, vorab buchbar', liegeFaq: 'Marina, Hafen oder Bucht: ca. 0–120 € pro Nacht und Yacht, geteilt',
     proviant: 'Proviant & Essen', proviantFaq: 'je nach Crew, Richtwert',
     proYacht: (b: string) => `${b} pro Yacht, geteilt`, proPerson: 'pro Person',
-    summe: 'Ihre Woche, realistisch', pp: 'pro Person',
-    hinweis: 'Richtwerte aus den Hinweisen dieses Packages und unseren FAQ. Verbindlich ist der Preis bei der Buchung. Sprit, Liegegebühren und Proviant zahlen Sie gemeinsam über die Bordkasse, außer Sie buchen die Pauschalen. Nicht enthalten: Anreise, Ausflüge, lokale Abgaben und Trinkgeld.',
+    summe: 'Deine Woche, realistisch', pp: 'pro Person', bei: (n: number) => `bei ${n} Personen an Bord`,
+    hinweis: 'Richtwerte aus den Hinweisen dieses Packages und unseren FAQ. Verbindlich ist der Preis bei der Buchung. Sprit, Liegegebühren und Proviant zahlt ihr gemeinsam über die Bordkasse, außer ihr bucht die Pauschalen. Nicht enthalten: Anreise, Ausflüge, lokale Abgaben und Trinkgeld.',
     alleFaq: 'Alle Kosten im Detail (FAQ)', faqPfad: '/faq',
     schritteTitel: 'So einfach geht’s',
     schritte: (direkt: boolean): [string, string][] => [
-      ['Termin wählen', direkt ? 'Freie Termine und Preise sehen Sie live im Kalender. Gebucht wird direkt online.' : 'Im Buchungskalender sehen Sie freie Termine und Preise und buchen direkt online.'],
-      direkt ? ['25 % anzahlen', 'Mit der Anzahlung ist Ihre Reise fix. Der Rest ist 4 Wochen vor Reisebeginn fällig.']
-        : ['Anzahlung leisten', 'Sie erhalten die Bestätigung als Rechnung. Mit der ersten Zahlung (üblicherweise 25 %) ist Ihre Yacht fix gebucht.'],
-      ['Vorbesprechung, dann an Bord', '2–3 Monate vor Reisebeginn bekommen Sie Packliste und alle Infos. Am Starttag übernehmen Sie mit Ihrem Skipper die Yacht.'],
+      ['Termin wählen', direkt ? 'Freie Termine und Preise siehst du live im Kalender. Gebucht wird direkt online.' : 'Im Buchungskalender siehst du freie Termine und Preise und buchst direkt online.'],
+      direkt ? ['25 % anzahlen', 'Mit der Anzahlung ist deine Reise fix. Der Rest ist 4 Wochen vor Reisebeginn fällig.']
+        : ['Anzahlung leisten', 'Du bekommst die Bestätigung als Rechnung. Mit der ersten Zahlung (üblicherweise 25 %) ist deine Yacht fix gebucht.'],
+      ['Vorbesprechung, dann an Bord', '2–3 Monate vor Reisebeginn bekommst du Packliste und alle Infos. Am Starttag übernehmt ihr mit eurem Skipper die Yacht.'],
     ],
     faqTitel: 'Fragen, die uns oft gestellt werden', zuZweit: 'Wir sind nur zu zweit oder allein. Geht das?',
-    kleinDazu: (kabine: string | null) => `Ja. Gesegelt wird ab 4 Personen. Buchen Sie für 1 bis 3 Personen, werden weitere Mitreisende dazugebucht und Sie segeln gemeinsam.${kabine ? ` Wer eine Kabine für sich möchte, wählt die Einzelkabine (zzgl. € ${kabine},- pro Person).` : ''}`,
-    kleinKabinen: (kat: boolean) => `Eine Yacht startet ab 4 Personen${kat ? ' (Katamaran ab 6)' : ''}. Allein oder zu zweit buchen Sie am besten einzelne Plätze über unsere Kabinenangebote.`,
+    kleinDazu: (kabine: string | null) => `Ja. Gesegelt wird ab 4 Personen. Buchst du für 1 bis 3 Personen, werden weitere Mitreisende dazugebucht und ihr segelt gemeinsam.${kabine ? ` Wer eine Kabine für sich möchte, wählt die Einzelkabine (zzgl. € ${kabine},- pro Person).` : ''}`,
+    kleinKabinen: (kat: boolean) => `Eine Yacht startet ab 4 Personen${kat ? ' (Katamaran ab 6)' : ''}. Allein oder zu zweit buchst du am besten einzelne Plätze über unsere Kabinenangebote.`,
     kabinenLink: 'Zu den Kabinenangeboten', kabinenPfad: '/kabinen',
-    frage: 'Ihre Frage ist nicht dabei?', frageWa: 'Schreiben Sie uns auf WhatsApp', frageKurz: 'Frage per WhatsApp',
+    frage: 'Deine Frage ist nicht dabei?', frageWa: 'Schreib uns auf WhatsApp', frageKurz: 'Frage per WhatsApp',
   },
   en: {
     google: 'Google review, translated from German', mehr: 'Read more', weniger: 'Show less', station: 'Stop',
@@ -56,7 +56,7 @@ const T = {
     liege: 'Mooring fees', liegePausch: 'fees package, bookable in advance', liegeFaq: 'marina, harbour or bay: approx. €0–120 per night and yacht, shared',
     proviant: 'Provisions & food', proviantFaq: 'depends on the crew, guide value',
     proYacht: (b: string) => `${b} per yacht, shared`, proPerson: 'per person',
-    summe: 'Your week, realistically', pp: 'per person',
+    summe: 'Your week, realistically', pp: 'per person', bei: (n: number) => `with ${n} people on board`,
     hinweis: 'Guide values from this package’s notes and our FAQ. The price at booking is binding. Fuel, mooring fees and provisions are paid together from the onboard kitty unless you book the flat rates. Not included: travel, excursions, local taxes and tips.',
     alleFaq: 'All costs in detail (FAQ)', faqPfad: '/en/faq',
     schritteTitel: 'It’s this easy',
@@ -196,8 +196,8 @@ export function KostenRechner({ pkgDe, ab }: { pkgDe: Package; ab: string }) {
           </div>
         ))}
         <div className="summe">
-          <dt>{t.summe}<small>{t.pp}</small></dt>
-          <dd>{lang === 'en' ? 'approx. ' : 'ca. '}{spanne(von, bis, lang)}</dd>
+          <dt>{t.summe}<small>{t.pp} · {t.bei(n)}</small></dt>
+          <dd aria-live="polite">{lang === 'en' ? 'approx. ' : 'ca. '}{spanne(von, bis, lang)}</dd>
         </div>
       </dl>
       <p className="pl-kosten-hinweis">{t.hinweis} <Link to={t.faqPfad}>{t.alleFaq} »</Link></p>

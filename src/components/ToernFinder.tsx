@@ -19,14 +19,14 @@ const TAG: Record<Wer | Art, string | null> = { familie: 'Familie', freunde: 'Fr
 
 const T = {
   de: {
-    kicker: 'Törn-Finder', titel: 'Welcher Törn passt zu Ihnen?', sub: 'Drei Fragen, dann zeigen wir Ihnen passende Reisen.',
-    f1: 'Wer kommt mit?', f2: 'Wohin zieht es Sie?', f3: 'Wie soll sich die Woche anfühlen?',
+    kicker: 'Törn-Finder', titel: 'Welcher Törn passt zu dir?', sub: 'Drei Fragen, dann zeigen wir dir passende Reisen.',
+    f1: 'Wer kommt mit?', f2: 'Wohin zieht es dich?', f3: 'Wie soll sich die Woche anfühlen?',
     a1: { familie: 'Familie mit Kindern', freunde: 'Freundesgruppe', zweit: 'Zu zweit oder allein' },
     a2: { mittelmeer: 'Mittelmeer, kurze Anreise', karibik: 'Karibik, Fernreise', egal: 'Ist mir egal' },
     a3: { einsteiger: 'Erstes Mal segeln', entdecken: 'Inseln entdecken', luxus: 'Komfort & Luxus' },
-    ergebnis: 'Das passt zu Ihnen', neu: 'Neu starten', zurueck: 'Zurück', ab: 'ab', pp: 'p. P.', ansehen: 'Ansehen',
+    ergebnis: 'Das passt zu dir', neu: 'Neu starten', zurueck: 'Zurück', ab: 'ab', pp: 'p. P.', ansehen: 'Ansehen',
     art: { familie: 'Alle Familientörns', freunde: 'Alle Törns mit Freunden', einsteiger: 'Törns für Einsteiger', luxus: 'Luxury-Törns', zweit: 'Kabinenangebote ansehen' },
-    zweitHinweis: 'Die Packages starten ab 4 Personen. Allein oder zu zweit buchen Sie einzelne Plätze in unseren Kabinenangeboten oder segeln mit anderen Gästen mit.',
+    zweitHinweis: 'Die Packages starten ab 4 Personen. Allein oder zu zweit buchst du einzelne Plätze in unseren Kabinenangeboten oder segeln mit anderen Gästen mit.',
     pfade: { familie: '/toerns/familien', freunde: '/toerns/freunde', einsteiger: '/toerns/einsteiger', luxus: '/toerns/luxury', zweit: '/kabinen' },
   },
   en: {

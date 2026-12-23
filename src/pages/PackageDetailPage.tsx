@@ -20,6 +20,8 @@ import { PACKAGE_SCHEMA_IMAGES } from '../data/packageSchemaImages'
 import { PACKAGE_LANDING } from '../data/packageLanding'
 import { PackageBewertung, Reiseverlauf, KostenRechner, SoEinfach, PackageFaq, WaKurz } from '../components/PackageLandingTeile'
 import type { ProductInput } from '../lib/productSchema'
+import { FaktenZeile, Einsteiger, Belegung, Nebenkosten, Storno, UnterlagenHinweis, DirektSubnav } from '../components/DirektSeite'
+import { ENDREINIGUNG } from '../data/packageLanding'
 
 // Planyo-Blanko-Buchungslinks pro Package (wie Originalseite yacht-urlaub.net)
 const PLANYO_CAL = '46954'
@@ -141,6 +143,10 @@ function HeaderVideo({ basis }: { basis: string }) {
   )
 }
 
+// Realistische Spanne pro Person inkl. Nebenkosten (Briefing PR 108 Nr. 12, Werte von Manuel)
+const REALISTISCH: Record<string, [number, number]> = { dalmatien: [850, 1240] }
+const tsd = (n: number, lang: 'de' | 'en') => n.toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')
+
 const h2Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)', marginBottom: '1.25rem' } as const
 
 // Sidebar-Bild + Partnerlogo pro Package (wie auf der Originalseite)
@@ -180,20 +186,20 @@ function AddonCard({ addon }: { addon: Addon }) {
   )
 }
 
-function PriceBlockSection({ block, bookingUrl, track }: { block: PriceBlock; bookingUrl: string | null; track?: Record<string, unknown> }) {
+function PriceBlockSection({ block, bookingUrl, track, direkt = false }: { block: PriceBlock; bookingUrl: string | null; track?: Record<string, unknown>; direkt?: boolean }) {
   const lang = useLang()
   const s = L[lang]
   return (
     <div data-track-visible="price_table" style={{ marginBottom: '3rem' }}>
-      <h2 style={{ ...h2Style, marginBottom: '0.25rem' }}>{s.prices}</h2>
+      {!direkt && <h2 style={{ ...h2Style, marginBottom: '0.25rem' }}>{s.prices}</h2>}
       {block.label && <p style={{ color: 'var(--gray)', fontSize: '0.95rem', fontWeight: 600, marginBottom: '1.25rem' }}>{block.label}</p>}
 
       {/* Basis-Preis */}
       <div style={{ background: 'var(--navy)', color: '#fff', borderRadius: '6px', padding: '2rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2rem', marginTop: '1rem', marginBottom: '1rem' }}>
         <div>
-          <p style={{ fontSize: '0.8rem', letterSpacing: '0.12em', textTransform: 'uppercase', opacity: 0.8, marginBottom: '0.2rem' }}>{s.base}</p>
+          <p style={direkt ? { fontSize: '0.9rem', opacity: 0.85, marginBottom: '0.2rem' } : { fontSize: '0.8rem', letterSpacing: '0.12em', textTransform: 'uppercase', opacity: 0.8, marginBottom: '0.2rem' }}>{s.base}</p>
           <p style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.6rem', fontWeight: 700, lineHeight: 1 }}>{s.from} € {block.base},-</p>
-          <p style={{ fontSize: '0.85rem', opacity: 0.85, marginTop: '0.3rem' }}>{s.pp}*</p>
+          <p style={{ fontSize: '0.85rem', opacity: 0.85, marginTop: '0.3rem' }}>{s.pp}{direkt ? '' : '*'}</p>
         </div>
         <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
           {block.baseIncludes.map(b => (
@@ -202,10 +208,10 @@ function PriceBlockSection({ block, bookingUrl, track }: { block: PriceBlock; bo
             </li>
           ))}
         </ul>
-        <BookNowButton track={track} bookingUrl={bookingUrl} fallbackTo={s.buchen} className="btn btn-gold" style={{ marginLeft: 'auto', fontSize: '0.85rem' }} label={lang === 'en' ? '▶ Book now!' : '▶ Jetzt buchen!'} />
+        <BookNowButton track={track} bookingUrl={bookingUrl} fallbackTo={s.buchen} className="btn btn-gold" style={{ marginLeft: 'auto', fontSize: '0.85rem' }} label={direkt ? s.termine : (lang === 'en' ? '▶ Book now!' : '▶ Jetzt buchen!')} />
       </div>
 
-      {block.notes.map(n => (
+      {!direkt && block.notes.map(n => (
         <p key={n} style={{ color: 'var(--gray)', fontSize: '0.78rem', lineHeight: 1.6, marginBottom: '0.35rem' }}>{n}</p>
       ))}
 
@@ -213,9 +219,9 @@ function PriceBlockSection({ block, bookingUrl, track }: { block: PriceBlock; bo
       {block.zusatz.length > 0 && (
         <>
           <p style={{ color: 'var(--navy)', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.06em', margin: '1.75rem 0 1rem' }}>
-            {s.zusatz}
+            {direkt ? s.zusatzD : s.zusatz}
           </p>
-          <div className="pkg-addon-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.25rem' }}>
+          <div className="pkg-addon-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${direkt ? Math.min(block.zusatz.length, 3) : 3}, 1fr)`, gap: '1.25rem' }}>
             {block.zusatz.map(a => <AddonCard key={a.name} addon={a} />)}
           </div>
         </>
@@ -225,7 +231,7 @@ function PriceBlockSection({ block, bookingUrl, track }: { block: PriceBlock; bo
       {block.premium.length > 0 && (
         <>
           <p style={{ color: 'var(--navy)', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.06em', margin: '1.75rem 0 1rem' }}>
-            {s.premium}
+            {direkt ? s.premiumD : s.premium}
           </p>
           <div className="pkg-addon-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.25rem' }}>
             {block.premium.map(a => <AddonCard key={a.name} addon={a} />)}
@@ -250,8 +256,16 @@ const L = {
     checkin: 'Start', anz: 'Anzahlung', anzW: 'Rest 4 Wochen vor Reisebeginn', tage: 'Tage',
     routeAnsehen: 'Route ansehen', subnavLabel: 'Abschnitte dieser Seite',
     nav: { ueberblick: 'Überblick', route: 'Route', eindruecke: 'Eindrücke', verlauf: 'Reiseverlauf', preise: 'Preise & Leistungen', fragen: 'Fragen' },
-    verlaufTitel: 'Ihre Woche Station für Station',
+    verlaufTitel: 'Deine Woche Station für Station',
     vertrauen: ['★ 5,0 bei Google', 'Trusted Shops 5,00', 'Skipper inklusive', 'Persönliche Beratung'],
+    // Briefing Nr. 37; die kostenfreie Storno-Frist fehlt bewusst: laut AGB § 3b gibt es keine (Rückfrage an Manuel)
+    vertrauenD: ['Seit 2013', 'Über 4.000 zufriedene Gäste', '★ 5,0 bei Google', 'Trusted Shops 5,00'],
+    realistisch: (v: string, b: string) => `realistisch ca. ${v}–${b} € p. P. inkl. Nebenkosten`, soRechnen: 'So rechnen wir',
+    zusatzD: 'Zusatzpakete, optional bei der Buchung', premiumD: 'Premiumpakete, optional bei der Buchung',
+    preiseTitel: 'Preise & Leistungen', yachtTitel: 'Deine Yacht', routeTitel: 'Die Route', ablaufTitel: 'So läuft deine Reise ab',
+    bewTitel: 'Das sagen unsere Gäste', highTitel: 'Die Highlights deiner Woche',
+    fragenTitel: 'Noch Fragen oder eigene Wünsche?', fragenSub: 'Schau dir freie Termine an oder schreib uns, wir beraten dich gern.',
+    anfragen: 'Unverbindlich anfragen', fotoAussen: 'außen', fotoSalon: 'Salon',
     bandTitel: (land: string) => `So fühlt sich eine Woche ${land.startsWith('Karibik') ? 'in der Karibik' : `in ${land}`} an` },
   en: { included: 'included:', facts: 'Facts:', route: 'The route', detail: 'Your journey details',
     map: 'Route map', maps: 'Route maps', impressions: 'Gallery', prices: 'Prices', base: 'Base price',
@@ -268,6 +282,13 @@ const L = {
     nav: { ueberblick: 'Overview', route: 'Route', eindruecke: 'Impressions', verlauf: 'Itinerary', preise: 'Prices & inclusions', fragen: 'FAQ' },
     verlaufTitel: 'Your week, stop by stop',
     vertrauen: ['★ 5.0 on Google', 'Trusted Shops 5.00', 'Skipper included', 'Personal advice'],
+    vertrauenD: ['Since 2013', 'Over 4,000 happy guests', '★ 5.0 on Google', 'Trusted Shops 5.00'],
+    realistisch: (v: string, b: string) => `realistically approx. €${v}–${b} pp incl. extras`, soRechnen: 'How we calculate',
+    zusatzD: 'Additional packages, optional when booking', premiumD: 'Premium packages, optional when booking',
+    preiseTitel: 'Prices & inclusions', yachtTitel: 'Your yacht', routeTitel: 'The route', ablaufTitel: 'How your trip works',
+    bewTitel: 'What our guests say', highTitel: 'Highlights of your week',
+    fragenTitel: 'Questions or special wishes?', fragenSub: 'Check the available dates or drop us a line, we’re happy to help.',
+    anfragen: 'Ask without obligation', fotoAussen: 'outside', fotoSalon: 'saloon',
     bandTitel: (land: string) => `What a week ${land.startsWith('Caribbean') ? 'in the Caribbean' : `in ${land}`} feels like` },
 }
 
@@ -344,7 +365,7 @@ export default function PackageDetailPage() {
   }
 
   return (
-    <main>
+    <main className={direkt ? 'seite-klar' : undefined}>
       <SEO
         title={`${pkg.title} | ${lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'}`}
         description={pkg.subtitle}
@@ -371,6 +392,17 @@ export default function PackageDetailPage() {
           </div>
           <h1 className="pl-titel">{pkg.title}</h1>
           {landing && <p className="pl-claim">{landing.claim[lang]}</p>}
+          {direkt ? (
+          <div className="pv-hero-zeile">
+            <div>
+              <p className="pv-hero-preis"><small>{s.from}</small> € {abAnzeige},- <small>{s.pp} · 7 {s.tage}</small></p>
+              {REALISTISCH[pkg.id] && (
+                <p className="dz-realistisch">{s.realistisch(tsd(REALISTISCH[pkg.id][0], lang), tsd(REALISTISCH[pkg.id][1], lang))} · <a href="#kosten">{s.soRechnen}</a></p>
+              )}
+            </div>
+            <a href={DIREKT_ANKER} className="btn btn-gold" data-track-visible="book_button" onClick={(e) => { e.preventDefault(); zurStrecke() }}>{s.termine}</a>
+          </div>
+          ) : (
           <div className="pv-hero-zeile">
             <p className="pv-hero-preis"><small>{s.from}</small> € {abAnzeige},- <small>{s.pp} · 7 {s.tage}</small></p>
             {direkt
@@ -379,13 +411,17 @@ export default function PackageDetailPage() {
             <a href="#route" className="pl-link">{s.routeAnsehen} ↓</a>
             <WaKurz titel={pkg.title} className="pl-link" />
           </div>
+          )}
           <ul className="pl-vertrauen">
-            {s.vertrauen.map((v: string) => <li key={v}>{v}</li>)}
+            {(direkt ? s.vertrauenD : s.vertrauen).map((v: string) => <li key={v}>{v}</li>)}
           </ul>
         </div>
       </section>
 
       {/* Klebende Unternavigation: Seite als Landingpage gliedern, Buchung immer einen Klick entfernt */}
+      {direkt ? (
+        <DirektSubnav ab={abAnzeige} cta={<a href={DIREKT_ANKER} className="btn btn-gold pl-subnav-cta" onClick={(e) => { e.preventDefault(); zurStrecke() }}>{s.termine}</a>} />
+      ) : (
       <nav className="pl-subnav" aria-label={s.subnavLabel}>
         <div className="container pl-subnav-innen">
           <a href="#ueberblick">{s.nav.ueberblick}</a>
@@ -400,8 +436,134 @@ export default function PackageDetailPage() {
             : <BookNowButton track={bookingTrack} bookingUrl={bookingUrl} fallbackTo={s.buchen} className="btn btn-gold pl-subnav-cta" label={s.termine} />}
         </div>
       </nav>
+      )}
 
-      {/* Main content */}
+      {/* Direktbuchung: eigene Reihenfolge laut Briefing PR 108 Nr. 24 */}
+      {direkt ? (
+      <div className="container dz-seite" style={{ padding: '3rem 20px 4rem' }}>
+        <nav aria-label="Breadcrumb" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', fontSize: '0.8rem', color: '#777', marginBottom: '1.25rem' }}>
+          <Link to={lang === 'en' ? '/en/sailing-holiday' : '/segelurlaub'} style={{ color: 'var(--blue)', fontWeight: 600 }}>{s.sailing}</Link>
+          <span aria-hidden="true">›</span>
+          <span>{pkg.title}</span>
+        </nav>
+        {eck && <FaktenZeile pkg={pkg} start={eck.start[lang]} />}
+
+        <section id="highlights" className="dz-abschnitt" aria-label={s.highTitel}>
+          <h2 style={h2Style}>{s.highTitel}</h2>
+          {landing && (
+            <div className="pl-gruende">
+              {landing.gruende.map((g, i) => (
+                <div key={i} className="pl-grund">
+                  <span className="pl-grund-nr" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{g.titel[lang]}</h3>
+                  <p>{g.text[lang]}</p>
+                </div>
+              ))}
+            </div>
+          )}
+          <div id="eindruecke" className="pl-band">
+            <div className="pl-band-kopf"><h3 style={{ ...h2Style, color: '#fff' }}>{s.bandTitel(pkg.country)}</h3></div>
+            <div className="pl-band-reihe">
+              {pkg.gallery.map((img, i) => (
+                <button key={img.src} type="button" className="pl-band-bild" onClick={() => setLightbox(i)}
+                  aria-label={`${lang === 'en' ? 'View image' : 'Bild ansehen'}: ${img.alt}`}>
+                  <img src={img.src} alt={img.alt} loading="lazy" decoding="async"
+                    onError={e => { (e.target as HTMLImageElement).parentElement!.style.display = 'none' }} />
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <Einsteiger />
+        <Belegung pkgDe={pkgDe} />
+
+        <section id="yacht" className="dz-abschnitt" aria-label={s.yachtTitel}>
+          <h2 style={h2Style}>{s.yachtTitel}</h2>
+          {pkg.accommodations.map(acc => (
+            <div key={acc.title} className="dz-yacht">
+              <h3>{acc.title}</h3>
+              {acc.paragraphs.map(p => <p key={p} style={{ ...pStyle, marginBottom: '0.75rem', maxWidth: '860px' }}>{p}</p>)}
+              <div className="dz-yacht-bilder" style={{ '--n': (acc.fotos?.length ?? 0) + acc.layouts.length } as React.CSSProperties}>
+                {acc.fotos?.map((f, i) => (
+                  <figure key={f.src} className="dz-foto">
+                    <img src={f.src} alt={f.alt} loading="lazy" decoding="async" />
+                    <figcaption>{i === 0 ? s.fotoAussen : s.fotoSalon}</figcaption>
+                  </figure>
+                ))}
+                {acc.layouts.map(l => (
+                  <figure key={l.src} className="dz-grundriss">
+                    <img src={l.src} alt={l.caption} loading="lazy" decoding="async"
+                      onError={e => { (e.target as HTMLImageElement).parentElement!.style.display = 'none' }} />
+                    <figcaption>{l.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section id="route" className="dz-abschnitt" aria-label={s.routeTitel}>
+          <h2 style={h2Style}>{s.routeTitel}</h2>
+          <p className="dz-route">{pkg.route}</p>
+          {pkg.routeMaps[0] && (
+            <figure style={{ margin: '0 0 2rem' }}>
+              <img src={pkg.routeMaps[0].src} alt={pkg.routeMaps[0].caption} loading="lazy"
+                style={{ maxWidth: '760px', width: '100%', display: 'block', borderRadius: '4px', boxShadow: '0 2px 12px rgba(0,0,0,0.1)' }} />
+            </figure>
+          )}
+          <div id="reiseverlauf" style={{ maxWidth: '860px' }}>
+            <h3 style={{ ...h2Style, fontSize: '1.2rem' }}>{s.verlaufTitel}</h3>
+            <Reiseverlauf key={pkg.id} sections={pkg.detailSections} />
+          </div>
+        </section>
+
+        <section id="preise" className="dz-abschnitt" aria-label={s.preiseTitel}>
+          <h2 style={h2Style}>{s.preiseTitel}</h2>
+          <h3 className="dz-h3">{s.included}</h3>
+          <ul className="dz-inkl">
+            {pkg.included.map(item => <li key={item}>{item}</li>)}
+          </ul>
+          {pkg.priceBlocks.map((block, i) => (
+            <PriceBlockSection key={i} direkt block={planyoAb !== null && block.base === pkg.price ? { ...block, base: abAnzeige } : block} bookingUrl={bookingUrl} track={bookingTrack} />
+          ))}
+          <Nebenkosten pkgDe={pkgDe} reinigung={ENDREINIGUNG[pkg.id]?.von ?? 0} />
+          <div id="kosten" style={{ scrollMarginTop: '140px' }}><KostenRechner key={pkg.id} pkgDe={pkgDe} ab={abAnzeige} /></div>
+          <Storno />
+          <Vertrauen />
+          <NaechsteTermine pkg={pkg.id} ohneErsatz />
+          <Buchungsstrecke key={pkg.id} pkg={pkg.id} titel={pkg.title} />
+        </section>
+
+        <section id="ablauf" className="dz-abschnitt" aria-label={s.ablaufTitel}>
+          <SoEinfach direkt />
+          <div style={{ maxWidth: '860px' }}>
+            <h3 className="dz-h3">{pkg.arrival.heading}</h3>
+            <ul className="dz-inkl">
+              {pkg.arrival.paragraphs.map(p => <li key={p}>{p}</li>)}
+            </ul>
+            <UnterlagenHinweis />
+          </div>
+        </section>
+
+        <section id="bewertungen" className="dz-abschnitt" aria-label={s.bewTitel}>
+          {landing && <PackageBewertung pkgId={pkg.id} />}
+          <div className="pv-bewertungen"><Bewertungen /></div>
+        </section>
+
+        <PackageFaq pkgDe={pkgDe} titel={pkg.title} />
+
+        <div style={{ textAlign: 'center', background: 'var(--gray-light)', borderRadius: '6px', padding: '3rem 2rem' }}>
+          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '0.75rem' }}>{s.fragenTitel}</h2>
+          <p style={{ color: 'var(--gray)', marginBottom: '1.5rem', fontSize: '0.95rem' }}>{s.fragenSub}</p>
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <a href={DIREKT_ANKER} className="btn btn-gold" style={{ fontSize: '0.9rem', padding: '14px 32px' }} onClick={(e) => { e.preventDefault(); zurStrecke() }}>{s.termine}</a>
+            <Link to={s.planer} className="btn btn-ghost" style={{ fontSize: '0.9rem', padding: '14px 32px' }}>{s.anfragen}</Link>
+          </div>
+          <WaKurz titel={pkg.title} className="pl-wa-unten" />
+        </div>
+      </div>
+      ) : (
       <div className="container" style={{ padding: '4rem 20px' }}>
         <nav aria-label="Breadcrumb" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', fontSize: '0.8rem', color: '#777', marginBottom: '1.5rem' }}>
           <Link to={lang === 'en' ? '/en/sailing-holiday' : '/segelurlaub'} style={{ color: 'var(--blue)', fontWeight: 600 }}>{s.sailing}</Link>
@@ -715,6 +877,7 @@ export default function PackageDetailPage() {
           <WaKurz titel={pkg.title} className="pl-wa-unten" />
         </div>
       </div>
+      )}
 
       {/* Lightbox */}
       <AnimatePresence>

@@ -1,5 +1,6 @@
 import { useLang } from '../i18n'
 import { Link } from '../router'
+import { packages } from './Packages'
 import { useRef, useEffect, useState, useCallback } from 'react'
 
 // Startseiten-Hero (13.12.2026): wechselnde Videoblöcke statt eines einzigen Films.
@@ -23,28 +24,28 @@ const DAUER = 6000
 const BLOECKE: Record<'de' | 'en', Block[]> = {
   de: [
     { key: 'leben', tab: 'Yacht-Urlaub', kicker: 'Segelurlaub & Yachtreisen mit Skipper', titel: 'Urlaub, der ein Leben lang bleibt.',
-      text: 'Türkisblaue Buchten, Zeit mit Ihren Liebsten und ein Skipper, der sich um alles kümmert. Von Kroatien bis in die Karibik.',
-      cta: { label: 'Ihren Törn finden', to: '#sehnsucht' } },
-    { key: 'durchatmen', tab: 'Ruhe', kicker: 'Tun Sie sich etwas Gutes', titel: 'Endlich durchatmen.',
-      text: 'Morgens in der stillen Bucht schwimmen, abends in der Hafentaverne sitzen. Um Route, Hafen und Anker kümmert sich Ihr Skipper.',
+      text: 'Türkisblaue Buchten, Zeit mit deinen Liebsten und ein Skipper, der sich um alles kümmert. Von Kroatien bis in die Karibik.',
+      cta: { label: 'Deinen Törn finden', to: '#sehnsucht' } },
+    { key: 'durchatmen', tab: 'Ruhe', kicker: 'Tu dir etwas Gutes', titel: 'Endlich durchatmen.',
+      text: 'Morgens in der stillen Bucht schwimmen, abends in der Hafentaverne sitzen. Um Route, Hafen und Anker kümmert sich dein Skipper.',
       cta: { label: 'Törns ohne Vorkenntnisse', to: '/toerns/einsteiger' } },
-    { key: 'freunde', tab: 'Freunde', kicker: 'Eine Yacht, Ihre Leute, eine Woche', titel: 'Die beste Woche mit Ihren Freunden.',
-      text: 'Vom Bug springen, an Deck kochen, bis spät in die Nacht erzählen. Geschichten, über die Sie in zwanzig Jahren noch lachen.',
+    { key: 'freunde', tab: 'Freunde', kicker: 'Eine Yacht, deine Leute, eine Woche', titel: 'Die beste Woche mit deinen Freunden.',
+      text: 'Vom Bug springen, an Deck kochen, bis spät in die Nacht erzählen. Geschichten, über die ihr in zwanzig Jahren noch lacht.',
       cta: { label: 'Törns mit Freunden', to: '/toerns/freunde' } },
-    { key: 'familie', tab: 'Familie', kicker: 'Gemeinsam statt nebeneinander', titel: 'Zeit, die Ihre Kinder nie vergessen.',
+    { key: 'familie', tab: 'Familie', kicker: 'Gemeinsam statt nebeneinander', titel: 'Zeit, die deine Kinder nie vergessen.',
       text: 'Schnorcheln in der Bucht, einmal selbst ans Steuer, abends ein Eis im Hafen. Ein Urlaub, den die ganze Familie zusammen erlebt.',
       cta: { label: 'Törns für Familien', to: '/toerns/familien' } },
     { key: 'natur', tab: 'Natur', kicker: 'Wasser, so klar wie Glas', titel: 'Buchten, die man nur vom Wasser aus erreicht.',
       text: 'Ankern über hellem Sand, unbewohnte Inseln, ein Sternenhimmel ohne Stadtlicht. Kroatien, Griechenland, Karibik.',
       cta: { label: 'Reiseziele entdecken', to: '/destinationen' } },
     { key: 'luxus', tab: 'Luxus', kicker: 'Urlaub, der sich nach mehr anfühlt', titel: 'Ein Hauch Luxus.',
-      text: 'Ein Katamaran mit viel Platz, Frühstück an Deck und Buchten, in denen nur Ihre Yacht vor Anker liegt.',
+      text: 'Ein Katamaran mit viel Platz, Frühstück an Deck und Buchten, in denen nur eure Yacht vor Anker liegt.',
       cta: { label: 'Luxury-Törns', to: '/toerns/luxury' } },
     { key: 'skipper', tab: 'Skipper inklusive', kicker: 'Warum Yacht-Urlaub', titel: 'Skipper inklusive. Segelschein nicht nötig.',
-      text: 'Ein erfahrener, deutschsprachiger Skipper steuert, plant die Route und kennt die schönsten Buchten. Mithelfen dürfen Sie, müssen Sie nicht.',
+      text: 'Ein erfahrener, deutschsprachiger Skipper steuert, plant die Route und kennt die schönsten Buchten. Mithelfen darfst du, musst du aber nicht.',
       cta: { label: 'So läuft ein Segelurlaub', to: '/segelurlaub' } },
     { key: 'gaeste', tab: 'Persönlich', kicker: 'Warum Yacht-Urlaub', titel: 'Seit über 10 Jahren. Persönlich beraten.',
-      text: '★ 5,0 bei Google, Trusted Shops 5,00. Wir planen Ihren Törn mit Ihnen – am Telefon, per WhatsApp oder Sie buchen direkt online.',
+      text: '★ 5,0 bei Google, Trusted Shops 5,00. Wir planen deinen Törn mit dir – am Telefon, per WhatsApp, oder du buchst direkt online.',
       cta: { label: 'Kostenlos beraten lassen', to: '/kontakt' } },
   ],
   en: [
@@ -86,6 +87,7 @@ function startIndex(liste: Block[]): number {
 export default function Hero() {
   const lang = useLang()
   const en = lang === 'en'
+  const abMin = Math.min(...packages.map(p => Number(p.price)).filter(n => n > 0))
   const liste = BLOECKE[lang]
   const [aktiv, setAktiv] = useState(() => startIndex(liste))
   const [videos, setVideos] = useState(false) // erst nach dem Laden der Seite, nie im Snapshot
@@ -162,6 +164,10 @@ export default function Hero() {
       </div>
 
       <div className="container hb-inhalt">
+        {/* Briefing PR 108 Nr. 5: fester Anker ohne Scrollen, unabhängig vom laufenden Block; Preis = günstigstes Package */}
+        <p className="hb-anker">{en
+          ? `Sailing holidays with skipper · from 4 people · from €${abMin} pp · Croatia, Greece, Caribbean`
+          : `Segelurlaub mit Skipper · ab 4 Personen · ab ${abMin} € p. P. · Kroatien, Griechenland, Karibik`}</p>
         <div key={b.key} className="hb-text" aria-live="polite">
           <p className="hb-kicker">{b.kicker}</p>
           <h1 className="hb-titel">{b.titel}</h1>

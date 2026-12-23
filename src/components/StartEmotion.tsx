@@ -1,7 +1,7 @@
 import { Link } from '../router'
 import { useLang } from '../i18n'
 
-// Startseite, emotionaler Teil (Dezember 2026): „Wonach sehnen Sie sich?“ (vier Stimmungen statt
+// Startseite, emotionaler Teil (Dezember 2026): „Wonach sehnst du dich?“ (vier Stimmungen statt
 // Zielgruppen) und „Ein Tag an Bord“ (kleine Bildgeschichte). Bilder liegen zugeschnitten unter
 // /images/startseite/ (WebP, je < 100 KB) und laden erst beim Scrollen.
 
@@ -11,26 +11,26 @@ type Stimmung = { key: string; titel: string; zeile: string; text: string; alt: 
 const STIMMUNGEN: Record<'de' | 'en', Stimmung[]> = {
   de: [
     {
-      key: 'durchatmen', titel: 'Endlich durchatmen', zeile: 'Tun Sie sich etwas Gutes.',
-      text: 'Morgens in der stillen Bucht schwimmen, mittags unter Segeln dösen, abends in der Hafentaverne sitzen. Um Route, Hafen und Anker kümmert sich Ihr Skipper.',
+      key: 'durchatmen', titel: 'Endlich durchatmen', zeile: 'Tu dir etwas Gutes.',
+      text: 'Morgens in der stillen Bucht schwimmen, mittags unter Segeln dösen, abends in der Hafentaverne sitzen. Um Route, Hafen und Anker kümmert sich dein Skipper.',
       alt: 'Frau an Deck einer Segelyacht blickt über das ruhige Meer auf die Inseln',
       ziele: [{ label: 'Segeln in Dalmatien', to: '/packages/dalmatien' }, { label: 'Ohne Vorkenntnisse', to: '/toerns/einsteiger' }],
     },
     {
-      key: 'freunde', titel: 'Die beste Zeit mit Ihren Freunden', zeile: 'Eine Yacht, Ihre Leute, eine Woche.',
-      text: 'Gemeinsam vom Bug springen, an Deck kochen, bis spät in die Nacht erzählen. Geschichten, über die Sie in zwanzig Jahren noch lachen.',
+      key: 'freunde', titel: 'Die beste Zeit mit deinen Freunden', zeile: 'Eine Yacht, deine Leute, eine Woche.',
+      text: 'Gemeinsam vom Bug springen, an Deck kochen, bis spät in die Nacht erzählen. Geschichten, über die ihr in zwanzig Jahren noch lacht.',
       alt: 'Freunde entspannen bei Sonnenuntergang auf dem Vordeck eines Katamarans',
       ziele: [{ label: 'Törns mit Freunden', to: '/toerns/freunde' }, { label: 'Dalmatien ab 4 Personen', to: '/packages/dalmatien' }],
     },
     {
       key: 'natur', titel: 'Natur, die zum Staunen bringt', zeile: 'Wasser, so klar wie Glas.',
-      text: 'Ankern über hellem Sand, unbewohnte Inseln in den Kornaten, ein Sternenhimmel ohne Stadtlicht. Orte, die Sie nur vom Wasser aus erreichen.',
+      text: 'Ankern über hellem Sand, unbewohnte Inseln in den Kornaten, ein Sternenhimmel ohne Stadtlicht. Orte, die du nur vom Wasser aus erreichst.',
       alt: 'Segelyacht und Motorboot ankern in türkisblauem Wasser vor einer grünen Insel',
       ziele: [{ label: 'Segeln in den Kornaten', to: '/packages/kornaten' }, { label: 'Karibik – Grenadinen', to: '/packages/karibik-grenadinen' }],
     },
     {
       key: 'luxus', titel: 'Ein Hauch Luxus', zeile: 'Urlaub, der sich nach mehr anfühlt.',
-      text: 'Ein Katamaran mit viel Platz, Bord-Service mit Frühstück an Deck und Buchten, in denen nur Ihre Yacht vor Anker liegt.',
+      text: 'Ein Katamaran mit viel Platz, Bord-Service mit Frühstück an Deck und Buchten, in denen nur eure Yacht vor Anker liegt.',
       alt: 'Katamaran vor einem Palmenstrand in der Karibik',
       ziele: [{ label: 'Luxury-Törns', to: '/toerns/luxury' }, { label: 'Karibik – BVI', to: '/packages/karibik-bvi' }],
     },
@@ -65,18 +65,18 @@ const STIMMUNGEN: Record<'de' | 'en', Stimmung[]> = {
 
 const TAG: Record<'de' | 'en', { zeit: string; text: string; alt: string; bild: string }[]> = {
   de: [
-    { zeit: '8:00', text: 'Kaffee an Deck. Die Bucht gehört noch Ihnen.', alt: 'Segelyachten ankern morgens in einer grünen Bucht der Kornaten', bild: 'tag-1-morgen' },
-    { zeit: '10:00', text: 'Der erste Sprung ins Wasser – türkis bis zum Grund.', alt: 'Schnorchlerin über hellem Sandgrund in türkisem Wasser', bild: 'tag-2-baden' },
-    { zeit: '13:00', text: 'Unter Segeln zur nächsten Insel. Mithelfen dürfen Sie, müssen Sie nicht.', alt: 'Segelyacht mit vollen Segeln vor der dalmatinischen Küste', bild: 'tag-3-segeln' },
-    { zeit: '20:00', text: 'Abendessen in der Taverne am Hafen.', alt: 'Gäste beim Abendessen in einem Restaurant am Hafen', bild: 'tag-4-abend' },
-    { zeit: '21:30', text: 'Sonnenuntergang an Deck. Und morgen wieder.', alt: 'Segelyachten im Hafen vor orangem Sonnenuntergang', bild: 'tag-5-sonnenuntergang' },
+    { zeit: '8:00', text: 'Frühstück an Deck in der ruhigen Ankerbucht.', alt: 'Segelyachten ankern morgens in einer grünen Bucht der Kornaten', bild: 'tag-1-morgen' },
+    { zeit: '10:00', text: 'Baden und Schnorcheln direkt von der Yacht.', alt: 'Schnorchlerin über hellem Sandgrund in türkisem Wasser', bild: 'tag-2-baden' },
+    { zeit: '13:00', text: 'Unter Segeln zur nächsten Insel, mithelfen ist freiwillig.', alt: 'Segelyacht mit vollen Segeln vor der dalmatinischen Küste', bild: 'tag-3-segeln' },
+    { zeit: '20:00', text: 'Abendessen in einer Taverne am Hafen.', alt: 'Gäste beim Abendessen in einem Restaurant am Hafen', bild: 'tag-4-abend' },
+    { zeit: '21:30', text: 'Sonnenuntergang an Deck, dann Nachtruhe im Hafen oder in der Bucht.', alt: 'Segelyachten im Hafen vor orangem Sonnenuntergang', bild: 'tag-5-sonnenuntergang' },
   ],
   en: [
-    { zeit: '8 am', text: 'Coffee on deck. The bay is still all yours.', alt: 'Sailing yachts anchored in a green Kornati bay in the morning', bild: 'tag-1-morgen' },
-    { zeit: '10 am', text: 'The first jump into the water – turquoise right down to the seabed.', alt: 'Snorkeller above a light sandy seabed in turquoise water', bild: 'tag-2-baden' },
-    { zeit: '1 pm', text: 'Sailing on to the next island. Lend a hand if you like – you never have to.', alt: 'Sailing yacht under full sail off the Dalmatian coast', bild: 'tag-3-segeln' },
+    { zeit: '8 am', text: 'Breakfast on deck in a quiet anchorage.', alt: 'Sailing yachts anchored in a green Kornati bay in the morning', bild: 'tag-1-morgen' },
+    { zeit: '10 am', text: 'Swimming and snorkelling straight from the yacht.', alt: 'Snorkeller above a light sandy seabed in turquoise water', bild: 'tag-2-baden' },
+    { zeit: '1 pm', text: 'Sailing on to the next island; helping out is optional.', alt: 'Sailing yacht under full sail off the Dalmatian coast', bild: 'tag-3-segeln' },
     { zeit: '8 pm', text: 'Dinner at a tavern by the harbour.', alt: 'Guests having dinner at a harbourside restaurant', bild: 'tag-4-abend' },
-    { zeit: '9:30 pm', text: 'Sunset on deck. And again tomorrow.', alt: 'Sailing yachts in the harbour against an orange sunset', bild: 'tag-5-sonnenuntergang' },
+    { zeit: '9:30 pm', text: 'Sunset on deck, then the night in a harbour or bay.', alt: 'Sailing yachts in the harbour against an orange sunset', bild: 'tag-5-sonnenuntergang' },
   ],
 }
 
@@ -86,8 +86,8 @@ export function Sehnsucht() {
   return (
     <section id="sehnsucht" className="section se-sektion">
       <div className="container">
-        <p className="se-kicker">{en ? 'Your kind of holiday' : 'Ihr Urlaub'}</p>
-        <h2 className="section-title">{en ? 'What are you longing for?' : 'Wonach sehnen Sie sich?'}</h2>
+        <p className="se-kicker">{en ? 'Your kind of holiday' : 'Dein Urlaub'}</p>
+        <h2 className="section-title">{en ? 'What are you longing for?' : 'Wonach sehnst du dich?'}</h2>
         <p className="section-subtitle">{en
           ? 'Rest, friends, nature, a little luxury – or all of it at once. On a yacht with skipper, it all fits into one week.'
           : 'Ruhe, Freunde, Natur, ein wenig Luxus – oder alles zusammen. Auf einer Yacht mit Skipper passt das in eine Woche.'}</p>
