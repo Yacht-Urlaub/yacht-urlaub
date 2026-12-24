@@ -45,6 +45,17 @@ const offersEn: Offer[] = [
     cta: 'Learn more',
     href: '/en/news/charter-models-2027',
   },
+  // Nur auf der englischen Startseite (Vorgabe des Betreibers)
+  {
+    img: '/images/news/turkey-bay-card.webp',
+    alt: 'Sailing yachts moored in a sheltered turquoise bay between rocky hills on the Turkish coast',
+    w: 800, h: 500,
+    tag: 'Destination',
+    title: 'SAILING VACATION IN TURKEY: FROM BODRUM TO GÖCEK',
+    text: 'Pine-covered bays, ancient sites right on the shore and evenings at the restaurant jetty. Sail from Bodrum, Marmaris or Göcek with an English-speaking skipper (captain), on a catamaran or sailing yacht.',
+    cta: 'Discover Turkey',
+    href: '/en/destinations/turkey',
+  },
 ]
 
 const offersDe: Offer[] = [
@@ -102,7 +113,7 @@ export default function News() {
           </div>
         </m.div>
 
-        <div className="news-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(offers.length, 3)}, 1fr)`, gap: '2rem' }}>
+        <div className={`news-grid${lang === 'en' && offers.length % 2 ? ' news-grid-wide-last' : ''}`} style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(offers.length, 3)}, 1fr)`, gap: '2rem' }}>
           {offers.map((o, i) => {
             const external = !!o.href && o.href.startsWith('http')
             return (
@@ -161,6 +172,12 @@ export default function News() {
       <style>{`
         @media (max-width: 900px) {
           .news-grid { grid-template-columns: 1fr 1fr !important; }
+        }
+        /* Zwei Spalten mit ungerader Kartenzahl: letzte Karte quer ueber beide, kein leerer Platz */
+        @media (min-width: 561px) and (max-width: 900px) {
+          .news-grid-wide-last > :last-child { grid-column: 1 / -1; flex-direction: row !important; }
+          .news-grid-wide-last > :last-child > div:first-child { flex: 0 0 50%; aspect-ratio: auto !important; min-height: 220px; }
+          .news-grid-wide-last > :last-child > div:first-child img { position: absolute; inset: 0; }
         }
         @media (max-width: 560px) {
           .news-grid { grid-template-columns: 1fr !important; }
