@@ -56,7 +56,9 @@ Google Search Console (Leistung, Seitenindexierung, Berichte zu generativer KI m
 
 ## 6. Prüfrhythmus: alle zwei Wochen
 
-Ein geplanter Auftrag („SEO/AEO/GEO-Standard prüfen“) läuft am 1. und 15. jedes Monats und
+Eine geplante Aufgabe in der Cloud („SEO/AEO/GEO-Standard prüfen (Yacht-Urlaub)“, läuft auch ohne offene
+Desktop-App) startet am 1. und 15. jedes Monats um 11:37 Uhr Wiener Zeit. Änderungen an diesem Dokument kommen als
+Pull Request (Mergen nur auf Go). Die Aufgabe
 
 1. liest die oben genannten Google-Seiten und die Änderungsprotokolle (Search Central Blog, Search Status Dashboard) erneut,
 2. sucht nach neuen belastbaren Aussagen zu KI-Suche/GEO (nur Quellen mit Daten, keine reinen Anbieter-Behauptungen),

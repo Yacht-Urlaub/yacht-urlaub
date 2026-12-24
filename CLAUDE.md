@@ -28,6 +28,19 @@ im Nachgang, nicht nur beim ersten Anlegen.
   Gäste aus UK/USA ab), auf deutschen Seiten „deutschsprachiger Skipper“. EN-Törnberichte nicht ändern.
 - **„Vertrauens-Skipper“ nicht verwenden** (klingt künstlich): „Skipper, denen wir vertrauen“, EN „trustworthy skippers“.
 - Kein `<meta name="keywords">`.
+- **Kundenmails auf Englisch:** Absender „Yacht-Holiday“, Antwortadresse office@yacht-holiday.net (`kundenAbsender()` in
+  `netlify/functions/contact.mjs`). Neue Bestätigungsmails darüber versenden.
+
+# Englische Seiten: fürs Zielpublikum schreiben, nicht nur übersetzen (verbindlich)
+
+Die englische Seite richtet sich an Gäste aus den **USA und UK, die USA haben Vorrang**. Inhalte, die aus deutscher bzw.
+europäischer Sicht geschrieben sind, werden auf diese Sicht umgeschrieben, bei neuen Seiten und bei jeder Änderung:
+
+- **Anreise:** zuerst aus den USA, danach aus UK bzw. Europa. Flugpreise und Frequenzen nicht nennen; Verbindungen
+  vor dem Nennen prüfen.
+- **Einheiten und Geld:** Temperaturen als `77 °F (25 °C)`; Dollar-Richtwerte aus `src/data/exchangeRate.ts`,
+  verbindlich bleibt Euro. Sind Flüge nicht im Preis enthalten, das beim Preis sagen.
+- **Begriffe:** „sailing vacation“ neben „holiday“, beim ersten Vorkommen „skipper (captain)“.
 
 # Ansprache auf Deutsch: „du“ (verbindlich)
 
