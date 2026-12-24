@@ -151,7 +151,7 @@ export default function Zielgruppen() {
               {lang === 'en' ? 'You know what you want? Start NOW your holiday planning for free!' : 'Du weißt, was du möchtest? Starte JETZT unseren Urlaubsplaner. Unverbindlich und kostenlos!'}
             </p>
           </div>
-          <Link to={lang === 'en' ? '/en/holiday-planner' : '/urlaubsplaner'} className="btn btn-gold" style={{ fontSize: '0.85rem', whiteSpace: 'nowrap' }}>
+          <Link to={lang === 'en' ? '/en/holiday-planner' : '/urlaubsplaner'} className="btn btn-gold btn-flat" style={{ fontSize: '0.85rem', whiteSpace: 'nowrap' }}>
             {lang === 'en' ? 'Get a quote →' : 'Anfrage starten →'}
           </Link>
         </m.div>
