@@ -202,7 +202,7 @@ const T = {
     crumbLabel: 'Breadcrumb',
     h1: 'Skipper and board service – your crewed sailing holiday',
     answerTitle: 'In short',
-    answer: 'On a crewed sailing holiday, a professional skipper takes care of navigation, casting off and mooring. If you like, a hostess or cook does the shopping, cooks and keeps the galley and saloon clean. You don’t need a sailing licence and you don’t have to help with sailing. You can add the crew to one of our cruises or to a yacht you have already chartered.',
+    answer: 'On a crewed sailing holiday, a professional, English-speaking skipper takes care of navigation, casting off and mooring. If you like, a hostess or cook does the shopping, cooks and keeps the galley and saloon clean. You don’t need a sailing licence and you don’t have to help with sailing. You can add the crew to one of our cruises or to a yacht you have already chartered.',
     ctaAsk: 'Request a crew',
     ctaCompare: 'Compare options',
     fact1t: 'Trustworthy skippers',
@@ -326,6 +326,7 @@ const T = {
     ] as [string, string][],
     faq: [
       ['Do I need a sailing licence if I book a skipper?', 'No. The skipper is responsible for the yacht and navigates. You need neither a licence nor sailing experience.'],
+      ['Do your skippers speak English?', 'Yes. You sail with an English-speaking skipper, so the safety briefing, the route planning and your questions on board are all handled in English.'],
       ['Do I have to help with sailing?', 'No. You’re welcome to help and sail along, but you don’t have to. Take the lines and the helm, or simply relax.'],
       ['Where does the skipper sleep?', 'The skipper has their own cabin on board, so the saloon stays free for your group. The board service also needs a place to sleep.'],
       ['Does the skipper cook?', 'No. Cooking, shopping and washing up are done by the board service (hostess or cook), which you can add to your booking.'],

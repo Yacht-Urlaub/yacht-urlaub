@@ -85,6 +85,7 @@ export default function SEO({ title, description, image, schema, product, brandS
       {pair && <link rel="alternate" hrefLang="x-default" href={`${BASE_DE}${withSlash(pair.de)}`} />}
 
       {/* Open Graph */}
+      <meta property="og:site_name" content={brand} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={fullCanonical} />

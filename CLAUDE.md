@@ -19,6 +19,16 @@ im Nachgang, nicht nur beim ersten Anlegen.
 - **Yachtmodelle:** Texte-Änderung in `src/data/yachtModels.json` → `src/data/yachtModels.en.json` mitpflegen und
   `node scripts/check-yachtmodelle-en.cjs` laufen lassen (siehe `docs/yachtmodelle.md`).
 
+# Marke, Skipper-Sprache und Wortwahl (verbindlich)
+
+- **Englische Seiten heißen „Yacht-Holiday“**, nie „Yacht-Urlaub“ (Fließtext, Alt-Texte, Schema, Meta, auch in den
+  übersetzten Kundenstimmen). Ausnahmen: Impressum, AGB, Datenschutz und der rechtliche Firmenname
+  „YACHT-URLAUB Ing. Manuel Göschl, MBA“; Domains und Dateinamen bleiben.
+- **Skipper-Sprache:** auf englischen Seiten „English-speaking skipper“ (nie „German-speaking“, das schreckt
+  Gäste aus UK/USA ab), auf deutschen Seiten „deutschsprachiger Skipper“. EN-Törnberichte nicht ändern.
+- **„Vertrauens-Skipper“ nicht verwenden** (klingt künstlich): „Skipper, denen wir vertrauen“, EN „trustworthy skippers“.
+- Kein `<meta name="keywords">`.
+
 # Ansprache auf Deutsch: „du“ (verbindlich)
 
 Die deutsche Website spricht Besucher mit **du** an, gilt auch für alle künftigen Texte: Seiten, SEO-Title/
@@ -208,6 +218,12 @@ SPA hydratisiert mit dem Startseiten-Fallback, selbstreferenzierender Canonical 
 - **Tabs auf /yachten** laufen ueber den Hash (`/yachten/#monohull`, `#katamaran`, `#motoryacht`, `#motorkat`), nicht ueber
   `?tab=` (sonst Query-Varianten der Seite in der Search Console). Neue interne Links und Redirect-Ziele immer mit Hash.
 
+## Dollar-Kurs: eine Quelle
+
+Alle ungefähren US-Dollar-Beträge und Kurs-Hinweise kommen aus `USD_RATE` in `src/data/exchangeRate.ts`
+(EZB-Referenzkurs mit Datum). Keine eigenen Kurse in Seiten oder Datendateien anlegen. Noch nicht angebunden sind die
+festen „~ 1,1“-Hinweise in den Package-Texten (`Packages.tsx`, `packagesEn.ts`; dort läuft ein eigener Umbau, PR #108).
+
 ## Porto-Heli-Seite: Preise und Termine aktualisieren
 
 Die Seite `/toerns/porto-heli` (EN `/cruises/porto-heli`,
@@ -224,7 +240,7 @@ dem Artefakt "Segeln ab Porto Heli" und muessen mit ihm uebereinstimmen. Die Buc
 Formular `porto-heli-buchung` ueber `sendForm` an `CONTACT_TO`; die Mail
 enthaelt die interne Kalkulation und die Booking-Manager-Yacht-ID.
 Auf der **EN-Seite** steht neben den Euro-Preisen ein ungefaehrer US-Dollar-Betrag (Seitenleiste, Yacht-Karten, Buchungs-Zusammenfassung, Zahlungs-FAQ):
-Kurs `PH_CONFIG.usdRate` in `src/data/portoHeli.ts` (1 EUR = 1,10 USD, Durchschnitt der letzten Monate; gelegentlich pruefen), auf 10 USD gerundet.
+Kurs aus `src/data/exchangeRate.ts` (siehe unten), auf 10 USD gerundet.
 Verbindlich bleibt der Euro-Preis; Schema und Buchungsmail bleiben in EUR.
 
 ## Rich Results / Produkt-Schema (verbindlich)
@@ -282,7 +298,7 @@ So geht es (Details und Begründungen in den Kopfkommentaren der Dateien):
 
 Eigene Seite `src/pages/BviPage.tsx` (nicht die generische `DestinationPage`). Texte je Sprache in `src/data/bvi/de.html`
 und `en.html` (Aufbau bewusst verschieden), interne Links dort als `href="@/pfad"`. **Preise nur in
-`src/data/bvi/prices.ts`** (Platzhalter `{{price:...}}`; EN in US-Dollar aus `BVI_RATE`, verbindlich bleibt Euro). Die Preise
+`src/data/bvi/prices.ts`** (Platzhalter `{{price:...}}`; EN in US-Dollar aus `src/data/exchangeRate.ts`, verbindlich bleibt Euro). Die Preise
 stammen 1:1 aus der Artefakt-Vorlage des Betreibers und werden nicht automatisch mit Planyo oder der Package-Seite
 abgeglichen. Das FAQ-Schema entsteht aus den `<details>` der HTML-Dateien. Kein Product-/Offer-Schema.
 

@@ -13,7 +13,8 @@ import type { MouseEvent as MouseEvt } from 'react'
 import SEO from '../components/SEO'
 import { useLang, isEnHost, BASE_DE, BASE_EN, linkHref, withSlash } from '../i18n'
 import { useNavigate } from '../navigate'
-import { BVI_PRICES, BVI_RATE } from '../data/bvi/prices'
+import { BVI_PRICES } from '../data/bvi/prices'
+import { USD_RATE } from '../data/exchangeRate'
 import htmlDe from '../data/bvi/de.html?raw'
 import htmlEn from '../data/bvi/en.html?raw'
 
@@ -43,11 +44,11 @@ const SEO_TXT = {
 
 // Platzhalter fuellen und interne Links in die Adressform der jeweiligen Domain bringen
 function fill(html: string, lang: 'de' | 'en'): string {
-  const price = (eur: number) => (lang === 'en' ? `$${(Math.ceil((eur * BVI_RATE.usd) / 10) * 10).toLocaleString('en-US')}` : `€ ${eur.toLocaleString('de-DE')}`)
+  const price = (eur: number) => (lang === 'en' ? `$${(Math.ceil((eur * USD_RATE.usd) / 10) * 10).toLocaleString('en-US')}` : `€ ${eur.toLocaleString('de-DE')}`)
   return html
     .replace(/\{\{price:(\w+)\}\}/g, (_, k: keyof typeof BVI_PRICES) => price(BVI_PRICES[k]))
-    .replace(/\{\{rate\}\}/g, BVI_RATE.usd.toFixed(4))
-    .replace(/\{\{ratedate\}\}/g, BVI_RATE.date)
+    .replace(/\{\{rate\}\}/g, USD_RATE.usd.toFixed(4))
+    .replace(/\{\{ratedate\}\}/g, USD_RATE.dateEn)
     .replace(/href="@([^"#?]*)/g, (_, path: string) => `href="${linkHref(path)}`)
 }
 
@@ -152,7 +153,7 @@ export default function BviPage() {
 
   return (
     <main className="bv" style={{ paddingTop: '72px' }}>
-      <SEO title={t.title} description={t.desc} image={`${IMG}/bvi-sandy-spit.jpg`} schema={schema} />
+      <SEO title={t.title} brandSuffix={lang !== 'en'} description={t.desc} image={`${IMG}/bvi-sandy-spit.jpg`} schema={schema} />
       <div ref={root} onClick={onClick} dangerouslySetInnerHTML={inner} />
       <style>{CSS}</style>
     </main>

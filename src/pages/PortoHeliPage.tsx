@@ -17,6 +17,7 @@ import { useLang, isEnHost, BASE_DE, BASE_EN, MAIL, yachtModelPath, withSlash } 
 import { sendForm } from '../lib/sendForm'
 import { trackEvent } from '../analytics'
 import { PH_CONFIG, PH_PHOTOS, PH_PRICES, PH_SEASON, PH_SKYSCANNER_URL, PH_YACHTS, type PhYacht } from '../data/portoHeli'
+import { USD_RATE } from '../data/exchangeRate'
 import type { ProductInput } from '../lib/productSchema'
 
 type Lang = 'de' | 'en'
@@ -52,8 +53,8 @@ const lowest = Math.min(...allMins)
 
 const eur = (n: number, lang: Lang) =>
   lang === 'en' ? `€${n.toLocaleString('en-GB', { maximumFractionDigits: 0 })}` : `${n.toLocaleString('de-DE', { maximumFractionDigits: 0 })} €`
-// Ungefaehrer US-Dollar-Betrag (nur EN-Seite), auf 10 USD gerundet, Kurs: PH_CONFIG.usdRate. Verbindlich ist immer der Euro-Preis.
-const usdN = (n: number) => `$${(Math.round((n * PH_CONFIG.usdRate) / 10) * 10).toLocaleString('en-US')}`
+// Ungefaehrer US-Dollar-Betrag (nur EN-Seite), auf 10 USD gerundet, Kurs: src/data/exchangeRate.ts. Verbindlich ist immer der Euro-Preis.
+const usdN = (n: number) => `$${(Math.round((n * USD_RATE.usd) / 10) * 10).toLocaleString('en-US')}`
 const usd = (n: number) => `≈ ${usdN(n)}`
 const MONTHS: Record<Lang, string[]> = {
   de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
@@ -237,7 +238,7 @@ const T = {
     extAlt: 'Simos beach on Elafonisos', extCta: 'Enquire about a longer cruise',
     fleetKick: 'The fleet in Porto Heli', fleetH2: 'Four Lagoon catamarans, two of them brand new',
     modelLink: (m: string) => `Floor plans and details of the ${m}`,
-    fleetIntro: 'The Lagoon 38 and the Lagoon 43 join the fleet new in 2026 and offer particularly generous space and comfort for their size. All prices include a Yacht-Urlaub skipper.',
+    fleetIntro: 'The Lagoon 38 and the Lagoon 43 join the fleet new in 2026 and offer particularly generous space and comfort for their size. All prices include a Yacht-Holiday skipper.',
     catamaran: 'Catamaran', built: 'built', labCabins: 'Cabins', labGuests: 'Guests', labExtra: 'Extras', guestsUpTo: (n: number) => `up to ${n} + skipper`,
     newBadge: 'New 2026', weekFrom: 'Week incl. skipper', from: 'from', pp: (p: string) => `${p} p. p.`, dates: 'Dates',
     yachts: {
@@ -253,8 +254,8 @@ const T = {
     freeWeeks: (n: number) => `${n} free weeks · price per week incl. skipper`,
     fri: 'Fri', booked: 'booked', legendFree: 'free', legendChoice: 'Your choice', legendBooked: 'booked',
     weekLabel: (d: string, p: string | null) => `Week from Friday ${d}${p ? ', ' + p : ', booked'}`,
-    skipperTitle: 'A Yacht-Urlaub skipper is always included.',
-    skipperText: 'Experienced, German- and English-speaking and local knowledge of the area. You do not need a sailing licence, and joining in on the sailing is very welcome.',
+    skipperTitle: 'A Yacht-Holiday skipper is always included.',
+    skipperText: 'Experienced, English-speaking and with good local knowledge of the area. You do not need a sailing licence, and joining in on the sailing is very welcome.',
     fName: 'First and last name', fMail: 'E-mail', fTel: 'Phone', fPax: 'Number of guests', fAdr: 'Address (street, number)', fPlz: 'Postcode', fOrt: 'City', fMsg: 'Message (optional)',
     errWeek: 'Please choose a free week.',
     errFields: (max: number | null) => `Please check the highlighted fields${max ? ` (maximum ${max} guests)` : ''}.`,
@@ -264,9 +265,9 @@ const T = {
     sumPick: (p: string) => `From ${p} per week. Choose a free week and your final price appears here.`,
     sumTotal: 'Total price for the yacht, everything included',
     sumPp: (p: string, g: number) => `${p} p. p. with ${g} guests`,
-    usdNote: 'US$ amounts are approximate (€1 = US$1.10). Prices and payments are in euros; your bank’s or card’s exchange rate applies.',
+    usdNote: `US$ amounts are approximate (€1 = US$${USD_RATE.usd.toFixed(4)}, ECB rate of ${USD_RATE.dateEn}). Prices and payments are in euros; your bank’s or card’s exchange rate applies.`,
     incl: [
-      'Included: Yacht-Urlaub skipper, all charter extras, dinghy with outboard, bed linen, towels, welcome pack',
+      'Included: Yacht-Holiday skipper, all charter extras, dinghy with outboard, bed linen, towels, welcome pack',
       'Kitty for fuel, harbour fees and provisions (also for the skipper)',
       `Deposit €${PH_CONFIG.deposit.toLocaleString('en-GB')}, paid on site by credit card`,
     ],
@@ -293,7 +294,7 @@ const T = {
       ['What is the highlight of the route?', 'The highlight of the week is Monemvasia on Tuesday: a car-free Byzantine rock town on a rocky island off the coast of the Peloponnese, linked to the mainland only by a causeway. You take a lunch break in the fjord of Gerakas, and in the evening the old town with its lanes and town wall is yours.'],
       ['Do I need a sailing licence?', 'No. Our skipper is always on board on this cruise and takes responsibility for the yacht. Joining in on the sailing is very welcome.'],
       ['Is the booking binding straight away?', 'Your booking request is binding. We check availability and confirm the booking to you within 24 hours. The contract only comes into being with our booking confirmation. If the week is no longer available, we will let you know and, if you wish, offer you an alternative. You pay nothing as long as no booking has been confirmed.'],
-      ['What is included in the price?', 'One price for everything around the yacht: catamaran for 7 nights, Yacht-Urlaub skipper, all charter extras, dinghy with outboard, bed linen, towels and welcome pack. On site you only pay the kitty (fuel, harbour fees, provisions incl. the skipper) and leave the deposit.'],
+      ['What is included in the price?', 'One price for everything around the yacht: catamaran for 7 nights, Yacht-Holiday skipper, all charter extras, dinghy with outboard, bed linen, towels and welcome pack. On site you only pay the kitty (fuel, harbour fees, provisions incl. the skipper) and leave the deposit.'],
       ['Where does the skipper sleep?', 'In the crew cabin. The guest cabins stay yours, which is why we state the number of guests without skipper for each yacht.'],
       ['How windy is it in the Argolic Gulf?', 'The gulf is well sheltered and usually calmer than the Cyclades. In high summer a fresh breeze often blows in the afternoon, ideal for sailing.'],
       ['How do I pay?', 'Payment is made in two instalments: 50% on booking, with the booking confirmation that you receive from us shortly after your booking request, and the remaining 50% six weeks before the start of your trip. Nothing is paid when you book on this page. All prices and payments are in euros. The US-dollar amounts shown on this page are approximate (€1 = US$1.10); the exact amount depends on the exchange rate of your bank or card at the time of payment.'],
