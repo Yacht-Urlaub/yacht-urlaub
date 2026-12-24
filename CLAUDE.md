@@ -231,11 +231,12 @@ SPA hydratisiert mit dem Startseiten-Fallback, selbstreferenzierender Canonical 
 - **Tabs auf /yachten** laufen ueber den Hash (`/yachten/#monohull`, `#katamaran`, `#motoryacht`, `#motorkat`), nicht ueber
   `?tab=` (sonst Query-Varianten der Seite in der Search Console). Neue interne Links und Redirect-Ziele immer mit Hash.
 
-## Dollar-Kurs: eine Quelle
+## Dollar-Kurs: eine Quelle, fest 1 EUR = 1,10 USD
 
-Alle ungefähren US-Dollar-Beträge und Kurs-Hinweise kommen aus `USD_RATE` in `src/data/exchangeRate.ts`
-(EZB-Referenzkurs mit Datum). Keine eigenen Kurse in Seiten oder Datendateien anlegen. Noch nicht angebunden sind die
-festen „~ 1,1“-Hinweise in den Package-Texten (`Packages.tsx`, `packagesEn.ts`; dort läuft ein eigener Umbau, PR #108).
+Alle ungefähren US-Dollar-Beträge und Kurs-Hinweise kommen aus `USD_RATE` in `src/data/exchangeRate.ts`. Der Kurs ist
+**vom Betreiber fest vorgegeben: 1 EUR = 1,10 USD, bis er etwas anderes sagt** (nicht an den EZB- oder Tageskurs
+anpassen, keine eigenen Kurse in Seiten oder Datendateien anlegen). Noch nicht angebunden sind die
+festen „~ 1,1“-Hinweise in den Package-Texten (passen zum Kurs, stehen aber fest im Text) (`Packages.tsx`, `packagesEn.ts`; dort läuft ein eigener Umbau, PR #108).
 
 ## Porto-Heli-Seite: Preise und Termine aktualisieren
 

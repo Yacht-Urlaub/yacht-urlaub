@@ -54,7 +54,7 @@ const lowest = Math.min(...allMins)
 const eur = (n: number, lang: Lang) =>
   lang === 'en' ? `€${n.toLocaleString('en-GB', { maximumFractionDigits: 0 })}` : `${n.toLocaleString('de-DE', { maximumFractionDigits: 0 })} €`
 // Ungefaehrer US-Dollar-Betrag (nur EN-Seite), auf 10 USD gerundet, Kurs: src/data/exchangeRate.ts. Verbindlich ist immer der Euro-Preis.
-const usdN = (n: number) => `$${(Math.round((n * USD_RATE.usd) / 10) * 10).toLocaleString('en-US')}`
+const usdN = (n: number) => `$${(Math.round(Math.round(n * USD_RATE.usd * 100) / 1000) * 10).toLocaleString('en-US')}`
 const usd = (n: number) => `≈ ${usdN(n)}`
 const MONTHS: Record<Lang, string[]> = {
   de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
@@ -265,7 +265,7 @@ const T = {
     sumPick: (p: string) => `From ${p} per week. Choose a free week and your final price appears here.`,
     sumTotal: 'Total price for the yacht, everything included',
     sumPp: (p: string, g: number) => `${p} p. p. with ${g} guests`,
-    usdNote: `US$ amounts are approximate (€1 = US$${USD_RATE.usd.toFixed(4)}, ECB rate of ${USD_RATE.dateEn}). Prices and payments are in euros; your bank’s or card’s exchange rate applies.`,
+    usdNote: `US$ amounts are approximate (€1 = US$${USD_RATE.usd.toFixed(2)}). Prices and payments are in euros; your bank’s or card’s exchange rate applies.`,
     incl: [
       'Included: Yacht-Holiday skipper, all charter extras, dinghy with outboard, bed linen, towels, welcome pack',
       'Kitty for fuel, harbour fees and provisions (also for the skipper)',

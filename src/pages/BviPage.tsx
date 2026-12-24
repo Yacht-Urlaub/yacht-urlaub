@@ -44,11 +44,10 @@ const SEO_TXT = {
 
 // Platzhalter fuellen und interne Links in die Adressform der jeweiligen Domain bringen
 function fill(html: string, lang: 'de' | 'en'): string {
-  const price = (eur: number) => (lang === 'en' ? `$${(Math.ceil((eur * USD_RATE.usd) / 10) * 10).toLocaleString('en-US')}` : `€ ${eur.toLocaleString('de-DE')}`)
+  const price = (eur: number) => (lang === 'en' ? `$${(Math.ceil(Math.round(eur * USD_RATE.usd * 100) / 1000) * 10).toLocaleString('en-US')}` : `€ ${eur.toLocaleString('de-DE')}`)
   return html
     .replace(/\{\{price:(\w+)\}\}/g, (_, k: keyof typeof BVI_PRICES) => price(BVI_PRICES[k]))
-    .replace(/\{\{rate\}\}/g, USD_RATE.usd.toFixed(4))
-    .replace(/\{\{ratedate\}\}/g, USD_RATE.dateEn)
+    .replace(/\{\{rate\}\}/g, USD_RATE.usd.toFixed(2))
     .replace(/href="@([^"#?]*)/g, (_, path: string) => `href="${linkHref(path)}`)
 }
 
