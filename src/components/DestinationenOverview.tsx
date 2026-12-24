@@ -27,6 +27,8 @@ const grid = [
 export default function DestinationenOverview({ standalone = false }: { standalone?: boolean }) {
   const navigate = useNavigate()
   const lang = useLang()
+  // Auf der eigenen Seite (/destinationen, /destinations) ist dies die H1
+  const Heading = standalone ? 'h1' : 'h2'
   const list = lang === 'en' ? destinationsEn : destinations
   const destHref = (id: string) => lang === 'en' ? `/en/destinations/${enDestPath[id] ?? id}` : `/destinationen/${id}`
 
@@ -43,9 +45,9 @@ export default function DestinationenOverview({ standalone = false }: { standalo
           <p style={{ color: 'var(--blue-light)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             {lang === 'en' ? 'Our sailing areas' : 'Unsere Segelgebiete'}
           </p>
-          <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', color: '#fff', marginBottom: '1rem' }}>
+          <Heading style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', color: '#fff', marginBottom: '1rem' }}>
             {lang === 'en' ? 'Destinations' : 'Destinationen'}
-          </h2>
+          </Heading>
           <p style={{ color: 'rgba(255,255,255,0.6)', maxWidth: '560px', margin: '0 auto', fontSize: '0.92rem', lineHeight: 1.8 }}>
             {lang === 'en' ? 'From the Croatian coast to the paradise of the Seychelles — click a destination for all details.' : 'Von der kroatischen Küste bis zu den paradiesischen Seychellen — klick auf ein Reiseziel für alle Details.'}
           </p>
