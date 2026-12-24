@@ -6,7 +6,7 @@
 // anmerkung/anmerkungen), deshalb werden die gaengigen Varianten hier
 // zusammengefuehrt. Alle uebrigen Felder landen unveraendert in der Mail.
 //
-// Umgebung: RESEND_API_KEY (Pflicht), CONTACT_TO, RESEND_FROM,
+// Umgebung: RESEND_API_KEY (Pflicht), CONTACT_TO, RESEND_FROM, RESEND_FROM_EN,
 //           RECAPTCHA_SECRET, RECAPTCHA_SECRET_EN, RECAPTCHA_MODE,
 //           RECAPTCHA_MIN_SCORE.
 
@@ -472,6 +472,16 @@ function jciMail(data) {
   }
 }
 
+// Absender und Antwortadresse der Kundenbestaetigung je Sprache. Englische Kunden sehen "Yacht-Holiday".
+// Die Absender-ADRESSE bleibt die in Resend verifizierte aus RESEND_FROM, nur der Anzeigename wechselt.
+// Ist yacht-holiday.net in Resend verifiziert, in Netlify RESEND_FROM_EN setzen (z. B. "Yacht-Holiday <...@yacht-holiday.net>").
+function kundenAbsender(lang) {
+  const basis = process.env.RESEND_FROM || 'Yacht-Urlaub Kontakt <kontakt@yacht-urlaub.net>'
+  if (lang !== 'en') return { from: basis, reply_to: process.env.CONTACT_TO || 'info@yacht-urlaub.net' }
+  const adresse = (basis.match(/<([^>]+)>/)?.[1] || basis).trim()
+  return { from: process.env.RESEND_FROM_EN || `Yacht-Holiday <${adresse}>`, reply_to: 'office@yacht-holiday.net' }
+}
+
 async function sendeKundenbestaetigung(formKey, data, email) {
   if (!['porto-heli-buchung', 'tuerkei-anfrage', 'kroatien-anfrage', 'kanaren-anfrage', 'jci-sailing-anfrage'].includes(formKey)) return
   try {
@@ -482,9 +492,8 @@ async function sendeKundenbestaetigung(formKey, data, email) {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM || 'Yacht-Urlaub Kontakt <kontakt@yacht-urlaub.net>',
+        ...kundenAbsender(data.sprache === 'en' || formKey === 'jci-sailing-anfrage' ? 'en' : 'de'),
         to: [email],
-        reply_to: process.env.CONTACT_TO || 'info@yacht-urlaub.net',
         subject,
         text,
       }),
