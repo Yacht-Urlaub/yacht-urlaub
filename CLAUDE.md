@@ -62,6 +62,11 @@ Bei Bilder- und Kartenrastern (Galerien, Kachelreihen) darf kein Platz leer blei
 Spaltenzahl passen, und zwar **auf Desktop und mobil** (z. B. 6 Bilder bei 3 bzw. 2 Spalten). Beim Hinzufügen oder
 Entfernen eines Bildes die letzte Reihe prüfen und notfalls ein weiteres Bild ergänzen oder die Spaltenzahl anpassen.
 
+# Buttons: kein gelber Schein (verbindlich)
+
+Gold-Buttons sind flach (`.btn-gold` in `src/index.css`: Goldfläche, dunkle Schrift, kein Verlauf, kein Leuchten, kein
+Anheben beim Darüberfahren). Gilt für die ganze Website und für neue Seiten; keine eigenen Gold-Buttons mit Schein bauen.
+
 # SEO-Check bei neuen/geänderten Seiten
 
 Bei jeder neuen Seite und jeder inhaltlichen Änderung an einer bestehenden
