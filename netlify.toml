@@ -27,7 +27,35 @@
 # selbst und antwortet mit 404.
 # ==========================================================================
 
-# --- 0. Englische Apex-Domain auf www ---
+# --- 0. Alte Startseiten-Adresse /home (frueherer Webauftritt) -> Startseite der jeweiligen Domain ---
+#     Host-gebunden und vor der Apex-Regel, damit auch die Adresse ohne www mit genau einer 301 ankommt.
+#     Gilt mit und ohne Schraegstrich am Ende (Netlify behandelt beides gleich).
+
+[[redirects]]
+  from = "https://www.yacht-holiday.net/home"
+  to = "https://www.yacht-holiday.net/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://yacht-holiday.net/home"
+  to = "https://www.yacht-holiday.net/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.yacht-urlaub.net/home"
+  to = "https://www.yacht-urlaub.net/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://yacht-urlaub.net/home"
+  to = "https://www.yacht-urlaub.net/"
+  status = 301
+  force = true
+
+# --- 0a. Englische Apex-Domain auf www ---
 #     Netlify leitet Apex->www nur fuer die Primaerdomain automatisch um;
 #     yacht-holiday.net haengt nur als Alias und lieferte sonst unter beiden
 #     Adressen aus (Doppelinhalte).
