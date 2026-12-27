@@ -90,7 +90,7 @@ const T = {
     whyIntro: 'Zwei Stunden von Athen, aber weit weg vom Trubel der Kykladen. Hier ankerst du unter Kletterfelsen, isst in Fischtavernen ohne Reservierung und hast die Bucht oft für dich.',
     why: [
       ['Freitag statt Samstag', 'Du legst ab, wenn andere noch packen. Ein Brückentag genügt, und am Samstag liegst du schon in Nafplio.'],
-      ['Geschützter Golf, kurze Schläge', 'Tagesetappen von 11 bis 25 Seemeilen. Viel Zeit zum Baden, Ankern und Entdecken.'],
+      ['Geschützter Golf, kurze Wege', 'Tagesetappen von 11 bis 25 Seemeilen. Viel Zeit zum Baden, Ankern und Entdecken.'],
       ['Orte mit Geschichte', 'Venezianisches Nafplio, die autofreie Felsenstadt Monemvasia, Dörfer, die man am besten vom Wasser aus erreicht.'],
       ['Katamarane Baujahr 2024–2026', 'Klimaanlage, Generator, Wassermacher und unser Skipper an Bord. Dazu ein Welcome Pack mit griechischen Spezialitäten.'],
     ] as [string, string][],
@@ -111,7 +111,7 @@ const T = {
       { d: 'Freitag', nm: 'Anreise', place: 'Porto Heli', text: 'Check-in ab 17 Uhr, Einkaufen und der erste Ouzo an der Uferpromenade. Dein Skipper erklärt die Yacht, die erste Nacht verbringst du in der Marina.', photo: 'ph1', alt: 'Bucht bei Porto Heli' },
       { d: 'Samstag', nm: 'ca. 24 sm', place: 'Nafplio', text: 'Quer über den Golf in Griechenlands erste Hauptstadt. Wasserburg Bourtzi, 999 Stufen hinauf zur Festung Palamidi und abends Tavernen in den venezianischen Gassen der Altstadt.', photo: 'naf3', alt: 'Nafplio, Wasserburg Bourtzi' },
       { d: 'Sonntag', nm: 'ca. 25 sm', place: 'Leonidio (Plaka)', text: 'Entlang der Küste nach Süden. Rote Kletterwände ragen über dem kleinen Hafen Plaka auf, die Fischtaverne liegt direkt am Kai.', photo: 'leo2', alt: 'Leonidio mit den roten Felswänden' },
-      { d: 'Montag', nm: 'ca. 11 sm', place: 'Kyparissi', text: 'Kurzer Schlag, langer Badetag. Das Dorf war lange nur per Boot erreichbar und ist bis heute ein Geheimtipp mit glasklarem Wasser.' },
+      { d: 'Montag', nm: 'ca. 11 sm', place: 'Kyparissi', text: 'Kurze Etappe, langer Badetag. Das Dorf war lange nur per Boot erreichbar und ist bis heute ein Geheimtipp mit glasklarem Wasser.' },
       { d: 'Dienstag', nm: 'ca. 20 sm', place: 'Gerakas & Monemvasia', text: 'Mittagspause im Fjord von Gerakas, abends der Höhepunkt der Woche: die autofreie Felsenstadt Monemvasia mit byzantinischen Gassen und Blick bis zum Horizont.', hi: true, photo: 'mon3', alt: 'Monemvasia von oben: byzantinische Altstadt hinter der Stadtmauer am Meer' },
       { d: 'Mittwoch', nm: 'ca. 20 sm', place: 'Kyparissi', text: 'Morgens hinauf zur Oberstadt, dann zurück nach Norden mit Badestopp in einer Bucht unter den Parnon-Bergen.' },
       { d: 'Donnerstag', nm: 'ca. 25 sm', place: 'Spetses & Porto Heli', text: 'Mittagsstopp auf der Insel Spetses mit ihren Kapitänshäusern und Pferdekutschen, abends zurück in die Basis.', photo: 'spe1', alt: 'Hafen von Spetses' },
