@@ -56,6 +56,13 @@ Description, Schema, Formulare, Fehlermeldungen, Cookie-Banner, Checkboxen und B
 - Bei geänderten Texten in `yachtModels.json` die deutschen Schlüssel in `yachtModels.en.json` mitziehen.
 - Der Chat mit dem Betreiber läuft ebenfalls per du.
 
+# Wortwahl auf Deutsch: „Etappe“ statt „Schlag“ (verbindlich)
+
+Den Seglerbegriff „Schlag/Schläge“ (Teilstrecke) auf deutschen Seiten nicht verwenden, er klingt für Einsteiger negativ.
+Standard ist „Etappe“ bzw. „Tagesetappe“, über offenes Wasser „Überfahrt“, sonst natürlich umformulieren („Gemütlich
+hinüber zur …“). Wortwiederholungen vermeiden („kurze Wege – Tagesetappen von …“). Englisch: „passage“ oder „leg“, nicht
+„tack“. Ausnahme: `src/data/toernberichte.ts` bleibt unverändert.
+
 # Bildraster: keine leeren Plätze (verbindlich)
 
 Bei Bilder- und Kartenrastern (Galerien, Kachelreihen) darf kein Platz leer bleiben. Die Bildanzahl muss zur

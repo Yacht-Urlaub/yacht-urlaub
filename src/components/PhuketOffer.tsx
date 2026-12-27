@@ -16,7 +16,7 @@ const WHATSAPP_NUMBER = '436602652481'
 const days = {
   de: [
     { date: 'Di 02.02.', place: 'Ao Po Grand Marina', text: 'Check-in ab 15:00 in der Ao Po Grand Marina an der Nordostküste Phukets. Kabinen beziehen, Einweisung durch Philip, Einkauf für die ersten Tage und erstes Abendessen in der Marina.' },
-    { date: 'Mi 03.02.', place: 'Koh Phanak', text: 'Erster Schlag in die Phang-Nga-Bucht mit ihren Kalksteinfelsen. Mit dem Beiboot in die Meereshöhlen und versteckten „Hongs“ (Lagunen im Felsinneren) von Koh Phanak. Abendessen an Bord, Nacht vor Anker.' },
+    { date: 'Mi 03.02.', place: 'Koh Phanak', text: 'Erste Etappe in die Phang-Nga-Bucht mit ihren Kalksteinfelsen. Mit dem Beiboot in die Meereshöhlen und versteckten „Hongs“ (Lagunen im Felsinneren) von Koh Phanak. Abendessen an Bord, Nacht vor Anker.' },
     { date: 'Do 04.02.', place: 'Koh Roi', text: 'Kurzer Hüpfer zur kleinen, unberührten Insel mit begehbarer Höhle, Sandstrand und Korallen zum Schnorcheln. Wer mag, fährt früh morgens den Abstecher zu James Bond Island (Khao Phing Kan) und zum Stelzendorf Koh Panyee, bevor die Ausflugsboote kommen (zusätzlich ca. 20 sm). Abendessen unter Sternen.' },
     { date: 'Fr 05.02.', place: 'Koh Hong (Krabi)', text: 'Nördlich um Koh Yao Noi herum, Badestopp an Koh Pakbia. Am Nachmittag mit dem Beiboot durch die schmale Felsöffnung in die smaragdgrüne Lagune von Koh Hong (je nach Tide). Nacht vor Anker an der Lagunenseite.' },
     { date: 'Sa 06.02.', place: 'Railay', text: 'Entlang der Küste von Krabi nach Railay: West Railay mit feinem Sand, weltbekannten Kletterfelsen und Sonnenuntergang, zu Fuß zum Phra Nang Beach. Abendessen mit den Füßen im Sand; Ao Nang zum Bummeln liegt gleich nebenan.' },

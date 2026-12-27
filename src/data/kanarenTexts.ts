@@ -133,7 +133,7 @@ export const DE: KnTexts = {
       "Geschützte Ankerbuchten sind rar. Die Nächte verbringst du fast immer in Marinas und kleinen Inselhäfen, mit Duschen, Restaurants und Leben am Steg. Im Winter sind die Häfen gut besucht, dein Skipper organisiert die Liegeplätze."
     ],
     [
-      "Längere Schläge",
+      "Längere Wege",
       "Die Inseln liegen weiter auseinander als in der Adria. Eine Überfahrt dauert je nach Route 4 bis 9 Stunden. Dafür gibt es dazwischen kurze Etappen und Hafentage für Ausflüge an Land."
     ],
     [
@@ -231,7 +231,7 @@ export const DE: KnTexts = {
           "Montag",
           "ca. 55 sm",
           "Las Palmas de Gran Canaria",
-          "Der große Schlag über den Atlantik, rund um die Halbinsel La Isleta in den Hafen von Las Palmas. Halte Ausschau nach Delfinen.",
+          "Die große Überfahrt auf dem offenen Atlantik, rund um die Halbinsel La Isleta in den Hafen von Las Palmas. Halte Ausschau nach Delfinen.",
           0,
           "laspalmas"
         ],
@@ -255,7 +255,7 @@ export const DE: KnTexts = {
           "Donnerstag",
           "ca. 10 sm",
           "Puerto de Mogán",
-          "Ein kurzer Schlag entlang der Südküste in das Hafenstädtchen mit Kanälen, Brücken und Blumen an jeder Hauswand.",
+          "Eine kurze Etappe entlang der Südküste in das Hafenstädtchen mit Kanälen, Brücken und Blumen an jeder Hauswand.",
           1,
           "mogan"
         ],
@@ -425,7 +425,7 @@ export const DE: KnTexts = {
           "Freitag",
           "ca. 10 sm",
           "Pasito Blanco",
-          "Kurzer Schlag in den Ausgangshafen, mit Blick auf die Dünen von Maspalomas.",
+          "Gemütlich zurück in den Ausgangshafen, mit Blick auf die Dünen von Maspalomas.",
           0,
           "pasito"
         ],

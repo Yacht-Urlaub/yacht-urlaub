@@ -93,7 +93,7 @@ export const DE: HrTexts = {
       best: "Familien, Einsteiger und alle, die mit dem Auto anreisen",
       hi: "Cres, Lošinj, Silba, Rab",
       price: "ab {P} p. P.",
-      text: "Am schnellsten erreichbar ab Österreich und Deutschland: grüne Inseln, kleine Fischerorte ohne Autos und abwechslungsreiche Schläge.",
+      text: "Am schnellsten erreichbar ab Österreich und Deutschland: grüne Inseln, kleine Fischerorte ohne Autos und abwechslungsreiche Etappen.",
       lk: "Zum Package →",
     },
     {
@@ -195,7 +195,7 @@ export const DE: HrTexts = {
       linkLabel: "Zum Package",
       days: [
         ["Samstag","Anreise","Zadar","Check-in in Zadar, auf Wunsch auch in Biograd. Wer früh da ist, besucht die Altstadt mit Meeresorgel und Sveti Donat.",0,"zadar"],
-        ["Sonntag","ca. 8 sm","Ugljan (Bucht Muline)","Kurzer Schlag hinüber zur Nordspitze von Ugljan. Baden in der geschützten Bucht bei Muline, abends Fisch vom Grill in der Konoba am Wasser.",0,"ugljan"],
+        ["Sonntag","ca. 8 sm","Ugljan (Bucht Muline)","Gemütlich hinüber zur Nordspitze von Ugljan. Baden in der geschützten Bucht bei Muline, abends Fisch vom Grill in der Konoba am Wasser.",0,"ugljan"],
         ["Montag","ca. 18 sm","Veli Rat (Dugi Otok)","An die Nordspitze von Dugi Otok mit einem der höchsten Leuchttürme der Adria. Ganz in der Nähe liegt ein Schiffswrack, ideal zum Schnorcheln. Wer mag, macht einen Abstecher nach Molat.",1,"velirat"],
         ["Dienstag","ca. 25 sm","Telašćica & Sali","Entlang der Steilküste nach Süden in den Naturpark Telašćica: Ankern in der großen Bucht, Spaziergang zum Salzsee Mir. Abends im Hafen von Sali.",1,"telascica"],
         ["Mittwoch","ca. 15 sm","Kornaten (Piškera)","Mitten in den Nationalpark Kornati: karge Inseln, türkises Wasser, abends in der Marina Piškera mit ihren Restaurants.",1,"piskera"],
@@ -219,7 +219,7 @@ export const DE: HrTexts = {
         ["Samstag","Anreise","Split","Check-in in der Marina. Bummel durch den Diokletianpalast, Abendessen an der Riva.",0,"split"],
         ["Sonntag","ca. 10 sm","Milna (Brač)","Erster Badestopp in einer Bucht auf Šolta oder Brač, abends in den geschützten Naturhafen von Milna mit seinen Steinhäusern und Konobas.",0,"milna"],
         ["Montag","ca. 15 sm","Hvar","Badestopp bei den Pakleni-Inseln, dann in die Stadt Hvar: Platz Pjaca, Kathedrale Sveti Stjepan und der Blick von der Festung Španjola.",1,"hvar"],
-        ["Dienstag","ca. 38 sm","Korčula","Längster Schlag der Woche entlang der Südküste von Hvar. Am Abend die Altstadt von Korčula, für viele das Juwel Kroatiens und der Geburtsort von Marco Polo.",1,"korcula"],
+        ["Dienstag","ca. 38 sm","Korčula","Längste Etappe der Woche entlang der Südküste von Hvar. Am Abend die Altstadt von Korčula, für viele das Juwel Kroatiens und der Geburtsort von Marco Polo.",1,"korcula"],
         ["Mittwoch","ca. 25 sm","Vela Luka","Entlang der Nordküste von Korčula in die tiefe Bucht von Vela Luka. Badestopps in einsamen Buchten, abends Fisch vom Grill.",0,"velaluka"],
         ["Donnerstag","ca. 30 sm","Biševo & Komiža","Am Vormittag mit dem Beiboot in die Blaue Grotte auf Biševo, wenn das Sonnenlicht die Höhle in Blau taucht. Übernachtung im Fischerort Komiža auf Vis.",1,"komiza"],
         ["Freitag","ca. 35 sm","Maslinica & Split","Zurück über Šolta mit Mittagsstopp in Maslinica, am Nachmittag in die Marina. Letzter Abend in Split.",0,"maslinica"],
