@@ -1030,3 +1030,4 @@ body:has(.cookie-banner.is-in) :is([id^="trustbadge-container"], [id^="minimized
 /* Vorschau-Schalter A/B auf Tablets oben statt mittig, sonst liegt er auf dem Text */
 @media (min-width: 768px) and (max-width: 1200px) { .seitenwahl { top: 84px; flex-direction: row; transform: none; } }
 @media (min-width: 1800px) { .hero-bloecke .pinsel, .hero-bloecke.mit-figur .pinsel { margin-top: -6px; } }
+@media (min-width: 1600px) { .hero-bloecke.mit-figur .pinsel { right: max(84px, calc(50vw - 800px)); } }

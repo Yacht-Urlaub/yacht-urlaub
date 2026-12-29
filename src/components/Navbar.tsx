@@ -28,6 +28,8 @@ const navEn = [
     label: 'Destinations', href: '/en/destinations', items: [
       { label: 'All destinations', href: '/en/destinations' },
       { label: 'Croatia', href: '/en/destinations/croatia' },
+      { label: 'Dalmatia from Split', href: '/en/cruises/dalmatia-croatia', unter: true },
+      { label: 'Kornati from Zadar', href: '/en/cruises/kornati-croatia', unter: true },
       { label: 'Greece', href: '/en/destinations/greece' },
       { label: 'Turkey', href: '/en/destinations/turkey' },
       { label: 'Balearic Islands', href: '/en/destinations/balearic-islands' },
@@ -83,6 +85,10 @@ const navDe = [
     label: 'Destinationen', href: '/destinationen', items: [
       { label: 'Alle Destinationen', href: '/destinationen' },
       { label: 'Kroatien', href: '/destinationen/kroatien' },
+      // Buchbare Packages in Kroatien, eingerückt (Wunsch Sebastian Bauer, 29.12.2026)
+      { label: 'Dalmatien ab Split', href: '/packages/dalmatien', unter: true },
+      { label: 'Kornaten ab Zadar', href: '/packages/kornaten', unter: true },
+      { label: 'Istrien ab Pula oder Krk', href: '/packages/istrien', unter: true },
       { label: 'Griechenland', href: '/destinationen/griechenland' },
       { label: 'Türkei', href: '/destinationen/tuerkei' },
       { label: 'Balearen', href: '/destinationen/balearen' },
@@ -187,7 +193,7 @@ export default function Navbar() {
                   {item.items.map(sub => {
                     const isHash = sub.href.startsWith('#')
                     const linkStyle: React.CSSProperties = {
-                      display: 'block', padding: '10px 18px',
+                      display: 'block', padding: 'unter' in sub ? '10px 18px 10px 34px' : '10px 18px',
                       fontSize: '0.82rem', color: 'rgba(255,255,255,0.82)', fontWeight: 400,
                       borderBottom: '1px solid rgba(255,255,255,0.07)',
                       transition: 'background 0.15s, color 0.15s', textDecoration: 'none',
@@ -257,7 +263,7 @@ export default function Navbar() {
                 <span style={{ fontSize: '0.7rem', display: 'inline-block', transition: 'transform 0.2s', transform: expanded ? 'rotate(180deg)' : 'none' }}>▾</span>
               </button>
               {expanded && item.items.map(sub => {
-                const mobileStyle = { display: 'block', padding: '11px 32px', color: 'rgba(255,255,255,0.85)', fontSize: '0.9rem', borderBottom: '1px solid rgba(255,255,255,0.05)', textDecoration: 'none' }
+                const mobileStyle = { display: 'block', padding: 'unter' in sub ? '11px 32px 11px 50px' : '11px 32px', color: 'rgba(255,255,255,0.85)', fontSize: '0.9rem', borderBottom: '1px solid rgba(255,255,255,0.05)', textDecoration: 'none' }
                 return sub.href.startsWith('#')
                   ? <a key={sub.label} href={sub.href} onClick={closeMenu} style={mobileStyle}>{sub.label}</a>
                   : <Link key={sub.label} to={sub.href} onClick={closeMenu} style={mobileStyle}>{sub.label}</Link>
