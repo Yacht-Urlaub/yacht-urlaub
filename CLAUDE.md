@@ -471,6 +471,7 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
   Preise und Buchung sind gleich, Texte bis auf die Figur-Sätze und den Tagesablauf auch; Yachten, Route und Package-Karten bleiben in beiden echt fotografiert. Neue Hero-Blöcke brauchen einen
   Eintrag in `DATEI_B`. Snapshots zeigen immer A. Umschalter `SeitenWahl.tsx` nur auf *.netlify.app und localhost. Die Figur steht höchstens
   einmal pro Abschnitt, ein kurzer belegter Satz.
+  Bildband der Package-Seite in B: läuft alle 10 s weiter, Segelboot fährt auf der Linie mit, hält am letzten Bild (`Bildband.tsx`).
 - **Überschriften mit Pinselwort (Wunsch Sebastian Bauer, 29.12.2026):** Hauptüberschriften auf Startseite und Package-Seiten über
   `<PinselTitel text=… />`: immer das letzte Wort in Pinselschrift, DE und EN. Farbe immer `var(--gold)`, dasselbe
   Gelb wie die Knöpfe, auf hellem wie dunklem Grund.
