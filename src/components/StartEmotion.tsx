@@ -8,14 +8,14 @@ const TAG_B: Record<'de' | 'en', { text?: string; alt: string; bild: string }[]>
   de: [
     { text: 'Aufwachen in der stillen Bucht. Zähneputzen mit Meerblick.', alt: 'Zeichentrick: Junge putzt sich an Bord die Zähne', bild: 'zaehne' },
     { text: 'Ab ins Wasser, direkt von der Yacht.', alt: 'Zeichentrick: Gast läuft mit aufblasbarem Flamingo über den Steg', bild: 'flamingo' },
-    { alt: 'Zeichentrick: Skipper Manuel lässt einen Jungen mitsteuern', bild: 'mitsteuern' },
+    { alt: 'Zeichentrick: Skipper Manuel lässt einen Jungen mitsteuern', bild: 'mitsteuern-polo' },
     { alt: 'Zeichentrick: Familie spaziert abends durch einen Hafen in Dalmatien', bild: 'altstadt' },
     { text: 'Abendessen an Deck oder in der Taverne.', alt: 'Zeichentrick: gedeckter Tisch an Deck bei Sonnenuntergang', bild: 'tisch' },
   ],
   en: [
     { text: 'Waking up in a quiet bay. Brushing your teeth with a sea view.', alt: 'Cartoon: boy brushing his teeth on board', bild: 'zaehne' },
     { text: 'Into the water, straight from the yacht.', alt: 'Cartoon: guest running along the jetty with an inflatable flamingo', bild: 'flamingo' },
-    { alt: 'Cartoon: skipper Manuel lets a boy take the helm', bild: 'mitsteuern' },
+    { alt: 'Cartoon: skipper Manuel lets a boy take the helm', bild: 'mitsteuern-polo' },
     { alt: 'Cartoon: family strolling through a Dalmatian harbour in the evening', bild: 'altstadt' },
     { text: 'Dinner on deck or at a tavern.', alt: 'Cartoon: laid table on deck at sunset', bild: 'tisch' },
   ],

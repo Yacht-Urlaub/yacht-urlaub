@@ -11,7 +11,7 @@ import { ladeKalender, type Kalender } from '../lib/planyo'
 
 const T = {
   de: {
-    ab: 'ab', pp: 'p. P.', tage: 'Tage', personen: 'Personen', gesamt: 'Gesamtpreis', anzahlung: 'Anzahlung',
+    ab: 'ab', pp: 'p. P.', tage: 'Tage', personen: 'Personen', gesamt: 'Gesamtpreis', gesamtAlle: (n: number) => `Gesamtpreis für alle ${n}`, anzahlung: 'Anzahlung',
     deineReise: 'Deine Reise', waehlen: 'Termine & Preise', weiter: 'Weiter zur Buchung', termine: 'Termine & Preise',
     planyo: 'Freie Termine und Preise live aus unserem Buchungssystem',
     v: [
@@ -24,7 +24,7 @@ const T = {
     naechste: 'Nächste freie Termine', woche: '7 Tage', anfrage: 'Termine auf Anfrage', anfrageText: 'Gerade können wir keine freien Termine anzeigen. Schreib uns, wir finden einen Termin für euch.', anfrageKnopf: 'Unverbindlich anfragen', alle: 'Alle Termine', laedt: 'Termine werden geladen …', plaetze: (n: number) => `noch ${n} Plätze`,
   },
   en: {
-    ab: 'from', pp: 'p. p.', tage: 'days', personen: 'people', gesamt: 'Total', anzahlung: 'Deposit',
+    ab: 'from', pp: 'p. p.', tage: 'days', personen: 'people', gesamt: 'Total', gesamtAlle: (n: number) => `Total for all ${n}`, anzahlung: 'Deposit',
     deineReise: 'Your trip', waehlen: 'Dates & prices', weiter: 'Continue booking', termine: 'Dates & prices',
     planyo: 'Available dates and prices live from our booking system',
     v: [
@@ -95,7 +95,7 @@ export function BuchungsKarte({ pkg, ab }: { pkg: string; ab: string }) {
         {gewaehlt && s ? (
           <>
             <p className="pv-karte-termin">{kurz(s.start!, lang)} – {kurz(s.ende!, lang)} · {s.dauer} {t.tage} · {s.personen} {t.personen}</p>
-            <div className="pv-karte-zeile"><span>{t.gesamt}</span><strong>{s.gesamt !== null ? eur(s.gesamt, lang) : '…'}</strong></div>
+            <div className="pv-karte-zeile"><span>{s.personen > 1 ? t.gesamtAlle(s.personen) : t.gesamt}</span><strong>{s.gesamt !== null ? eur(s.gesamt, lang) : '…'}</strong></div>
             {s.anzahlung !== null && <div className="pv-karte-zeile klein"><span>{t.anzahlung} 25 %</span><span>{eur(s.anzahlung, lang)}</span></div>}
           </>
         ) : (
@@ -143,7 +143,7 @@ export function BuchungsLeiste({ pkg, ab }: { pkg: string; ab: string }) {
     <div className={`pv-leiste${sichtbar ? ' an' : ''}`} aria-hidden={!sichtbar}>
       <div>
         {gewaehlt && s ? (
-          <><small>{t.gesamt} · {s.dauer} {t.tage}</small><strong>{eur(s.gesamt!, lang)}</strong></>
+          <><small>{s.personen > 1 ? t.gesamtAlle(s.personen) : t.gesamt} · {s.dauer} {t.tage}</small><strong>{eur(s.gesamt!, lang)}</strong></>
         ) : (
           <><small>{t.ab}</small><strong>€ {ab},- <small>{t.pp}</small></strong></>
         )}

@@ -23,11 +23,23 @@ export type BuchungsStand = {
   personen: number
   gesamt: number | null
   anzahlung: number | null
+  /** Für den Kostenrechner (Wunsch Manuel, 29.12.2026): Auswahl der Buchung, sobald der Gast etwas gewählt hat */
+  gewaehlt: boolean
+  extras: string[]
+  kabinen: number
+  /** Planyo-Grundpreis pro Person für den gewählten Termin */
+  grundpreis: number | null
+  /** Aufpreis für den Katamaran (ganze Gruppe), null = Segelyacht oder noch nicht bekannt */
+  katAufpreis: number | null
 }
 export const STAND_EVENT = 'yu-buchung-stand'
 /** Termin von außen (Leiste „Nächste freie Termine“) in die Buchungsstrecke übernehmen. */
 export type TerminWahl = { pkg: string; start: string; dauer: 7 | 10 | 14 }
 export const WAHL_EVENT = 'yu-buchung-waehle'
+
+/** Kostenrechner → Buchungsstrecke: Personen und Extras übernehmen (Gegenrichtung über STAND_EVENT). */
+export type RechnerWahl = { pkg: string; personen: number; extras: string[]; einzelkabine: boolean }
+export const RECHNER_EVENT = 'yu-rechner-wahl'
 
 export const zurStrecke = () => document.getElementById('buchen')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 

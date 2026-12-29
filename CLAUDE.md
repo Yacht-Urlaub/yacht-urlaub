@@ -466,6 +466,8 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
   reine Dekoration (`aria-hidden`), nicht im Snapshot, nicht bei reduzierter Bewegung. Dürfen Überschrift und Preis nicht verdecken.
 - **Zwei Fassungen A/B (`src/lib/seite.ts`):** `?seite=a` (Standard: echte Videos und Fotos, ohne Figur) und `?seite=b` (gezeichneter Manuel
   aus „Tales of a Skipper“ führt durch die Seite, Clips `/video/tales/`, Bilder `/images/tales/`, Figur `Lotse.tsx` + `/images/lotse/`).
+  Manuel trägt immer das weiße Yacht-Urlaub-Polo (Brust: Welle „Skipper“ und Yacht-Urlaub-Logo, Segel am Ärmel, Rücken: Welle „a taste of paradise“), nie
+  „Skipper Ninja“; Vorlage und Schnittskript bei Sebastian Bauer. `?seite=b` bleibt auf allen Unterseiten in der Adresse (`seiteInAdresse`).
   Preise und Buchung sind gleich, Texte bis auf die Figur-Sätze und den Tagesablauf auch; Yachten, Route und Package-Karten bleiben in beiden echt fotografiert. Neue Hero-Blöcke brauchen einen
   Eintrag in `DATEI_B`. Snapshots zeigen immer A. Umschalter `SeitenWahl.tsx` nur auf *.netlify.app und localhost. Die Figur steht höchstens
   einmal pro Abschnitt, ein kurzer belegter Satz.
@@ -478,6 +480,8 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
   `src/index.css`). Vertrauenszeile mit Symbolen statt Häkchen (`Icons.tsx`: Münze, Kapitän, Schloss, Headset).
 - **Kostenrechner Dalmatien:** Zusatzpakete zum Anhaken; `REALISTISCH` in `PackageDetailPage.tsx` muss der Vorgabe des Rechners
   (6 Personen, Spritpauschale) entsprechen; es ist der Aufschlag auf den aktuellen Planyo-Grundpreis, keine feste Endsumme.
+  Rechner und Buchungsstrecke zeigen dieselbe Auswahl (Personen, Extras, Einzelkabine; `RECHNER_EVENT` / `STAND_EVENT` in `direktbuchung.ts`), ab der
+  ersten Wahl des Gastes. Der Rechner rechnet pro Person, die Buchung zeigt den Gesamtpreis „für alle … Personen“ aus Planyo.
 - **Packages findbar über die Destination:** Die Kroatien-Seite zeigt direkt unter dem Kopf alle Packages in Kroatien
   (`<PackagesGrid land=… />`, Kartenliste nach `region` gefiltert), im Menü stehen sie eingerückt
   unter Destinationen > Kroatien. Die Startseite bleibt allgemein.

@@ -20,7 +20,8 @@ import {
   ladeKalender, ladePreis, buche, abPreis, PlanyoError,
   type Auswahl, type Buchung, type Dauer, type Kalender, type Kontakt, type Preis,
 } from '../lib/planyo'
-import { STAND_EVENT, WAHL_EVENT, type BuchungsStand, type TerminWahl } from '../lib/direktbuchung'
+import { istB } from '../lib/seite'
+import { RECHNER_EVENT, STAND_EVENT, WAHL_EVENT, type BuchungsStand, type RechnerWahl, type TerminWahl } from '../lib/direktbuchung'
 
 /* ------------------------------------------------------------------ Texte */
 
@@ -72,7 +73,7 @@ const T = {
     gutscheinPruefen: 'Prüfen', gutscheinOk: 'Gutschein gilt',
     agb: ['Ich habe die ', 'AGB', ' und die ', 'Datenschutzerklärung', ' gelesen und stimme zu.'],
     pflicht: 'Bitte alle Pflichtfelder ausfüllen.', emailFalsch: 'Bitte eine gültige E-Mail-Adresse eingeben.', agbFehlt: 'Bitte den AGB zustimmen.',
-    termin: 'Termin', reise: 'Reisepreis inkl. gewählter Extras', gesamt: 'Gesamtpreis', anzahlung: 'Anzahlung', rest: 'Rest bis 4 Wochen vor Reisebeginn',
+    termin: 'Termin', reise: 'Reisepreis inkl. gewählter Extras', gesamt: 'Gesamtpreis', gesamtAlle: (n: number) => `Gesamtpreis für alle ${n} Personen`, anzahlung: 'Anzahlung', rest: 'Rest bis 4 Wochen vor Reisebeginn',
     zahlungHinweis: 'Die Anzahlung zahlst du nach der Buchung online mit Karte über Stripe oder per Überweisung. Bei Online-Zahlung kann ein Zahlungsaufschlag anfallen, der vor dem Bezahlen angezeigt wird.',
     gebuchtVon: 'Gebucht von', weiter: 'Weiter', zurueck: 'Zurück', buchen: 'Verbindlich buchen', buchtGerade: 'Buchung läuft …',
     preisLaedt: 'Preis wird berechnet …', teilen: 'Termin mit der Crew teilen', geteilt: 'Link kopiert',
@@ -103,7 +104,7 @@ const T = {
     gutscheinPruefen: 'Check', gutscheinOk: 'Voucher applied',
     agb: ['I have read and agree to the ', 'terms and conditions', ' and the ', 'privacy policy', '.'],
     pflicht: 'Please fill in all required fields.', emailFalsch: 'Please enter a valid email address.', agbFehlt: 'Please accept the terms and conditions.',
-    termin: 'Dates', reise: 'Trip price incl. selected extras', gesamt: 'Total', anzahlung: 'Deposit', rest: 'Balance due 4 weeks before departure',
+    termin: 'Dates', reise: 'Trip price incl. selected extras', gesamt: 'Total', gesamtAlle: (n: number) => `Total for all ${n} guests`, anzahlung: 'Deposit', rest: 'Balance due 4 weeks before departure',
     zahlungHinweis: 'You pay the deposit after booking, online by card via Stripe or by bank transfer. An online payment surcharge may apply and is shown before you pay.',
     gebuchtVon: 'Booked by', weiter: 'Continue', zurueck: 'Back', buchen: 'Book now (binding)', buchtGerade: 'Booking …',
     preisLaedt: 'Calculating price …', teilen: 'Share with your crew', geteilt: 'Link copied',
@@ -154,6 +155,7 @@ type Zustand = {
   agb: boolean
   kennung: string | null
   buchung: Buchung | null
+  gewaehlt?: boolean // Gast hat etwas gewählt (Termin, Personen, Extras): ab dann rechnet der Kostenrechner mit
 }
 
 function startZustand(pkg: string): Zustand {
@@ -177,7 +179,7 @@ function ladeZustand(pkg: string, speicherKey: string): Zustand {
   const q = new URLSearchParams(window.location.search)
   const termin = q.get('termin'), dauer = Number(q.get('dauer')), pers = Number(q.get('personen'))
   if (termin && /^\d{4}-\d{2}-\d{2}$/.test(termin)) {
-    basis = { ...basis, schritt: 1, monat: termin.slice(0, 7), auswahl: { ...basis.auswahl, start: termin } }
+    basis = { ...basis, gewaehlt: true, schritt: 1, monat: termin.slice(0, 7), auswahl: { ...basis.auswahl, start: termin } }
     if (DAUERN.includes(dauer as Dauer)) basis.auswahl.dauer = dauer as Dauer
     if (pers >= MIN_PERSONEN && pers <= MAX_PERSONEN) basis.auswahl.personen = pers
   }
@@ -204,7 +206,7 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
   const oben = useRef<HTMLDivElement>(null)
 
   const a = z.auswahl
-  const setA = (p: Partial<Auswahl>) => setZ((v) => ({ ...v, auswahl: { ...v.auswahl, ...p }, kennung: v.schritt === 5 ? v.kennung : null }))
+  const setA = (p: Partial<Auswahl>) => setZ((v) => ({ ...v, gewaehlt: true, auswahl: { ...v.auswahl, ...p }, kennung: v.schritt === 5 ? v.kennung : null }))
   const setK = (p: Partial<Kontakt>) => setZ((v) => ({ ...v, kontakt: { ...v.kontakt, ...p } }))
 
 
@@ -271,21 +273,41 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
       const w = (e as CustomEvent<TerminWahl>).detail
       if (!w || w.pkg !== pkg) return
       setHinweisTag(null)
-      setZ((v) => v.schritt === 5 ? v : ({ ...v, schritt: 1, monat: w.start.slice(0, 7), kennung: null, auswahl: { ...v.auswahl, start: w.start, dauer: w.dauer } }))
+      setZ((v) => v.schritt === 5 ? v : ({ ...v, schritt: 1, gewaehlt: true, monat: w.start.slice(0, 7), kennung: null, auswahl: { ...v.auswahl, start: w.start, dauer: w.dauer } }))
     }
     window.addEventListener(WAHL_EVENT, on)
     return () => window.removeEventListener(WAHL_EVENT, on)
   }, [pkg])
 
+  // Auswahl aus „Was kostet meine Woche wirklich?“ übernehmen
+  const maxPersonen = Math.max(MIN_PERSONEN, Math.min(MAX_PERSONEN, (a.start && kal?.tage[a.start]?.[a.dauer]?.frei) || MAX_PERSONEN))
+  useEffect(() => {
+    const on = (e: Event) => {
+      const w = (e as CustomEvent<RechnerWahl>).detail
+      if (!w || w.pkg !== pkg || sendet) return
+      setZ((v) => {
+        if (v.schritt === 5) return v
+        const personen = Math.max(MIN_PERSONEN, Math.min(maxPersonen, w.personen))
+        const kabinen = w.einzelkabine ? Math.max(1, Math.min(v.auswahl.kabinen, personen)) : 0
+        return { ...v, gewaehlt: true, kennung: null, auswahl: { ...v.auswahl, personen, extras: w.extras, kabinen } }
+      })
+    }
+    window.addEventListener(RECHNER_EVENT, on)
+    return () => window.removeEventListener(RECHNER_EVENT, on)
+  }, [pkg, maxPersonen, sendet])
+
   // Stand für Buchungskarte (Desktop) und Preisleiste (Handy) der Package-Seite
   const terminOk = !!a.start && buchbar(a.start, a.dauer)
+  const grundpreis = terminOk ? kal?.tage[a.start]?.[a.dauer]?.preis ?? null : null
+  const katAufpreis = a.yacht === 'kat' ? preis?.optionen.kat ?? null : null
   useEffect(() => {
     const stand: BuchungsStand = {
       pkg, schritt: z.schritt, start: terminOk ? a.start : null, ende: terminOk ? plusTage(a.start, a.dauer) : null,
       dauer: a.dauer, personen: a.personen, gesamt, anzahlung,
+      gewaehlt: !!z.gewaehlt && z.schritt < 5, extras: a.extras, kabinen: a.kabinen, grundpreis, katAufpreis,
     }
     window.dispatchEvent(new CustomEvent(STAND_EVENT, { detail: stand }))
-  }, [pkg, z.schritt, terminOk, a.start, a.dauer, a.personen, gesamt, anzahlung])
+  }, [pkg, z.schritt, z.gewaehlt, terminOk, a.start, a.dauer, a.personen, a.extras, a.kabinen, gesamt, anzahlung, grundpreis, katAufpreis])
 
   const starte = () => {
     if (gestartet.current) return
@@ -354,6 +376,7 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
     const u = new URL(window.location.href)
     u.search = ''
     u.searchParams.set('termin', a.start); u.searchParams.set('dauer', String(a.dauer)); u.searchParams.set('personen', String(a.personen))
+    if (istB) u.searchParams.set('seite', 'b')
     u.hash = id
     const link = u.toString()
     try {
@@ -406,7 +429,7 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
               <p className="bs-summe-termin">{datum(a.start, lang)} – {datum(plusTage(a.start, a.dauer), lang)} · {a.dauer} {t.tage} · {a.personen} {a.personen === 1 ? t.person : t.personen}</p>
             ) : <p className="bs-summe-termin">&nbsp;</p>}
             <div className="bs-summe-zeile">
-              <span>{t.gesamt}</span>
+              <span>{a.personen > 1 ? t.gesamtAlle(a.personen) : t.gesamt}</span>
               <strong>{preisLaedt && !preis ? '…' : gesamt !== null ? eur(gesamt, lang) : '–'}</strong>
             </div>
             <div className="bs-summe-zeile klein">
@@ -677,7 +700,7 @@ function SchrittPruefen({ lang, z, preis, produkte, gesamt, anzahlung, titel }: 
         const n = a.produkte[p.id]
         return <div key={p.id}><dt>{n > 1 ? `${n} × ` : ''}{name}</dt><dd>{eur(p.preis * n * (p.proPerson ? a.personen : 1), lang)}</dd></div>
       })}
-      <div className="summe"><dt>{t.gesamt}</dt><dd>{gesamt !== null ? eur(gesamt, lang) : '…'}</dd></div>
+      <div className="summe"><dt>{a.personen > 1 ? t.gesamtAlle(a.personen) : t.gesamt}</dt><dd>{gesamt !== null ? eur(gesamt, lang) : '…'}</dd></div>
       <div><dt>{t.anzahlung}</dt><dd>{anzahlung !== null ? eur(anzahlung, lang) : '…'}</dd></div>
       <p className="bs-klein">{t.zahlungHinweis}</p>
       {a.personen < 4 && <p className="bs-klein">{t.min4}</p>}

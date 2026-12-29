@@ -5,7 +5,7 @@ import Lotse from './Lotse'
 import { istB } from '../lib/seite'
 
 // Seite B: Szenen aus der Serie über den vier Gedanken (Reihenfolge wie karten)
-const SZENEN = ['organisieren', 'steuer', 'familie', 'steg']
+const SZENEN = ['organisieren-polo', 'steuer-polo', 'familie', 'steg']
 
 // Startseite (29.12.2026): „Klingt das nach euch?“ – die Zielgruppe erkennt sich in echten Gästen wieder.
 // Grundlage sind die Google-Rezensionen (src/data/bewertungen.ts): fast alle waren zum ersten Mal an Bord,

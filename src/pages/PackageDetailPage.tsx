@@ -126,7 +126,7 @@ function PreisLeiste({ children }: { children: React.ReactNode }) {
 // Header-Video je Package (Envato-Footage, Schnittskript footage/schnitt/<pkg>_header.sh). Das Foto bleibt
 // LCP-Bild und Platzhalter; das Video kommt erst nach dem Seitenaufbau und nie bei reduzierter Bewegung,
 // Datensparmodus, 2G/3G oder im Snapshot. Desktop 1280×720, Handy 540×960 hochkant.
-const HEADER_VIDEO: Record<string, string> = { dalmatien: istB ? '/video/tales/dalmatien4' : '/video/packages/dalmatien2' }
+const HEADER_VIDEO: Record<string, string> = { dalmatien: istB ? '/video/tales/dalmatien5' : '/video/packages/dalmatien2' }
 // Trailer-Schlagworte im Kopfbild (Pinselschrift), Reihenfolge = Route
 const HEADER_WORTE: Record<string, Record<'de' | 'en', string[]>> = {
   dalmatien: { de: ['Leinen los!', 'Brač.', 'Hvar.', 'Korčula.', 'Vis.', 'Šolta.'], en: ['Cast off!', 'Brač.', 'Hvar.', 'Korčula.', 'Vis.', 'Šolta.'] },
@@ -387,7 +387,7 @@ export default function PackageDetailPage() {
       {/* Hero als Landingpage-Einstieg: Bild mit langsamem Zoom, Einstiegssatz, Preis, Buchung und Vertrauen */}
       <section className={`pl-hero${direkt ? ' pv-hero' : ''}${istB && direkt ? ' mit-crew' : ''}`}>
         <HeroImage
-          src={istB && direkt ? '/video/tales/dalmatien4-720.webp' : pkg.heroWebp ?? pkg.heroImg}
+          src={istB && direkt ? '/video/tales/dalmatien5-720.webp' : pkg.heroWebp ?? pkg.heroImg}
           alt={pkg.title}
           width={1600}
           height={900}

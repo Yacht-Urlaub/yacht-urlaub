@@ -31,8 +31,8 @@ const DAUER = 6000
 const DATEI: Record<string, string> = { leben: 'skipper', familie: 'familie2', gaeste: 'gaeste2' }
 // Seite B: Szenen aus „Tales of a Skipper“ (Produktion Sebastian Bauer) und neue Szenen im selben Stil. Regel: jeder Clip nur einmal
 const DATEI_B: Record<string, string> = {
-  leben: 'skipper-original', freunde: 'freunde-sprung', familie: 'skipper-gaeste', durchatmen: 'tisch-an-deck',
-  gaeste: 'skipper-karte', skipper: 'skipper-original', natur: 'kanal', luxus: 'tisch-an-deck',
+  leben: 'skipper-polo', freunde: 'freunde-sprung', familie: 'skipper-polo-gaeste', durchatmen: 'tisch-an-deck',
+  gaeste: 'skipper-polo-karte', skipper: 'skipper-polo', natur: 'kanal', luxus: 'tisch-an-deck',
 }
 // Seite B: Worte passend zur Szene mit der Seekarte
 const WORTE_B: Record<string, Record<'de' | 'en', string[]>> = { gaeste: { de: ['Frag mich.', 'Dein Kurs.', 'Ahoi!'], en: ['Ask me.', 'Your route.', 'Ahoy!'] } }

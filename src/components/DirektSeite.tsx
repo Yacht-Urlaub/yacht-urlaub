@@ -59,7 +59,7 @@ const T = {
       'Ausflüge und Trinkgeld',
     ],
     nkNicht: 'Nicht enthalten sind außerdem Anreise und Reiserücktrittsversicherung.',
-    stTitel: 'Stornierung und Mindestteilnehmer',
+    stTitel: 'Stornierung und Mindestteilnehmer', stKern: 'Eine kostenlose Stornierung gibt es nicht, auch nicht, wenn du früh absagst.',
     st: [
       'Trittst du bis 8 Wochen vor Reisebeginn zurück, bleiben die bis dahin geleisteten Zahlungen bei uns; danach ist der volle Betrag fällig, oder 30 %, wenn wir deinen Platz neu vergeben können.',
       'Die Reise findet ab 4 Personen statt, auf dem Katamaran ab 6.',
@@ -106,7 +106,7 @@ const T = {
       'Excursions and tips',
     ],
     nkNicht: 'Also not included: getting there and travel insurance.',
-    stTitel: 'Cancellation and minimum group size',
+    stTitel: 'Cancellation and minimum group size', stKern: 'There is no free cancellation, even if you cancel early.',
     st: [
       'If you withdraw up to 8 weeks before departure, the payments made so far are kept; after that the full amount is due, or 30 % if we can re-sell your place.',
       'The trip runs from 4 people, on a catamaran from 6.',
@@ -192,6 +192,7 @@ export function Storno() {
   return (
     <section className="dz-storno" aria-labelledby="dz-st-titel">
       <h3 id="dz-st-titel">{t.stTitel}</h3>
+      <p className="dz-storno-kern">{t.stKern}</p>
       {t.st.map(x => <p key={x}>{x}</p>)}
       <p className="dz-klein">{t.stVers} <Link to={t.agbPfad}>{t.agb} »</Link></p>
     </section>

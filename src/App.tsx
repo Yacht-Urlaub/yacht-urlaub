@@ -7,6 +7,7 @@ import Footer from './components/Footer'
 import Kontakt from './components/Kontakt'
 import WhatsApp from './components/WhatsApp'
 import SeitenWahl from './components/SeitenWahl'
+import { seiteInAdresse } from './lib/seite'
 import CookieBanner from './components/CookieBanner'
 import { initAnalytics, trackContactClick } from './analytics'
 import { initEngagement } from './engagement'
@@ -81,6 +82,13 @@ function Analytics() {
       stopEngagement()
     }
   }, [])
+  return null
+}
+
+// Fassung B in der Adresse halten (src/lib/seite.ts)
+function SeiteMerken() {
+  const { pathname, search } = useLocation()
+  useLayoutEffect(seiteInAdresse, [pathname, search])
   return null
 }
 
@@ -244,6 +252,7 @@ function Chrome({ children }: { children: React.ReactNode }) {
   const standalone = isStandalonePage(toInternal(pathname))
   return (
     <>
+      <SeiteMerken />
       <ScrollToTop />
       <Analytics />
       {!standalone && <Navbar />}

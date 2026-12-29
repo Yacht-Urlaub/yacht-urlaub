@@ -18,6 +18,15 @@ function lesen(): Seite {
 export const SEITE: Seite = lesen()
 export const istB = SEITE === 'b'
 
+/** Seite B bleibt in der Adresse, auch auf Unterseiten: Ein weitergegebener Link zeigt Freunden dieselbe Fassung (Wunsch Manuel, 29.12.2026) */
+export function seiteInAdresse() {
+  if (!istB) return
+  const u = new URL(window.location.href)
+  if (u.searchParams.get('seite') === 'b') return
+  u.searchParams.set('seite', 'b')
+  window.history.replaceState(window.history.state, '', u.pathname + u.search + u.hash)
+}
+
 /** Umschalter nur auf Vorschau und lokal, nie auf den Live-Domains */
 export const zeigeUmschalter = typeof window !== 'undefined' && !window.__PRERENDER__
   && /(\.netlify\.app|localhost)$/.test(window.location.hostname)

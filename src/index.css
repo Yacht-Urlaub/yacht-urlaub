@@ -809,6 +809,8 @@ img {
 .dz-nk h4 { color: var(--blue); font-size: 0.92rem; margin: 0 0 0.5rem; }
 .dz-nk ul { margin: 0; padding-left: 1.1rem; color: #444; font-size: 0.9rem; line-height: 1.6; display: flex; flex-direction: column; gap: 0.35rem; }
 .dz-storno p { color: #444; font-size: 0.93rem; line-height: 1.65; margin: 0 0 0.5rem; }
+.dz-storno .dz-storno-kern { color: var(--navy); font-weight: 600; font-size: 1rem; background: var(--blue-pale); border-radius: 8px; padding: 0.8rem 1rem; margin: 0 0 0.9rem; }
+.pl-kosten-verbunden { flex-basis: 100%; grid-column: 1 / -1; margin: 0.4rem 0 0; font-size: 0.85rem; color: #555; }
 .dz-unterlagen { margin: 1rem 0 0; padding: 0.9rem 1.1rem; background: var(--blue-pale); border-radius: 8px; color: var(--navy); font-size: 0.9rem; line-height: 1.6; }
 .pv-termine-anfrage { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 .pv-termine-anfrage p { margin: 0; color: var(--navy); font-weight: 600; }

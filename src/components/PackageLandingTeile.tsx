@@ -1,11 +1,12 @@
 import PinselTitel from './PinselTitel'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n'
 import type { Package, DetailSection } from './Packages'
 import { faqsDe } from '../data/faqDe'
 import { faqsEn } from '../data/faqEn'
 import { reviews } from '../data/bewertungen'
+import { RECHNER_EVENT, STAND_EVENT, type BuchungsStand, type RechnerWahl } from '../lib/direktbuchung'
 import { ENDREINIGUNG, PACKAGE_BEWERTUNG } from '../data/packageLanding'
 import { WhatsAppIcon } from './Icons'
 
@@ -20,6 +21,12 @@ function waLink(lang: 'de' | 'en', titel: string) {
   return `${WA}?text=${encodeURIComponent(text)}`
 }
 
+// Zusatzpakete des Rechners → Namen der Extras in Planyo (netlify/lib/packages.mjs)
+const PLANYO_ID: Record<string, string> = { Spritpauschale: 'Spritpauschale', 'Comfort-Package': 'Comfort_Package', 'Premium-Yacht-Upgrade': 'Premium_Yacht_Upgrade', 'Bord-Service': 'Bord_Service' }
+const tagText = (iso: string, lang: 'de' | 'en') =>
+  new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'de-AT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'))
+const eurTsd = (x: number, lang: 'de' | 'en') => `€ ${Math.round(x).toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')}`
+
 const T = {
   de: {
     google: 'Google-Rezension', mehr: 'Weiterlesen', weniger: 'Weniger', station: 'Station',
@@ -33,6 +40,7 @@ const T = {
     proYacht: (b: string) => `${b} pro Yacht, geteilt`, proPerson: 'pro Person',
     summe: 'Deine Woche, realistisch', pp: 'pro Person', bei: (n: number) => `bei ${n} Personen an Bord`,
     hinweis: 'Richtwerte aus den Hinweisen dieses Packages und unseren FAQ. Verbindlich ist der Preis bei der Buchung. Sprit, Liegegebühren und Proviant zahlt ihr gemeinsam über die Bordkassa, außer ihr bucht die Pauschalen. Nicht enthalten: Anreise, Ausflüge, lokale Abgaben und Trinkgeld.',
+    kat: 'Aufpreis Katamaran', ab: (d: string) => `ab ${tagText(d, 'de')}`, verbunden: 'Deine Auswahl gilt gleich für die Buchung weiter unten.',
     optTitel: 'Was möchtet ihr dazubuchen?', rest: 'Sprit nach Verbrauch, Richtwert', zugebucht: 'zugebucht, pro Person',
     opt: { Spritpauschale: 'Spritpauschale', 'Comfort-Package': 'Comfort-Package (mit Endreinigung)', 'Premium-Yacht-Upgrade': 'Premium-Yacht-Upgrade', 'Bord-Service': 'Bord-Service', Einzelkabine: 'Einzelkabine' } as Record<string, string>,
     alleFaq: 'Alle Kosten im Detail (FAQ)', faqPfad: '/faq',
@@ -61,6 +69,7 @@ const T = {
     proYacht: (b: string) => `${b} per yacht, shared`, proPerson: 'per person',
     summe: 'Your week, realistically', pp: 'per person', bei: (n: number) => `with ${n} people on board`,
     hinweis: 'Guide values from this package’s notes and our FAQ. The price at booking is binding. Fuel, mooring fees and provisions are paid together from the onboard kitty unless you book the flat rates. Not included: travel, excursions, local taxes and tips.',
+    kat: 'Catamaran surcharge', ab: (d: string) => `from ${tagText(d, 'en')}`, verbunden: 'Your choices carry over to the booking below.',
     optTitel: 'What would you like to add?', rest: 'fuel by consumption, guide value', zugebucht: 'added, per person',
     opt: { Spritpauschale: 'Fuel flat rate', 'Comfort-Package': 'Comfort Package (with final cleaning)', 'Premium-Yacht-Upgrade': 'Premium yacht upgrade', 'Bord-Service': 'Onboard service', Einzelkabine: 'Single cabin' } as Record<string, string>,
     alleFaq: 'All costs in detail (FAQ)', faqPfad: '/en/faq',
@@ -169,7 +178,32 @@ export function KostenRechner({ pkgDe, ab, direkt = false }: { pkgDe: Package; a
   const t = T[lang]
   const [n, setN] = useState(6)
   const [opt, setOpt] = useState<string[]>(['Spritpauschale'])
-  const basis = Number(String(ab).replace(/[^\d]/g, ''))
+  // Direktbuchung: Rechner und Buchungsstrecke zeigen dieselbe Auswahl (Wunsch Manuel, 29.12.2026). Bis zur ersten Wahl des Gastes
+  // steht der Rechner auf seiner Vorgabe, danach folgt er der Buchung: Personen, Extras, Einzelkabine, Termin, Dauer und Katamaran.
+  const [buchung, setBuchung] = useState<BuchungsStand | null>(null)
+  useEffect(() => {
+    if (!direkt) return
+    const on = (e: Event) => {
+      const s = (e as CustomEvent<BuchungsStand>).detail
+      if (!s || s.pkg !== pkgDe.id || !s.gewaehlt) return
+      setBuchung(s)
+      setN(s.personen)
+      setOpt([...Object.keys(PLANYO_ID).filter(k => s.extras.includes(PLANYO_ID[k])), ...(s.kabinen > 0 ? ['Einzelkabine'] : [])])
+    }
+    window.addEventListener(STAND_EVENT, on)
+    return () => window.removeEventListener(STAND_EVENT, on)
+  }, [direkt, pkgDe.id])
+  const waehle = (personen: number, wahl: string[]) => {
+    setN(personen); setOpt(wahl)
+    if (!direkt) return
+    const detail: RechnerWahl = { pkg: pkgDe.id, personen, extras: wahl.map(x => PLANYO_ID[x]).filter(Boolean), einzelkabine: wahl.includes('Einzelkabine') }
+    window.dispatchEvent(new CustomEvent(RECHNER_EVENT, { detail }))
+  }
+  const termin = buchung?.start && buchung.grundpreis ? buchung : null
+  const dauer = termin?.dauer ?? 7
+  const f = dauer / 7 // Planyo rechnet Zusatzpakete anteilig je Woche, die Richtwerte ebenso
+  const kat = termin?.katAufpreis ? termin.katAufpreis / termin.personen : null
+  const basis = termin?.grundpreis ?? Number(String(ab).replace(/[^\d]/g, ''))
   const block = pkgDe.priceBlocks[0]
   if (!basis || !block) return null
   const addon = (name: string) => Number(block.zusatz.find(a => a.name === name)?.price ?? 0) || null
@@ -181,14 +215,15 @@ export function KostenRechner({ pkgDe, ab, direkt = false }: { pkgDe: Package; a
   const comfort = an('Comfort-Package')
   const rein = ENDREINIGUNG[pkgDe.id] ?? { art: 'person', von: 20, bis: 40 }
   const zeilen: { label: string; info: string; von: number; bis: number }[] = [
-    { label: t.grund, info: `${t.pp} · 7 ${lang === 'en' ? 'days' : 'Tage'}`, von: basis, bis: basis },
+    { label: t.grund, info: `${t.pp} · ${dauer} ${lang === 'en' ? 'days' : 'Tage'}${termin ? ` ${t.ab(termin.start!)}` : ''}`, von: basis, bis: basis },
+    ...(kat ? [{ label: t.kat, info: t.pp, von: kat, bis: kat }] : []),
     ...(comfort ? [] : [rein.art === 'person'
       ? { label: t.reinigung, info: t.proPerson, von: rein.von, bis: rein.bis }
       : { label: t.reinigung, info: t.proYacht(`${rein.ab ? (lang === 'en' ? 'from ' : 'ab ') : ''}€ ${rein.von}`), von: rein.von / n, bis: rein.bis / n }]),
-    spritFix ? { label: t.sprit, info: t.spritPausch, von: spritFix, bis: spritFix } : { label: t.sprit, info: direkt ? t.rest : t.spritFaq, von: 30, bis: 60 },
-    gebuehrP ? { label: t.liege, info: t.liegePausch, von: gebuehrP, bis: gebuehrP } : { label: t.liege, info: t.liegeFaq, von: 0, bis: (120 * 7) / n },
-    { label: t.proviant, info: t.proviantFaq, von: 150, bis: 400 },
-    ...optionen.filter(a => a.name !== 'Spritpauschale' && opt.includes(a.name)).map(a => ({ label: t.opt[a.name], info: t.zugebucht, von: Number(a.price), bis: Number(a.price) })),
+    spritFix ? { label: t.sprit, info: t.spritPausch, von: spritFix * f, bis: spritFix * f } : { label: t.sprit, info: direkt ? t.rest : t.spritFaq, von: 30 * f, bis: 60 * f },
+    gebuehrP ? { label: t.liege, info: t.liegePausch, von: gebuehrP * f, bis: gebuehrP * f } : { label: t.liege, info: t.liegeFaq, von: 0, bis: (120 * dauer) / n },
+    { label: t.proviant, info: t.proviantFaq, von: 150 * f, bis: 400 * f },
+    ...optionen.filter(a => a.name !== 'Spritpauschale' && opt.includes(a.name)).map(a => ({ label: t.opt[a.name], info: t.zugebucht, von: Number(a.price) * f, bis: Number(a.price) * f })),
   ]
   const von = zeilen.reduce((s, z) => s + z.von, 0)
   const bis = zeilen.reduce((s, z) => s + z.bis, 0)
@@ -198,17 +233,18 @@ export function KostenRechner({ pkgDe, ab, direkt = false }: { pkgDe: Package; a
       <p className="pl-kosten-sub">{t.kostenSub}</p>
       <label className="pl-kosten-regler">
         <span>{t.personen}: <strong>{n}</strong></span>
-        <input type="range" min={4} max={direkt ? 12 : 10} step={1} value={n} onChange={e => setN(Number(e.target.value))} />
+        <input type="range" min={Math.min(4, n)} max={direkt ? Math.max(12, n) : 10} step={1} value={n} onChange={e => waehle(Number(e.target.value), opt)} />
       </label>
       {optionen.length > 0 && (
         <fieldset className="pl-kosten-opt">
           <legend>{t.optTitel}</legend>
           {optionen.map(a => (
             <label key={a.name}>
-              <input type="checkbox" checked={opt.includes(a.name)} onChange={() => setOpt(o => (o.includes(a.name) ? o.filter(x => x !== a.name) : [...o, a.name]))} />
-              <span>{t.opt[a.name]}</span><strong>+ € {a.price}</strong>
+              <input type="checkbox" checked={opt.includes(a.name)} onChange={() => waehle(n, opt.includes(a.name) ? opt.filter(x => x !== a.name) : [...opt, a.name])} />
+              <span>{t.opt[a.name]}</span><strong>+ {eurTsd(Number(a.price) * f, lang)}</strong>
             </label>
           ))}
+          {direkt && <p className="pl-kosten-verbunden">{t.verbunden}</p>}
         </fieldset>
       )}
       <dl className="pl-kosten-liste">
