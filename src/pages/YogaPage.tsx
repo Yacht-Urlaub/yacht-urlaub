@@ -45,6 +45,7 @@ const yl = {
     label: 'Yoga & sailing',
     h1: 'Yoga retreat with Yacht-Holiday',
     heroAlt: 'Yoga session on deck in a quiet bay off the Croatian coast',
+    heroNote: 'With an English-speaking skipper on board',
     sub: 'Sail the turquoise waters of the Adriatic Sea and indulge in yoga, meditation and delicious Mediterranean meals — all while exploring the beautiful bays, islands and coasts of Croatia.',
     introH: 'Body, mind and sea',
     intro: 'Combining yoga and sailing allows you to take a unique holiday by sea, connecting mind, body and spirit back to nature. Through a combination of strengthening but gentle yoga poses and sequences, breathing practices and guided meditation, you can rejuvenate yourself in natural surroundings. Croatia has so much to offer — over 1200 islands, nature reserves and landscapes full of mountains and quiet bays.',
@@ -150,6 +151,7 @@ export default function YogaPage() {
             style={{ color: 'rgba(255,255,255,0.85)', fontSize: '1rem', maxWidth: '560px', lineHeight: 1.8 }}>
             {s.sub}
           </m.p>
+          {'heroNote' in s && <p style={{ color: 'var(--gold)', fontWeight: 700, fontSize: '0.95rem', marginTop: '0.9rem' }}>✓ {s.heroNote}</p>}
         </div>
       </div>
 

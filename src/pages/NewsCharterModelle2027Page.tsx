@@ -121,7 +121,7 @@ const kl = {
       { title: 'No queue at the fuel dock', text: "At the end of your cruise, you won't be stuck in the Saturday-return queue to refuel." },
     ],
     whyKicker: 'Your benefit',
-    whyH2: 'Why book through Yacht-Urlaub?',
+    whyH2: 'Why book through Yacht-Holiday?',
     whyIntro: 'We know the fleets and which yacht can start on which day. Tell us your preferred dates and we will find the right combination.',
     why: [
       { title: 'Personal advice', text: 'Free and non-binding, one contact person from your enquiry to your return.' },

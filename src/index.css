@@ -169,14 +169,12 @@ body {
   transform: translateY(-1px);
 }
 
+/* Gold-Buttons sind auf der ganzen Website flach: kein Verlauf, kein gelber Schein (Vorgabe des Betreibers) */
 .btn-gold {
-  background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%);
-  color: #fff;
+  background: var(--gold);
+  color: var(--navy);
 }
-.btn-gold:hover {
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-  transform: translateY(-2px);
-}
+.btn-gold:hover { background: var(--gold-light); }
 
 /* ── Links ── */
 a { text-decoration: none; color: inherit; }

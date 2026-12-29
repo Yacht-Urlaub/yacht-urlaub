@@ -11,6 +11,8 @@
 .ym .subnav a,.ym .subnav button{background:none;border:0;cursor:pointer;color:rgba(255,255,255,.88);font:600 12.5px "DM Sans","DM Sans Fallback",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 0;min-height:44px;white-space:nowrap;text-decoration:none}
 .ym .subnav a:hover,.ym .subnav button:hover{color:#fff}
 .ym .subnav .push{margin-left:auto}
+.ym .subnav button.btn-gold{background:var(--gold);color:var(--navy);justify-content:center}
+.ym .subnav button.btn-gold:hover{background:var(--gold-light);color:var(--navy)}
 .ym .crumbs a{text-decoration:underline}
 .ym .intro a,.ym .empty a,.ym .skip a{color:var(--blue)}
 .ym .msg{padding:60px 0;text-align:center;color:var(--mut)}

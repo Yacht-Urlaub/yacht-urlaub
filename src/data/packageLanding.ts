@@ -71,7 +71,7 @@ export const PACKAGE_LANDING: Record<string, PackageLanding> = {
     },
     gruende: [
       { titel: { de: 'Inseln in Sichtweite', en: 'Islands within sight' },
-        text: { de: 'Die Britischen Jungferninseln liegen dicht beieinander: kurze Schläge, lange Badepausen.', en: 'The British Virgin Islands lie close together: short sails, long swim stops.' } },
+        text: { de: 'Die Britischen Jungferninseln liegen dicht beieinander: kurze Etappen, lange Badepausen.', en: 'The British Virgin Islands lie close together: short sails, long swim stops.' } },
       { titel: { de: 'Schnorcheln und weiße Strände', en: 'Snorkelling and white beaches' },
         text: { de: 'Peter Island, Cooper Island, Anegada und Jost Van Dyke – türkises Wasser an jedem Ankerplatz.', en: 'Peter Island, Cooper Island, Anegada and Jost Van Dyke – turquoise water at every anchorage.' } },
       { titel: { de: 'Auch als Katamaran', en: 'Also by catamaran' },

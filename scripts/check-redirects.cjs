@@ -100,6 +100,15 @@ async function main() {
     [EN, '/skipper', 404, '/__en/404.html'],
     [EN, '/charter/skipper-und-bord-service/', 301, `https://${EN}/charter/crew-charter/`],
     [EN, '/charter/crew-charter/', 200, null],
+    // Alte Startseiten-Adresse /home: genau eine 301 auf die Startseite der eigenen Domain (auch ohne www)
+    [EN, '/home', 301, `https://${EN}/`],
+    [EN, '/home/', 301, `https://${EN}/`],
+    ['yacht-holiday.net', '/home', 301, `https://${EN}/`],
+    ['yacht-holiday.net', '/home/', 301, `https://${EN}/`],
+    [DE, '/home', 301, `https://${DE}/`],
+    [DE, '/home/', 301, `https://${DE}/`],
+    ['yacht-urlaub.net', '/home', 301, `https://${DE}/`],
+    ['yacht-urlaub.net', '/home/', 301, `https://${DE}/`],
     // Einsteiger-Seite: Alt-Variante mit genau einer 301 auf die kanonische Adresse
     [DE, '/toerns/fuer-einsteiger/', 301, '/toerns/einsteiger/'],
     [DE, '/toerns/fuer-einsteiger', 301, '/toerns/einsteiger/'],

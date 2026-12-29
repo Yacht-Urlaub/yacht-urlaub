@@ -66,7 +66,7 @@ const DE = {
   whyKick: 'Warum Türkei', whyH2: 'Segelurlaub in der Türkei: Buchten, Antike und Gastfreundschaft',
   whyIntro: 'Die Küste zwischen Bodrum und Kekova ist eines der schönsten Segelreviere im Mittelmeer. Hunderte Buchten, glasklares Wasser und antike Städte direkt am Ufer. Dazu eine Gastfreundschaft, die du in jedem Hafen spürst, und Preise, die oft unter denen in Kroatien oder Griechenland liegen.',
   why: [
-    ['Geschützte Buchten, kurze Schläge', 'Tagesetappen meist zwischen 8 und 25 Seemeilen. Viel Zeit zum Baden, Schnorcheln und Ankommen.'],
+    ['Geschützte Buchten, kurze Wege', 'Tagesetappen meist zwischen 8 und 25 Seemeilen. Viel Zeit zum Baden, Schnorcheln und Ankommen.'],
     ['Antike direkt an der Bucht', 'Knidos, Kaunos, Loryma und die lykischen Felsengräber: Du ankerst dort, wo andere mit dem Reisebus hinfahren.'],
     ['Abends am Restaurant-Steg', 'Viele Buchtrestaurants haben eigene Stege. Wer dort isst, liegt meist kostenlos, mit frischem Fisch und Mezze vor der Badeleiter.'],
     ['Lange Saison', 'Von April bis Oktober segelst du bei warmem Wasser. Im September ist das Meer oft noch über 24 °C warm.'],
@@ -122,7 +122,7 @@ const DE = {
         ['Montag', 'ca. 16 sm', 'Bozukkale', 'Rund um die Südspitze der Halbinsel. Über der Ankerbucht stehen die Mauern der antiken Festung Loryma, unten warten Fischtavernen mit eigenem Steg.', 0, 'bozukkale'],
         ['Dienstag', 'ca. 12 sm', 'Bozburun', 'Ein ursprüngliches Fischerdorf: kleiner Hafen, ehrliche Lokantas und Tavernen direkt am Wasser.', 0, 'bozburun'],
         ['Mittwoch', 'ca. 8 sm', 'Selimiye', 'Für viele das schönste Dorf der Küste. Restaurants direkt am Wasser, Bougainvillea an den Hauswänden und Blick über den Hisarönü-Golf.', 1, 'selimiye'],
-        ['Donnerstag', 'ca. 28 sm', 'Çiftlik', 'Der längste Schlag der Woche, ideal zum Segeln. Badestopp in der Serçe-Bucht, abends Ankern vor dem langen Strand von Çiftlik.', 0, 'ciftlik'],
+        ['Donnerstag', 'ca. 28 sm', 'Çiftlik', 'Die längste Etappe der Woche, ideal zum Segeln. Badestopp in der Serçe-Bucht, abends Ankern vor dem langen Strand von Çiftlik.', 0, 'ciftlik'],
         ['Freitag', 'ca. 10 sm', 'Marmaris', 'Vormittags ein letzter Badestopp, nachmittags zurück in die Marina.', 0, 'marmaris'],
         ['Samstag', 'Abreise', 'Marmaris', 'Check-out am Vormittag, Transfer zum Flughafen Dalaman.', 0],
       ],

@@ -16,6 +16,7 @@
     <image:image><image:loc>https://www.yacht-holiday.net/images/Bewertungen/Google5star.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/news/porto-heli-monemvasia.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/news/charter-modelle-2027-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/news/turkey-bay-card.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/teaser/crew.png</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/teaser/destinationen.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/teaser/yachten.jpg</image:loc></image:image>
@@ -226,14 +227,14 @@
   </url>
   <url>
     <loc>https://www.yacht-holiday.net/charter/crew-charter/</loc>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/skipper-header.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/skipper-hd.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/Tacos.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/fruehstueck-an-bord.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/essen-an-bord.png</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/bordservice.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/typisches-fruehstueck.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/skipper-header-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/skipper-hd-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/charter/hostess-an-bord.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/tacos-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/fruehstueck-an-bord-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/essen-an-bord-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/typisches-fruehstueck-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/charter/bordservice-800.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.yacht-holiday.net/charter/yacht-charter/</loc>
@@ -336,14 +337,20 @@
   </url>
   <url>
     <loc>https://www.yacht-holiday.net/destinations/caribbean-british-virgin-islands/</loc>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/packages/Karibik-BVI/karibik_header.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/packages/Karibik-BVI/gallery/sandy-cay-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/hero-sandy-spit-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/own-kat-vor-anker.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/bvi-logo.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/Indians.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/matt-briney-365151-unsplash.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/relaxing-auf-sandy-cay-bei-yacht-urlaub__2_.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/anegada_lobster.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/geographische-lage-der-britischen-jungferninseln.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/bvi-palmenstrand.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/bvi-baths.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/hl-sandy-cay-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/hl-anegada-sunset-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/hl-peter-island-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/hl-indians-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/own-peter-sunset-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/bvi-route-en.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/bvi-baths-grotte.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/bvi-anegada-hummer.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-holiday.net/images/destinationen/karibik-bvi/bvi-sandy-spit.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.yacht-holiday.net/destinations/caribbean-windward-islands/</loc>

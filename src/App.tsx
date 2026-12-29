@@ -42,7 +42,6 @@ const KabinenPage = lazy(() => import('./pages/KabinenPage'))
 const UrlaubsplanerPage = lazy(() => import('./pages/UrlaubsplanerPage'))
 const CrewPage = lazy(() => import('./pages/CrewPage'))
 const ReisebueroPage = lazy(() => import('./pages/ReisebueroPage'))
-const SkipperPage = lazy(() => import('./pages/SkipperPage')) // nur noch EN (/charter/crew-charter)
 const SkipperServicePage = lazy(() => import('./pages/SkipperServicePage'))
 const SailAwayPage = lazy(() => import('./pages/SailAwayPage'))
 const JciSailingPage = lazy(() => import('./pages/JciSailingPage'))
@@ -54,6 +53,7 @@ const SegelurlaubPage = lazy(() => import('./pages/SegelurlaubPage'))
 const TuerkeiPage = lazy(() => import('./pages/TuerkeiPage'))
 const KroatienPage = lazy(() => import('./pages/KroatienPage'))
 const KanarenPage = lazy(() => import('./pages/KanarenPage'))
+const BviPage = lazy(() => import('./pages/BviPage'))
 
 function LangProvider({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation()
@@ -159,6 +159,7 @@ function AnimatedRoutes() {
           <Route path="/destinationen/tuerkei" element={<TuerkeiPage />} />
           <Route path="/destinationen/kroatien" element={<KroatienPage />} />
           <Route path="/destinationen/kanaren" element={<KanarenPage />} />
+          <Route path="/destinationen/karibik-bvi" element={<BviPage />} />
           <Route path="/destinationen/:id" element={<DestinationPage />} />
           <Route path="/yachten" element={<YachtenPage />} />
           {/* Yachtmodelle: deutsche Fassung; die englische steht unten (/en/yacht-models) */}
@@ -197,6 +198,7 @@ function AnimatedRoutes() {
           <Route path={toHref("/en/destinations/turkey")} element={<TuerkeiPage />} />
           <Route path={toHref("/en/destinations/croatia")} element={<KroatienPage />} />
           <Route path={toHref("/en/destinations/canaries")} element={<KanarenPage />} />
+          <Route path={toHref("/en/destinations/caribbean-british-virgin-islands")} element={<BviPage />} />
           <Route path={toHref("/en/destinations/:id")} element={<DestinationPage />} />
           <Route path={toHref("/en/yachts")} element={<YachtenPage />} />
           <Route path={toHref("/en/yacht-models")} element={<YachtModelleOverviewPage />} />
@@ -210,7 +212,7 @@ function AnimatedRoutes() {
           <Route path={toHref("/en/cabin-offers")} element={<KabinenPage />} />
           <Route path={toHref("/en/holiday-planner")} element={<UrlaubsplanerPage />} />
           <Route path={toHref("/en/charter/yacht-charter")} element={<CharterPage />} />
-          <Route path={toHref("/en/charter/crew-charter")} element={<SkipperPage />} />
+          <Route path={toHref("/en/charter/crew-charter")} element={<SkipperServicePage />} />
           <Route path={toHref("/en/contact/crew")} element={<CrewPage />} />
           <Route path={toHref("/en/contact/travel-agencies")} element={<ReisebueroPage />} />
           <Route path={toHref("/en/imprint")} element={<ImpressumPage />} />

@@ -41,7 +41,7 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
       {
         k: 'Skipper an Bord',
         why: 'Der Skipper trägt die Verantwortung für Yacht und Sicherheit. Du brauchst weder Schein noch Vorkenntnisse.',
-        we: 'Handverlesene Vertrauens-Skipper von Yacht-Urlaub: Wir wählen den Skipper gezielt für deine Crew aus, schulen und briefen ihn vorab. Keine kurzfristig vor Ort angeheuerten Skipper, keine Fremdfirmen.',
+        we: 'Handverlesene Skipper von Yacht-Urlaub, denen wir vertrauen: Wir wählen den Skipper gezielt für deine Crew aus, schulen und briefen ihn vorab. Keine kurzfristig vor Ort angeheuerten Skipper, keine Fremdfirmen.',
         link: { to: '/charter/skipper-und-bord-service', label: 'Skipper und Bordservice »' },
       },
       {
@@ -114,7 +114,7 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
       {
         k: 'Skipper on board',
         why: 'The skipper is responsible for the yacht and for safety. You need neither a licence nor prior experience.',
-        we: 'Hand-picked skippers we trust, from Yacht-Holiday: we choose the skipper specifically for your crew, train and brief them in advance. No skippers hired locally at short notice, no third-party companies.',
+        we: 'Trustworthy skippers, hand-picked by Yacht-Holiday: we choose the skipper specifically for your crew, train and brief them in advance. No skippers hired locally at short notice, no third-party companies.',
         link: { to: '/en/charter/crew-charter', label: 'Crew charter »' },
       },
       {
@@ -136,7 +136,7 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
       {
         k: 'Clear inclusions and what is paid on board',
         why: 'You should know in advance what the price covers and what comes on top locally.',
-        we: 'Included in the package: all nights on the yacht, a German-speaking skipper, a fixed route with harbours and bays, tips for restaurants and activities, detailed travel documents. Not in the base price: among other things final cleaning, fuel, harbour fees, provisions and travel to the start.',
+        we: 'Included in the package: all nights on the yacht, an English-speaking skipper, a fixed route with harbours and bays, tips for restaurants and activities, detailed travel documents. Not in the base price: among other things final cleaning, fuel, harbour fees, provisions and travel to the start.',
       },
       {
         k: 'Sailing along possible, but not required',
@@ -162,7 +162,7 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
     ],
     vsLink: { to: '/en/destinations/croatia', label: 'All routes and areas in Croatia »' },
     routesH: 'Beginner-friendly routes',
-    routesIntro: 'These three packages are marked for beginners. All sail with a German-speaking skipper on a fixed route with harbours and bays. Choose your area, the details are in each package.',
+    routesIntro: 'These three packages are marked for beginners. All sail with an English-speaking skipper on a fixed route with harbours and bays. Choose your area, the details are in each package.',
     dauerLabel: 'Duration',
     dauer: '7, 10 or 14 days',
     vsPkgLinks: [

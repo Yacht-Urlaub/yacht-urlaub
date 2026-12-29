@@ -1,6 +1,8 @@
 # SEO-, AEO- und GEO-Standard für yacht-urlaub.net / yacht-holiday.net
 
-**Stand: 26. November 2026 · nächste Prüfung: spätestens 10. Dezember 2026 (alle 2 Wochen, siehe unten).**
+**Stand: 23. Dezember 2026 · nächste Prüfung: spätestens 6. Januar 2027 (alle 2 Wochen, siehe unten).**
+Umfang der Prüfung vom 23.12.2026: nur Googles Änderungsprotokoll und der KI-Leitfaden. Die übrigen Quellen der Tabelle und neue GEO-Studien
+(Schritt 2 in Abschnitt 6) sind noch offen.
 
 Gilt für jede neue oder geänderte Seite, jeden Text und jedes Bild. Ergänzt die Regeln in `CLAUDE.md`
 (Snapshot-Ablauf, beide Domains prüfen). Der Standard ist bewusst kurz und belegt; Marketing-Floskeln, die
@@ -10,7 +12,7 @@ niemand prüfen kann, stehen hier nicht.
 
 | Thema | Aussage | Quelle (Stand) |
 | --- | --- | --- |
-| KI-Funktionen in Google (AI Overviews, AI Mode) | Keine Spezialoptimierung nötig. Die Seite muss indexiert und mit Snippet anzeigbar sein. Text muss als Text vorliegen, strukturierte Daten müssen zum sichtbaren Text passen. | developers.google.com/search/docs/appearance/ai-features (10.12.2025) |
+| KI-Funktionen in Google (AI Overviews, AI Mode) | Keine Spezialoptimierung nötig. Die Seite muss indexiert und mit Snippet anzeigbar sein. Text muss als Text vorliegen, strukturierte Daten müssen zum sichtbaren Text passen. | developers.google.com/search/docs/fundamentals/ai-optimization-guide (Dezember 2026; die frühere Seite „AI features“ ist darin aufgegangen) |
 | Leitfaden „Optimizing for generative AI features“ | Eigener Blickwinkel, Inhalte jenseits des Allgemeinwissens, gute Gliederung, semantisches HTML, gute Seitenerfahrung, hochwertige Bilder/Videos. **Nicht nötig:** llms.txt, Markdown-Kopien, „Chunking“, Umschreiben für KI, künstliche Erwähnungen, Spezial-Schema. | developers.google.com/search/docs/fundamentals/ai-optimization-guide (10.07.2026) |
 | Strukturierte Daten | Unterstützt: u. a. Breadcrumb, Organization, Product, Review-Snippet, Video, Local Business. FAQ taucht in der Tabelle nicht mehr auf. | developers.google.com/search/docs/appearance/structured-data/search-gallery |
 | Bilder | Alt-Text ist das wichtigste Metadatum; sprechende Dateinamen; WebP und AVIF werden unterstützt; `<picture>`/`srcset` mit Fallback-`src`. | developers.google.com/search/docs/appearance/google-images |
@@ -50,11 +52,13 @@ niemand prüfen kann, stehen hier nicht.
 
 ## 5. Messen
 
-Google Search Console (Leistung, Seitenindexierung, Bericht zu KI-Funktionen soweit verfügbar) und Bing Webmaster Tools (AI Performance) auswerten; Suchanfragen je Modell prüfen; Stichproben mit echten Kundenfragen in ChatGPT, Perplexity und Google („Welchen Katamaran für 8 Personen in Kroatien chartern?“) und notieren, ob und womit wir genannt werden.
+Google Search Console (Leistung, Seitenindexierung, Berichte zu generativer KI mit Klicks, CTR, Anfragegruppen und Impression-Anteil) und Bing Webmaster Tools (AI Performance) auswerten; Suchanfragen je Modell prüfen; Stichproben mit echten Kundenfragen in ChatGPT, Perplexity und Google („Welchen Katamaran für 8 Personen in Kroatien chartern?“) und notieren, ob und womit wir genannt werden.
 
 ## 6. Prüfrhythmus: alle zwei Wochen
 
-Ein geplanter Auftrag („SEO/AEO/GEO-Standard prüfen“) läuft am 1. und 15. jedes Monats und
+Eine geplante Aufgabe in der Cloud („SEO/AEO/GEO-Standard prüfen (Yacht-Urlaub)“, läuft auch ohne offene
+Desktop-App) startet am 1. und 15. jedes Monats um 11:37 Uhr Wiener Zeit. Änderungen an diesem Dokument kommen als
+Pull Request (Mergen nur auf Go). Die Aufgabe
 
 1. liest die oben genannten Google-Seiten und die Änderungsprotokolle (Search Central Blog, Search Status Dashboard) erneut,
 2. sucht nach neuen belastbaren Aussagen zu KI-Suche/GEO (nur Quellen mit Daten, keine reinen Anbieter-Behauptungen),
