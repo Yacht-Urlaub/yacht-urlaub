@@ -27,8 +27,10 @@ type Block = {
 // Blockdauer = Cliplänge (alle Clips mindestens 6 s), Videos laufen ohne loop: kein Clip springt sichtbar an den Anfang
 const DAUER = 6000
 
+// Seite A (Rückmeldung Manuel, 29.12.2026): kein anonymer Skipper im ersten Block, dort fährt die Yacht unter Segeln;
+// „Ruhe“ zeigt die stille Bucht statt der ernst blickenden Frau
 // /video/* liegt ein Jahr im Browser-Cache: getauschte Clips brauchen einen neuen Dateinamen (29.12.2026)
-const DATEI: Record<string, string> = { leben: 'skipper', familie: 'familie2', gaeste: 'gaeste2' }
+const DATEI: Record<string, string> = { durchatmen: 'natur', familie: 'familie2', gaeste: 'gaeste2' }
 // Seite B: Szenen aus „Tales of a Skipper“ (Produktion Sebastian Bauer) und neue Szenen im selben Stil. Regel: jeder Clip nur einmal
 const DATEI_B: Record<string, string> = {
   leben: 'skipper-polo', freunde: 'freunde-sprung', familie: 'skipper-polo-gaeste', durchatmen: 'tisch-an-deck',

@@ -583,6 +583,8 @@ img {
 .hb-ctas { display: flex; gap: 0.9rem; flex-wrap: wrap; }
 .hb-ctas .btn { font-size: 0.82rem; padding: 14px 30px; }
 .hb-kapitel { display: flex; gap: 0.6rem; margin-top: 3rem; align-items: flex-end; }
+/* Platz für das Trusted-Shops-Siegel unten links (bis 176 px), sonst verdeckt es das erste Kapitel */
+@media (min-width: 768px) { .hb-kapitel { margin-left: max(0px, calc(188px - max(24px, calc(50vw - 586px)))); } }
 .hb-tab { flex: 1; background: none; border: 0; color: #fff; text-align: left; cursor: pointer; padding: 0.4rem 0; opacity: 0.6; transition: opacity 0.3s; }
 .hb-tab:hover, .hb-tab.an { opacity: 1; }
 .hb-balken { display: block; height: 3px; background: rgba(255,255,255,0.3); border-radius: 2px; overflow: hidden; }

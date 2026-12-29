@@ -445,7 +445,8 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
   Stock-Footage von Envato (Lizenz im Workspace „Yacht-Urlaub (EAGLE PICTURES)“, Schnittskript bei Sebastian
   Bauer). Geladen wird nur der laufende und der nächste Block. Anzeigen verlinken mit `?thema=<key>`
   (leben, durchatmen, freunde, familie, natur, luxus, skipper, gaeste), dann startet der passende Block.
-  Im normalen Durchlauf laufen nur die Blöcke mit Menschen (`DURCHLAUF`), damit sich die Gäste wiedererkennen.
+  Im normalen Durchlauf (`DURCHLAUF`) stehen Freunde, Familie und Gäste, damit sich die Gäste wiedererkennen. Auf Seite A zeigt der erste Block
+  die Yacht unter Segeln (kein fremder Skipper, Rückmeldung Manuel) und „Ruhe“ die stille Bucht.
   Neue Blöcke immer in `BLOECKE.de` **und** `BLOECKE.en` anlegen.
 - **Startseite bleibt allgemein:** keine Links/Teaser, die nur auf ein einzelnes Package zielen (Wunsch Manuel).
 - **Package-Seiten** sind eigenständige Landingpages (Ziel von Anzeigen): Hero mit Einstiegssatz, Preis,
