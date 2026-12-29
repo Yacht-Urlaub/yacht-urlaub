@@ -6,6 +6,9 @@ import { useState, useEffect } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
 import HeroImage from '../components/HeroImage'
+import PinselWorte from '../components/PinselWorte'
+import Lotse from '../components/Lotse'
+import Bildband from '../components/Bildband'
 import { MapPinIcon } from '../components/Icons'
 import { packages } from '../components/Packages'
 import { packagesEn } from '../data/packagesEn'
@@ -121,7 +124,11 @@ function PreisLeiste({ children }: { children: React.ReactNode }) {
 // Header-Video je Package (Envato-Footage, Schnittskript footage/schnitt/<pkg>_header.sh). Das Foto bleibt
 // LCP-Bild und Platzhalter; das Video kommt erst nach dem Seitenaufbau und nie bei reduzierter Bewegung,
 // Datensparmodus, 2G/3G oder im Snapshot. Desktop 1280×720, Handy 540×960 hochkant.
-const HEADER_VIDEO: Record<string, string> = { dalmatien: '/video/packages/dalmatien' }
+const HEADER_VIDEO: Record<string, string> = { dalmatien: '/video/packages/dalmatien2' }
+// Trailer-Schlagworte im Kopfbild (Pinselschrift), Reihenfolge = Route
+const HEADER_WORTE: Record<string, Record<'de' | 'en', string[]>> = {
+  dalmatien: { de: ['Leinen los!', 'Brač.', 'Hvar.', 'Korčula.', 'Vis.', 'Šolta.'], en: ['Cast off!', 'Brač.', 'Hvar.', 'Korčula.', 'Vis.', 'Šolta.'] },
+}
 
 function HeaderVideo({ basis }: { basis: string }) {
   const [src, setSrc] = useState<string | null>(null)
@@ -144,7 +151,7 @@ function HeaderVideo({ basis }: { basis: string }) {
 }
 
 // Realistische Spanne pro Person inkl. Nebenkosten (Briefing PR 108 Nr. 12, Werte von Manuel)
-const REALISTISCH: Record<string, [number, number]> = { dalmatien: [850, 1240] }
+const REALISTISCH: Record<string, [number, number]> = { dalmatien: [860, 1250] }
 const tsd = (n: number, lang: 'de' | 'en') => n.toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')
 
 const h2Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)', marginBottom: '1.25rem' } as const
@@ -385,6 +392,7 @@ export default function PackageDetailPage() {
         />
         {HEADER_VIDEO[pkg.id] && <HeaderVideo basis={HEADER_VIDEO[pkg.id]} />}
         <div className="pl-hero-verlauf" />
+        {HEADER_WORTE[pkg.id] && <PinselWorte worte={HEADER_WORTE[pkg.id][lang]} takt={2400} />}
         <div className="container pl-hero-inhalt">
           <div className="pl-tags">
             {pkg.tags.map(tag => <span key={tag}>{tag}</span>)}
@@ -463,15 +471,7 @@ export default function PackageDetailPage() {
           )}
           <div id="eindruecke" className="pl-band">
             <div className="pl-band-kopf"><h3 style={{ ...h2Style, color: '#fff' }}>{s.bandTitel(pkg.country)}</h3></div>
-            <div className="pl-band-reihe">
-              {pkg.gallery.map((img, i) => (
-                <button key={img.src} type="button" className="pl-band-bild" onClick={() => setLightbox(i)}
-                  aria-label={`${lang === 'en' ? 'View image' : 'Bild ansehen'}: ${img.alt}`}>
-                  <img src={img.src} alt={img.alt} loading="lazy" decoding="async"
-                    onError={e => { (e.target as HTMLImageElement).parentElement!.style.display = 'none' }} />
-                </button>
-              ))}
-            </div>
+            <Bildband bilder={pkg.gallery} oeffnen={setLightbox} />
           </div>
         </section>
 
@@ -484,13 +484,15 @@ export default function PackageDetailPage() {
             <div key={acc.title} className="dz-yacht">
               <h3>{acc.title}</h3>
               {acc.paragraphs.map(p => <p key={p} style={{ ...pStyle, marginBottom: '0.75rem', maxWidth: '860px' }}>{p}</p>)}
-              <div className="dz-yacht-bilder" style={{ '--n': (acc.fotos?.length ?? 0) + acc.layouts.length } as React.CSSProperties}>
+              <div className="dz-yacht-fotos">
                 {acc.fotos?.map((f, i) => (
                   <figure key={f.src} className="dz-foto">
                     <img src={f.src} alt={f.alt} loading="lazy" decoding="async" />
                     <figcaption>{i === 0 ? s.fotoAussen : s.fotoSalon}</figcaption>
                   </figure>
                 ))}
+              </div>
+              <div className="dz-grundrisse">
                 {acc.layouts.map(l => (
                   <figure key={l.src} className="dz-grundriss">
                     <img src={l.src} alt={l.caption} loading="lazy" decoding="async"
@@ -506,6 +508,7 @@ export default function PackageDetailPage() {
         <section id="route" className="dz-abschnitt" aria-label={s.routeTitel}>
           <h2 style={h2Style}>{s.routeTitel}</h2>
           <p className="dz-route">{pkg.route}</p>
+          <Lotse pose="karte" className="lotse-linie" text={lang === 'en' ? 'That’s the plan. Your skipper decides each day with you, depending on the wind.' : 'Das ist der Plan. Den Tag selbst bespricht euer Skipper mit euch, je nach Wind.'} />
           {pkg.routeMaps[0] && (
             <figure style={{ margin: '0 0 2rem' }}>
               <img src={pkg.routeMaps[0].src} alt={pkg.routeMaps[0].caption} loading="lazy"
@@ -520,6 +523,7 @@ export default function PackageDetailPage() {
 
         <section id="preise" className="dz-abschnitt" aria-label={s.preiseTitel}>
           <h2 style={h2Style}>{s.preiseTitel}</h2>
+          <Lotse pose="zeigen" className="lotse-linie" text={lang === 'en' ? 'Here’s what’s included, and what comes on top. So you know beforehand.' : 'Hier steht, was drin ist, und auch, was noch dazukommt. Damit ihr es vorher wisst.'} />
           <h3 className="dz-h3">{s.included}</h3>
           <ul className="dz-inkl">
             {pkg.included.map(item => <li key={item}>{item}</li>)}
@@ -528,7 +532,7 @@ export default function PackageDetailPage() {
             <PriceBlockSection key={i} direkt block={planyoAb !== null && block.base === pkg.price ? { ...block, base: abAnzeige } : block} bookingUrl={bookingUrl} track={bookingTrack} />
           ))}
           <Nebenkosten pkgDe={pkgDe} reinigung={ENDREINIGUNG[pkg.id]?.von ?? 0} />
-          <div id="kosten" style={{ scrollMarginTop: '140px' }}><KostenRechner key={pkg.id} pkgDe={pkgDe} ab={abAnzeige} /></div>
+          <div id="kosten" style={{ scrollMarginTop: '140px' }}><KostenRechner key={pkg.id} pkgDe={pkgDe} ab={abAnzeige} direkt /></div>
           <Storno />
           <Vertrauen />
           <NaechsteTermine pkg={pkg.id} ohneErsatz />
@@ -553,6 +557,7 @@ export default function PackageDetailPage() {
 
         <PackageFaq pkgDe={pkgDe} titel={pkg.title} />
 
+        <Lotse pose="handy" className="lotse-vor-karte" text={lang === 'en' ? 'Still unsure? Just ask, a WhatsApp is enough.' : 'Noch unsicher? Frag einfach, eine WhatsApp genügt.'} />
         <div style={{ textAlign: 'center', background: 'var(--gray-light)', borderRadius: '6px', padding: '3rem 2rem' }}>
           <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '0.75rem' }}>{s.fragenTitel}</h2>
           <p style={{ color: 'var(--gray)', marginBottom: '1.5rem', fontSize: '0.95rem' }}>{s.fragenSub}</p>

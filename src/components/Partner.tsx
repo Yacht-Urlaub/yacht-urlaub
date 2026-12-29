@@ -25,7 +25,7 @@ export default function Partner() {
           transition={{ duration: 0.6 }}
           style={{ textAlign: 'center', marginBottom: '2.75rem' }}
         >
-          <p style={{ color: 'var(--blue)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
+          <p style={{ color: 'var(--blue)', fontSize: '0.95rem', marginBottom: '0.75rem', fontWeight: 600 }}>
             {lang === 'en' ? 'Strong together' : 'Gemeinsam stark'}
           </p>
           <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 2.8vw, 2.1rem)', color: 'var(--navy)' }}>

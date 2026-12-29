@@ -1,7 +1,7 @@
+import Lotse from '../components/Lotse'
 import { useEffect, useRef, useState } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
-import { AnchorIcon } from '../components/Icons'
 import { useLang, MAIL, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
 import { sendForm } from '../lib/sendForm'
 import { trackEvent } from '../analytics'
@@ -460,7 +460,7 @@ export default function UrlaubsplanerPage() {
 
       {sent ? (
         <div className="container" style={{ maxWidth: '640px', padding: '5rem 1.5rem', textAlign: 'center' }}>
-          <div style={{ marginBottom: '1.5rem', color: 'var(--blue)', display: 'flex', justifyContent: 'center' }}><AnchorIcon size={56} /></div>
+          <Lotse pose="daumen" className="lotse-linie" />
           <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '2rem', marginBottom: '1rem' }}>
             {s.thanks(form.vorname)}
           </h2>

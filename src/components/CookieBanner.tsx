@@ -125,7 +125,7 @@ export default function CookieBanner() {
                     padding: '10px 22px', borderRadius: '2px',
                     background: 'transparent', border: '1.5px solid rgba(255,255,255,0.25)',
                     color: 'rgba(255,255,255,0.7)', fontSize: '0.78rem', fontWeight: 600,
-                    letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'pointer',
+                    cursor: 'pointer',
                     fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', transition: 'all 0.2s',
                   }}
                   onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.6)'; e.currentTarget.style.color = '#fff' }}
@@ -139,9 +139,8 @@ export default function CookieBanner() {
                     padding: '10px 22px', borderRadius: '2px',
                     background: 'var(--blue)', border: '1.5px solid var(--blue)',
                     color: '#fff', fontSize: '0.78rem', fontWeight: 700,
-                    letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'pointer',
+                    cursor: 'pointer',
                     fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', transition: 'all 0.2s',
-                    boxShadow: '0 2px 12px rgba(27,122,158,0.4)',
                   }}
                   onMouseEnter={e => { e.currentTarget.style.background = 'var(--navy)'; e.currentTarget.style.borderColor = 'var(--navy)' }}
                   onMouseLeave={e => { e.currentTarget.style.background = 'var(--blue)'; e.currentTarget.style.borderColor = 'var(--blue)' }}

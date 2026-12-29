@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n'
+import Lotse from '../components/Lotse'
 
 // SPA-Fallback fuer unbekannte Pfade (statt der Startseite): Netlify liefert dafuer
 // per /404.html ohnehin Status 404; dies deckt nur die clientseitige Navigation ab.
@@ -22,9 +23,7 @@ export default function NotFoundPage() {
   return (
     <main style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '8rem 1.5rem 4rem', textAlign: 'center' }}>
       <div style={{ maxWidth: 520 }}>
-        <p style={{ fontSize: '0.72rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--gold, #c9a227)' }}>
-          {en ? 'Error 404' : 'Fehler 404'}
-        </p>
+        <Lotse pose="fernglas" className="lotse-linie" text={en ? 'No page in sight.' : 'Weit und breit keine Seite in Sicht.'} />
         <h1 style={{ fontSize: 'clamp(1.5rem,4vw,2.25rem)', margin: '0 0 1rem' }}>
           {en ? 'This page does not exist' : 'Diese Seite gibt es nicht'}
         </h1>

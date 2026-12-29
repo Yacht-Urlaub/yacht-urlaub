@@ -129,7 +129,7 @@ export const packages: Package[] = [
     subtitle: 'Segelurlaub in Dalmatien ab Split oder Trogir zu den Inseln Hvar, Vis, Korčula, Brač und Šolta',
     cardImg: '/images/packages/dalmatien/gallery/segeln-in-dalmatien-800.webp',
     heroImg: '/images/packages/dalmatien/split.jpg',
-    heroWebp: '/images/packages/dalmatien/split.webp',
+    heroWebp: '/images/packages/dalmatien/yachten-in-der-bucht-1600.webp',
     price: '620',
     priceNote: '7 Tage',
     tags: ['Freunde', 'Einsteiger', 'Entdecker'],
@@ -223,11 +223,12 @@ export const packages: Package[] = [
       },
     ],
     gallery: [
+      { src: '/images/packages/dalmatien/gallery/hvar-hafen-1200.webp', alt: 'Segelyacht vor der Altstadt von Hvar' },
+      { src: '/images/packages/dalmatien/gallery/abend-an-deck-1200.webp', alt: 'Freunde bei Sonnenuntergang an Deck' },
+      { src: '/images/packages/dalmatien/gallery/milna.jpg', alt: 'Milna auf Brač' },
+      { src: '/images/packages/dalmatien/gallery/abendessen-am-meer-1200.webp', alt: 'Abendessen am Meer' },
       { src: '/images/packages/dalmatien/gallery/dalmatien_gallery5.jpg', alt: 'Hafen von Vis' },
-      { src: '/images/packages/dalmatien/gallery/WP_20150818_003.webp', alt: 'Gemeinsames Abendessen in Vis' },
-      { src: '/images/packages/dalmatien/gallery/milna.jpg', alt: 'Milna auf Brac' },
-      { src: '/images/Zielgruppen/Sunset Hula Hula.webp', alt: 'Sonnenuntergang in der Hula Hula Bar in Hvar' },
-      { src: '/images/packages/dalmatien/gallery/dalmatien_gallery4.jpg', alt: 'Tor zur Altstadt von Korcula' },
+      { src: '/images/packages/dalmatien/gallery/dalmatien_gallery4.jpg', alt: 'Tor zur Altstadt von Korčula' },
       { src: '/images/packages/dalmatien/gallery/dalmatien_gallery6.jpg', alt: 'Sonnenuntergang mit einer Yacht auf Mljet' },
       { src: '/images/packages/dalmatien/gallery/Split 1.webp', alt: 'Hafenkai von Split' },
       { src: '/images/Zielgruppen/Freunde im Wasser.jpg', alt: 'Freunde im Wasser' },
@@ -1084,18 +1085,7 @@ export default function Packages() {
                   onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
                   onError={e => { (e.target as HTMLImageElement).src = '/images/packages/default-header-image.jpg' }}
                 />
-                <div style={{
-                  position: 'absolute', top: '0.75rem', right: '0.75rem',
-                  background: 'var(--blue)', color: '#fff',
-                  borderRadius: '50%', width: '64px', height: '64px',
-                  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '0.62rem', fontWeight: 700, textAlign: 'center', lineHeight: 1.2,
-                  boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
-                }}>
-                  <span style={{ fontSize: '0.58rem' }}>{lang === 'en' ? 'from' : 'ab'}</span>
-                  <span style={{ fontSize: '0.9rem' }}>€ {pkg.price}</span>
-                  <span style={{ fontSize: '0.56rem' }}>{lang === 'en' ? 'p. pers.' : 'pro Pers.'}</span>
-                </div>
+                <p className="pk-preis">{lang === 'en' ? <>from <strong>€{pkg.price}</strong> pp</> : <>ab <strong>{pkg.price} €</strong> p. P.</>}</p>
                 {ONLINE_BUCHBAR.has(pkg.id) && (
                   <span className="pv-badge">{lang === 'en' ? 'Book online instantly' : 'Direkt online buchbar'}</span>
                 )}
@@ -1103,11 +1093,8 @@ export default function Packages() {
 
               {/* Content */}
               <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                <h3 style={{
-                  fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1rem', fontWeight: 700,
-                  color: 'var(--blue)', fontStyle: 'italic', marginBottom: '0.6rem', lineHeight: 1.3,
-                }}>
-                  {pkg.title.toUpperCase()}
+                <h3 className="pk-titel">
+                  {pkg.title}
                 </h3>
                 <p style={{ color: '#555', fontSize: '0.85rem', lineHeight: 1.6, flex: 1, marginBottom: '1.25rem' }}>
                   {pkg.subtitle}
@@ -1131,7 +1118,11 @@ export default function Packages() {
 
       <style>{`
         @media (max-width: 900px) { .packages-grid { grid-template-columns: 1fr 1fr !important; } }
-        @media (max-width: 560px) { .packages-grid { grid-template-columns: 1fr !important; } }
+        /* Handy: Karten zum Wischen statt sechs Bildschirme untereinander; die angeschnittene nächste Karte zeigt, dass es weitergeht */
+        @media (max-width: 560px) {
+          .packages-grid { display: flex !important; gap: 14px !important; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 4px 20px 18px; scroll-padding-inline: 20px; }
+          .packages-grid > * { flex: 0 0 82%; scroll-snap-align: start; }
+        }
       `}</style>
     </section>
   )

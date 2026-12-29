@@ -8,7 +8,7 @@ export const packagesEn: Package[] = [
     subtitle: "Sailing holiday in Croatia from Split or Trogir",
     cardImg: "/images/packages/dalmatien/gallery/segeln-in-dalmatien-800.webp",
     heroImg: "/images/packages/dalmatien/split.jpg",
-    heroWebp: "/images/packages/dalmatien/split.webp",
+    heroWebp: "/images/packages/dalmatien/yachten-in-der-bucht-1600.webp",
     price: "620",
     priceNote: "7 days",
     tags: ["Friends", "Beginners", "Explorers"],
@@ -67,7 +67,7 @@ export const packagesEn: Package[] = [
         ],
       },
     ],
-    gallery: [{"src": "/images/packages/dalmatien/gallery/dalmatien_gallery5.jpg", "alt": "Harbour of Vis"}, {"src": "/images/packages/dalmatien/gallery/WP_20150818_003.webp", "alt": "Dinner together in Vis"}, {"src": "/images/packages/dalmatien/gallery/milna.jpg", "alt": "Milna on Brač"}, {"src": "/images/packages/dalmatien/gallery/Sunset_Hula_Hula.jpg", "alt": "Sunset at the Hula Hula Bar in Hvar"}, {"src": "/images/packages/dalmatien/gallery/dalmatien_gallery4.jpg", "alt": "Gate to the old town of Korčula"}, {"src": "/images/packages/dalmatien/gallery/dalmatien_gallery6.jpg", "alt": "Sunset with a yacht off Mljet"}, {"src": "/images/packages/dalmatien/gallery/Split_1.jpg", "alt": "Split harbour promenade"}, {"src": "/images/packages/dalmatien/gallery/Freunde_im_Wasser.jpg", "alt": "Friends in the water"}, {"src": "/images/packages/dalmatien/gallery/Makarska_Kai.jpg", "alt": "Mooring at the harbour of Makarska"}],
+    gallery: [{"src": "/images/packages/dalmatien/gallery/hvar-hafen-1200.webp", "alt": "Sailing yacht off the old town of Hvar"}, {"src": "/images/packages/dalmatien/gallery/abend-an-deck-1200.webp", "alt": "Friends on deck at sunset"}, {"src": "/images/packages/dalmatien/gallery/milna.jpg", "alt": "Milna on Brač"}, {"src": "/images/packages/dalmatien/gallery/abendessen-am-meer-1200.webp", "alt": "Dinner by the sea"}, {"src": "/images/packages/dalmatien/gallery/dalmatien_gallery5.jpg", "alt": "Harbour of Vis"}, {"src": "/images/packages/dalmatien/gallery/dalmatien_gallery4.jpg", "alt": "Gate to the old town of Korčula"}, {"src": "/images/packages/dalmatien/gallery/dalmatien_gallery6.jpg", "alt": "Sunset with a yacht off Mljet"}, {"src": "/images/packages/dalmatien/gallery/Split_1.jpg", "alt": "Split harbour promenade"}, {"src": "/images/packages/dalmatien/gallery/Freunde_im_Wasser.jpg", "alt": "Friends in the water"}, {"src": "/images/packages/dalmatien/gallery/Makarska_Kai.jpg", "alt": "Mooring at the harbour of Makarska"}],
   },
   {
     id: "karibik-bvi",

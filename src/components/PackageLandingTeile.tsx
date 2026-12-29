@@ -32,6 +32,8 @@ const T = {
     proYacht: (b: string) => `${b} pro Yacht, geteilt`, proPerson: 'pro Person',
     summe: 'Deine Woche, realistisch', pp: 'pro Person', bei: (n: number) => `bei ${n} Personen an Bord`,
     hinweis: 'Richtwerte aus den Hinweisen dieses Packages und unseren FAQ. Verbindlich ist der Preis bei der Buchung. Sprit, Liegegebühren und Proviant zahlt ihr gemeinsam über die Bordkassa, außer ihr bucht die Pauschalen. Nicht enthalten: Anreise, Ausflüge, lokale Abgaben und Trinkgeld.',
+    optTitel: 'Was möchtet ihr dazubuchen?', rest: 'Sprit nach Verbrauch, Richtwert', zugebucht: 'zugebucht, pro Person',
+    opt: { Spritpauschale: 'Spritpauschale', 'Comfort-Package': 'Comfort-Package (mit Endreinigung)', 'Premium-Yacht-Upgrade': 'Premium-Yacht-Upgrade', 'Bord-Service': 'Bord-Service', Einzelkabine: 'Einzelkabine' } as Record<string, string>,
     alleFaq: 'Alle Kosten im Detail (FAQ)', faqPfad: '/faq',
     schritteTitel: 'So einfach geht’s',
     schritte: (direkt: boolean): [string, string][] => [
@@ -58,6 +60,8 @@ const T = {
     proYacht: (b: string) => `${b} per yacht, shared`, proPerson: 'per person',
     summe: 'Your week, realistically', pp: 'per person', bei: (n: number) => `with ${n} people on board`,
     hinweis: 'Guide values from this package’s notes and our FAQ. The price at booking is binding. Fuel, mooring fees and provisions are paid together from the onboard kitty unless you book the flat rates. Not included: travel, excursions, local taxes and tips.',
+    optTitel: 'What would you like to add?', rest: 'fuel by consumption, guide value', zugebucht: 'added, per person',
+    opt: { Spritpauschale: 'Fuel flat rate', 'Comfort-Package': 'Comfort Package (with final cleaning)', 'Premium-Yacht-Upgrade': 'Premium yacht upgrade', 'Bord-Service': 'Onboard service', Einzelkabine: 'Single cabin' } as Record<string, string>,
     alleFaq: 'All costs in detail (FAQ)', faqPfad: '/en/faq',
     schritteTitel: 'It’s this easy',
     schritte: (direkt: boolean): [string, string][] => [
@@ -158,25 +162,32 @@ const rund = (n: number) => Math.round(n / 10) * 10
 const eur = (n: number, lang: 'de' | 'en') => `€ ${rund(n).toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')}`
 const spanne = (v: number, b: number, lang: 'de' | 'en') => (rund(v) === rund(b) ? eur(v, lang) : `${eur(v, lang)} – ${rund(b).toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')}`)
 
-export function KostenRechner({ pkgDe, ab }: { pkgDe: Package; ab: string }) {
+// direkt (Dalmatien): Zusatzpakete per Häkchen, die Summe rechnet mit (Briefing Nr. 31), und kein Absprung auf die FAQ-Seite (Nr. 41)
+export function KostenRechner({ pkgDe, ab, direkt = false }: { pkgDe: Package; ab: string; direkt?: boolean }) {
   const lang = useLang()
   const t = T[lang]
   const [n, setN] = useState(6)
+  const [opt, setOpt] = useState<string[]>(['Spritpauschale'])
   const basis = Number(String(ab).replace(/[^\d]/g, ''))
   const block = pkgDe.priceBlocks[0]
   if (!basis || !block) return null
   const addon = (name: string) => Number(block.zusatz.find(a => a.name === name)?.price ?? 0) || null
   const spritP = addon('Spritpauschale')
   const gebuehrP = addon('Gebühren-Package')
+  const optionen = direkt ? [...block.zusatz, ...block.premium].filter(a => t.opt[a.name]) : []
+  const an = (name: string) => optionen.some(a => a.name === name) && opt.includes(name)
+  const spritFix = spritP && (!direkt || an('Spritpauschale')) ? spritP : null
+  const comfort = an('Comfort-Package')
   const rein = ENDREINIGUNG[pkgDe.id] ?? { art: 'person', von: 20, bis: 40 }
   const zeilen: { label: string; info: string; von: number; bis: number }[] = [
     { label: t.grund, info: `${t.pp} · 7 ${lang === 'en' ? 'days' : 'Tage'}`, von: basis, bis: basis },
-    rein.art === 'person'
+    ...(comfort ? [] : [rein.art === 'person'
       ? { label: t.reinigung, info: t.proPerson, von: rein.von, bis: rein.bis }
-      : { label: t.reinigung, info: t.proYacht(`${rein.ab ? (lang === 'en' ? 'from ' : 'ab ') : ''}€ ${rein.von}`), von: rein.von / n, bis: rein.bis / n },
-    spritP ? { label: t.sprit, info: t.spritPausch, von: spritP, bis: spritP } : { label: t.sprit, info: t.spritFaq, von: 30, bis: 60 },
+      : { label: t.reinigung, info: t.proYacht(`${rein.ab ? (lang === 'en' ? 'from ' : 'ab ') : ''}€ ${rein.von}`), von: rein.von / n, bis: rein.bis / n }]),
+    spritFix ? { label: t.sprit, info: t.spritPausch, von: spritFix, bis: spritFix } : { label: t.sprit, info: direkt ? t.rest : t.spritFaq, von: 30, bis: 60 },
     gebuehrP ? { label: t.liege, info: t.liegePausch, von: gebuehrP, bis: gebuehrP } : { label: t.liege, info: t.liegeFaq, von: 0, bis: (120 * 7) / n },
     { label: t.proviant, info: t.proviantFaq, von: 150, bis: 400 },
+    ...optionen.filter(a => a.name !== 'Spritpauschale' && opt.includes(a.name)).map(a => ({ label: t.opt[a.name], info: t.zugebucht, von: Number(a.price), bis: Number(a.price) })),
   ]
   const von = zeilen.reduce((s, z) => s + z.von, 0)
   const bis = zeilen.reduce((s, z) => s + z.bis, 0)
@@ -186,8 +197,19 @@ export function KostenRechner({ pkgDe, ab }: { pkgDe: Package; ab: string }) {
       <p className="pl-kosten-sub">{t.kostenSub}</p>
       <label className="pl-kosten-regler">
         <span>{t.personen}: <strong>{n}</strong></span>
-        <input type="range" min={4} max={10} step={1} value={n} onChange={e => setN(Number(e.target.value))} />
+        <input type="range" min={4} max={direkt ? 12 : 10} step={1} value={n} onChange={e => setN(Number(e.target.value))} />
       </label>
+      {optionen.length > 0 && (
+        <fieldset className="pl-kosten-opt">
+          <legend>{t.optTitel}</legend>
+          {optionen.map(a => (
+            <label key={a.name}>
+              <input type="checkbox" checked={opt.includes(a.name)} onChange={() => setOpt(o => (o.includes(a.name) ? o.filter(x => x !== a.name) : [...o, a.name]))} />
+              <span>{t.opt[a.name]}</span><strong>+ € {a.price}</strong>
+            </label>
+          ))}
+        </fieldset>
+      )}
       <dl className="pl-kosten-liste">
         {zeilen.map(z => (
           <div key={z.label}>
@@ -200,7 +222,7 @@ export function KostenRechner({ pkgDe, ab }: { pkgDe: Package; ab: string }) {
           <dd aria-live="polite">{lang === 'en' ? 'approx. ' : 'ca. '}{spanne(von, bis, lang)}</dd>
         </div>
       </dl>
-      <p className="pl-kosten-hinweis">{t.hinweis} <Link to={t.faqPfad}>{t.alleFaq} »</Link></p>
+      <p className="pl-kosten-hinweis">{t.hinweis}{!direkt && <> <Link to={t.faqPfad}>{t.alleFaq} »</Link></>}</p>
     </section>
   )
 }

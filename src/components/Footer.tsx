@@ -70,7 +70,7 @@ const colsDe = [
       { label: 'SailAway Partyflotte', href: '/sailaway' },
       { label: 'Kabinen-Angebote', href: '/kabinen' },
       { label: 'Törnberichte', href: '/toernberichte' },
-      { label: 'Anfrage starten', href: '#kontakt' },
+      { label: 'Unverbindlich anfragen', href: '#kontakt' },
     ],
   },
   {
@@ -164,7 +164,7 @@ export default function Footer() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2rem', marginBottom: '3rem' }}>
           {cols.map(col => (
             <div key={col.title}>
-              <h4 style={{ color: '#fff', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
+              <h4 style={{ color: '#fff', fontSize: '0.95rem', fontWeight: 700, marginBottom: '1.25rem' }}>
                 {col.title}
               </h4>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>

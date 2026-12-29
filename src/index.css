@@ -79,10 +79,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--blue);
   margin-bottom: 1rem;
 }
@@ -122,10 +120,9 @@ body {
   padding: 13px 30px;
   border-radius: 3px;
   font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   border: none;
@@ -136,11 +133,9 @@ body {
 .btn-primary {
   background: linear-gradient(135deg, var(--blue) 0%, #0369a1 100%);
   color: #fff;
-  box-shadow: 0 4px 16px rgba(2,132,199,0.35);
 }
 .btn-primary:hover {
   background: linear-gradient(135deg, #0369a1 0%, var(--navy) 100%);
-  box-shadow: 0 6px 24px rgba(2,132,199,0.45);
   transform: translateY(-2px);
 }
 
@@ -158,11 +153,9 @@ body {
 .btn-navy {
   background: var(--navy);
   color: #fff;
-  box-shadow: 0 4px 16px rgba(7,27,47,0.3);
 }
 .btn-navy:hover {
   background: #04111f;
-  box-shadow: 0 6px 24px rgba(7,27,47,0.45);
   transform: translateY(-2px);
 }
 
@@ -179,12 +172,9 @@ body {
 .btn-gold {
   background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%);
   color: #fff;
-  box-shadow: 0 4px 20px rgba(245,158,11,0.4);
-  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
 }
 .btn-gold:hover {
   background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-  box-shadow: 0 6px 28px rgba(245,158,11,0.55);
   transform: translateY(-2px);
 }
 
@@ -338,7 +328,7 @@ img {
    Buchungsstrecke (src/components/Buchungsstrecke.tsx)
    ========================================================================== */
 .bs { scroll-margin-top: 90px; background: var(--gray-light); border-radius: 12px; padding: clamp(1.25rem, 3vw, 2.25rem); margin: 0 0 4rem; }
-.bs-eyebrow { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); font-weight: 700; margin-bottom: 0.3rem; }
+.bs-eyebrow { font-size: 0.9rem; color: var(--blue); font-weight: 700; margin-bottom: 0.3rem; }
 .bs-titel { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: var(--navy); font-size: clamp(1.3rem, 2.5vw, 1.7rem); margin-bottom: 1.1rem; }
 .bs-schritte { list-style: none; display: flex; gap: 0.4rem; margin: 0 0 1.5rem; padding: 0; flex-wrap: wrap; }
 .bs-schritte button { display: flex; align-items: center; gap: 0.45rem; background: #fff; border: 1px solid var(--gray-mid); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem; font: inherit; font-size: 0.82rem; color: var(--gray); cursor: pointer; }
@@ -460,7 +450,7 @@ img {
 .pv-fakten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0 0 2rem; border: 1px solid var(--gray-mid); border-radius: 10px; background: #fff; overflow: hidden; }
 .pv-fakten > div { padding: 0.9rem 1.1rem; border-right: 1px solid var(--gray-mid); }
 .pv-fakten > div:last-child { border-right: 0; }
-.pv-fakten dt { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); font-weight: 700; margin-bottom: 0.2rem; }
+.pv-fakten dt { font-size: 0.82rem; color: var(--blue); font-weight: 700; margin-bottom: 0.2rem; }
 .pv-fakten dd { margin: 0; color: var(--navy); font-weight: 600; font-size: 0.9rem; line-height: 1.4; }
 .pv-vertrauen { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
 .pv-vertrauen li { display: flex; gap: 0.6rem; align-items: flex-start; }
@@ -550,24 +540,7 @@ img {
 @media (max-width: 767px) { .hero-vertrauen { position: static; margin-top: 1.75rem; gap: 0.3rem 0.9rem; font-size: 0.72rem; max-width: 320px; } .hero-vertrauen li + li::before { margin-right: 0.9rem; } }
 
 /* Startseite: Wonach sehnen Sie sich? */
-.se-sektion { background: var(--gray-light); }
-.se-kicker { color: var(--blue); font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 0.75rem; font-weight: 600; }
-.se-raster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
-.se-karte { position: relative; overflow: hidden; border-radius: 6px; aspect-ratio: 3 / 4; box-shadow: 0 4px 24px rgba(0,0,0,0.12); background: var(--navy); }
-.se-karte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
-.se-karte:hover img { transform: scale(1.05); }
-.se-karte::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,27,47,0.92) 0%, rgba(7,27,47,0.45) 50%, rgba(7,27,47,0.05) 100%); }
-.se-inhalt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 1.5rem; color: #fff; }
-.se-zeile { font-size: 0.78rem; font-style: italic; opacity: 0.85; margin-bottom: 0.35rem; }
-.se-inhalt h3 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 1.35rem; line-height: 1.25; margin-bottom: 0.6rem; color: #fff; }
-.se-text { font-size: 0.82rem; line-height: 1.65; color: rgba(255,255,255,0.82); margin-bottom: 1rem; }
-.se-ziele { display: flex; flex-direction: column; gap: 0.35rem; }
-.se-ziele a { color: var(--gold); font-size: 0.8rem; font-weight: 700; text-decoration: none; }
-.se-ziele a:hover { text-decoration: underline; }
-.se-fuer { margin-top: 2rem; text-align: center; font-size: 0.88rem; color: var(--gray); }
-.se-fuer a { color: var(--blue); font-weight: 600; text-decoration: none; }
-@media (max-width: 1100px) { .se-raster { grid-template-columns: repeat(2, 1fr); } .se-karte { aspect-ratio: 4 / 5; } }
-@media (max-width: 560px) { .se-raster { grid-template-columns: 1fr; } .se-karte { aspect-ratio: 4 / 5; } }
+.se-kicker { color: var(--blue); font-size: 0.95rem; margin-bottom: 0.75rem; font-weight: 600; }
 
 /* Startseite: Ein Tag an Bord – Desktop 5 in einer Reihe, darunter waagerecht wischbar (keine leeren Plätze) */
 .tag-sektion { background: #fff; }
@@ -596,7 +569,7 @@ img {
 .hb-inhalt { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 9vh; }
 .hb-text { max-width: 640px; animation: hb-rein 0.9s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes hb-rein { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.hb-kicker { font-size: 0.78rem; letter-spacing: 0.28em; text-transform: uppercase; opacity: 0.85; margin-bottom: 1rem; color: #f2c46d; }
+.hb-kicker { font-size: 0.95rem; opacity: 0.85; margin-bottom: 1rem; color: #f2c46d; }
 .hb-titel { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: clamp(2.3rem, 5.6vw, 4.6rem); font-weight: 700; line-height: 1.06;
   letter-spacing: -0.02em; margin-bottom: 1.1rem; text-wrap: balance; }
 .hb-sub { font-size: 1.02rem; line-height: 1.75; opacity: 0.9; max-width: 540px; margin-bottom: 2rem; }
@@ -615,7 +588,7 @@ img {
   font-size: 0.7rem; cursor: pointer; flex: none; margin-left: 0.4rem; }
 @media (max-width: 767px) {
   .hero-bloecke { clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%); }
-  .hb-verlauf { background: linear-gradient(to bottom, rgba(7,27,47,0.4) 0%, transparent 25%, rgba(7,27,47,0.55) 55%, rgba(7,27,47,0.9) 100%); }
+  .hb-verlauf { background: linear-gradient(to bottom, rgba(7,27,47,0.45) 0%, rgba(7,27,47,0.2) 20%, rgba(7,27,47,0.62) 45%, rgba(7,27,47,0.92) 100%); }
   .hb-inhalt { padding-bottom: 7vh; }
   .hb-sub { font-size: 0.93rem; margin-bottom: 1.5rem; }
   .hb-ctas .btn { padding: 13px 22px; }
@@ -818,13 +791,8 @@ img {
 .dz-klein a, .dz-storno a { color: var(--blue); font-weight: 600; }
 .dz-yacht { margin: 0 0 2.5rem; }
 .dz-yacht h3, .dz-h3 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: var(--navy); font-size: 1.15rem; margin: 0 0 0.75rem; }
-.dz-yacht-bilder { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
-/* Bildraster ohne Lücke: ab 900 px zwei Spalten, bei ungerader Anzahl nimmt das erste Foto die ganze Breite */
-@media (max-width: 900px) { .dz-yacht-bilder { grid-template-columns: 1fr 1fr; } .dz-yacht-bilder > :first-child:nth-last-child(2n+1) { grid-column: span 2; } }
-.dz-yacht-bilder figure { margin: 0; background: #fff; border-radius: 8px; padding: 0.6rem; box-shadow: 0 2px 10px rgba(0,0,0,0.07); display: flex; flex-direction: column; }
 .dz-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
 .dz-grundriss img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 4px; background: #fff; }
-.dz-yacht-bilder figcaption { color: var(--gray); font-size: 0.75rem; margin-top: 0.45rem; line-height: 1.4; }
 .dz-route { background: var(--gray-light); border-radius: 8px; padding: 1rem 1.25rem; color: var(--navy); font-weight: 600; line-height: 1.6; max-width: 860px; margin: 0 0 1.5rem; }
 .dz-inkl { list-style: none; padding: 0; margin: 0 0 2rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .dz-inkl li { position: relative; padding-left: 1.6rem; color: #444; font-size: 0.93rem; line-height: 1.55; }
@@ -843,7 +811,6 @@ img {
   .dz-subnav-innen { height: 50px; }
   .dz-karten, .dz-nk-spalten { grid-template-columns: 1fr; }
   .dz-nk, .dz-storno { padding: 1.2rem 1.1rem; }
-  .dz-yacht-bilder { gap: 0.6rem; }
   .dz-tabelle th, .dz-tabelle td { padding: 0.5rem 0.4rem; }
   .dz-tabelle tbody th { white-space: normal; }
 }
@@ -863,4 +830,165 @@ img {
 @media (max-width: 767px) {
   .dz-fakten > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .pv-termine-anfrage .btn, .bs-hinweis .btn { flex: 1 1 100%; text-align: center; }
+}
+
+/* ---- 29.12.2026: Pinselworte, „Klingt das nach euch?“, Bildband, Yachtfotos, Package-Karten ---- */
+@font-face { font-family: 'Protest Revolution'; font-style: normal; font-weight: 400; font-display: block; src: url('/fonts/protest-revolution-pinsel.woff2') format('woff2'); }
+.pinsel { position: absolute; z-index: 1; top: clamp(190px, 25vh, 250px); right: max(84px, calc(50vw - 580px)); pointer-events: none; color: #fff; text-align: right; }
+.pinsel-wort { display: inline-block; position: relative; transform-origin: 100% 50%; animation: pinsel-flug var(--takt) both; }
+.pinsel-wort b { display: block; font-family: 'Protest Revolution', cursive; font-weight: 400; font-size: clamp(3.6rem, 7vw, 7.4rem); line-height: 1.05; white-space: nowrap; padding: 0 0.1em;
+  text-shadow: 0 3px 24px rgba(7,27,47,0.55); animation: pinsel-strich calc(var(--takt) * 0.24) cubic-bezier(.5,0,.2,1) both; }
+.pinsel-wort svg { position: absolute; left: 0; top: 100%; width: 100%; height: 0.24em; font-size: clamp(3.6rem, 7vw, 7.4rem); margin-top: -0.06em; fill: #f2a93b; animation: pinsel-strich calc(var(--takt) * 0.2) calc(var(--takt) * 0.17) cubic-bezier(.5,0,.2,1) both; }
+@keyframes pinsel-flug {
+  0% { transform: translate(38vw, -5vh) rotate(-13deg) scale(1.5); opacity: 0; animation-timing-function: cubic-bezier(.12,.85,.25,1); }
+  17% { transform: translate(0, 0) rotate(-6deg) scale(1.03); opacity: 1; animation-timing-function: linear; }
+  85% { transform: translate(-6px, 0) rotate(-5deg) scale(1.08); opacity: 1; animation-timing-function: cubic-bezier(.7,0,.9,.4); }
+  100% { transform: translate(38vw, -5vh) rotate(-1deg) scale(1.25); opacity: 0; }
+}
+@keyframes pinsel-strich { from { clip-path: inset(-20% 100% -20% -5%); } to { clip-path: inset(-20% -8% -20% -5%); } }
+.pinsel.pausiert * { animation-play-state: paused !important; }
+@media (max-width: 767px) {
+  .pinsel { top: 196px; right: 20px; }
+  .pinsel-wort b, .pinsel-wort svg { font-size: clamp(2.9rem, 14.5vw, 4.4rem); }
+}
+@media (max-height: 700px) and (min-width: 768px) { .pinsel { top: 100px; } .pinsel-wort b, .pinsel-wort svg { font-size: 4rem; } }
+
+.eu-sektion { background: var(--navy); color: #fff; padding: clamp(4rem, 9vw, 7rem) 0 clamp(3rem, 6vw, 5rem); overflow: hidden; scroll-margin-top: 60px; }
+.eu-titel { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; color: #fff; margin: 0 0 1rem; }
+.eu-titel em { font-family: 'Protest Revolution', 'DM Sans', cursive; font-style: normal; font-weight: 400; font-size: 1.35em; letter-spacing: 0; color: #f2a93b; display: inline-block; transform: rotate(-5deg); margin-left: 0.08em; }
+.eu-sub { font-size: 1.08rem; line-height: 1.65; color: rgba(255,255,255,0.82); max-width: 600px; margin: 0 0 clamp(2rem, 5vw, 3.5rem); }
+.eu-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 5rem); }
+.eu-karte { border-top: 1px solid rgba(255,255,255,0.22); padding: 1.8rem 0 2.4rem; display: flex; flex-direction: column; }
+.eu-karte h3 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: #fff; font-size: clamp(1.45rem, 2.6vw, 2rem); line-height: 1.18; letter-spacing: -0.015em; margin: 0 0 1rem; text-wrap: balance; }
+.eu-karte figure { margin: 0 0 1.1rem; }
+.eu-karte blockquote { margin: 0; color: rgba(255,255,255,0.86); font-size: 1rem; line-height: 1.7; }
+.eu-karte blockquote::before { content: '„'; } .eu-karte blockquote::after { content: '“'; }
+html[lang="en"] .eu-karte blockquote::before { content: '“'; } html[lang="en"] .eu-karte blockquote::after { content: '”'; }
+.eu-karte figcaption { margin-top: 0.6rem; font-size: 0.84rem; color: rgba(255,255,255,0.72); }
+.eu-karte figcaption span { color: #fbbc04; letter-spacing: 1px; margin-right: 0.35rem; }
+.eu-antwort { font-weight: 600; font-size: 1.02rem; line-height: 1.55; margin: auto 0 0.6rem; }
+.eu-karte a { color: #f2c46d; font-weight: 700; font-size: 0.95rem; text-decoration: none; align-self: flex-start; padding: 4px 0; }
+.eu-karte a:hover, .eu-fuer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.eu-manuel { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; margin-top: clamp(1rem, 4vw, 3rem); }
+.eu-manuel img { width: 100%; height: auto; border-radius: 14px; }
+.eu-manuel h3 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: #fff; font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 0.9rem; }
+.eu-manuel p { color: rgba(255,255,255,0.86); line-height: 1.7; font-size: 1.02rem; margin: 0 0 1.4rem; max-width: 600px; }
+.eu-manuel dl { display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; margin: 0 0 1.4rem; }
+.eu-manuel dl > div { display: flex; flex-direction: column-reverse; }
+.eu-manuel dd { margin: 0; font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.9rem); color: #f2c46d; }
+.eu-manuel dt { font-size: 0.86rem; color: rgba(255,255,255,0.75); }
+.eu-manuel .eu-mzitat { font-size: 0.95rem; color: rgba(255,255,255,0.78); }
+.eu-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.eu-fuer { margin: clamp(2.5rem, 5vw, 4rem) 0 0; font-size: 0.92rem; line-height: 2; color: rgba(255,255,255,0.75); }
+.eu-fuer a { color: #fff; font-weight: 600; text-decoration: none; }
+@media (max-width: 767px) {
+  .eu-raster { grid-template-columns: 1fr; }
+  .eu-manuel { grid-template-columns: 1fr; }
+  .eu-manuel img { max-width: 260px; }
+  .eu-manuel dl { gap: 0.9rem 1.6rem; }
+  .eu-ctas .btn { flex: 1 1 100%; text-align: center; justify-content: center; }
+}
+
+.pk-preis { position: absolute; left: 0.75rem; bottom: 0.75rem; margin: 0; background: rgba(7,27,47,0.82); color: #fff; font-size: 0.85rem; padding: 6px 14px; border-radius: 999px; }
+.pk-preis strong { font-size: 1.05rem; }
+.pk-titel { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--navy); line-height: 1.3; margin: 0 0 0.6rem; }
+
+.bb .pl-band-bild, .bb .pl-band-bild:nth-child(3n+2) { position: relative; width: min(460px, 80vw); aspect-ratio: 4 / 3; }
+.bb .pl-band-reihe { scrollbar-width: none; } .bb .pl-band-reihe::-webkit-scrollbar { display: none; }
+.bb-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.2rem 1rem 0.8rem; text-align: left; color: #fff; font-size: 0.88rem; font-weight: 600; background: linear-gradient(to top, rgba(7,27,47,0.85), transparent); }
+.bb-steuer { max-width: 1200px; margin: 1.1rem auto 0; padding: 0 20px; display: flex; align-items: center; gap: 0.9rem; color: #fff; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.bb-steuer button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); background: none; color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.bb-steuer button:hover:not(:disabled) { background: #fff; color: var(--navy); }
+.bb-steuer button:disabled { opacity: 0.35; cursor: default; }
+
+.dz-yacht-fotos { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; margin-top: 1rem; }
+.dz-yacht-fotos figure, .dz-grundrisse figure { margin: 0; }
+.dz-yacht-fotos .dz-foto img { width: 100%; height: clamp(200px, 28vw, 380px); aspect-ratio: auto; object-fit: cover; border-radius: 12px; display: block; }
+.dz-grundrisse { display: flex; flex-wrap: wrap; gap: 1.2rem 2.2rem; margin-top: 1.4rem; }
+.dz-grundriss { flex: 1 1 150px; max-width: 240px; }
+.dz-grundriss img { height: 120px; width: 100%; aspect-ratio: auto; object-fit: contain; object-position: left center; background: none; }
+.dz-yacht figcaption { color: var(--gray); font-size: 0.82rem; margin-top: 0.45rem; line-height: 1.4; }
+@media (max-width: 767px) { .dz-yacht-fotos { grid-template-columns: 1fr; } .dz-yacht-fotos .dz-foto img { height: 220px; } .dz-grundrisse { gap: 1rem; } .dz-grundriss { flex: 1 1 42%; max-width: 48%; } .dz-grundriss img { height: 90px; } }
+
+/* ---- Skipper-Figur (Lotse) ---- */
+.lotse { display: flex; align-items: flex-end; gap: 0.6rem; max-width: 600px; padding: 6px 0 0; }
+.lotse.warten { overflow: hidden; }
+.lotse-linie { max-width: none; border-bottom: 2px solid var(--gray-mid); margin-bottom: 1.8rem; }
+.lotse-linie p { max-width: 400px; }
+.lotse-rechts { flex-direction: row-reverse; margin-left: auto; }
+.lotse img { height: clamp(190px, 21vw, 290px); width: auto; flex: none; display: block; transform-origin: 50% 100%; transition: transform 0.7s cubic-bezier(.2,1.2,.35,1), opacity 0.3s; }
+.lotse p { position: relative; background: #fff; color: var(--navy); font-weight: 600; font-size: 1rem; line-height: 1.5; margin: 0 0 clamp(4rem, 8vw, 7rem); padding: 0.9rem 1.15rem; border-radius: 16px; box-shadow: 0 10px 30px rgba(7,27,47,0.16); text-align: left; text-wrap: pretty; transition: transform 0.45s 0.35s cubic-bezier(.2,1.1,.4,1), opacity 0.3s 0.35s; transform-origin: 0 80%; }
+.lotse-rechts p { transform-origin: 100% 80%; }
+.lotse p::after { content: ''; position: absolute; bottom: 16px; left: -9px; border: 9px solid transparent; border-left: 0; border-right: 10px solid #fff; }
+.lotse-rechts p::after { left: auto; right: -9px; border: 9px solid transparent; border-right: 0; border-left: 10px solid #fff; }
+.lotse.warten img { transform: translateY(35%) rotate(5deg); opacity: 0; }
+.lotse.warten p { transform: scale(0.6); opacity: 0; }
+@media (max-width: 767px) { .lotse img { height: 172px; } .lotse p { font-size: 0.93rem; margin-bottom: 2.6rem; padding: 0.75rem 0.95rem; } }
+
+.eu-kopf { display: grid; grid-template-columns: 1fr auto; column-gap: 2rem; align-items: end; }
+.eu-kopf .eu-sub { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.eu-kopf .lotse { max-width: 480px; }
+.eu-raster { border-top: 1px solid rgba(255,255,255,0.22); }
+.eu-karte:nth-child(-n+2) { border-top: 0; }
+@media (max-width: 767px) { .eu-kopf { grid-template-columns: 1fr; } .eu-kopf .lotse { margin: 0; } .eu-karte:nth-child(2) { border-top: 1px solid rgba(255,255,255,0.22); } }
+.tf .lotse { margin: 0 auto -2px; justify-content: center; }
+.ab-sektion { padding: clamp(3.5rem, 7vw, 6rem) 0; background: #fff; }
+.ab-sektion h2 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: var(--navy); font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 0.5rem; }
+.ab-schritte { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); }
+.ab-schritte b { display: block; font-family: 'Protest Revolution', 'DM Sans', cursive; font-weight: 400; font-size: 3.6rem; line-height: 1; color: #d98a1c; }
+.ab-schritte h3 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: var(--navy); font-size: 1.25rem; margin: 0.3rem 0 0.4rem; }
+.ab-schritte p { color: #46535f; line-height: 1.65; margin: 0; }
+@media (max-width: 767px) { .ab-schritte { grid-template-columns: 1fr; } }
+.nav-planen { display: none; }
+@media (max-width: 1024px) { .nav-planen { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 700; font-size: 0.8rem; white-space: nowrap; border-radius: 999px; padding: 9px 13px; text-decoration: none; } }
+@media (max-width: 480px) { .logo-full { height: 42px !important; } }
+@media (max-width: 374px) { .logo-full { height: 34px !important; } .nav-planen { padding: 8px 10px; font-size: 0.74rem; } }
+.lotse-vor-karte { margin: 0 auto; justify-content: center; }
+/* Package-Kopf: Wort sitzt über der Überschrift, am Handy anstelle der Schlagwort-Pillen */
+.pl-hero .pinsel { top: 100px; }
+.pl-hero .pinsel-wort b, .pl-hero .pinsel-wort svg { font-size: clamp(3.4rem, 6vw, 6.4rem); }
+@media (max-width: 767px) { .pl-hero .pinsel { top: 98px; } .pl-hero .pinsel-wort b, .pl-hero .pinsel-wort svg { font-size: 3.3rem; } .pl-hero:has(.pinsel) .pl-tags { visibility: hidden; } }
+/* Handy-Kopf: nur der Knopf zur jeweils anderen Sprache; „Urlaub planen“ steht daneben */
+@media (max-width: 480px) { .sprache-aktiv { display: none; } }
+/* Handy: Telefon, Mail und Planer stehen in Kopfzeile, Menü und Kontaktblock; schwebend bleibt nur WhatsApp */
+@media (max-width: 767px) { .side-contact .side-contact-item:not([aria-label="WhatsApp"]) { display: none !important; } }
+/* Cookie-Hinweis am Handy kompakt: gleicher Text, gleichwertige Knöpfe nebeneinander */
+@media (max-width: 699px) {
+  .cookie-banner { min-height: 0 !important; }
+  .cookie-banner-inner { padding: 0.8rem 16px !important; }
+  .cookie-banner-inner > div:first-child { gap: 0.7rem !important; }
+  .cookie-banner-inner > div:first-child > div:first-child { flex-basis: 100% !important; }
+  .cookie-banner-inner > div:first-child > div:first-child p { font-size: 0.74rem !important; line-height: 1.45 !important; }
+  .cookie-banner-inner > div:first-child > div:last-child { width: 100%; flex-wrap: nowrap !important; }
+  .cookie-banner-inner > div:first-child > div:last-child button { flex: 1; padding: 11px 6px !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 0.82rem !important; }
+}
+/* Niedrige Handy-Fenster (Browserleisten, Instagram-Browser): Hero etwas höher als der Bildschirm, damit das Wort über dem Text Platz hat */
+@media (max-width: 767px) and (max-height: 790px) {
+  .hero-bloecke { height: 740px; }
+  .hero-bloecke .pinsel { top: 100px; } .hero-bloecke .pinsel-wort b, .hero-bloecke .pinsel-wort svg { font-size: clamp(2.6rem, 13vw, 3.4rem); }
+}
+@media (max-width: 767px) { .hb-pause { margin-right: 52px; } }
+/* Kostenrechner: Zusatzpakete zum Anhaken */
+.pl-kosten-opt { border: 0; padding: 0; margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pl-kosten-opt legend { width: 100%; color: var(--navy); font-weight: 600; font-size: 0.92rem; margin-bottom: 0.6rem; }
+.pl-kosten-opt label { flex: 1 1 230px; display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.8rem; border: 1px solid var(--gray-mid); border-radius: 8px; cursor: pointer; font-size: 0.88rem; color: var(--navy); }
+.pl-kosten-opt label:has(input:checked) { border-color: var(--blue); background: var(--blue-pale); }
+.pl-kosten-opt input { accent-color: var(--blue); width: 18px; height: 18px; flex-shrink: 0; }
+.pl-kosten-opt strong { margin-left: auto; white-space: nowrap; }
+.pv-haken { width: 2.3rem; height: 2.3rem; }
+.pv-haken svg { width: 1.3rem; height: 1.3rem; }
+@media (max-width: 767px) { .pv-vertrauen.leiste .pv-haken { width: 2rem; height: 2rem; } }
+/* Solange der Cookie-Hinweis offen ist, liegt nichts darüber (Trusted-Shops-Badge verdeckte „Nur notwendige“) */
+body:has(.cookie-banner.is-in) [id^="trustbadge-container"], body:has(.cookie-banner.is-in) trstd-login,
+body:has(.cookie-banner.is-in) .side-contact, body:has(.cookie-banner.is-in) .whatsapp-fab { visibility: hidden !important; }
+/* Package-Karten: bei 5 Karten (englische Startseite) kein leerer Platz im Raster */
+@media (min-width: 901px) {
+  .packages-grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr) !important; }
+  .packages-grid:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .packages-grid:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
+  .packages-grid:has(> :nth-child(5):last-child) > :nth-child(n+4) > div:first-child { aspect-ratio: 9 / 4 !important; }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  .packages-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .packages-grid > :last-child:nth-child(odd) > div:first-child { aspect-ratio: 9 / 4 !important; }
 }

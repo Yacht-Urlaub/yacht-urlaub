@@ -1,7 +1,8 @@
 import SEO from '../components/SEO'
 import { useLang, isEnHost, BASE_DE, BASE_EN, MAIL } from '../i18n'
 import Hero from '../components/Hero'
-import { Sehnsucht, EinTagAnBord } from '../components/StartEmotion'
+import StartEuch, { StartAblauf } from '../components/StartEuch'
+import { EinTagAnBord } from '../components/StartEmotion'
 import Packages from '../components/Packages'
 import ToernFinder from '../components/ToernFinder'
 import News from '../components/News'
@@ -42,8 +43,9 @@ export default function HomePage() {
       <Hero />
       {/* Briefing PR 108 Nr. 6: Package-Karten mit Preis innerhalb von zwei Bildschirmhöhen */}
       <Packages />
-      <Sehnsucht />
+      <StartEuch />
       <EinTagAnBord />
+      <StartAblauf />
       <Bewertungen />
       <ToernFinder />
       <News />

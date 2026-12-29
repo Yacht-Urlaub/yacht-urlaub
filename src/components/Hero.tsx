@@ -1,7 +1,8 @@
 import { useLang } from '../i18n'
 import { Link } from '../router'
 import { packages } from './Packages'
-import { useRef, useEffect, useState, useCallback } from 'react'
+import PinselWorte from './PinselWorte'
+import { useRef, useEffect, useMemo, useState, useCallback } from 'react'
 
 // Startseiten-Hero (13.12.2026): wechselnde Videoblöcke statt eines einzigen Films.
 // Jeder Block greift einen Ansatz der Meta-Anzeigen auf (Ruhe, Freunde, Familie, Natur, Luxus)
@@ -17,79 +18,90 @@ type Block = {
   text: string
   cta: { label: string; to: string }
   tab: string
+  /** Trailer-Schlagworte (Pinselschrift oben rechts), passend zum Clip; drei je Block im Takt DAUER / 3 */
+  worte: string[]
 }
 
-const DAUER = 6000
+const DAUER = 7500
+
+// /video/* liegt ein Jahr im Browser-Cache: getauschte Clips brauchen einen neuen Dateinamen (29.12.2026)
+const DATEI: Record<string, string> = { leben: 'skipper', familie: 'familie2', gaeste: 'gaeste2' }
+const datei = (key: string) => DATEI[key] ?? key
 
 const BLOECKE: Record<'de' | 'en', Block[]> = {
   de: [
-    { key: 'leben', tab: 'Yacht-Urlaub', kicker: 'Segelurlaub & Yachtreisen mit Skipper', titel: 'Urlaub, der ein Leben lang bleibt.',
-      text: 'Türkisblaue Buchten, Zeit mit deinen Liebsten und ein Skipper, der sich um alles kümmert. Von Kroatien bis in die Karibik.',
-      cta: { label: 'Deinen Törn finden', to: '#sehnsucht' } },
-    { key: 'durchatmen', tab: 'Ruhe', kicker: 'Tu dir etwas Gutes', titel: 'Endlich durchatmen.',
+    { key: 'leben', tab: 'Zum ersten Mal', worte: ['Leinen los!', 'Mitkommen.', 'Ahoi!'], kicker: 'Segelurlaub mit Skipper', titel: 'Keiner von euch kann segeln? Perfekt.',
+      text: 'Ihr bringt eure Leute mit, wir den Skipper. Er segelt, plant die Route und kennt die Buchten. Ihr habt Urlaub.',
+      cta: { label: 'Klingt nach uns', to: '#euch' } },
+    { key: 'durchatmen', tab: 'Ruhe', worte: ['Handy aus.', 'Salz.', 'Sonne.'], kicker: 'Tu dir etwas Gutes', titel: 'Endlich durchatmen.',
       text: 'Morgens in der stillen Bucht schwimmen, abends in der Hafentaverne sitzen. Um Route, Hafen und Anker kümmert sich dein Skipper.',
       cta: { label: 'Törns ohne Vorkenntnisse', to: '/toerns/einsteiger' } },
-    { key: 'freunde', tab: 'Freunde', kicker: 'Eine Yacht, deine Leute, eine Woche', titel: 'Die beste Woche mit deinen Freunden.',
+    { key: 'freunde', tab: 'Freunde', worte: ['Anlauf …', 'Sprung!', 'Nochmal!'], kicker: 'Eine Yacht, deine Leute, eine Woche', titel: 'Die beste Woche mit deinen Freunden.',
       text: 'Vom Bug springen, an Deck kochen, bis spät in die Nacht erzählen. Geschichten, über die ihr in zwanzig Jahren noch lacht.',
       cta: { label: 'Törns mit Freunden', to: '/toerns/freunde' } },
-    { key: 'familie', tab: 'Familie', kicker: 'Gemeinsam statt nebeneinander', titel: 'Zeit, die deine Kinder nie vergessen.',
+    { key: 'familie', tab: 'Familie', worte: ['Sommer.', 'Lachen.', 'Zusammen.'], kicker: 'Gemeinsam statt nebeneinander', titel: 'Zeit, die deine Kinder nie vergessen.',
       text: 'Schnorcheln in der Bucht, einmal selbst ans Steuer, abends ein Eis im Hafen. Ein Urlaub, den die ganze Familie zusammen erlebt.',
       cta: { label: 'Törns für Familien', to: '/toerns/familien' } },
-    { key: 'natur', tab: 'Natur', kicker: 'Wasser, so klar wie Glas', titel: 'Buchten, die man nur vom Wasser aus erreicht.',
+    { key: 'natur', tab: 'Natur', worte: ['Türkis.', 'Glasklar.', 'Nur ihr.'], kicker: 'Wasser, so klar wie Glas', titel: 'Buchten, die man nur vom Wasser aus erreicht.',
       text: 'Ankern über hellem Sand, unbewohnte Inseln, ein Sternenhimmel ohne Stadtlicht. Kroatien, Griechenland, Karibik.',
       cta: { label: 'Reiseziele entdecken', to: '/destinationen' } },
-    { key: 'luxus', tab: 'Luxus', kicker: 'Urlaub, der sich nach mehr anfühlt', titel: 'Ein Hauch Luxus.',
+    { key: 'luxus', tab: 'Luxus', worte: ['Platz.', 'Stille.', 'Wow.'], kicker: 'Urlaub, der sich nach mehr anfühlt', titel: 'Ein Hauch Luxus.',
       text: 'Ein Katamaran mit viel Platz, Frühstück an Deck und Buchten, in denen nur eure Yacht vor Anker liegt.',
       cta: { label: 'Luxury-Törns', to: '/toerns/luxury' } },
-    { key: 'skipper', tab: 'Skipper inklusive', kicker: 'Warum Yacht-Urlaub', titel: 'Skipper inklusive. Segelschein nicht nötig.',
+    { key: 'skipper', tab: 'Skipper inklusive', worte: ['Er steuert.', 'Du genießt.', 'Ahoi!'], kicker: 'Warum Yacht-Urlaub', titel: 'Skipper inklusive. Segelschein nicht nötig.',
       text: 'Ein erfahrener, deutschsprachiger Skipper steuert, plant die Route und kennt die schönsten Buchten. Mithelfen darfst du, musst du aber nicht.',
       cta: { label: 'So läuft ein Segelurlaub', to: '/segelurlaub' } },
-    { key: 'gaeste', tab: 'Persönlich', kicker: 'Warum Yacht-Urlaub', titel: 'Seit über 10 Jahren. Persönlich beraten.',
+    { key: 'gaeste', tab: 'Persönlich', worte: ['Sundowner.', 'Erzählen.', 'Bleiben.'], kicker: 'Warum Yacht-Urlaub', titel: 'Seit über 10 Jahren. Persönlich beraten.',
       text: '★ 5,0 bei Google, Trusted Shops 5,00. Wir planen deinen Törn mit dir – am Telefon, per WhatsApp, oder du buchst direkt online.',
       cta: { label: 'Kostenlos beraten lassen', to: '/kontakt' } },
   ],
   en: [
-    { key: 'leben', tab: 'Yacht-Holiday', kicker: 'Sailing holidays & yacht trips with skipper', titel: 'A holiday that stays with you for life.',
-      text: 'Turquoise bays, time with the people you love and a skipper who takes care of everything. From Croatia to the Caribbean.',
-      cta: { label: 'Find your trip', to: '#sehnsucht' } },
-    { key: 'durchatmen', tab: 'Unwind', kicker: 'Do something good for yourself', titel: 'Finally breathe again.',
+    { key: 'leben', tab: 'First time', worte: ['Cast off!', 'Come along.', 'Ahoy!'], kicker: 'Sailing holidays with skipper', titel: 'None of you can sail? Perfect.',
+      text: 'You bring your people, we bring the skipper. They sail, plan the route and know the bays. You’re on holiday.',
+      cta: { label: 'Sounds like us', to: '#euch' } },
+    { key: 'durchatmen', tab: 'Unwind', worte: ['Phone off.', 'Salt.', 'Sun.'], kicker: 'Do something good for yourself', titel: 'Finally breathe again.',
       text: 'Swim in a quiet bay in the morning, dine in a harbour tavern at night. Your skipper takes care of route, harbour and anchor.',
       cta: { label: 'No experience needed', to: '/en/cruises/for-beginners' } },
-    { key: 'freunde', tab: 'Friends', kicker: 'One yacht, your people, one week', titel: 'The best week with your friends.',
+    { key: 'freunde', tab: 'Friends', worte: ['Ready …', 'Jump!', 'Again!'], kicker: 'One yacht, your people, one week', titel: 'The best week with your friends.',
       text: 'Jump off the bow, cook on deck, talk until late at night. Stories you will still be laughing about twenty years from now.',
       cta: { label: 'Cruises with friends', to: '/en/cruises/for-friends' } },
-    { key: 'familie', tab: 'Family', kicker: 'Together, not side by side', titel: 'Time your kids will never forget.',
+    { key: 'familie', tab: 'Family', worte: ['Summer.', 'Laughter.', 'Together.'], kicker: 'Together, not side by side', titel: 'Time your kids will never forget.',
       text: 'Snorkelling in the bay, a turn at the helm, ice cream in the harbour at night. A holiday the whole family shares.',
       cta: { label: 'Cruises for families', to: '/en/cruises/for-families' } },
-    { key: 'natur', tab: 'Nature', kicker: 'Water as clear as glass', titel: 'Bays you can only reach by sea.',
+    { key: 'natur', tab: 'Nature', worte: ['Turquoise.', 'Crystal clear.', 'Just you.'], kicker: 'Water as clear as glass', titel: 'Bays you can only reach by sea.',
       text: 'Anchoring over white sand, uninhabited islands, a night sky without city lights. Croatia, Greece, the Caribbean.',
       cta: { label: 'Explore destinations', to: '/en/destinations' } },
-    { key: 'luxus', tab: 'Luxury', kicker: 'A holiday that feels like more', titel: 'A touch of luxury.',
+    { key: 'luxus', tab: 'Luxury', worte: ['Space.', 'Silence.', 'Wow.'], kicker: 'A holiday that feels like more', titel: 'A touch of luxury.',
       text: 'A spacious catamaran, breakfast on deck and bays where only your yacht lies at anchor.',
       cta: { label: 'Luxury cruises', to: '/en/cruises/luxury' } },
-    { key: 'skipper', tab: 'Skipper included', kicker: 'Why Yacht-Holiday', titel: 'Skipper included. No licence needed.',
+    { key: 'skipper', tab: 'Skipper included', worte: ['Skipper on.', 'You relax.', 'Ahoy!'], kicker: 'Why Yacht-Holiday', titel: 'Skipper included. No licence needed.',
       text: 'An experienced skipper sails the yacht, plans the route and knows the best bays. Lend a hand if you like – you never have to.',
       cta: { label: 'How a sailing holiday works', to: '/en/sailing-holiday' } },
-    { key: 'gaeste', tab: 'Personal', kicker: 'Why Yacht-Holiday', titel: '10+ years. Personal advice.',
+    { key: 'gaeste', tab: 'Personal', worte: ['Sundowner.', 'Stories.', 'Stay.'], kicker: 'Why Yacht-Holiday', titel: '10+ years. Personal advice.',
       text: '★ 5.0 on Google, Trusted Shops 5.00. We plan your trip with you – by phone, on WhatsApp, or you book directly online.',
       cta: { label: 'Free personal advice', to: '/en/contact' } },
   ],
 }
 
-function startIndex(liste: Block[]): number {
-  if (typeof window === 'undefined') return 0
+// Im normalen Durchlauf nur Blöcke, in denen sich die Gäste wiedererkennen (Menschen an Bord, 29.12.2026).
+// Natur, Luxus und Skipper bleiben für Anzeigen erreichbar: ?thema=luxus stellt den Block an den Anfang.
+const DURCHLAUF = ['leben', 'freunde', 'familie', 'durchatmen', 'gaeste']
+
+function auswahl(alle: Block[]): Block[] {
+  const liste = DURCHLAUF.map((k) => alle.find((b) => b.key === k)!)
+  if (typeof window === 'undefined') return liste
   const q = new URLSearchParams(window.location.search)
   const wunsch = (q.get('thema') || q.get('utm_content') || '').toLowerCase()
-  const i = liste.findIndex((b) => b.key === wunsch)
-  return i >= 0 ? i : 0
+  const start = alle.find((b) => b.key === wunsch)
+  return start ? [start, ...liste.filter((b) => b.key !== wunsch)] : liste
 }
 
 export default function Hero() {
   const lang = useLang()
   const en = lang === 'en'
   const abMin = Math.min(...packages.map(p => Number(p.price)).filter(n => n > 0))
-  const liste = BLOECKE[lang]
-  const [aktiv, setAktiv] = useState(() => startIndex(liste))
+  const liste = useMemo(() => auswahl(BLOECKE[lang]), [lang])
+  const [aktiv, setAktiv] = useState(0)
   const [videos, setVideos] = useState(false) // erst nach dem Laden der Seite, nie im Snapshot
   const [mobil] = useState(() => typeof window !== 'undefined' && !window.matchMedia('(min-width: 768px)').matches)
   const [pause, setPause] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -141,9 +153,9 @@ export default function Hero() {
         {liste.map((x, i) => (
           <div key={x.key} className={`hb-medium${i === aktiv ? ' an' : ''}`}>
             <picture>
-              <source media="(max-width: 767px)" srcSet={`/video/start/${x.key}-mobil.webp`} />
+              <source media="(max-width: 767px)" srcSet={`/video/start/${datei(x.key)}-mobil.webp`} />
               <img
-                src={`/video/start/${x.key}-720.webp`}
+                src={`/video/start/${datei(x.key)}-720.webp`}
                 alt=""
                 width={1280}
                 height={720}
@@ -155,13 +167,14 @@ export default function Hero() {
               <video
                 ref={(el) => { refs.current[i] = el }}
                 muted loop playsInline preload="auto" tabIndex={-1}
-                src={`/video/start/${x.key}-${suffix}.mp4`}
+                src={`/video/start/${datei(x.key)}-${suffix}.mp4`}
               />
             )}
           </div>
         ))}
         <div className="hb-verlauf" />
       </div>
+      <PinselWorte key={b.key} worte={b.worte} takt={DAUER / 3} pause={pause} />
 
       <div className="container hb-inhalt">
         {/* Briefing PR 108 Nr. 5: fester Anker ohne Scrollen, unabhängig vom laufenden Block; Preis = günstigstes Package */}

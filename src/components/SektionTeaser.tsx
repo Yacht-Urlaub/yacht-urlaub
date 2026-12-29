@@ -92,8 +92,6 @@ export default function SektionTeaser() {
           font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
           font-size: clamp(1.1rem, 1.8vw, 1.45rem);
           font-weight: 700;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
           color: var(--blue);
           margin-bottom: 1.75rem;
           transition: color 0.2s;

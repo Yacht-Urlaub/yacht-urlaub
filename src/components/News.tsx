@@ -31,7 +31,7 @@ const offersEn: Offer[] = [
     alt: 'Aerial view of Monemvasia: the medieval walled town beneath its rock on the Peloponnese coast, with turquoise sea',
     w: 800, h: 500,
     tag: 'New 2027',
-    title: 'SAILING FROM PORTO HELI: THE PELOPONNESE BY CATAMARAN',
+    title: 'Sailing from Porto Heli: the Peloponnese by catamaran',
     text: 'Friday-to-Friday weeks on brand-new Lagoon catamarans with skipper, from Nafplio to Monemvasia. Pick your week and see the price straight away.',
     cta: 'Dates & prices',
     href: '/en/cruises/porto-heli',
@@ -40,7 +40,7 @@ const offersEn: Offer[] = [
     img: '/images/news/charter-modelle-2027-card.webp',
     w: 800, h: 500,
     tag: 'New 2027',
-    title: 'BOOK A YACHT – NEW START DAYS FOR 2027',
+    title: 'Book a yacht: new start days for 2027',
     text: 'Alongside the classic Saturday charter, now also Wednesday starts and extended 10-day cruises. More weekends at sea, less hustle in the marina.',
     cta: 'Learn more',
     href: '/en/news/charter-models-2027',
@@ -53,7 +53,7 @@ const offersDe: Offer[] = [
     alt: 'Luftbild von Monemvasia: die mittelalterliche Festungsstadt unter ihrem Felsen an der Küste der Peloponnes, davor türkisfarbenes Meer',
     w: 800, h: 500,
     tag: 'Neu 2027',
-    title: 'SEGELN AB PORTO HELI: DIE PELOPONNES MIT DEM KATAMARAN',
+    title: 'Segeln ab Porto Heli: die Peloponnes mit dem Katamaran',
     text: 'Wochen von Freitag bis Freitag auf brandneuen Lagoon-Katamaranen mit Skipper, von Nafplio bis Monemvasia. Woche wählen und den Preis sofort sehen.',
     cta: 'Termine & Preise',
     href: '/toerns/porto-heli',
@@ -62,7 +62,7 @@ const offersDe: Offer[] = [
     img: '/images/events/sail-into-the-seasons-2026/rueckblick-titel-2.webp',
     w: 1620, h: 1080,
     tag: 'Rückblick',
-    title: 'SAIL INTO THE SEASONS – VIENNA EDITION',
+    title: 'Sail into the Seasons – Vienna Edition',
     text: 'Vielen Dank an alle, die am 14. November in Wien mit uns Segelfeeling erlebt haben! Hier gibt es die Fotos, die Highlights des Nachmittags und die Kojen-Angebote vom Sail-Off.',
     cta: 'Zum Rückblick',
     href: '/news/sail-into-the-seasons-2026',
@@ -71,7 +71,7 @@ const offersDe: Offer[] = [
     img: '/images/news/charter-modelle-2027-card.webp',
     w: 800, h: 500,
     tag: 'Neu 2027',
-    title: 'YACHT BUCHEN – NEUE STARTTAGE 2027',
+    title: 'Yacht buchen: neue Starttage 2027',
     text: 'Neben dem klassischen Samstags-Charter jetzt auch Start am Mittwoch und verlängerte Törns mit 10 Tagen. Mehr Wochenende auf See, weniger Trubel in der Marina.',
     cta: 'Mehr erfahren',
     href: '/news/charter-modelle-2027',
@@ -95,7 +95,7 @@ export default function News() {
           style={{ marginBottom: '3rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}
         >
           <div>
-            <p style={{ color: 'var(--blue)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
+            <p style={{ color: 'var(--blue)', fontSize: '0.95rem', marginBottom: '0.75rem', fontWeight: 600 }}>
               {lang === 'en' ? 'Latest' : 'Aktuelles'}
             </p>
             <h2 className="section-title">{lang === 'en' ? 'News & offers' : 'Top-News & Angebote'}</h2>
@@ -136,8 +136,7 @@ export default function News() {
                 <span style={{
                   position: 'absolute', top: '1rem', left: '1rem',
                   background: 'var(--blue)', color: '#fff',
-                  padding: '3px 10px', fontSize: '0.65rem', fontWeight: 600,
-                  letterSpacing: '0.1em', textTransform: 'uppercase', borderRadius: '2px',
+                  padding: '4px 10px', fontSize: '0.75rem', fontWeight: 600, borderRadius: '2px',
                 }}>
                   {o.tag}
                 </span>

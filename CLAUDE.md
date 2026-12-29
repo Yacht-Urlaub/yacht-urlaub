@@ -387,11 +387,12 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
 
 # Startseiten-Hero und Package-Landingpages (seit 13.12.2026)
 
-- **Startseite:** `src/components/Hero.tsx` zeigt wechselnde Videoblöcke (je 6 s, Themen der Meta-Anzeigen +
+- **Startseite:** `src/components/Hero.tsx` zeigt wechselnde Videoblöcke (je 7,5 s, Themen der Meta-Anzeigen +
   Gründe für Yacht-Urlaub). Clips unter `public/video/start/<key>-720.mp4` / `-mobil.mp4` mit Poster `.webp`,
   Stock-Footage von Envato (Lizenz im Workspace „Yacht-Urlaub (EAGLE PICTURES)“, Schnittskript bei Sebastian
   Bauer). Geladen wird nur der laufende und der nächste Block. Anzeigen verlinken mit `?thema=<key>`
   (leben, durchatmen, freunde, familie, natur, luxus, skipper, gaeste), dann startet der passende Block.
+  Im normalen Durchlauf laufen nur die Blöcke mit Menschen (`DURCHLAUF`), damit sich die Gäste wiedererkennen.
   Neue Blöcke immer in `BLOECKE.de` **und** `BLOECKE.en` anlegen.
 - **Startseite bleibt allgemein:** keine Links/Teaser, die nur auf ein einzelnes Package zielen (Wunsch Manuel).
 - **Package-Seiten** sind eigenständige Landingpages (Ziel von Anzeigen): Hero mit Einstiegssatz, Preis,
@@ -404,5 +405,17 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
   aus `ENDREINIGUNG` + Sprit/Gebühren-Pauschale aus den Zusatzpaketen, sonst FAQ-Richtwerte; nur Schätzung, keine
   Buchungspreise), Fragen & Antworten (Texte aus `src/data/faqDe.ts` / `faqEn.ts`, nicht doppelt pflegen) und
   „Frage per WhatsApp“. Rezensionen liegen in `src/data/bewertungen.ts`.
+- **Zielgruppe (seit 29.12.2026):** Die Startseite spricht den an, der so etwas zum ersten Mal für seine Gruppe organisiert
+  (4–10 Freunde oder Familie, meist am Handy, DACH). Beleg sind die Google-Rezensionen; Abschnitt „Klingt das nach euch?“
+  (`src/components/StartEuch.tsx`) zeigt wörtliche Auszüge, Kürzungen mit […], EN als Übersetzung gekennzeichnet.
+  Menschen in Clips und Fotos passend zu dieser Zielgruppe wählen (Wunsch Manuel).
+- **Pinselworte** (`src/components/PinselWorte.tsx`): Trailer-Schlagworte oben rechts im Hero, Texte je Block in `worte` (DE + EN),
+  reine Dekoration (`aria-hidden`), nicht im Snapshot, nicht bei reduzierter Bewegung. Dürfen Überschrift und Preis nicht verdecken.
+- **Skipper-Figur „Lotse“** (`src/components/Lotse.tsx`, `/images/lotse/`): gezeichneter Manuel aus „Tales of a Skipper“. Heros und
+  Fotos bleiben echt; die Figur steht nur an Stellen der Unsicherheit, höchstens einmal pro Abschnitt, ein kurzer belegter Satz.
+- **Knöpfe, Menü, Überzeilen:** normale Schreibweise, keine Großbuchstaben-Zeilen, kein farbiger Schein (Briefing Nr. 27, zentral in
+  `src/index.css`). Vertrauenszeile mit Symbolen statt Häkchen (`Icons.tsx`: Münze, Kapitän, Schloss, Headset).
+- **Kostenrechner Dalmatien:** Zusatzpakete zum Anhaken; `REALISTISCH` in `PackageDetailPage.tsx` muss der Vorgabe des Rechners
+  (6 Personen, Spritpauschale) entsprechen.
 - **Startseite: Törn-Finder** (`src/components/ToernFinder.tsx`): 3 Fragen, Empfehlung nur aus Package-Tags und Revier,
   verlinkt immer auch die passende Törn-Art. Ereignis `toern_finder` (siehe `docs/analytics.md`).

@@ -10,8 +10,8 @@ export type PackageLanding = { claim: Text; gruende: [Grund, Grund, Grund] }
 export const PACKAGE_LANDING: Record<string, PackageLanding> = {
   dalmatien: {
     claim: {
-      de: 'Hvar, Vis, Korčula und die Blaue Grotte (wetterabhängig): jeden Tag eine andere Insel, abends eine neue Hafenpromenade. Eine Woche Inselhüpfen ab Split.',
-      en: 'Hvar, Vis, Korčula and the Blue Cave (weather permitting): a different island every day and a new harbour promenade every evening. A week of island hopping from Split.',
+      de: 'Brač, Hvar, Korčula, Vis und Šolta, dazu die Blaue Grotte (wetterabhängig): fünf Inseln in einer Woche, abends eine neue Hafenpromenade. Inselhüpfen ab Split.',
+      en: 'Brač, Hvar, Korčula, Vis and Šolta, plus the Blue Cave (weather permitting): five islands in one week and a new harbour promenade in the evening. Island hopping from Split.',
     },
     gruende: [
       { titel: { de: 'Fünf Inseln in einer Woche', en: 'Five islands in one week' },

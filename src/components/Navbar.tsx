@@ -105,7 +105,7 @@ const navDe = [
   {
     label: 'Kontakt', href: '#kontakt', items: [
       { label: 'Kontaktformular', href: '/kontakt' },
-      { label: 'Anfrage starten', href: '#kontakt' },
+      { label: 'Unverbindlich anfragen', href: '#kontakt' },
       { label: 'FAQ', href: '/faq' },
       { label: 'Unser Team', href: '/crew' },
       { label: 'Für Reisebüros/Affiliate-Partner', href: '/reisebuero' },
@@ -165,8 +165,8 @@ export default function Navbar() {
             >
               <button style={{
                 background: 'none', border: 'none', color: 'rgba(255,255,255,0.88)',
-                padding: '8px 14px', fontSize: '0.82rem', fontWeight: 600,
-                letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer',
+                padding: '8px 14px', fontSize: '0.95rem', fontWeight: 600,
+                cursor: 'pointer',
                 fontFamily: 'DM Sans, DM Sans Fallback, sans-serif',
                 transition: 'color 0.2s',
               }}
@@ -218,7 +218,8 @@ export default function Navbar() {
         </nav>
 
         {/* Mobile: Menü-Knopf, Sprachumschalter ganz rechts (Briefing PR 108 Nr. 29) */}
-        <div className="mobile-nav-toggle" style={{ display: 'none', alignItems: 'center', gap: '8px' }}>
+        <div className="mobile-nav-toggle" style={{ display: 'none', alignItems: 'center', gap: '6px' }}>
+          <Link to={lang === 'en' ? '/en/holiday-planner' : '/urlaubsplaner'} className="nav-planen">{lang === 'en' ? 'Plan holiday' : 'Urlaub planen'}</Link>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={lang === 'en' ? 'Menu' : 'Menü'} aria-expanded={mobileOpen}
@@ -228,7 +229,7 @@ export default function Navbar() {
           </button>
           <div style={{ display: 'flex', gap: '4px' }}>
             {(['de', 'en'] as const).map(l => (
-              <button key={l} onClick={() => { switchTo(l); setMobileOpen(false) }} aria-label={l === 'de' ? 'Deutsch' : 'English'} style={{
+              <button key={l} onClick={() => { switchTo(l); setMobileOpen(false) }} aria-label={l === 'de' ? 'Deutsch' : 'English'} className={lang === l ? 'sprache-aktiv' : undefined} style={{
                 background: lang === l ? 'rgba(255,255,255,0.12)' : 'none',
                 border: `1px solid rgba(255,255,255,${lang === l ? 0.5 : 0.2})`,
                 color: lang === l ? '#fff' : 'rgba(255,255,255,0.6)',
@@ -250,7 +251,7 @@ export default function Navbar() {
               <button
                 onClick={() => setMobileCat(expanded ? null : item.label)}
                 aria-expanded={expanded}
-                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'none', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '14px 20px', color: 'rgba(255,255,255,0.75)', fontSize: '0.72rem', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 700, cursor: 'pointer', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}
+                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'none', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '14px 20px', color: 'rgba(255,255,255,0.75)', fontSize: '1rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}
               >
                 {item.label}
                 <span style={{ fontSize: '0.7rem', display: 'inline-block', transition: 'transform 0.2s', transform: expanded ? 'rotate(180deg)' : 'none' }}>▾</span>
@@ -272,7 +273,7 @@ export default function Navbar() {
           .mobile-nav-toggle { display: flex !important; }
         }
         @media (max-width: 380px) {
-          .logo-full { height: 50px !important; }
+          .logo-full { height: 34px !important; }
         }
         @media (max-width: 1150px) and (min-width: 1025px) {
           .logo-full { display: none !important; }

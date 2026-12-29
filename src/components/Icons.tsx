@@ -33,6 +33,42 @@ export const WhatsAppIcon = ({ size = 20, ...p }: IconProps) => (
   </svg>
 )
 
+/** Kapitänsmütze (Skipper), Schloss, Headset, Münze: Vertrauenszeile, Wunsch Jens Huber (J3) */
+export const KapitaenIcon = ({ size, ...p }: IconProps) => (
+  <svg {...base(size)} {...p}>
+    <path d="M4 13c-1.6-1.3-2-3-1.2-4.6C5 6 8.3 4.5 12 4.5s7 1.5 9.2 3.9c.8 1.6.4 3.3-1.2 4.6" />
+    <path d="M4 13c5-1.7 11-1.7 16 0v3c-5-1.7-11-1.7-16 0Z" />
+    <path d="M5 16.2c3 3.7 11 3.7 14 0" />
+    <circle cx="12" cy="8.6" r="1.3" />
+  </svg>
+)
+
+export const SchlossIcon = ({ size, ...p }: IconProps) => (
+  <svg {...base(size)} {...p}>
+    <rect x="4" y="11" width="16" height="10" rx="2" />
+    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    <line x1="12" y1="15" x2="12" y2="17" />
+  </svg>
+)
+
+export const HeadsetIcon = ({ size, ...p }: IconProps) => (
+  <svg {...base(size)} {...p}>
+    <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+    <rect x="2.5" y="13.5" width="4" height="6" rx="1.5" />
+    <rect x="17.5" y="13.5" width="4" height="6" rx="1.5" />
+    <path d="M19.5 19.5c0 1.5-2 2.5-5 2.5" />
+  </svg>
+)
+
+export const MuenzeIcon = ({ size, ...p }: IconProps) => (
+  <svg {...base(size)} {...p}>
+    <circle cx="12" cy="12" r="9.5" />
+    <path d="M15.5 8.6a4.6 4.6 0 1 0 0 6.8" />
+    <line x1="6.8" y1="10.8" x2="12.8" y2="10.8" />
+    <line x1="6.8" y1="13.2" x2="12.8" y2="13.2" />
+  </svg>
+)
+
 export const AnchorIcon = ({ size, ...p }: IconProps) => (
   <svg {...base(size)} {...p}>
     <circle cx="12" cy="5" r="3" />

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLang, type Lang } from '../i18n'
 import { STAND_EVENT, WAHL_EVENT, zurStrecke, type BuchungsStand, type TerminWahl } from '../lib/direktbuchung'
+import { HeadsetIcon, KapitaenIcon, MuenzeIcon, SchlossIcon } from './Icons'
 import { ladeKalender, type Kalender } from '../lib/planyo'
 
 // Bausteine der Package-Vorlage mit Direktbuchung (Konzept Block 1, Pos. 2.1):
@@ -55,17 +56,19 @@ function useBuchungsStand(pkg: string): BuchungsStand | null {
   return stand
 }
 
-const Haken = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-)
+// Reihenfolge wie in T.v: Anzahlung, Skipper, Zahlung, Beratung
+const V_ICONS = [MuenzeIcon, KapitaenIcon, SchlossIcon, HeadsetIcon]
 
 export function Vertrauen({ variante = 'leiste' }: { variante?: 'leiste' | 'liste' }) {
   const t = T[useLang()]
   return (
     <ul className={`pv-vertrauen ${variante}`}>
-      {t.v.map(([titel, text]) => (
-        <li key={titel}><span className="pv-haken"><Haken /></span><span><strong>{titel}</strong><small>{text}</small></span></li>
-      ))}
+      {t.v.map(([titel, text], i) => {
+        const Icon = V_ICONS[i]
+        return (
+        <li key={titel}><span className="pv-haken"><Icon size={20} aria-hidden="true" /></span><span><strong>{titel}</strong><small>{text}</small></span></li>
+        )
+      })}
     </ul>
   )
 }
@@ -236,7 +239,7 @@ export function NaechsterTermin({ pkg }: { pkg: string }) {
           <span>{lang === 'en' ? 'Next available' : 'Nächster freier Termin'}</span>{' '}
           <strong>{kurz(d, lang)}</strong> · {T[lang].ab} {eur(k.preis, lang)} {T[lang].pp}
         </>
-      ) : (fehler || kal) ? <span>{T[lang].anfrage}</span> : ' '}
+      ) : (!fehler && kal) ? <span>{T[lang].anfrage}</span> : ' '}
     </p>
   )
 }

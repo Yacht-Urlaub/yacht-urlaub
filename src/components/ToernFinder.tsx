@@ -1,3 +1,4 @@
+import Lotse from './Lotse'
 import { useState } from 'react'
 import { Link } from '../router'
 import { useLang, enPkgPath } from '../i18n'
@@ -87,6 +88,8 @@ export default function ToernFinder() {
         <p className="tf-sub">{t.sub}</p>
         <div className="tf-punkte" aria-hidden="true">{[1, 2, 3].map(i => <span key={i} className={schritt > i ? 'voll' : schritt === i ? 'an' : undefined} />)}</div>
 
+        <Lotse key={schritt === 4 ? 'fertig' : 'frage'} pose={schritt === 4 ? 'daumen' : 'denken'}
+          text={schritt === 4 ? (lang === 'en' ? 'I think this suits you.' : 'Das passt zu euch.') : (lang === 'en' ? 'Three questions, then I’ll know what suits you.' : 'Drei Fragen, dann weiß ich, was zu euch passt.')} />
         <div className="tf-karte" aria-live="polite">
           {schritt === 1 && (<>
             <h3>{t.f1}</h3>
