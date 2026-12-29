@@ -5,6 +5,7 @@ import { packagesEn } from '../data/packagesEn'
 import { selectItemAttrs, pkgCategory } from '../engagement'
 import { DIREKTBUCHUNG, ONLINE_BUCHBAR } from '../lib/direktbuchung'
 import { NaechsterTermin } from './PackageBuchungsbox'
+import Lotse from './Lotse'
 
 export type Stop = { name: string; text: string }
 export type DetailSection = { heading?: string; intro?: string; stops: Stop[] }
@@ -1063,6 +1064,7 @@ export default function Packages() {
             {lang === 'en' ? 'From Croatia to the Caribbean — pick your dream sailing area and book directly online.' : 'Von Kroatien bis Karibik — such dir dein Traumrevier aus und buch direkt online.'}
           </p>
         </div>
+        <Lotse pose="zeigen" className="lotse-vor-karte" text={lang === 'en' ? 'Hi, I’m Manuel! Pick an area, I’ll show you around.' : 'Servus, ich bin Manuel! Sucht euch ein Revier aus, ich führ euch rum.'} />
 
         <div className="packages-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }}>
           {list.map((pkg, i) => (
@@ -1120,7 +1122,7 @@ export default function Packages() {
         @media (max-width: 900px) { .packages-grid { grid-template-columns: 1fr 1fr !important; } }
         /* Handy: Karten zum Wischen statt sechs Bildschirme untereinander; die angeschnittene nächste Karte zeigt, dass es weitergeht */
         @media (max-width: 560px) {
-          .packages-grid { display: flex !important; gap: 14px !important; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 4px 20px 18px; scroll-padding-inline: 20px; }
+          .packages-grid { display: flex !important; gap: 14px !important; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -12px; padding: 4px 12px 18px; scroll-padding-inline: 12px; }
           .packages-grid > * { flex: 0 0 82%; scroll-snap-align: start; }
         }
       `}</style>

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../i18n'
+import { istB } from '../lib/seite'
 
 // Skipper-Figur (gezeichneter Manuel aus „Tales of a Skipper“, Produktion Sebastian Bauer), führt seit 29.12.2026 durch die Seite.
-// Regel: Die Heros und Fotos bleiben echt. Die Figur steht nur dort, wo Gäste unsicher werden (Auswahl, Route,
+// Nur auf Seite B (src/lib/seite.ts). Fotos von Yachten, Route und Packages bleiben auch dort echt. Die Figur steht nur dort, wo Gäste unsicher werden (Auswahl, Route,
 // Kosten, Ablauf, Fragen), höchstens einmal pro Abschnitt, mit einem kurzen Satz und nur belegten Aussagen.
 // Bilder: /images/lotse/<pose>.webp (freigestellt, 640 px hoch, unten gerade abgeschnitten: steht immer auf einer Linie oder Karte). Neue Pose = neuer Dateiname.
 export type Pose = 'winken' | 'denken' | 'zeigen' | 'daumen' | 'handy' | 'fernglas' | 'karte'
@@ -25,6 +26,7 @@ export default function Lotse({ pose, text, seite = 'links', className = '' }: {
     io.observe(el)
     return () => io.disconnect()
   }, [])
+  if (!istB) return null // Seite A kommt ohne Figur aus (src/lib/seite.ts)
   return (
     <div ref={ref} className={`lotse lotse-${seite}${warten ? ' warten' : ''} ${className}`}>
       <img src={`/images/lotse/${pose}.webp`} alt={en ? 'Cartoon of skipper Manuel' : 'Skipper Manuel als Zeichentrickfigur'} width={BREITE[pose]} height={640} loading="lazy" decoding="async" />

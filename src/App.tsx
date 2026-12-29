@@ -6,6 +6,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Kontakt from './components/Kontakt'
 import WhatsApp from './components/WhatsApp'
+import SeitenWahl from './components/SeitenWahl'
 import CookieBanner from './components/CookieBanner'
 import { initAnalytics, trackContactClick } from './analytics'
 import { initEngagement } from './engagement'
@@ -248,6 +249,7 @@ function Chrome({ children }: { children: React.ReactNode }) {
       {!standalone && <SideContact />}
       {!standalone && <WhatsApp />}
       <CookieBanner />
+      <SeitenWahl />
       {!standalone && <BlackFridayPopup />}
     </>
   )

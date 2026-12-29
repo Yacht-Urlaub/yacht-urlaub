@@ -411,8 +411,11 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
   Menschen in Clips und Fotos passend zu dieser Zielgruppe wählen (Wunsch Manuel).
 - **Pinselworte** (`src/components/PinselWorte.tsx`): Trailer-Schlagworte oben rechts im Hero, Texte je Block in `worte` (DE + EN),
   reine Dekoration (`aria-hidden`), nicht im Snapshot, nicht bei reduzierter Bewegung. Dürfen Überschrift und Preis nicht verdecken.
-- **Skipper-Figur „Lotse“** (`src/components/Lotse.tsx`, `/images/lotse/`): gezeichneter Manuel aus „Tales of a Skipper“. Heros und
-  Fotos bleiben echt; die Figur steht nur an Stellen der Unsicherheit, höchstens einmal pro Abschnitt, ein kurzer belegter Satz.
+- **Zwei Fassungen A/B (`src/lib/seite.ts`):** `?seite=a` (Standard: echte Videos und Fotos, ohne Figur) und `?seite=b` (gezeichneter Manuel
+  aus „Tales of a Skipper“ führt durch die Seite, Clips `/video/tales/`, Bilder `/images/tales/`, Figur `Lotse.tsx` + `/images/lotse/`).
+  Preise und Buchung sind gleich, Texte bis auf die Figur-Sätze und den Tagesablauf auch; Yachten, Route und Package-Karten bleiben in beiden echt fotografiert. Neue Hero-Blöcke brauchen einen
+  Eintrag in `DATEI_B`. Snapshots zeigen immer A. Umschalter `SeitenWahl.tsx` nur auf *.netlify.app und localhost. Die Figur steht höchstens
+  einmal pro Abschnitt, ein kurzer belegter Satz.
 - **Knöpfe, Menü, Überzeilen:** normale Schreibweise, keine Großbuchstaben-Zeilen, kein farbiger Schein (Briefing Nr. 27, zentral in
   `src/index.css`). Vertrauenszeile mit Symbolen statt Häkchen (`Icons.tsx`: Münze, Kapitän, Schloss, Headset).
 - **Kostenrechner Dalmatien:** Zusatzpakete zum Anhaken; `REALISTISCH` in `PackageDetailPage.tsx` muss der Vorgabe des Rechners

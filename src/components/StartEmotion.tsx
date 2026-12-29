@@ -1,5 +1,24 @@
 import { Link } from '../router'
 import { useLang } from '../i18n'
+import { istB } from '../lib/seite'
+
+// Seite B: derselbe Tag mit Szenen aus „Tales of a Skipper“
+const TAG_B: Record<'de' | 'en', { text?: string; alt: string; bild: string }[]> = {
+  de: [
+    { text: 'Aufwachen in der stillen Bucht. Zähneputzen mit Meerblick.', alt: 'Zeichentrick: Junge putzt sich an Bord die Zähne', bild: 'zaehne' },
+    { text: 'Ab ins Wasser, direkt von der Yacht.', alt: 'Zeichentrick: Gast läuft mit aufblasbarem Flamingo über den Steg', bild: 'flamingo' },
+    { alt: 'Zeichentrick: Familie an Deck einer Segelyacht', bild: 'segeln' },
+    { alt: 'Zeichentrick: Skipper Manuel im Hafen', bild: 'hafen' },
+    { text: 'Abendessen an Deck oder in der Taverne.', alt: 'Zeichentrick: gedeckter Tisch an Deck bei Sonnenuntergang', bild: 'tisch' },
+  ],
+  en: [
+    { text: 'Waking up in a quiet bay. Brushing your teeth with a sea view.', alt: 'Cartoon: boy brushing his teeth on board', bild: 'zaehne' },
+    { text: 'Into the water, straight from the yacht.', alt: 'Cartoon: guest running along the jetty with an inflatable flamingo', bild: 'flamingo' },
+    { alt: 'Cartoon: family on the deck of a sailing yacht', bild: 'segeln' },
+    { alt: 'Cartoon: skipper Manuel in the harbour', bild: 'hafen' },
+    { text: 'Dinner on deck or at a tavern.', alt: 'Cartoon: laid table on deck at sunset', bild: 'tisch' },
+  ],
+}
 
 // Startseite, „Ein Tag an Bord“ (kleine Bildgeschichte, Dezember 2026). Bilder liegen zugeschnitten unter
 // /images/startseite/ (WebP, je < 100 KB) und laden erst beim Scrollen.
@@ -24,16 +43,17 @@ const TAG: Record<'de' | 'en', { zeit: string; text: string; alt: string; bild: 
 export function EinTagAnBord() {
   const lang = useLang()
   const en = lang === 'en'
+  const tage = TAG[lang].map((t, i) => (istB ? { ...t, ...TAG_B[lang][i], pfad: 'tales' } : { ...t, pfad: 'startseite' }))
   return (
     <section className="section tag-sektion">
       <div className="container">
         <p className="se-kicker">{en ? 'What it feels like' : 'Wie es sich anfühlt'}</p>
         <h2 className="section-title">{en ? 'A day on board' : 'Ein Tag an Bord'}</h2>
         <ol className="tag-reihe">
-          {TAG[lang].map((t) => (
+          {tage.map((t) => (
             <li key={t.bild} className="tag-bild">
-              <img src={`/images/startseite/${t.bild}.webp`} alt={t.alt} width={800} height={600} loading="lazy" decoding="async" />
-              <p><strong>{t.zeit}</strong> {t.text}</p>
+              <img src={`/images/${t.pfad}/${t.bild}.webp`} alt={t.alt} width={800} height={600} loading="lazy" decoding="async" />
+              <p><strong>{t.zeit}</strong><span>{t.text}</span></p>
             </li>
           ))}
         </ol>

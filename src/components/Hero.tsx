@@ -2,6 +2,7 @@ import { useLang } from '../i18n'
 import { Link } from '../router'
 import { packages } from './Packages'
 import PinselWorte from './PinselWorte'
+import { istB } from '../lib/seite'
 import { useRef, useEffect, useMemo, useState, useCallback } from 'react'
 
 // Startseiten-Hero (13.12.2026): wechselnde Videoblöcke statt eines einzigen Films.
@@ -26,7 +27,12 @@ const DAUER = 7500
 
 // /video/* liegt ein Jahr im Browser-Cache: getauschte Clips brauchen einen neuen Dateinamen (29.12.2026)
 const DATEI: Record<string, string> = { leben: 'skipper', familie: 'familie2', gaeste: 'gaeste2' }
-const datei = (key: string) => DATEI[key] ?? key
+// Seite B: Szenen aus „Tales of a Skipper“ (Originalmaterial der Serie, Produktion Sebastian Bauer)
+const DATEI_B: Record<string, string> = {
+  leben: 'skipper-hafen', freunde: 'tisch-an-deck', familie: 'familie-segeln', durchatmen: 'sonne-meer',
+  gaeste: 'skipper-steuer', skipper: 'skipper-steuer', natur: 'kanal', luxus: 'tisch-an-deck',
+}
+const datei = (key: string) => (istB ? `/video/tales/${DATEI_B[key]}` : `/video/start/${DATEI[key] ?? key}`)
 
 const BLOECKE: Record<'de' | 'en', Block[]> = {
   de: [
@@ -144,7 +150,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="hero-bloecke"
+      className={`hero-bloecke${istB && /skipper/.test(datei(b.key)) ? ' mit-figur' : ''}`}
       aria-roledescription="carousel"
       aria-label={en ? 'Sailing holidays with Yacht-Holiday' : 'Segelurlaub mit Yacht-Urlaub'}
     >
@@ -153,9 +159,9 @@ export default function Hero() {
         {liste.map((x, i) => (
           <div key={x.key} className={`hb-medium${i === aktiv ? ' an' : ''}`}>
             <picture>
-              <source media="(max-width: 767px)" srcSet={`/video/start/${datei(x.key)}-mobil.webp`} />
+              <source media="(max-width: 767px)" srcSet={`${datei(x.key)}-mobil.webp`} />
               <img
-                src={`/video/start/${datei(x.key)}-720.webp`}
+                src={`${datei(x.key)}-720.webp`}
                 alt=""
                 width={1280}
                 height={720}
@@ -167,7 +173,7 @@ export default function Hero() {
               <video
                 ref={(el) => { refs.current[i] = el }}
                 muted loop playsInline preload="auto" tabIndex={-1}
-                src={`/video/start/${datei(x.key)}-${suffix}.mp4`}
+                src={`${datei(x.key)}-${suffix}.mp4`}
               />
             )}
           </div>
