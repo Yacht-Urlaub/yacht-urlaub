@@ -1004,7 +1004,7 @@ body:has(.cookie-banner.is-in) :is([id^="trustbadge-container"], [id^="minimized
 .seitenwahl a { color: rgba(255,255,255,0.75); font-weight: 700; font-size: 0.9rem; width: 36px; height: 38px; display: flex; align-items: center; justify-content: center; }
 .seitenwahl a[aria-current] { background: var(--gold); color: var(--navy); }
 .hero-bloecke.mit-figur .pinsel { top: 92px; }
-.hero-bloecke.mit-figur :is(.pinsel-wort b, .pinsel-wort svg) { font-size: clamp(3.2rem, 5.2vw, 5.6rem); }
+.hero-bloecke.mit-figur :is(.pinsel-wort b, .pinsel-wort svg) { font-size: clamp(3rem, 4.5vw, 5rem); }
 @media (max-width: 767px) { .hero-bloecke.mit-figur .pinsel { top: 90px; } .hero-bloecke.mit-figur :is(.pinsel-wort b, .pinsel-wort svg) { font-size: clamp(2.4rem, 12vw, 3.2rem); } .seitenwahl { top: 84px; flex-direction: row; } }
 .ab-sektion h2 { margin-bottom: 1.6rem; }
 .tag-bild img[src*='tag-4'] { object-position: 30% 50%; }
@@ -1015,3 +1015,7 @@ body:has(.cookie-banner.is-in) :is([id^="trustbadge-container"], [id^="minimized
 @media (min-width: 768px) and (max-width: 1200px) { .hero-bloecke .pinsel { top: 92px; } .hero-bloecke :is(.pinsel-wort b, .pinsel-wort svg) { font-size: 4.2rem; } }
 @media (max-width: 767px) { .pl-hero :is(.pinsel-wort b, .pinsel-wort svg) { font-size: 2.6rem; } .pl-hero .pinsel { top: 92px; } }
 @media (max-width: 345px) { .hero-bloecke .pinsel, .hero-bloecke.mit-figur .pinsel { display: none; } }
+/* Seite B: Clips mit Figur beginnen unter der Kopfzeile, damit über dem Kopf Platz für das Pinselwort bleibt; ohne Zoom, rechts ausgerichtet */
+.hb-medium.figur { top: 78px; }
+.hb-medium.figur :is(img, video) { object-position: 100% 0; animation: none; }
+@media (max-width: 767px) { .hb-medium.figur { height: calc(100% - 78px); } .hb-medium.figur :is(img, video) { object-position: 50% 0; } }

@@ -31,11 +31,13 @@ const DAUER = 6000
 const DATEI: Record<string, string> = { leben: 'skipper', familie: 'familie2', gaeste: 'gaeste2' }
 // Seite B: Szenen aus „Tales of a Skipper“ (Produktion Sebastian Bauer) und neue Szenen im selben Stil. Regel: jeder Clip nur einmal
 const DATEI_B: Record<string, string> = {
-  leben: 'skipper-laessig', freunde: 'freunde-sprung', familie: 'familie-segeln', durchatmen: 'tisch-an-deck',
-  gaeste: 'skipper-karte', skipper: 'skipper-laessig', natur: 'kanal', luxus: 'tisch-an-deck',
+  leben: 'skipper-ruder', freunde: 'freunde-sprung', familie: 'skipper-gaeste', durchatmen: 'tisch-an-deck',
+  gaeste: 'skipper-karte', skipper: 'skipper-ruder', natur: 'kanal', luxus: 'tisch-an-deck',
 }
 // Seite B: Worte passend zur Szene mit der Seekarte
 const WORTE_B: Record<string, Record<'de' | 'en', string[]>> = { gaeste: { de: ['Frag mich.', 'Dein Kurs.', 'Ahoi!'], en: ['Ask me.', 'Your route.', 'Ahoy!'] } }
+// Seite B zeigt im Block Familie erwachsene Gäste, deshalb ohne „Kinder“ in der Überschrift
+const TITEL_B: Record<string, Record<'de' | 'en', string>> = { familie: { de: 'Eine Woche, die ihr nie vergesst.', en: 'A week you will never forget.' } }
 const datei = (key: string) => (istB ? `/video/tales/${DATEI_B[key]}` : `/video/start/${DATEI[key] ?? key}`)
 
 const BLOECKE: Record<'de' | 'en', Block[]> = {
@@ -162,7 +164,7 @@ export default function Hero() {
       {/* Hintergründe: je Block Poster + (nachgeladen) Video, überblendet */}
       <div className="hb-medien" aria-hidden="true">
         {liste.map((x, i) => (
-          <div key={x.key} className={`hb-medium${i === aktiv ? ' an' : ''}`}>
+          <div key={x.key} className={`hb-medium${i === aktiv ? ' an' : ''}${/skipper-/.test(datei(x.key)) ? ' figur' : ''}`}>
             <picture>
               <source media="(max-width: 767px)" srcSet={`${datei(x.key)}-mobil.webp`} />
               <img
@@ -194,7 +196,7 @@ export default function Hero() {
           : `Segelurlaub mit Skipper · ab 4 Personen · ab ${abMin} € p. P. · Kroatien, Griechenland, Karibik`}</p>
         <div key={b.key} className="hb-text" aria-live="polite">
           <p className="hb-kicker">{b.kicker}</p>
-          <h1 className="hb-titel"><PinselTitel text={b.titel} /></h1>
+          <h1 className="hb-titel"><PinselTitel text={(istB && TITEL_B[b.key]?.[lang]) || b.titel} /></h1>
           <p className="hb-sub">{b.text}</p>
           <div className="hb-ctas">
             {b.cta.to.startsWith('#')
