@@ -221,8 +221,9 @@ export function DirektSubnav({ ab, cta }: { ab: string; cta: React.ReactNode }) 
         if (el && el.getBoundingClientRect().top < 170) akt = a.id
       }
       setAktiv(akt)
-      const p = document.getElementById('preise')?.getBoundingClientRect()
-      setPreisImBild(!!p && p.top < window.innerHeight && p.bottom > 0)
+      // Nr. 26: höchstens ein Preis im Bild, also Leistenpreis aus bei Terminleiste und Preisbereich
+      const mitPreis = [document.querySelector('.pv-termine'), document.getElementById('preise')]
+      setPreisImBild(mitPreis.some(el => { const p = el?.getBoundingClientRect(); return !!p && p.top < window.innerHeight && p.bottom > 0 }))
     }
     // höchstens eine Messung pro Bild
     const pruefen = () => { if (!rahmen) rahmen = requestAnimationFrame(messen) }
