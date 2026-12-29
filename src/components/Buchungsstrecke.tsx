@@ -197,6 +197,7 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
   const [kalFehler, setKalFehler] = useState<string | null>(null)
   const [preis, setPreis] = useState<Preis | null>(null)
   const [preisFehler, setPreisFehler] = useState<string | null>(null)
+  const [preisFuer, setPreisFuer] = useState('') // Auswahl, zu der `preis` gehört: nie einen alten Betrag zur neuen Personenzahl zeigen
   const [preisLaedt, setPreisLaedt] = useState(false)
   const [hinweisTag, setHinweisTag] = useState<string | null>(null)
   const [fehler, setFehler] = useState<string | null>(null)
@@ -252,7 +253,7 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
     setPreisLaedt(true)
     const timer = setTimeout(() => {
       ladePreis(a, lang, ctrl.signal, nurReise)
-        .then((p) => { setPreis(p); setPreisFehler(null) })
+        .then((p) => { setPreis(p); setPreisFuer(preisSchluessel); setPreisFehler(null) })
         .catch((e) => { if (e?.name !== 'AbortError') { setPreisFehler(e.message); setPreis(null) } })
         .finally(() => { if (!ctrl.signal.aborted) setPreisLaedt(false) })
     }, 250)
@@ -261,7 +262,7 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
 
   const produkte = kal?.produkte || []
   const produktSumme = produkte.reduce((s, p) => s + p.preis * (a.produkte[p.id] || 0) * (p.proPerson ? a.personen : 1), 0)
-  const gesamt = preis ? preis.reise + produktSumme : null
+  const gesamt = preis && preisFuer === preisSchluessel ? preis.reise + produktSumme : null
   // Vorschau; verbindlich sind die Werte, die Planyo nach der Buchung liefert
   const anzahlungText = String(kal?.anzahlung || '')
   const anteil = /^\s*\d+(?:[.,]\d+)?\s*%\s*$/.test(anzahlungText) ? Number(anzahlungText.replace('%', '').replace(',', '.')) / 100 : null
@@ -430,7 +431,7 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
             ) : <p className="bs-summe-termin">&nbsp;</p>}
             <div className="bs-summe-zeile">
               <span>{a.personen > 1 ? t.gesamtAlle(a.personen) : t.gesamt}</span>
-              <strong>{preisLaedt && !preis ? '…' : gesamt !== null ? eur(gesamt, lang) : '–'}</strong>
+              <strong>{gesamt !== null ? eur(gesamt, lang) : a.start && buchbar(a.start, a.dauer) && !preisFehler ? '…' : '–'}</strong>
             </div>
             <div className="bs-summe-zeile klein">
               <span>{t.anzahlung}{anteil !== null ? ` ${Math.round(anteil * 100)} %` : ''}</span>

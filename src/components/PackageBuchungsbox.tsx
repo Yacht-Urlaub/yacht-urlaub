@@ -138,12 +138,12 @@ export function BuchungsLeiste({ pkg, ab }: { pkg: string; ab: string }) {
     document.body.classList.toggle('pv-leiste-an', sichtbar)
     return () => document.body.classList.remove('pv-leiste-an')
   }, [sichtbar])
-  const gewaehlt = !!s?.start && s.gesamt !== null
+  const gewaehlt = !!s?.start
   return (
     <div className={`pv-leiste${sichtbar ? ' an' : ''}`} aria-hidden={!sichtbar}>
       <div>
         {gewaehlt && s ? (
-          <><small>{s.personen > 1 ? t.gesamtAlle(s.personen) : t.gesamt} · {s.dauer} {t.tage}</small><strong>{eur(s.gesamt!, lang)}</strong></>
+          <><small>{s.personen > 1 ? t.gesamtAlle(s.personen) : t.gesamt} · {s.dauer} {t.tage}</small><strong>{s.gesamt !== null ? eur(s.gesamt, lang) : '…'}</strong></>
         ) : (
           <><small>{t.ab}</small><strong>€ {ab},- <small>{t.pp}</small></strong></>
         )}
