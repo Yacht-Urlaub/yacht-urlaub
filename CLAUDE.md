@@ -482,6 +482,7 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
   (6 Personen, Spritpauschale) entsprechen; es ist der Aufschlag auf den aktuellen Planyo-Grundpreis, keine feste Endsumme.
   Rechner und Buchungsstrecke zeigen dieselbe Auswahl (Personen, Extras, Einzelkabine; `RECHNER_EVENT` / `STAND_EVENT` in `direktbuchung.ts`), ab der
   ersten Wahl des Gastes. Der Rechner rechnet pro Person, die Buchung zeigt den Gesamtpreis „für alle … Personen“ aus Planyo.
+  „Mit der Crew teilen“ steht in allen Buchungsschritten; der Link enthält die ganze Auswahl, nie Kontaktdaten oder Gutscheincode.
 - **Packages findbar über die Destination:** Die Kroatien-Seite zeigt direkt unter dem Kopf alle Packages in Kroatien
   (`<PackagesGrid land=… />`, Kartenliste nach `region` gefiltert), im Menü stehen sie eingerückt
   unter Destinationen > Kroatien. Die Startseite bleibt allgemein.

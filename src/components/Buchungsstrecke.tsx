@@ -76,7 +76,7 @@ const T = {
     termin: 'Termin', reise: 'Reisepreis inkl. gewählter Extras', gesamt: 'Gesamtpreis', gesamtAlle: (n: number) => `Gesamtpreis für alle ${n} Personen`, anzahlung: 'Anzahlung', rest: 'Rest bis 4 Wochen vor Reisebeginn',
     zahlungHinweis: 'Die Anzahlung zahlst du nach der Buchung online mit Karte über Stripe oder per Überweisung. Bei Online-Zahlung kann ein Zahlungsaufschlag anfallen, der vor dem Bezahlen angezeigt wird.',
     gebuchtVon: 'Gebucht von', weiter: 'Weiter', zurueck: 'Zurück', buchen: 'Verbindlich buchen', buchtGerade: 'Buchung läuft …',
-    preisLaedt: 'Preis wird berechnet …', teilen: 'Termin mit der Crew teilen', geteilt: 'Link kopiert',
+    preisLaedt: 'Preis wird berechnet …', teilen: 'Termin mit der Crew teilen', teilenAuswahl: 'Auswahl mit der Crew teilen', vonCrew: 'Das hat deine Crew ausgesucht:', aendern: 'Du kannst alles noch ändern.', geteilt: 'Link kopiert',
     danke: (n: string) => `Vielen Dank, ${n}! Deine Buchung ist eingegangen.`, bestaetigungMail: (e: string) => `Die Bestätigung geht an ${e}.`,
     buchungsnr: 'Buchungsnummer', bezahlen: 'Anzahlung jetzt bezahlen', ueberweisung: 'Lieber per Überweisung? Schreib uns kurz, wir schicken dir die Bankdaten.',
     teilweise: 'Deine Buchung ist angelegt. Den Zahlungslink schicken wir dir per E-Mail.',
@@ -107,7 +107,7 @@ const T = {
     termin: 'Dates', reise: 'Trip price incl. selected extras', gesamt: 'Total', gesamtAlle: (n: number) => `Total for all ${n} guests`, anzahlung: 'Deposit', rest: 'Balance due 4 weeks before departure',
     zahlungHinweis: 'You pay the deposit after booking, online by card via Stripe or by bank transfer. An online payment surcharge may apply and is shown before you pay.',
     gebuchtVon: 'Booked by', weiter: 'Continue', zurueck: 'Back', buchen: 'Book now (binding)', buchtGerade: 'Booking …',
-    preisLaedt: 'Calculating price …', teilen: 'Share with your crew', geteilt: 'Link copied',
+    preisLaedt: 'Calculating price …', teilen: 'Share with your crew', teilenAuswahl: 'Share your selection with your crew', vonCrew: 'Your crew picked this:', aendern: 'You can still change everything.', geteilt: 'Link copied',
     danke: (n: string) => `Thank you, ${n}! Your booking has been received.`, bestaetigungMail: (e: string) => `The confirmation is on its way to ${e}.`,
     buchungsnr: 'Booking number', bezahlen: 'Pay deposit now', ueberweisung: 'Prefer bank transfer? Drop us a line and we will send you the bank details.',
     teilweise: 'Your booking has been created. We will email you the payment link.',
@@ -169,6 +169,8 @@ function startZustand(pkg: string): Zustand {
 
 /* ------------------------------------------------------------- Komponente */
 
+const TEIL_PARAMETER = ['termin', 'dauer', 'personen', 'yacht', 'extras', 'kabinen', 'produkte']
+
 function ladeZustand(pkg: string, speicherKey: string): Zustand {
   let basis = startZustand(pkg)
   if (typeof window === 'undefined') return basis
@@ -182,6 +184,15 @@ function ladeZustand(pkg: string, speicherKey: string): Zustand {
     basis = { ...basis, gewaehlt: true, schritt: 1, monat: termin.slice(0, 7), auswahl: { ...basis.auswahl, start: termin } }
     if (DAUERN.includes(dauer as Dauer)) basis.auswahl.dauer = dauer as Dauer
     if (pers >= MIN_PERSONEN && pers <= MAX_PERSONEN) basis.auswahl.personen = pers
+    // Geteilte Auswahl („mit der Crew teilen“); alte Links enthalten nur Termin, Dauer und Personen
+    if (q.has('extras')) {
+      const x = basis.auswahl
+      x.yacht = q.get('yacht') === 'kat' ? 'kat' : 'mono'
+      x.extras = (q.get('extras') || '').split(',').filter((e, i, alle) => Object.hasOwn(EXTRAS.de, e) && alle.indexOf(e) === i)
+      x.kabinen = Math.max(0, Math.min(5, x.personen, Math.floor(Number(q.get('kabinen'))) || 0))
+      x.produkte = Object.fromEntries((q.get('produkte') || '').split(',').map((p) => p.split(':').map(Number))
+        .filter(([id, n]) => Object.hasOwn(PRODUKT_DE, id) && Number.isInteger(n) && n > 0 && n <= 5))
+    }
   }
   if (basis.schritt === 5 && !basis.buchung) basis.schritt = 1
   return basis
@@ -193,6 +204,14 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
   const speicherKey = `yu-buchung-${pkg}`
   // Gespeicherten Stand (gleicher Tab) bzw. geteilten Link gleich beim Start übernehmen
   const [z, setZ] = useState<Zustand>(() => ladeZustand(pkg, speicherKey))
+  const [vonCrew] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('extras'))
+  // Übernommene Auswahl aus der Adresse nehmen, sonst setzt Neuladen eigene Änderungen zurück (der Stand liegt im sessionStorage)
+  useEffect(() => {
+    const u = new URL(window.location.href)
+    if (!u.searchParams.has('termin')) return
+    TEIL_PARAMETER.forEach((p) => u.searchParams.delete(p))
+    window.history.replaceState(window.history.state, '', u.pathname + u.search + u.hash)
+  }, [])
   const [kal, setKal] = useState<Kalender | null>(null)
   const [kalFehler, setKalFehler] = useState<string | null>(null)
   const [preis, setPreis] = useState<Preis | null>(null)
@@ -377,6 +396,11 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
     const u = new URL(window.location.href)
     u.search = ''
     u.searchParams.set('termin', a.start); u.searchParams.set('dauer', String(a.dauer)); u.searchParams.set('personen', String(a.personen))
+    // Ganze Auswahl mitgeben; Kontaktdaten und Gutschein bleiben bewusst draußen
+    u.searchParams.set('yacht', a.yacht); u.searchParams.set('extras', a.extras.join(','))
+    if (a.kabinen) u.searchParams.set('kabinen', String(a.kabinen))
+    const prod = Object.entries(a.produkte).filter(([, n]) => n > 0).map(([pid, n]) => `${pid}:${n}`).join(',')
+    if (prod) u.searchParams.set('produkte', prod)
     if (istB) u.searchParams.set('seite', 'b')
     u.hash = id
     const link = u.toString()
@@ -412,6 +436,14 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
 
       <div className="bs-rumpf">
         <div className="bs-inhalt">
+          {z.schritt === 1 && vonCrew && a.start && (
+            <p className="bs-crew"><strong>{t.vonCrew}</strong> {[
+              `${datum(a.start, lang)} – ${datum(plusTage(a.start, a.dauer), lang)}`, `${a.personen} ${a.personen === 1 ? t.person : t.personen}`, a.yacht === 'kat' ? t.kat : t.mono,
+              ...a.extras.map((e) => EXTRAS[lang][e]?.name || e),
+              ...(a.kabinen > 0 ? [`${t.kabinen}: ${a.kabinen}`] : []),
+              ...Object.entries(a.produkte).filter(([, n]) => n > 0).map(([pid, n]) => `${n > 1 ? `${n} × ` : ''}${((lang === 'en' ? PRODUKT_EN : PRODUKT_DE)[Number(pid)] || [pid])[0]}`),
+            ].join(', ')}. {t.aendern}</p>
+          )}
           {z.schritt === 1 && (
             <SchrittTermin
               lang={lang} kal={kal} kalFehler={kalFehler} onNochmal={kalLaden} z={z} setZ={setZ} setA={setA}
@@ -445,8 +477,8 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
                 {z.schritt === 4 ? (sendet ? t.buchtGerade : t.buchen) : t.weiter}
               </button>
             </div>
-            {z.schritt === 1 && a.start && buchbar(a.start, a.dauer) && (
-              <button type="button" className="bs-teilen" onClick={teilen}>{geteilt ? t.geteilt : t.teilen}</button>
+            {a.start && buchbar(a.start, a.dauer) && (
+              <button type="button" className="bs-teilen" onClick={teilen}>{geteilt ? t.geteilt : z.schritt === 1 ? t.teilen : t.teilenAuswahl}</button>
             )}
           </aside>
         )}
