@@ -1,3 +1,4 @@
+import PinselTitel from './PinselTitel'
 import { useState } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n'
@@ -193,7 +194,7 @@ export function KostenRechner({ pkgDe, ab, direkt = false }: { pkgDe: Package; a
   const bis = zeilen.reduce((s, z) => s + z.bis, 0)
   return (
     <section className="pl-kosten" aria-labelledby="pl-kosten-titel" data-track-visible="cost_calculator">
-      <h2 id="pl-kosten-titel">{t.kostenTitel}</h2>
+      <h2 id="pl-kosten-titel"><PinselTitel text={t.kostenTitel} /></h2>
       <p className="pl-kosten-sub">{t.kostenSub}</p>
       <label className="pl-kosten-regler">
         <span>{t.personen}: <strong>{n}</strong></span>
@@ -233,7 +234,7 @@ export function SoEinfach({ direkt }: { direkt: boolean }) {
   const t = T[lang]
   return (
     <section className="pl-schritte" aria-labelledby="pl-schritte-titel">
-      <h2 id="pl-schritte-titel">{t.schritteTitel}</h2>
+      <h2 id="pl-schritte-titel"><PinselTitel text={t.schritteTitel} /></h2>
       <ol>
         {t.schritte(direkt).map(([titel, text], i) => (
           <li key={titel}><span aria-hidden="true">{i + 1}</span><h3>{titel}</h3><p>{text}</p></li>
@@ -269,7 +270,7 @@ export function PackageFaq({ pkgDe, titel }: { pkgDe: Package; titel: string }) 
   const kabine = pkgDe.priceBlocks[0]?.premium.find(a => a.name === 'Einzelkabine')?.price ?? null
   return (
     <section id="fragen" className="pl-faq" aria-labelledby="pl-faq-titel">
-      <h2 id="pl-faq-titel">{t.faqTitel}</h2>
+      <h2 id="pl-faq-titel"><PinselTitel text={t.faqTitel} /></h2>
       <details>
         <summary>{t.zuZweit}</summary>
         <p>

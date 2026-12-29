@@ -9,6 +9,7 @@
  * preis und Festpreis-Zusatzprodukten). Gebucht wird über planyo-buchen.
  * Hintergrund und Regeln: docs/planyo.md, CLAUDE.md (Planyo).
  */
+import PinselTitel from './PinselTitel'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLang, type Lang } from '../i18n'
 import { Link } from '../router'
@@ -367,7 +368,7 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
     <section id={id} ref={oben} className="bs" aria-labelledby={`${id}-titel`} onFocusCapture={starte} onPointerDown={starte}>
       <div className="bs-kopf">
         <p className="bs-eyebrow">{t.eyebrow}</p>
-        <h2 id={`${id}-titel`} className="bs-titel">{t.titel}</h2>
+        <h2 id={`${id}-titel`} className="bs-titel"><PinselTitel text={t.titel} /></h2>
         {z.schritt < 5 && (
           <ol className="bs-schritte">
             {t.schritte.map((name, i) => {

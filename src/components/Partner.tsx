@@ -1,3 +1,4 @@
+import PinselTitel from './PinselTitel'
 import { m } from 'framer-motion'
 import { useLang } from '../i18n'
 
@@ -29,7 +30,7 @@ export default function Partner() {
             {lang === 'en' ? 'Strong together' : 'Gemeinsam stark'}
           </p>
           <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.5rem, 2.8vw, 2.1rem)', color: 'var(--navy)' }}>
-            {lang === 'en' ? 'Our partners' : 'Unsere Partner'}
+            <PinselTitel text={lang === 'en' ? 'Our partners' : 'Unsere Partner'} />
           </h2>
         </m.div>
 

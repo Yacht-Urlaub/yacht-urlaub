@@ -1,3 +1,4 @@
+import PinselTitel from './PinselTitel'
 import { useLang } from '../i18n'
 import { m } from 'framer-motion'
 import { useRef } from 'react'
@@ -109,7 +110,7 @@ export default function News() {
             <p style={{ color: 'var(--blue)', fontSize: '0.95rem', marginBottom: '0.75rem', fontWeight: 600 }}>
               {lang === 'en' ? 'Latest' : 'Aktuelles'}
             </p>
-            <h2 className="section-title">{lang === 'en' ? 'News & offers' : 'Top-News & Angebote'}</h2>
+            <h2 className="section-title"><PinselTitel text={lang === 'en' ? 'News & offers' : 'Top-News & Angebote'} /></h2>
           </div>
         </m.div>
 

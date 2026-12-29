@@ -1,3 +1,4 @@
+import PinselTitel from './PinselTitel'
 import { m } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
@@ -219,7 +220,7 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
             transition={{ duration: 0.7 }}
           >
             <p className="section-label">{kt.label}</p>
-            <h2 className="section-title">{kt.h2}</h2>
+            <h2 className="section-title"><PinselTitel text={kt.h2} /></h2>
             <p style={{ color: 'var(--gray)', fontSize: '0.92rem', lineHeight: 1.85, marginBottom: '2.5rem' }}>
               {kt.sub}
             </p>

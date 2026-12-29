@@ -1,3 +1,4 @@
+import PinselTitel from './PinselTitel'
 import { useEffect, useState } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n'
@@ -136,7 +137,7 @@ export function Einsteiger() {
   const t = T[lang]
   return (
     <section id="fuer-wen" className="dz-block" aria-labelledby="dz-ein-titel">
-      <h2 id="dz-ein-titel">{t.einTitel}</h2>
+      <h2 id="dz-ein-titel"><PinselTitel text={t.einTitel} /></h2>
       <p className="dz-sub">{t.einSub}</p>
       <ul className="dz-karten">
         {t.ein.map(([k, v]) => <li key={k}><h3>{k}</h3><p>{v}</p></li>)}
@@ -151,7 +152,7 @@ export function Belegung({ pkgDe }: { pkgDe: Package }) {
   const upgrade = pkgDe.priceBlocks[0]?.premium.find(a => a.name === 'Premium-Yacht-Upgrade')?.price ?? null
   return (
     <section id="belegung" className="dz-block" aria-labelledby="dz-bel-titel">
-      <h2 id="dz-bel-titel">{t.belTitel}</h2>
+      <h2 id="dz-bel-titel"><PinselTitel text={t.belTitel} /></h2>
       <p className="dz-sub">{t.belText}</p>
       <table className="dz-tabelle">
         <thead><tr><th scope="col">{t.belTab[0]}</th><th scope="col">{t.belTab[1]}</th></tr></thead>

@@ -1,3 +1,4 @@
+import PinselTitel from './PinselTitel'
 import { useState, useEffect, useRef } from 'react'
 import { m, AnimatePresence, useInView } from 'framer-motion'
 import { useLang } from '../i18n'
@@ -51,7 +52,7 @@ export default function Bewertungen() {
           <img src="/images/Bewertungen/Google5star.webp" alt={lang === 'en' ? '5 stars on Google' : '5 Sterne auf Google'} width={432} height={216} loading="lazy" style={{ height: 'clamp(72px, 9vw, 104px)', width: 'auto', margin: '0 auto 1.25rem' }}
             onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
           <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: 'var(--navy)', marginBottom: '0.5rem' }}>
-            {lang === 'en' ? 'What our guests say ...' : 'Das sagen unsere Gäste ...'}
+            <PinselTitel text={lang === 'en' ? 'What our guests say ...' : 'Das sagen unsere Gäste ...'} />
           </h2>
           <p style={{ color: 'var(--gray)', fontSize: '0.9rem' }}>{lang === 'en' ? 'Real Google reviews — translated from the German originals.' : 'Echte Google-Rezensionen — im Original-Wortlaut.'}</p>
         </m.div>

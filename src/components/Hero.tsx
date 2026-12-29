@@ -1,3 +1,4 @@
+import PinselTitel from './PinselTitel'
 import { useLang } from '../i18n'
 import { Link } from '../router'
 import { packages } from './Packages'
@@ -23,15 +24,18 @@ type Block = {
   worte: string[]
 }
 
-const DAUER = 7500
+// Blockdauer = Cliplänge (alle Clips mindestens 6 s), Videos laufen ohne loop: kein Clip springt sichtbar an den Anfang
+const DAUER = 6000
 
 // /video/* liegt ein Jahr im Browser-Cache: getauschte Clips brauchen einen neuen Dateinamen (29.12.2026)
 const DATEI: Record<string, string> = { leben: 'skipper', familie: 'familie2', gaeste: 'gaeste2' }
-// Seite B: Szenen aus „Tales of a Skipper“ (Originalmaterial der Serie, Produktion Sebastian Bauer)
+// Seite B: Szenen aus „Tales of a Skipper“ (Produktion Sebastian Bauer) und neue Szenen im selben Stil. Regel: jeder Clip nur einmal
 const DATEI_B: Record<string, string> = {
-  leben: 'skipper-hafen', freunde: 'tisch-an-deck', familie: 'familie-segeln', durchatmen: 'sonne-meer',
-  gaeste: 'skipper-steuer', skipper: 'skipper-steuer', natur: 'kanal', luxus: 'tisch-an-deck',
+  leben: 'skipper-willkommen', freunde: 'freunde-sprung', familie: 'familie-segeln', durchatmen: 'sonne-meer',
+  gaeste: 'skipper-karte', skipper: 'skipper-willkommen', natur: 'kanal', luxus: 'tisch-an-deck',
 }
+// Seite B: Worte passend zur Szene mit der Seekarte
+const WORTE_B: Record<string, Record<'de' | 'en', string[]>> = { gaeste: { de: ['Frag mich.', 'Dein Kurs.', 'Ahoi!'], en: ['Ask me.', 'Your route.', 'Ahoy!'] } }
 const datei = (key: string) => (istB ? `/video/tales/${DATEI_B[key]}` : `/video/start/${DATEI[key] ?? key}`)
 
 const BLOECKE: Record<'de' | 'en', Block[]> = {
@@ -99,7 +103,8 @@ function auswahl(alle: Block[]): Block[] {
   const q = new URLSearchParams(window.location.search)
   const wunsch = (q.get('thema') || q.get('utm_content') || '').toLowerCase()
   const start = alle.find((b) => b.key === wunsch)
-  return start ? [start, ...liste.filter((b) => b.key !== wunsch)] : liste
+  // Blöcke mit demselben Clip wie der Startblock entfallen, damit sich nichts wiederholt
+  return start ? [start, ...liste.filter((b) => b.key !== wunsch && datei(b.key) !== datei(wunsch))] : liste
 }
 
 export default function Hero() {
@@ -172,7 +177,7 @@ export default function Hero() {
             {laden(i) && (
               <video
                 ref={(el) => { refs.current[i] = el }}
-                muted loop playsInline preload="auto" tabIndex={-1}
+                muted playsInline preload="auto" tabIndex={-1}
                 src={`${datei(x.key)}-${suffix}.mp4`}
               />
             )}
@@ -180,7 +185,7 @@ export default function Hero() {
         ))}
         <div className="hb-verlauf" />
       </div>
-      <PinselWorte key={b.key} worte={b.worte} takt={DAUER / 3} pause={pause} />
+      <PinselWorte key={b.key} worte={(istB && WORTE_B[b.key]?.[lang]) || b.worte} takt={DAUER / 3} pause={pause} />
 
       <div className="container hb-inhalt">
         {/* Briefing PR 108 Nr. 5: fester Anker ohne Scrollen, unabhängig vom laufenden Block; Preis = günstigstes Package */}
@@ -189,7 +194,7 @@ export default function Hero() {
           : `Segelurlaub mit Skipper · ab 4 Personen · ab ${abMin} € p. P. · Kroatien, Griechenland, Karibik`}</p>
         <div key={b.key} className="hb-text" aria-live="polite">
           <p className="hb-kicker">{b.kicker}</p>
-          <h1 className="hb-titel">{b.titel}</h1>
+          <h1 className="hb-titel"><PinselTitel text={b.titel} /></h1>
           <p className="hb-sub">{b.text}</p>
           <div className="hb-ctas">
             {b.cta.to.startsWith('#')

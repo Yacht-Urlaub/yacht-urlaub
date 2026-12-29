@@ -1,3 +1,4 @@
+import PinselTitel from './PinselTitel'
 import Lotse from './Lotse'
 import { useState } from 'react'
 import { Link } from '../router'
@@ -84,7 +85,7 @@ export default function ToernFinder() {
     <section className="tf" aria-labelledby="tf-titel">
       <div className="container tf-innen">
         <p className="se-kicker">{t.kicker}</p>
-        <h2 id="tf-titel">{t.titel}</h2>
+        <h2 id="tf-titel"><PinselTitel text={t.titel} /></h2>
         <p className="tf-sub">{t.sub}</p>
         <div className="tf-punkte" aria-hidden="true">{[1, 2, 3].map(i => <span key={i} className={schritt > i ? 'voll' : schritt === i ? 'an' : undefined} />)}</div>
 

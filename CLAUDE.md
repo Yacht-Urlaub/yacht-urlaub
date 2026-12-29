@@ -440,7 +440,7 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
 
 # Startseiten-Hero und Package-Landingpages (seit 13.12.2026)
 
-- **Startseite:** `src/components/Hero.tsx` zeigt wechselnde Videoblöcke (je 7,5 s, Themen der Meta-Anzeigen +
+- **Startseite:** `src/components/Hero.tsx` zeigt wechselnde Videoblöcke (je 6 s, Themen der Meta-Anzeigen +
   Gründe für Yacht-Urlaub). Clips unter `public/video/start/<key>-720.mp4` / `-mobil.mp4` mit Poster `.webp`,
   Stock-Footage von Envato (Lizenz im Workspace „Yacht-Urlaub (EAGLE PICTURES)“, Schnittskript bei Sebastian
   Bauer). Geladen wird nur der laufende und der nächste Block. Anzeigen verlinken mit `?thema=<key>`
@@ -469,6 +469,10 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
   Preise und Buchung sind gleich, Texte bis auf die Figur-Sätze und den Tagesablauf auch; Yachten, Route und Package-Karten bleiben in beiden echt fotografiert. Neue Hero-Blöcke brauchen einen
   Eintrag in `DATEI_B`. Snapshots zeigen immer A. Umschalter `SeitenWahl.tsx` nur auf *.netlify.app und localhost. Die Figur steht höchstens
   einmal pro Abschnitt, ein kurzer belegter Satz.
+- **Überschriften mit Pinselwort (Wunsch Sebastian Bauer, 29.12.2026):** Hauptüberschriften auf Startseite und Package-Seiten über
+  `<PinselTitel text=… />`: immer das letzte Wort in Pinselschrift, DE und EN.
+- **Clips ohne Schleife und ohne Wiederholung (Wunsch Sebastian Bauer, 29.12.2026):** Hero- und Package-Videos laufen ohne `loop`, jeder Clip
+  ist mindestens so lang wie `DAUER`, nie vor und zurück geschnitten, kein Clip doppelt im selben Durchlauf. Keine Szene, in der Manuel einer Frau nachschaut.
 - **Knöpfe, Menü, Überzeilen:** normale Schreibweise, keine Großbuchstaben-Zeilen, kein farbiger Schein (Briefing Nr. 27, zentral in
   `src/index.css`). Vertrauenszeile mit Symbolen statt Häkchen (`Icons.tsx`: Münze, Kapitän, Schloss, Headset).
 - **Kostenrechner Dalmatien:** Zusatzpakete zum Anhaken; `REALISTISCH` in `PackageDetailPage.tsx` muss der Vorgabe des Rechners

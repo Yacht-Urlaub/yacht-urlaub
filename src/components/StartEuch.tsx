@@ -1,3 +1,4 @@
+import PinselTitel from './PinselTitel'
 import { Link } from '../router'
 import { useLang } from '../i18n'
 import Lotse from './Lotse'
@@ -81,7 +82,7 @@ export default function StartEuch() {
       <div className="container">
         <div className="eu-kopf">
           <div>
-            <h2 id="eu-titel" className="eu-titel">{t.titel[0]} <em>{t.titel[1]}</em></h2>
+            <h2 id="eu-titel" className="eu-titel"><PinselTitel text={`${t.titel[0]} ${t.titel[1]}`} /></h2>
             <p className="eu-sub">{t.sub}</p>
           </div>
           <Lotse pose="winken" text={t.hallo} seite="rechts" />
@@ -148,7 +149,7 @@ export function StartAblauf() {
   return (
     <section className="ab-sektion" aria-labelledby="ab-titel">
       <div className="container">
-        <h2 id="ab-titel">{t.titel}</h2>
+        <h2 id="ab-titel"><PinselTitel text={t.titel} /></h2>
         <Lotse pose="karte" text={t.lotse} className="lotse-linie" />
         <ol className="ab-schritte">
           {t.schritte.map(([titel, text], i) => <li key={titel}><b aria-hidden="true">{i + 1}</b><h3>{titel}</h3><p>{text}</p></li>)}

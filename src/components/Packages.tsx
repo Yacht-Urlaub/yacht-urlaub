@@ -1,3 +1,4 @@
+import PinselTitel from './PinselTitel'
 import { Link } from '../router'
 import { m } from 'framer-motion'
 import { useLang, enPkgSlugs } from '../i18n'
@@ -1058,7 +1059,7 @@ export default function Packages() {
       <div className="container">
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
           <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: 'var(--navy)', marginBottom: '0.75rem' }}>
-            {lang === 'en' ? 'All packages at a glance' : 'Alle Packages auf einen Blick'}
+            <PinselTitel text={lang === 'en' ? 'All packages at a glance' : 'Alle Packages auf einen Blick'} />
           </h2>
           <p style={{ color: 'var(--gray)', fontSize: '1rem', maxWidth: '560px', margin: '0 auto' }}>
             {lang === 'en' ? 'From Croatia to the Caribbean — pick your dream sailing area and book directly online.' : 'Von Kroatien bis Karibik — such dir dein Traumrevier aus und buch direkt online.'}
