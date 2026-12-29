@@ -132,7 +132,7 @@ export const packages: Package[] = [
     cardImg: '/images/packages/dalmatien/gallery/segeln-in-dalmatien-800.webp',
     heroImg: '/images/packages/dalmatien/split.jpg',
     heroWebp: '/images/packages/dalmatien/yachten-in-der-bucht-1600.webp',
-    price: '620',
+    price: '550',
     priceNote: '7 Tage',
     tags: ['Freunde', 'Einsteiger', 'Entdecker'],
     country: 'Kroatien',
@@ -207,7 +207,7 @@ export const packages: Package[] = [
     priceBlocks: [
       {
         label: 'für 7 Tage',
-        base: '620',
+        base: '550',
         baseIncludes: ['Yacht', 'Skipper'],
         notes: [
           '*Mindestteilnehmer zur Durchführung: 4 Personen (6 für Katamarane). Für Einzelreisende oder 2 Personen: Mitsegler in der Yacht-Urlaub Törnbörse finden oder Kabinenangebote ansehen.',

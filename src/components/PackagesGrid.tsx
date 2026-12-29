@@ -2,6 +2,7 @@ import { Link } from '../router'
 import { m } from 'framer-motion'
 import { useLang, enPkgSlugs } from '../i18n'
 import { selectItemAttrs, pkgCategory } from '../engagement'
+import PinselTitel from './PinselTitel'
 import { AnchorIcon } from './Icons'
 import { ONLINE_BUCHBAR } from '../lib/direktbuchung'
 
@@ -91,9 +92,11 @@ function pkgId(href: string, lang: string): string {
   return lang === 'en' ? (enPkgSlugs[slug] ?? slug) : slug
 }
 
-export default function PackagesGrid() {
+/** `land` („Kroatien“ / „Croatia“): nur die Packages dieses Landes, z. B. auf der Destinationsseite. */
+export default function PackagesGrid({ land }: { land?: { de: string; en: string } } = {}) {
   const lang = useLang()
-  const pkgList = lang === 'en' ? packagesListEn : packagesListDe
+  const alle = lang === 'en' ? packagesListEn : packagesListDe
+  const pkgList = land ? alle.filter(p => p.region.startsWith(land[lang])) : alle
   return (
     <section className="section" style={{ background: 'var(--gray-light)' }}>
       <div className="container" style={{ maxWidth: '960px' }}>
@@ -101,10 +104,10 @@ export default function PackagesGrid() {
           <p style={{ color: 'var(--blue)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             {lang === 'en' ? 'Sailing packages' : 'Segel-Packages'}
           </p>
-          <h2 className="section-title">{lang === 'en' ? 'All packages at a glance' : 'Alle Packages auf einen Blick'}</h2>
+          <h2 className="section-title"><PinselTitel text={land ? (lang === 'en' ? `Your week in ${land.en}` : `Deine Woche in ${land.de}`) : lang === 'en' ? 'All packages at a glance' : 'Alle Packages auf einen Blick'} /></h2>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem' }} className="pkg-grid">
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${land ? pkgList.length : 3}, 1fr)`, gap: '1.5rem' }} className={land ? 'pkg-grid-land' : 'pkg-grid'}>
           {pkgList.map((pkg, i) => (
             <m.div
               key={pkg.title}
@@ -168,6 +171,7 @@ export default function PackagesGrid() {
       </div>
       <style>{`
         @media (max-width: 900px) { .pkg-grid { grid-template-columns: 1fr 1fr !important; } }
+        @media (max-width: 720px) { .pkg-grid-land { grid-template-columns: 1fr !important; } }
         @media (max-width: 560px) { .pkg-grid { grid-template-columns: 1fr !important; } }
       `}</style>
     </section>

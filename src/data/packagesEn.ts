@@ -9,7 +9,7 @@ export const packagesEn: Package[] = [
     cardImg: "/images/packages/dalmatien/gallery/segeln-in-dalmatien-800.webp",
     heroImg: "/images/packages/dalmatien/split.jpg",
     heroWebp: "/images/packages/dalmatien/yachten-in-der-bucht-1600.webp",
-    price: "620",
+    price: "550",
     priceNote: "7 days",
     tags: ["Friends", "Beginners", "Explorers"],
     country: "Croatia",
@@ -53,7 +53,7 @@ export const packagesEn: Package[] = [
     priceBlocks: [
       {
         label: "for 7 days",
-        base: "620",
+        base: "550",
         baseIncludes: ["Yacht", "Skipper"],
         notes: ["Minimum participants: 4 people | if there is cabin booking (1-3 pax) other persons will be added. All quoted prices are final according to §19 UStg\n Without the additional packages, final cleaning (€50 per person) and fuel as used are paid from the onboard kitty on site."],
         zusatz: [

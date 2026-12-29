@@ -126,7 +126,7 @@ function PreisLeiste({ children }: { children: React.ReactNode }) {
 // Header-Video je Package (Envato-Footage, Schnittskript footage/schnitt/<pkg>_header.sh). Das Foto bleibt
 // LCP-Bild und Platzhalter; das Video kommt erst nach dem Seitenaufbau und nie bei reduzierter Bewegung,
 // Datensparmodus, 2G/3G oder im Snapshot. Desktop 1280×720, Handy 540×960 hochkant.
-const HEADER_VIDEO: Record<string, string> = { dalmatien: istB ? '/video/tales/dalmatien2' : '/video/packages/dalmatien2' }
+const HEADER_VIDEO: Record<string, string> = { dalmatien: istB ? '/video/tales/dalmatien3' : '/video/packages/dalmatien2' }
 // Trailer-Schlagworte im Kopfbild (Pinselschrift), Reihenfolge = Route
 const HEADER_WORTE: Record<string, Record<'de' | 'en', string[]>> = {
   dalmatien: { de: ['Leinen los!', 'Brač.', 'Hvar.', 'Korčula.', 'Vis.', 'Šolta.'], en: ['Cast off!', 'Brač.', 'Hvar.', 'Korčula.', 'Vis.', 'Šolta.'] },
@@ -152,8 +152,9 @@ function HeaderVideo({ basis }: { basis: string }) {
   )
 }
 
-// Realistische Spanne pro Person inkl. Nebenkosten (Briefing PR 108 Nr. 12, Werte von Manuel)
-const REALISTISCH: Record<string, [number, number]> = { dalmatien: [860, 1250] }
+// Realistische Spanne pro Person inkl. Nebenkosten (Briefing PR 108 Nr. 12): Aufschlag auf den aktuellen Grundpreis,
+// passend zur Vorgabe des Kostenrechners (6 Personen, Spritpauschale). 550 € (April) ergeben 790 bis 1.180 €, 620 € (Mai) Manuels 860 bis 1.250 €
+const REALISTISCH: Record<string, [number, number]> = { dalmatien: [240, 630] }
 const tsd = (n: number, lang: 'de' | 'en') => n.toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')
 
 const h2Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)', marginBottom: '1.25rem' } as const
@@ -275,7 +276,7 @@ const L = {
     bewTitel: 'Das sagen unsere Gäste', highTitel: 'Die Highlights deiner Woche',
     fragenTitel: 'Noch Fragen oder eigene Wünsche?', fragenSub: 'Schau dir freie Termine an oder schreib uns, wir beraten dich gern.',
     anfragen: 'Unverbindlich anfragen', fotoAussen: 'Außen', fotoSalon: 'Salon',
-    bandTitel: (land: string) => `So fühlt sich eine Woche ${land.startsWith('Karibik') ? 'in der Karibik' : `in ${land}`} an` },
+    bandTitel: (land: string) => `Eine Woche ${land.startsWith('Karibik') ? 'in der Karibik' : `in ${land}`}` },
   en: { included: 'included:', facts: 'Facts:', route: 'The route', detail: 'Your journey details',
     map: 'Route map', maps: 'Route maps', impressions: 'Gallery', prices: 'Prices', base: 'Base price',
     sailing: 'Sailing holiday', pp: 'per person', from: 'from', zusatz: 'Following ADDITIONAL packages are available',
@@ -298,7 +299,7 @@ const L = {
     bewTitel: 'What our guests say', highTitel: 'Highlights of your week',
     fragenTitel: 'Questions or special wishes?', fragenSub: 'Check the available dates or drop us a line, we’re happy to help.',
     anfragen: 'Ask us – no obligation', fotoAussen: 'Outside', fotoSalon: 'Saloon',
-    bandTitel: (land: string) => `What a week ${land.startsWith('Caribbean') ? 'in the Caribbean' : `in ${land}`} feels like` },
+    bandTitel: (land: string) => `A week ${land.startsWith('Caribbean') ? 'in the Caribbean' : `in ${land}`}` },
 }
 
 export default function PackageDetailPage() {
@@ -345,6 +346,7 @@ export default function PackageDetailPage() {
   const pkgDe = packages.find(p => p.id === pkg.id) ?? pkg
   const eck = DIREKT_ECKDATEN[pkg.id]
   const abAnzeige = direkt && planyoAb !== null ? String(Math.round(planyoAb)) : pkg.price
+  const abZahl = Number(abAnzeige.replace(/[^\d]/g, ''))
   const bookingUrl = direkt ? DIREKT_ANKER : planyoBookingUrl(pkg.id, lang)
   // GA4 booking_start: Paketname + Einstiegspreis pro Person (EUR), siehe docs/analytics.md
   const bookingTrack = {
@@ -383,9 +385,9 @@ export default function PackageDetailPage() {
       />
 
       {/* Hero als Landingpage-Einstieg: Bild mit langsamem Zoom, Einstiegssatz, Preis, Buchung und Vertrauen */}
-      <section className={`pl-hero${direkt ? ' pv-hero' : ''}`}>
+      <section className={`pl-hero${direkt ? ' pv-hero' : ''}${istB && direkt ? ' mit-crew' : ''}`}>
         <HeroImage
-          src={istB && direkt ? '/video/tales/dalmatien2-720.webp' : pkg.heroWebp ?? pkg.heroImg}
+          src={istB && direkt ? '/video/tales/dalmatien3-720.webp' : pkg.heroWebp ?? pkg.heroImg}
           alt={pkg.title}
           width={1600}
           height={900}
@@ -407,7 +409,7 @@ export default function PackageDetailPage() {
             <div>
               <p className="pv-hero-preis"><small>{s.from}</small> € {abAnzeige},- <small>{s.pp} · 7 {s.tage}</small></p>
               {REALISTISCH[pkg.id] && (
-                <p className="dz-realistisch">{s.realistisch(tsd(REALISTISCH[pkg.id][0], lang), tsd(REALISTISCH[pkg.id][1], lang))} · <a href="#kosten">{s.soRechnen}</a></p>
+                <p className="dz-realistisch">{s.realistisch(tsd(abZahl + REALISTISCH[pkg.id][0], lang), tsd(abZahl + REALISTISCH[pkg.id][1], lang))} · <a href="#kosten">{s.soRechnen}</a></p>
               )}
             </div>
             <a href={DIREKT_ANKER} className="btn btn-gold" data-track-visible="book_button" onClick={(e) => { e.preventDefault(); zurStrecke() }}>{s.termine}</a>
@@ -457,6 +459,7 @@ export default function PackageDetailPage() {
           <span>{pkg.title}</span>
         </nav>
         {eck && <FaktenZeile pkg={pkg} start={eck.start[lang]} />}
+        <NaechsteTermine pkg={pkg.id} ohneErsatz />
 
         <section id="highlights" className="dz-abschnitt" aria-label={s.highTitel}>
           <h2 style={h2Style}><PinselTitel text={s.highTitel} /></h2>
@@ -472,7 +475,7 @@ export default function PackageDetailPage() {
             </div>
           )}
           <div id="eindruecke" className="pl-band">
-            <div className="pl-band-kopf"><h3 style={{ ...h2Style, color: '#fff' }}>{s.bandTitel(pkg.country)}</h3></div>
+            <div className="pl-band-kopf"><h3 style={{ ...h2Style, color: '#fff' }}><PinselTitel text={s.bandTitel(pkg.country)} /></h3></div>
             <Bildband bilder={pkg.gallery} oeffnen={setLightbox} />
           </div>
         </section>
@@ -537,7 +540,6 @@ export default function PackageDetailPage() {
           <div id="kosten" style={{ scrollMarginTop: '140px' }}><KostenRechner key={pkg.id} pkgDe={pkgDe} ab={abAnzeige} direkt /></div>
           <Storno />
           <Vertrauen />
-          <NaechsteTermine pkg={pkg.id} ohneErsatz />
           <Buchungsstrecke key={pkg.id} pkg={pkg.id} titel={pkg.title} />
         </section>
 

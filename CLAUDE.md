@@ -476,6 +476,8 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
 - **Knöpfe, Menü, Überzeilen:** normale Schreibweise, keine Großbuchstaben-Zeilen, kein farbiger Schein (Briefing Nr. 27, zentral in
   `src/index.css`). Vertrauenszeile mit Symbolen statt Häkchen (`Icons.tsx`: Münze, Kapitän, Schloss, Headset).
 - **Kostenrechner Dalmatien:** Zusatzpakete zum Anhaken; `REALISTISCH` in `PackageDetailPage.tsx` muss der Vorgabe des Rechners
-  (6 Personen, Spritpauschale) entsprechen.
+  (6 Personen, Spritpauschale) entsprechen; es ist der Aufschlag auf den aktuellen Planyo-Grundpreis, keine feste Endsumme.
+- **Packages findbar über die Destination:** Die Kroatien-Seite zeigt direkt unter dem Kopf alle Packages in Kroatien
+  (`<PackagesGrid land=… />`, Kartenliste nach `region` gefiltert). Die Startseite bleibt allgemein.
 - **Startseite: Törn-Finder** (`src/components/ToernFinder.tsx`): 3 Fragen, Empfehlung nur aus Package-Tags und Revier,
   verlinkt immer auch die passende Törn-Art. Ereignis `toern_finder` (siehe `docs/analytics.md`).

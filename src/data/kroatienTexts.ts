@@ -2,6 +2,7 @@
  * Texte der Seite /destinationen/kroatien (DE) und /en/destinations/croatia (EN).
  * Quelle DE: Artefakt "Segelurlaub Kroatien" (Stand 15.12.2026); EN ist eine eigene Fassung, kein Maschinen-Duplikat.
  * Platzhalter {P} = "ab-Preis" der Segel-Packages (siehe KroatienPage: aus den Package-Daten berechnet).
+ * {P-istrien}, {P-kornaten}, {P-dalmatien} = Preis genau dieses Packages, {REVIER} = Package des gewaehlten Reviers.
  * Aufbau wie TuerkeiPage; Geometrie der Karte: src/data/kroatien-karte.ts.
  */
 import type { HrRouteKey } from './kroatien-karte'
@@ -92,7 +93,7 @@ export const DE: HrTexts = {
       air: "Pula (PUY) oder Rijeka (RJK)",
       best: "Familien, Einsteiger und alle, die mit dem Auto anreisen",
       hi: "Cres, Lošinj, Silba, Rab",
-      price: "ab {P} p. P.",
+      price: "ab {P-istrien} p. P.",
       text: "Am schnellsten erreichbar ab Österreich und Deutschland: grüne Inseln, kleine Fischerorte ohne Autos und abwechslungsreiche Etappen.",
       lk: "Zum Package →",
     },
@@ -105,7 +106,7 @@ export const DE: HrTexts = {
       air: "Zadar (ZAD), ca. 15 Min.",
       best: "Naturliebhaber, Familien, Schnorchler",
       hi: "Kornati, Telašćica, Veli Rat, Krka",
-      price: "ab {P} p. P.",
+      price: "ab {P-kornaten} p. P.",
       text: "Von Zadar nordwärts nach Ugljan und Dugi Otok, dann in die Inselwelt der Kornaten mit 89 Inseln. Auf Wunsch mit der Yacht den Fluss Krka hinauf bis Skradin.",
       lk: "Zum Package →",
     },
@@ -118,7 +119,7 @@ export const DE: HrTexts = {
       air: "Split (SPU), ca. 20–30 Min.",
       best: "Freunde, Genießer und Einsteiger",
       hi: "Hvar, Korčula, Vis, Blaue Grotte",
-      price: "ab {P} p. P.",
+      price: "ab {P-dalmatien} p. P.",
       text: "Das beliebteste Revier Kroatiens: Inselstädte wie Hvar und Korčula, die Blaue Grotte auf Biševo und Konobas mit regionaler Küche.",
       lk: "Zum Package →",
     },
@@ -156,7 +157,7 @@ export const DE: HrTexts = {
   nights7: "7 Nächte",
   changeDay: "Wechseltag Samstag",
   loop: "Rundtörn",
-  pkgFrom: "Package ab {P} p. P.",
+  pkgFrom: "Package ab {REVIER} p. P.",
   alsoCabin: "Auch als Kojenreise",
   routeNote: "Routenänderungen je nach Wind und Wetter vorbehalten. Die Entscheidung trifft der Skipper vor Ort.",
   askRoute: "Diese Route anfragen",
@@ -294,7 +295,7 @@ export const DE: HrTexts = {
     crew: ["Mit Skipper","Skipper + Hostess","Ohne Skipper (mit Schein)","Kojenreise"],
     dur: ["7 Nächte","10 Nächte","14 Nächte","Flexibel"],
   },
-  hints: ["Package „Segeln ab Pula oder Krk“: ab {P} p. P. für 7 Tage mit Yacht und Skipper, ab 4 Personen.","Package „Segeln in die Kornaten“: ab {P} p. P. für 7 Tage mit Yacht und Skipper, ab 4 Personen.","Package „Segeln in Dalmatien ab Split“: ab {P} p. P. für 7 Tage mit Yacht und Skipper, ab 4 Personen (6 auf dem Katamaran).","Ab Dubrovnik auch als Kojenreise, aktuelle Termine bei unseren Kabinenangeboten. Oder die ganze Yacht zu deinem Termin.","Kein Problem: Wir empfehlen dir das Revier, das zu deiner Crew und deinem Termin passt."],
+  hints: ["Package „Segeln ab Pula oder Krk“: ab {P-istrien} p. P. für 7 Tage mit Yacht und Skipper, ab 4 Personen.","Package „Segeln in die Kornaten“: ab {P-kornaten} p. P. für 7 Tage mit Yacht und Skipper, ab 4 Personen.","Package „Segeln in Dalmatien ab Split“: ab {P-dalmatien} p. P. für 7 Tage mit Yacht und Skipper, ab 4 Personen (6 auf dem Katamaran).","Ab Dubrovnik auch als Kojenreise, aktuelle Termine bei unseren Kabinenangeboten. Oder die ganze Yacht zu deinem Termin.","Kein Problem: Wir empfehlen dir das Revier, das zu deiner Crew und deinem Termin passt."],
   cabinLink: "Zu den Kabinenangeboten →",
   pkgNames: ["Segeln ab Pula oder Krk","Segeln in die Kornaten ab Zadar","Segeln in Dalmatien ab Split"],
   pkgRoutes: ["Krk – Cres – Lošinj – Ist – Silba – Rab","Zadar – Dugi Otok – Kornaten – Krka – Murter","Split – Brač – Hvar – Korčula – Vis – Šolta"],
@@ -458,7 +459,7 @@ export const EN: HrTexts = {
       air: "Zadar (ZAD), approx. 15 min",
       best: "Nature lovers, families, snorkellers",
       hi: "Kornati, Telašćica, Veli Rat, Krka",
-      price: "from {P} p. p.",
+      price: "from {P-kornaten} p. p.",
       text: "From Zadar north to Ugljan and Dugi Otok, then into the Kornati archipelago with its 89 islands. On request up the River Krka by yacht as far as Skradin.",
       lk: "To the package →",
     },
@@ -471,7 +472,7 @@ export const EN: HrTexts = {
       air: "Split (SPU), approx. 20–30 min",
       best: "Friends, foodies and beginners",
       hi: "Hvar, Korčula, Vis, Blue Cave",
-      price: "from {P} p. p.",
+      price: "from {P-dalmatien} p. p.",
       text: "Croatia’s most popular sailing area: island towns such as Hvar and Korčula, the Blue Cave on Biševo and konobas serving regional cuisine.",
       lk: "To the package →",
     },
@@ -509,7 +510,7 @@ export const EN: HrTexts = {
   nights7: "7 nights",
   changeDay: "Changeover Saturday",
   loop: "Round trip",
-  pkgFrom: "Package from {P} p. p.",
+  pkgFrom: "Package from {REVIER} p. p.",
   alsoCabin: "Also as a cabin cruise",
   routeNote: "Route changes subject to wind and weather. The skipper decides on the spot.",
   askRoute: "Request this route",
@@ -647,7 +648,7 @@ export const EN: HrTexts = {
     crew: ["With skipper","Skipper + hostess","Without skipper (licence required)","Cabin cruise"],
     dur: ["7 nights","10 nights","14 nights","Flexible"],
   },
-  hints: ["Quote on request: we will send you yachts and a final price for Istria and the Kvarner Bay.","Package “Sailing in the Kornati”: from {P} p. p. for 7 days with yacht and skipper, from 4 people.","Package “Sailing in Dalmatia from Split”: from {P} p. p. for 7 days with yacht and skipper, from 4 people (6 on the catamaran).","From Dubrovnik also as a cabin cruise, current dates in our cabin offers. Or the whole yacht on your date.","No problem: we will recommend the sailing area that suits your crew and your date."],
+  hints: ["Quote on request: we will send you yachts and a final price for Istria and the Kvarner Bay.","Package “Sailing in the Kornati”: from {P-kornaten} p. p. for 7 days with yacht and skipper, from 4 people.","Package “Sailing in Dalmatia from Split”: from {P-dalmatien} p. p. for 7 days with yacht and skipper, from 4 people (6 on the catamaran).","From Dubrovnik also as a cabin cruise, current dates in our cabin offers. Or the whole yacht on your date.","No problem: we will recommend the sailing area that suits your crew and your date."],
   cabinLink: "To the cabin offers →",
   pkgNames: ["","Sailing in the Kornati from Zadar","Sailing in Dalmatia from Split"],
   pkgRoutes: ["","Zadar – Dugi Otok – Kornati – Krka – Murter","Split – Brač – Hvar – Korčula – Vis – Šolta"],

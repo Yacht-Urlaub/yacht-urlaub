@@ -19,6 +19,7 @@ import type { CSSProperties, KeyboardEvent as KeyEvt, MouseEvent as MouseEvt, Re
 import SEO from '../components/SEO'
 import RecaptchaHinweis from '../components/RecaptchaHinweis'
 import { packages } from '../components/Packages'
+import PackagesGrid from '../components/PackagesGrid'
 import { packagesEn } from '../data/packagesEn'
 import { Link } from '../router'
 import { useLang, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
@@ -67,11 +68,16 @@ function fromPrice(lang: Lang): number {
   return Math.min(...prices)
 }
 
-// {P} im Text durch "€ 620" ersetzen (rekursiv, Funktionen bleiben unveraendert)
-function fillP<T>(v: T, price: string): T {
-  if (typeof v === 'string') return v.replace(/\{P\}/g, price) as unknown as T
-  if (Array.isArray(v)) return v.map(x => fillP(x, price)) as unknown as T
-  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fillP(x, price)])) as unknown as T
+// Preis eines einzelnen Packages (die Reviere kosten unterschiedlich viel)
+function pkgPrice(lang: Lang, id: string): string {
+  return `€ ${(lang === 'en' ? packagesEn : packages).find(p => p.id === id)?.price ?? fromPrice(lang)}`
+}
+
+// {P} im Text durch den niedrigsten, {P-<id>} durch den Preis des Packages ersetzen (rekursiv, Funktionen bleiben unveraendert)
+function fillP<T>(v: T, price: string, lang: Lang): T {
+  if (typeof v === 'string') return v.replace(/\{P\}/g, price).replace(/\{P-(\w+)\}/g, (_, id: string) => pkgPrice(lang, id)) as unknown as T
+  if (Array.isArray(v)) return v.map(x => fillP(x, price, lang)) as unknown as T
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fillP(x, price, lang)])) as unknown as T
   return v
 }
 
@@ -118,7 +124,7 @@ export default function KroatienPage() {
   const en = lang === 'en'
   const priceNum = fromPrice(lang)
   const priceStr = `€ ${priceNum}`
-  const t = useMemo(() => fillP(TXT[lang], priceStr), [lang, priceStr])
+  const t = useMemo(() => fillP(TXT[lang], priceStr, lang), [lang, priceStr])
   const base = isEnHost() ? BASE_EN : BASE_DE
   const pageUrl = `${base}${withSlash(en ? '/destinations/croatia' : '/destinationen/kroatien')}`
   const destUrl = `${base}${withSlash(en ? '/destinations' : '/destinationen')}`
@@ -408,6 +414,9 @@ export default function KroatienPage() {
         </div>
       </section>
 
+      {/* Buchbare Packages in Kroatien gleich oben, sonst findet sie niemand (Wunsch Sebastian Bauer, 29.12.2026) */}
+      <div id="packages"><PackagesGrid land={{ de: 'Kroatien', en: 'Croatia' }} /></div>
+
       {/* Warum Kroatien + Reisedaten */}
       <section className="kr-band">
         <div className="container kr-two">
@@ -503,7 +512,7 @@ export default function KroatienPage() {
                     <div className="kr-facts">
                       <span>{t.changeDay}</span><span>{r.sm}</span>
                       {r.kabine ? <span className="hi">{t.alsoCabin}</span> : null}
-                      {!r.kabine && pkgPath(cur) ? <span className="hi">{t.pkgFrom}</span> : null}
+                      {!r.kabine && pkgPath(cur) ? <span className="hi">{t.pkgFrom.replace('{REVIER}', pkgPrice(lang, cur))}</span> : null}
                     </div>
                   </div>
                   <img src={`${IMG}/${r.img}.jpg`} alt={r.alt} loading="lazy" width={1200} height={675} />
@@ -608,7 +617,7 @@ export default function KroatienPage() {
                 {isPkg && pkgHref && baseId && (
                   <div className="kr-pkg">
                     <span className="kr-badge">{t.pkgBadge}</span>
-                    <h3>{t.pkgNames[req.base]}: {t.pkgFrom.replace('Package ', '').replace('Package ', '')}</h3>
+                    <h3>{t.pkgNames[req.base]}: {t.pkgFrom.replace('Package ', '').replace('{REVIER}', pkgPrice(lang, baseId))}</h3>
                     <p>{t.pkgIntro}</p>
                     <ul>{t.pkgList(t.pkgRoutes[req.base]).map(x => <li key={x}>{x}</li>)}</ul>
                     <div className="kr-row">

@@ -1022,3 +1022,11 @@ body:has(.cookie-banner.is-in) :is([id^="trustbadge-container"], [id^="minimized
 /* Themen-Leiste im Hero in Pinselschrift (Wunsch Sebastian Bauer, 29.12.2026) */
 .hb-tablabel { font-family: 'Protest Revolution', 'DM Sans', sans-serif; font-size: 1.35rem; line-height: 1.25; letter-spacing: 0.01em; margin-top: 0.4rem; }
 .hb-tab { opacity: 0.8; } .hb-tab.an .hb-tablabel { color: #f2a93b; }
+/* Seite B, Dalmatien-Kopf: Pinselwort links neben Manuels Kopf */
+@media (min-width: 1201px) { .pl-hero.mit-crew .pinsel { right: max(84px, calc(50vw - 580px)); } }
+@media (min-width: 1400px) { .pl-hero.mit-crew .pinsel { right: 21%; } }
+@media (min-width: 1201px) { .pl-hero.mit-crew :is(.pinsel-wort b, .pinsel-wort svg) { font-size: clamp(3rem, 4.5vw, 5rem); } }
+@media (max-width: 1200px) { .pl-hero.mit-crew .pl-hero-video, .pl-hero.mit-crew > picture, .pl-hero.mit-crew > img { transform: translateY(70px); } }
+/* Vorschau-Schalter A/B auf Tablets oben statt mittig, sonst liegt er auf dem Text */
+@media (min-width: 768px) and (max-width: 1200px) { .seitenwahl { top: 84px; flex-direction: row; transform: none; } }
+@media (min-width: 1800px) { .hero-bloecke .pinsel, .hero-bloecke.mit-figur .pinsel { margin-top: -6px; } }
