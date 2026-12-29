@@ -147,7 +147,7 @@ function HeaderVideo({ basis }: { basis: string }) {
   }, [basis])
   if (!src) return null
   return (
-    <video className={`pl-hero-video${laeuft ? ' an' : ''}`} src={src} autoPlay muted playsInline preload="auto"
+    <video className={`pl-hero-video${laeuft ? ' an' : ''}`} src={src} autoPlay muted loop playsInline preload="auto"
       aria-hidden="true" onPlaying={() => setLaeuft(true)} />
   )
 }

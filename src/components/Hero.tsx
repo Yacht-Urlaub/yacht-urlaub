@@ -24,7 +24,8 @@ type Block = {
   worte: string[]
 }
 
-// Blockdauer = Cliplänge (alle Clips mindestens 6 s), Videos laufen ohne loop: kein Clip springt sichtbar an den Anfang
+// Blockdauer = Cliplänge (alle Clips mindestens 6 s), die Blöcke laufen endlos im Kreis. Kein loop am einzelnen Video,
+// sonst springt der Clip beim Überblenden sichtbar an den Anfang
 const DAUER = 6000
 
 // Seite A (Rückmeldung Manuel, 29.12.2026): kein anonymer Skipper im ersten Block, dort fährt die Yacht unter Segeln;

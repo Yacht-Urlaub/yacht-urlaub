@@ -654,6 +654,8 @@ img {
 .bb-strecke::before, .bb-strecke::after { content: ''; position: absolute; left: 0; bottom: 5px; height: 2px; width: 100%; border-radius: 2px; background: rgba(255,255,255,0.22); }
 .bb-strecke::after { background: var(--gold); transform-origin: left; transform: scaleX(var(--fahrt)); }
 .bb-boot { position: absolute; z-index: 1; bottom: 5px; left: calc((100% - 48px) * var(--fahrt)); transform-origin: 50% 100%; animation: bb-wiegen 3.6s ease-in-out infinite; }
+.bb-boot g { transform-origin: 24px 23px; transition: transform 0.35s; }
+.bb-strecke.zurueck .bb-boot g { transform: scaleX(-1); }
 @keyframes bb-wiegen { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-1px); } }
 @media (prefers-reduced-motion: reduce) { .bb-boot { animation: none; } }
 .pl-leiste { display: none; }
