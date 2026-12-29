@@ -1019,3 +1019,6 @@ body:has(.cookie-banner.is-in) :is([id^="trustbadge-container"], [id^="minimized
 .hb-medium.figur { top: 78px; }
 .hb-medium.figur :is(img, video) { object-position: 100% 0; animation: none; }
 @media (max-width: 767px) { .hb-medium.figur { height: calc(100% - 78px); } .hb-medium.figur :is(img, video) { object-position: 50% 0; } }
+/* Themen-Leiste im Hero in Pinselschrift (Wunsch Sebastian Bauer, 29.12.2026) */
+.hb-tablabel { font-family: 'Protest Revolution', 'DM Sans', sans-serif; font-size: 1.35rem; line-height: 1.25; letter-spacing: 0.01em; margin-top: 0.4rem; }
+.hb-tab { opacity: 0.8; } .hb-tab.an .hb-tablabel { color: #f2a93b; }
