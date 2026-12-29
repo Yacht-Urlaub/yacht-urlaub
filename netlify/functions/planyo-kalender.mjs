@@ -18,8 +18,10 @@ const BATCH = 50
 
 async function preiseFuer(resourceId, dauer, starttage, lang) {
   const preise = {}
-  for (let i = 0; i < starttage.length; i += BATCH) {
-    const teil = starttage.slice(i, i + BATCH)
+  const teile = []
+  for (let i = 0; i < starttage.length; i += BATCH) teile.push(starttage.slice(i, i + BATCH))
+  // Gleichzeitig statt nacheinander (wenige lesende Aufrufe, weit unter 30 in 3 s)
+  await Promise.all(teile.map(async (teil) => {
     const p = { resource_id: resourceId, quantity: 1, rental_duration_text: `${dauer} Tage` }
     teil.forEach((d, j) => {
       const ende = new Date(ausIso(d).getTime() + dauer * TAG).toISOString().slice(0, 10)
@@ -32,7 +34,7 @@ async function preiseFuer(resourceId, dauer, starttage, lang) {
       const wert = j === 0 ? data.total : data.extra_times?.[String(j + 1)]?.total
       if (wert !== undefined && wert !== null && wert !== '') preise[d] = Number(wert)
     })
-  }
+  }))
   return preise
 }
 
@@ -70,10 +72,11 @@ export default async (req) => {
     })
 
     const tage = {}
-    for (const dauer of DAUERN) {
+    const jeDauer = await Promise.all(DAUERN.map(async (dauer) => {
       const liste = Object.keys(starttage).filter((d) => starttage[d][dauer]).sort()
-      if (!liste.length) continue
-      const preise = await preiseFuer(rid, dauer, liste, lang)
+      return { dauer, liste, preise: liste.length ? await preiseFuer(rid, dauer, liste, lang) : {} }
+    }))
+    for (const { dauer, liste, preise } of jeDauer) {
       for (const d of liste) {
         if (preise[d] === undefined) continue
         tage[d] ??= {}
@@ -81,7 +84,7 @@ export default async (req) => {
       }
     }
 
-    return jsonAntwort({
+    const antwort = jsonAntwort({
       ok: true,
       data: {
         resourceId: rid,
@@ -91,7 +94,11 @@ export default async (req) => {
         produkte,
         tage,
       },
-    }, 200, 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600')
+    }, 200, 'public, max-age=0, must-revalidate')
+    // „durable“: ein gemeinsamer Zwischenspeicher für alle Netlify-Server, sonst fragt jeder Knoten Planyo selbst (9–20 s).
+    // Der Termin wird bei der Buchung ohnehin noch einmal live geprüft.
+    antwort.headers.set('netlify-cdn-cache-control', 'public, durable, s-maxage=600, stale-while-revalidate=3600')
+    return antwort
   } catch (err) {
     const status = err instanceof PlanyoFehler && err.code === 'config' ? 500 : 502
     return jsonAntwort({ ok: false, error: err.message || 'Planyo-Fehler' }, status)
