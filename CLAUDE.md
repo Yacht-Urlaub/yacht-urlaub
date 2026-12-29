@@ -470,7 +470,8 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
   Eintrag in `DATEI_B`. Snapshots zeigen immer A. Umschalter `SeitenWahl.tsx` nur auf *.netlify.app und localhost. Die Figur steht höchstens
   einmal pro Abschnitt, ein kurzer belegter Satz.
 - **Überschriften mit Pinselwort (Wunsch Sebastian Bauer, 29.12.2026):** Hauptüberschriften auf Startseite und Package-Seiten über
-  `<PinselTitel text=… />`: immer das letzte Wort in Pinselschrift, DE und EN.
+  `<PinselTitel text=… />`: immer das letzte Wort in Pinselschrift, DE und EN. Farbe immer `var(--gold)`, dasselbe
+  Gelb wie die Knöpfe, auf hellem wie dunklem Grund.
 - **Clips ohne Schleife und ohne Wiederholung (Wunsch Sebastian Bauer, 29.12.2026):** Hero- und Package-Videos laufen ohne `loop`, jeder Clip
   ist mindestens so lang wie `DAUER`, nie vor und zurück geschnitten, kein Clip doppelt im selben Durchlauf. Keine Szene, in der Manuel einer Frau nachschaut.
 - **Knöpfe, Menü, Überzeilen:** normale Schreibweise, keine Großbuchstaben-Zeilen, kein farbiger Schein (Briefing Nr. 27, zentral in
