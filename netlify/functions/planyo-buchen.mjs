@@ -130,8 +130,12 @@ export default async (req, context) => {
 
   const rc = await pruefeRecaptcha(body.recaptcha, context?.ip, req.headers.get('host'))
   if (!rc.ok) {
-    console.warn('planyo-buchen: reCAPTCHA', rc.grund, recaptchaErzwingen() ? '→ abgewiesen' : '→ nur protokolliert')
-    if (recaptchaErzwingen()) return jsonAntwort({ ok: false, error: 'Sicherheitsprüfung fehlgeschlagen' }, 403)
+    // Der Vorschau-Host (*.netlify.app) ist bei Google nicht eingetragen, dort gibt es nie ein gültiges Token.
+    // Nur protokolliert wird ausschließlich dort UND nur gegen die Planyo-Sandbox (Freigabe Sebastian Bauer, 29.12.2026).
+    const nurVorschau = istSandbox() && /\.netlify\.app$/.test(String(req.headers.get('host') || '').toLowerCase())
+    const abweisen = recaptchaErzwingen() && !nurVorschau
+    console.warn('planyo-buchen: reCAPTCHA', rc.grund, abweisen ? '→ abgewiesen' : '→ nur protokolliert')
+    if (abweisen) return jsonAntwort({ ok: false, error: 'Sicherheitsprüfung fehlgeschlagen' }, 403)
   }
 
   // 2. Doppelte Anfrage?

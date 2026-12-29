@@ -54,7 +54,30 @@ export const EN_HOSTS = [
 
 export function isEnHost(hostname?: string): boolean {
   const h = hostname ?? (typeof window === 'undefined' ? '' : window.location.hostname)
-  return EN_HOSTS.includes(h)
+  return EN_HOSTS.includes(h) || (hostname === undefined && vorschauEnglisch())
+}
+
+/** Netlify-Vorschau (und lokal): beide Sprachen auf einem Host, nie auf den Live-Domains */
+const istVorschau = () => typeof window !== 'undefined' && !window.__PRERENDER__
+  && /(\.netlify\.app|^localhost)$/.test(window.location.hostname)
+
+/** Englisch auf der Vorschau: eindeutige Adressen entscheiden selbst, sonst ?sprache=en|de (gemerkt je Tab).
+ *  Einmal je Seitenaufruf bestimmt, der Sprachwechsel laedt die Seite neu. */
+let vorschauEn: boolean | undefined
+function vorschauEnglisch(): boolean {
+  if (!istVorschau()) return false
+  if (vorschauEn !== undefined) return vorschauEn
+  const pfad = window.location.pathname.replace(/(.)\/+$/, '$1')
+  const wunsch = new URLSearchParams(window.location.search).get('sprache')
+  const nurDe = pfad.startsWith('/packages/') || routePairs.some(([de, en]) => de === pfad && stripEn(en) !== pfad)
+  const nurEn = routePairs.some(([de, en]) => stripEn(en) === pfad && de !== pfad)
+  let gemerkt: string | null = null
+  try {
+    if (wunsch === 'en' || wunsch === 'de') sessionStorage.setItem('yu_sprache', wunsch)
+    gemerkt = sessionStorage.getItem('yu_sprache')
+  } catch { /* Speicher gesperrt */ }
+  vorschauEn = nurEn || (!nurDe && (wunsch ?? gemerkt) === 'en')
+  return vorschauEn
 }
 
 /** Adresszeile → interner Pfad (auf der EN-Domain wird /en ergaenzt).
@@ -273,9 +296,11 @@ export function switchLangUrl(pathname: string, target: Lang): string {
   const pair = langPair(internal)
   if (target === 'en') {
     const en = pair ? pair.en : switchLangPath(internal, 'en')
+    if (istVorschau()) return `${withSlash(stripEn(en))}?sprache=en`
     return `${BASE_EN}${withSlash(stripEn(en))}`
   }
   const de = pair ? pair.de : switchLangPath(internal, 'de')
+  if (istVorschau()) return `${withSlash(de)}?sprache=de`
   return `${BASE_DE}${withSlash(de)}`
 }
 

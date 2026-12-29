@@ -97,3 +97,6 @@ prüft das Token und fragt jede gemeldete Buchung selbst bei Planyo nach.
 - **Personen:** höchstens so viele, wie am gewählten Termin frei sind.
 - **Anzahlung** wird vor der Buchung nur als Vorschau angezeigt (Prozentsatz
   aus Planyo); verbindlich ist der Betrag, den Planyo nach der Buchung liefert.
+- **Spamschutz auf der Vorschau:** Der Host `*.netlify.app` ist bei reCAPTCHA nicht eingetragen. Nur dort und nur mit
+  `PLANYO_SANDBOX=1` wird die Prüfung in `planyo-buchen` protokolliert statt erzwungen. Auf den Live-Domains gilt `RECAPTCHA_MODE`.
+- **Englisch auf der Vorschau:** `?sprache=en` bzw. der EN-Knopf bleibt auf dem Vorschau-Host (`vorschauEnglisch()` in `src/i18n.ts`).
