@@ -15,6 +15,7 @@ const FORM_LABELS = {
   anfrage: 'Anfrage-Formular (Seitenende)',
   urlaubsplaner: 'Urlaubsplaner',
   'kabinen-buchung': 'Kabinen-Buchung',
+  'kabinen-wunschtermin': 'Mitsegeln: Wunschtermin',
   'sailaway-anfrage': 'Sail-Away-Anmeldung',
   'partner-anfrage': 'Reisebüro / Affiliate',
   'skipper-anfrage': 'Skipper- und Bord-Service',
@@ -137,9 +138,11 @@ const fmt = (v) => {
 // Absenderangaben und Mailtext aus den Formulardaten zusammenbauen
 function composeMail(formKey, data) {
   const formLabel = FORM_LABELS[formKey] || formKey
-  const name = pick(data, ['name']) ||
-    [pick(data, ['vorname']), pick(data, ['nachname'])].filter(Boolean).join(' ')
   const email = pick(data, ['email'])
+  // Das Kurzformular "Kein passender Termin?" (/kabinen) fragt keinen Namen ab: dort steht die E-Mail-Adresse an seiner Stelle
+  const name = pick(data, ['name']) ||
+    [pick(data, ['vorname']), pick(data, ['nachname'])].filter(Boolean).join(' ') ||
+    (formKey === 'kabinen-wunschtermin' ? email : '')
   const phone = pick(data, PHONE_KEYS)
   const message = pick(data, MESSAGE_KEYS)
 

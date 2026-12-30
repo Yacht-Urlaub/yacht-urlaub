@@ -91,7 +91,7 @@ export default function CabinTripPage({ trip }: { trip: CabinTrip }) {
         schema={schema}
         product={{
           name: t.productName, description: t.productDesc, images: trip.schemaImages,
-          offers: [{ price: o.price, validUntil: o.from, availability: free > 0 ? 'LimitedAvailability' : 'SoldOut' }],
+          offers: [{ price: o.price, validFrom: o.validFrom, validUntil: o.from, availability: free > 0 ? 'LimitedAvailability' : 'SoldOut' }],
         }}
       />
 

@@ -354,8 +354,12 @@ Preise aus einer Quelle (`COST`; Hostess EUR 250/Tag x 7 Tage: bei Kabinenbuchun
 
 - **`/kabinen/#dubrovnik` muss immer funktionieren** (Google Ads): Karte `CabinTripCard` mit `id="dubrovnik"` bleibt auf `/kabinen`, keine
   automatische Weiterleitung des Ankers (Klick-Parameter `gclid`, `utm_*`).
+- **Übersicht:** `src/pages/KabinenPage.tsx`, Texte in `src/data/cabinTrips/overview.ts`. Törn-Tabelle, Description (Reviere), Formularauswahl und
+  Schema entstehen aus `cabinOffers.ts`: begonnene Törns fallen automatisch heraus (danach Snapshots neu erzeugen), ausgebuchte stehen klein darunter.
+  Überall groß der **Preis pro Person** (Phuket: Kabinenpreis durch 2, Kabinenpreis klein darunter). Belegung nur über `seatsText()`.
+  Kurzformular „Kein passender Termin?“: `CabinWishForm`, Formularname `kabinen-wunschtermin` (ohne Namensfeld, siehe `composeMail()`).
 - **Eigene Törnseite:** `src/pages/CabinTripPage.tsx` (Aufbau), Texte je Törn in `src/data/cabinTrips/<slug>.ts`, Adresse ohne Datum.
-  Preis, Termin, Belegung (`seats`, `booked`) und Mindestteilnehmer **nur** in `src/data/cabinOffers.ts`; bei neuer Buchung `booked` anpassen
+  Preis, Termin, Belegung (`seats`, `booked`) und Mindestteilnehmer und `validFrom` (seit wann der Preis auf der Website steht) **nur** in `src/data/cabinOffers.ts`; bei neuer Buchung `booked` anpassen
   und Snapshots neu erzeugen.
 - **Dubrovnik:** überall „4 Doppelkabinen, davon 3 für Gäste“ (eine belegt der Skipper). BVI: 8 Gästeplätze, nicht ändern.
 - Mindestteilnehmer-Regel und Einzelnutzung stehen auf der Törnseite nur in der FAQ. FAQ-Antworten sind Angaben des Betreibers (30.12.2026),

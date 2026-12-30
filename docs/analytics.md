@@ -120,7 +120,8 @@ mitgeben).
 
 `generate_lead` – `form_name`-Werte: `anfrage` (Kontaktformular auf den
 Seiten, u. a. Yoga), `kontakt` (Kontaktseite), `urlaubsplaner`,
-`kabinen-buchung`, `charter-anfrage`, `skipper-anfrage`, `crew-anfrage`,
+`kabinen-buchung`, `kabinen-wunschtermin` (Kurzformular „Kein passender Termin?“ auf `/kabinen`),
+`charter-anfrage`, `skipper-anfrage`, `crew-anfrage`,
 `partner-anfrage` (Reisebüro), `sailaway-anfrage`, `yachtmodell-anfrage`
 (Yachtmodell-Detailseiten), `porto-heli-buchung`, `tuerkei-anfrage` (Anfrage auf der
 Destination Türkei), `kroatien-anfrage` (Anfrage auf der Destination Kroatien),

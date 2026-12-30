@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useLang } from '../i18n'
 import { WhatsAppIcon } from './Icons'
 import Lightbox, { type LightboxState } from './Lightbox'
-import { CABIN_OFFERS } from '../data/cabinOffers'
+import { CABIN_OFFERS, perPerson } from '../data/cabinOffers'
+import { cabinPrice, usdApprox } from '../lib/cabinTrip'
 import { eurDe, eurEn } from '../lib/productSchema'
 
 // Kabinen-Angebot Phuket, Thailand — Februar 2027. Einmaliges Termin-
@@ -99,10 +100,10 @@ const t = {
     title: 'Phuket: 11 Nächte Inselhüpfen in der Phang-Nga-Bucht',
     badgeDate: '02.–13.02.2027', badgeCabins: '4 Doppelkabinen',
     close: 'Details schließen', show: 'Details anzeigen',
-    perCabin: 'pro Doppelkabine',
     intro: 'Mit dem Katamaran ab Phuket durch die Phang-Nga-Bucht und zu den Inseln vor Krabi: Kalksteinfelsen, versteckte Lagunen, Railay und Koh Phi Phi. Kurze Etappen, ruhige Ankerbuchten und Februar-Trockenzeit. Gebucht wird die ganze Doppelkabine, auch als Einzelperson.',
     skipperName: 'Dein Skipper: Philip', skipperText: 'führt die Yacht und begleitet dich die ganze Reise.',
-    priceLabel: 'Preis pro Doppelkabine', priceOld: 'statt € 6.900,–', pricePP: 'entspricht € 2.800,– p. P. bei 2 Personen',
+    priceLabel: 'Preis pro Person bei 2 Personen', perPerson: 'pro Person bei 2 Personen',
+    cabinLine: `Kabine ${cabinPrice(CABIN_OFFERS.phuket.price, 'de')}, auch für Alleinreisende`,
     soloHint: 'Alleinreisende zahlen den Kabinenpreis und haben die Kabine für sich.',
     checkin: 'Check-in', checkinVal: 'Di, 02.02.2027 ab 15:00',
     checkout: 'Check-out', checkoutVal: 'Sa, 13.02.2027 bis 09:00',
@@ -141,10 +142,10 @@ const t = {
     title: 'Phuket: 11 nights island-hopping in Phang Nga Bay',
     badgeDate: '02–13 Feb 2027', badgeCabins: '4 double cabins',
     close: 'Close details', show: 'Show details',
-    perCabin: 'per double cabin',
     intro: 'Sail from Phuket through Phang Nga Bay and the islands off Krabi by catamaran: limestone cliffs, hidden lagoons, Railay and Koh Phi Phi. Short legs, calm anchorages and the February dry season. You book the whole double cabin, even as a solo traveller.',
     skipperName: 'Your skipper: Philip', skipperText: 'sails the yacht and accompanies you for the whole trip.',
-    priceLabel: 'Price per double cabin', priceOld: 'instead of € 6,900.–', pricePP: 'equals € 2,800.– p.p. for 2 people',
+    priceLabel: 'Price per person for 2 people, flights not included', perPerson: `per person for 2 people (about ${usdApprox(perPerson(CABIN_OFFERS.phuket))})`,
+    cabinLine: `Cabin ${cabinPrice(CABIN_OFFERS.phuket.price, 'en')}, also for solo travelers`,
     soloHint: 'Solo travellers pay the cabin price and have the cabin to themselves.',
     checkin: 'Check-in', checkinVal: 'Tue, 02 Feb 2027 from 15:00',
     checkout: 'Check-out', checkoutVal: 'Sat, 13 Feb 2027 until 09:00',
@@ -188,7 +189,7 @@ const h2Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize:
 export default function PhuketOffer({ onRequest }: { onRequest: () => void }) {
   const lang = useLang()
   const s = t[lang]
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(() => typeof window !== 'undefined' && window.location.hash === '#phuket')
   const [lightbox, setLightbox] = useState<LightboxState | null>(null)
   const openLightbox = (images: LightboxState['images'], index: number) => setLightbox({ images, index })
   const lightboxPrev = () => setLightbox(s => s && { ...s, index: (s.index - 1 + s.images.length) % s.images.length })
@@ -226,9 +227,9 @@ export default function PhuketOffer({ onRequest }: { onRequest: () => void }) {
           </div>
         </div>
         <div className="ph-header-price" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', textAlign: 'right' }}>
-          <span style={{ fontSize: '0.8rem', color: '#9aa1ac', textDecoration: 'line-through' }}>€ 6.900,–</span>
-          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{eurDe(CABIN_OFFERS.phuket.price)}</span>
-          <span style={{ fontSize: '0.75rem', color: 'var(--gray)' }}>{s.perCabin}</span>
+          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{cabinPrice(perPerson(CABIN_OFFERS.phuket), lang)}</span>
+          <span style={{ fontSize: '0.78rem', color: 'var(--gray)' }}>{s.perPerson}</span>
+          <span style={{ fontSize: '0.82rem', color: '#3d4a5c', maxWidth: '190px' }}>{s.cabinLine}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--blue)' }}>
             {open ? s.close : s.show}
             <span aria-hidden="true" style={{
@@ -268,9 +269,8 @@ export default function PhuketOffer({ onRequest }: { onRequest: () => void }) {
             <aside style={{ background: 'var(--gray-light)', border: '1px solid var(--gray-mid)', borderRadius: '8px', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <span style={{ fontSize: '0.85rem', color: 'var(--gray)' }}>{s.priceLabel}</span>
-                <span style={{ fontSize: '1rem', color: '#9aa1ac', textDecoration: 'line-through' }}>{s.priceOld}</span>
-                <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{eurDe(CABIN_OFFERS.phuket.price)}</span>
-                <span style={{ fontSize: '0.88rem', color: '#3d4a5c' }}>{s.pricePP}</span>
+                <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{cabinPrice(perPerson(CABIN_OFFERS.phuket), lang)}</span>
+                <span style={{ fontSize: '0.88rem', color: '#3d4a5c' }}>{s.cabinLine} <s style={{ color: 'var(--gray)' }}>{cabinPrice(CABIN_OFFERS.phuket.oldPrice ?? 0, lang)}</s></span>
               </div>
               <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', padding: '0.7rem 0.85rem', borderRadius: '6px', background: '#fbf4d6', fontSize: '0.85rem', lineHeight: 1.4, color: '#5a4a10' }}>
                 <span aria-hidden="true" style={{ width: '9px', height: '9px', borderRadius: '50%', background: 'var(--gold)', flexShrink: 0 }} />
