@@ -103,9 +103,18 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/doppelkabine.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/grundriss.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/routenkarte.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-dubrovnik-lovrijenac.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-trampolin-altstadt.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-korcula-oben.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/dubrovnik-festung-lovrijenac-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand-1200x900.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand-1200x1200.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-longtail-pileh-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-dubrovnik-lovrijenac-1200x675.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.yacht-urlaub.net/kabinen/dubrovnik/</loc>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/dubrovnik-festung-lovrijenac-1400.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/skipper-manuel.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/kroatien/hr-korcula.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-mljet-klosterinsel.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-ston-festung.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/hero.webp</image:loc></image:image>
@@ -114,11 +123,11 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/salon.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/doppelkabine.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/grundriss.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand-1200x675.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand-1200x900.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand-1200x1200.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-longtail-pileh-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/kroatien/hr-korcula-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/kroatien/hr-korcula-1200x900.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/kroatien/hr-korcula-1200x1200.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-dubrovnik-lovrijenac-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/hero-1200x675.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.yacht-urlaub.net/news/charter-modelle-2027/</loc>

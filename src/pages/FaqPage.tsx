@@ -42,10 +42,14 @@ const faqs: { q: string; a: string }[] = [
   { q: "Was kostet mich die gesamte Reise?", a: "Die Kosten für einen Yacht-Urlaub lassen sich in folgende Parts unterteilen:\n• Basis-Preis\n Yacht/Übernachtungen/Skipper je nach Angebot\n• Endreinigung\n Ein fixer Bestandteil, der pro Person auf ca. €20,- - €40,- kommt.\n• Anlegegebühren\n je nach Saison und Zwischenstopps von Tag zu Tag unterschiedlich. Je nach Art des Platzes (Marina/Hafen/Bucht), Region und Saison €0,- - €120,- /pro Nacht und Yacht.\n• Extras\n Es können viele Extras von WLAN bis Stand-Up Paddle oder Außenborder bis hin zu Bordservice gebucht werden. Die Preise sind im jeweiligen Angebot ersichtlich (wenn verfügbar).\n• Proviant/Essen\n Abhängig von den Bedürfnissen der Crew pro Person ca. €150,- - €400,-\n• Spritkosten\n Bei Segelyachten 7 Tage pro Person ca. €30,- - €60,-. Für eine Preisgarantie empfehlen wir die Spritpauschale.\n• Anreise\n Zur Preisabschätzung für Flüge oder Busanreise helfen unsere Partner - bitte den Links folgen." },
 ]
 
+const isBordkassa = (f: { q: string }) => /^(Was ist|What exactly is).*Bordkassa/.test(f.q)
+
 export default function FaqPage() {
-  const [open, setOpen] = useState<number | null>(0)
   const lang = useLang()
   const list = lang === 'en' ? faqsEn : faqs
+  // /faq#bordkassa (verlinkt von den Toernseiten unter /kabinen): diese Frage ist dann gleich aufgeklappt
+  const [open, setOpen] = useState<number | null>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#bordkassa' ? list.findIndex(isBordkassa) : 0)
 
   const schema = {
     '@context': 'https://schema.org',
@@ -85,7 +89,7 @@ export default function FaqPage() {
         <div className="container" style={{ maxWidth: '820px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {list.map((f, i) => (
-              <div key={f.q} style={{ background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 1px 8px rgba(0,0,0,0.06)' }}>
+              <div key={f.q} id={isBordkassa(f) ? 'bordkassa' : undefined} style={{ scrollMarginTop: '96px', background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 1px 8px rgba(0,0,0,0.06)' }}>
                 <button
                   onClick={() => setOpen(open === i ? null : i)}
                   style={{
