@@ -74,6 +74,12 @@ Entfernen eines Bildes die letzte Reihe prüfen und notfalls ein weiteres Bild e
 Gold-Buttons sind flach (`.btn-gold` in `src/index.css`: Goldfläche, dunkle Schrift, kein Verlauf, kein Leuchten, kein
 Anheben beim Darüberfahren). Gilt für die ganze Website und für neue Seiten; keine eigenen Gold-Buttons mit Schein bauen.
 
+# Cookie-Hinweis (verbindlich)
+
+`src/components/CookieBanner.tsx`: Am Handy (unter 700 px) verdeckt der Hinweis **höchstens etwa ein Viertel des Bildschirms**; dort steht nur der
+Kurztext mit Zweck und Anbietern, der volle Text unter „Details“. „Nur notwendige“ und „Alle akzeptieren“ sind **immer gleich groß und gleich
+gestaltet** (`.cb-btns`), nie eine der beiden hervorheben. Mindesthöhe je Breite in `src/index.css` nachmessen, wenn sich Texte ändern (kein Layout-Sprung).
+
 # SEO-Check bei neuen/geänderten Seiten
 
 Bei jeder neuen Seite und jeder inhaltlichen Änderung an einer bestehenden
