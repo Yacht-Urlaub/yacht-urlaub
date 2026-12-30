@@ -39,6 +39,8 @@ const YachtModelleOverviewPage = lazy(() => import('./pages/yachtmodelle/Overvie
 const YachtModellDetailPage = lazy(() => import('./pages/yachtmodelle/Detail'))
 const KabinenPage = lazy(() => import('./pages/KabinenPage'))
 const KabinenDubrovnikPage = lazy(() => import('./pages/KabinenDubrovnikPage'))
+const KabinenBviPage = lazy(() => import('./pages/KabinenBviPage'))
+const KabinenPhuketPage = lazy(() => import('./pages/KabinenPhuketPage'))
 const UrlaubsplanerPage = lazy(() => import('./pages/UrlaubsplanerPage'))
 const CrewPage = lazy(() => import('./pages/CrewPage'))
 const ReisebueroPage = lazy(() => import('./pages/ReisebueroPage'))
@@ -180,6 +182,8 @@ function AnimatedRoutes() {
           <Route path="/toernberichte/:slug" element={<ToernberichtDetailPage />} />
           <Route path="/kabinen" element={<KabinenPage />} />
           <Route path="/kabinen/dubrovnik" element={<KabinenDubrovnikPage />} />
+          <Route path="/kabinen/karibik-bvi" element={<KabinenBviPage />} />
+          <Route path="/kabinen/phuket" element={<KabinenPhuketPage />} />
           <Route path="/urlaubsplaner" element={<UrlaubsplanerPage />} />
           <Route path="/crew" element={<CrewPage />} />
           <Route path="/reisebuero" element={<ReisebueroPage />} />
@@ -215,6 +219,8 @@ function AnimatedRoutes() {
           <Route path={toHref("/en/cruises/:id")} element={<CruiseOrPackage />} />
           <Route path={toHref("/en/cabin-offers")} element={<KabinenPage />} />
           <Route path={toHref("/en/cabin-offers/dubrovnik")} element={<KabinenDubrovnikPage />} />
+          <Route path={toHref("/en/cabin-offers/british-virgin-islands")} element={<KabinenBviPage />} />
+          <Route path={toHref("/en/cabin-offers/phuket")} element={<KabinenPhuketPage />} />
           <Route path={toHref("/en/holiday-planner")} element={<UrlaubsplanerPage />} />
           <Route path={toHref("/en/charter/yacht-charter")} element={<CharterPage />} />
           <Route path={toHref("/en/charter/crew-charter")} element={<SkipperServicePage />} />

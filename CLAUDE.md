@@ -350,23 +350,24 @@ werden ueber `STANDALONE_PAGES` in `App.tsx` ausgeblendet (Cookie-Hinweis bleibt
 Preise aus einer Quelle (`COST`; Hostess EUR 250/Tag x 7 Tage: bei Kabinenbuchung automatisch im Preis pro Person enthalten (Yacht + Hostess, durch 10), bei der ganzen Yacht optional per Checkbox), Formular `jci-sailing-anfrage` (`sendForm`, englische Eingangsbestaetigung in `netlify/functions/contact.mjs`), Event-Schema ohne Offer
 (Ausnahme in `EXCLUDE` von `check-schema.cjs`). Aenderungen an Text oder Preisen: nur EN, kein DE-Pendant anlegen.
 
-## Kabinen-Angebote und Törnseiten (`/kabinen`, `/kabinen/dubrovnik`, EN `/cabin-offers/…`)
+## Kabinen-Angebote und Törnseiten (`/kabinen`, `/kabinen/dubrovnik|karibik-bvi|phuket`, EN `/cabin-offers/dubrovnik|british-virgin-islands|phuket`)
 
-- **`/kabinen/#dubrovnik` muss immer funktionieren** (Google Ads): Karte `CabinTripCard` mit `id="dubrovnik"` bleibt auf `/kabinen`, keine
-  automatische Weiterleitung des Ankers (Klick-Parameter `gclid`, `utm_*`).
-- **Übersicht:** `src/pages/KabinenPage.tsx`, Texte in `src/data/cabinTrips/overview.ts`. Törn-Tabelle, Description (Reviere), Formularauswahl und
-  Schema entstehen aus `cabinOffers.ts`: begonnene Törns fallen automatisch heraus (danach Snapshots neu erzeugen), ausgebuchte stehen klein darunter.
-  Überall groß der **Preis pro Person** (Phuket: Kabinenpreis durch 2, Kabinenpreis klein darunter). Belegung nur über `seatsText()`.
-  Kurzformular „Kein passender Termin?“: `CabinWishForm`, Formularname `kabinen-wunschtermin` (ohne Namensfeld, siehe `composeMail()`).
-- **Eigene Törnseite:** `src/pages/CabinTripPage.tsx` (Aufbau), Texte je Törn in `src/data/cabinTrips/<slug>.ts`, Adresse ohne Datum.
-  Preis, Termin, Belegung (`seats`, `booked`) und Mindestteilnehmer und `validFrom` (seit wann der Preis auf der Website steht) **nur** in `src/data/cabinOffers.ts`; bei neuer Buchung `booked` anpassen
-  und Snapshots neu erzeugen.
+- **Die Anker `/kabinen/#dubrovnik` (Google Ads), `#bvi` und `#phuket` müssen immer funktionieren:** die Karten (`CabinTripCard`) bleiben auf
+  `/kabinen`, auch nach dem Termin. Keine automatische Weiterleitung des Ankers (Klick-Parameter `gclid`, `utm_*`).
+- **Eine Datenquelle:** Preis, Termin, Belegung (`seats`, `booked`), Mindestteilnehmer und `validFrom` (seit wann der Preis auf der Website steht)
+  **nur** in `src/data/cabinOffers.ts`. Bei neuer Buchung `booked` anpassen und Snapshots neu erzeugen.
+- **Törnseiten:** Aufbau `src/pages/CabinTripPage.tsx`, Texte je Törn in `src/data/cabinTrips/<slug>.ts`, gemeinsame FAQ in `faqCommon.ts`, Adresse ohne Datum.
+  **Termin vorbei oder ausgebucht** (`isOpen()`): Seite bleibt erreichbar, zeigt „Nächster Termin in Planung“ bzw. „Dieser Termin ist ausgebucht“ und das
+  Kurzformular, ohne Termin, Preis und Offer-Schema. Danach Snapshots neu erzeugen. Neuer Termin: Daten in `cabinOffers.ts` und Datumsangaben in der Törndatei anpassen.
+- **Übersicht:** `src/pages/KabinenPage.tsx`, Texte in `src/data/cabinTrips/overview.ts`. Törn-Tabelle, Description (Reviere), Formularauswahl und Schema entstehen aus
+  `cabinOffers.ts`: begonnene Törns fallen automatisch heraus, ausgebuchte stehen klein darunter. Überall groß der **Preis pro Person** (Phuket: Kabinenpreis
+  durch 2, Kabinenpreis klein darunter). Belegung nur über `seatsText()`.
 - **Dubrovnik:** überall „4 Doppelkabinen, davon 3 für Gäste“ (eine belegt der Skipper). BVI: 8 Gästeplätze, nicht ändern.
-- Mindestteilnehmer-Regel und Einzelnutzung stehen auf der Törnseite nur in der FAQ. FAQ-Antworten sind Angaben des Betreibers (30.12.2026),
-  inhaltlich nicht ändern. Nichts darüber schreiben, nach welchen Kriterien Kabinen geteilt werden (z. B. Geschlecht).
-- **Formular** `CabinRequestForm` (gemeinsam): Formularname `kabinen-buchung` nicht ändern (`generate_lead`). Voreingestellt ist die
-  unverbindliche Anfrage (nur Reise, Name, E-Mail Pflicht); Adresse, Zahlungsart und AGB erst bei „Verbindlich buchen“.
-- Gästebewertungen kommen aus `src/data/reviews.ts` (auch Startseite), Wortlaut nie ändern.
+- Mindestteilnehmer-Regel und Einzelnutzung stehen auf der Törnseite nur in der FAQ. **Bei Phuket keine Zahl nennen**, nur den allgemeinen Satz. FAQ-Antworten sind
+  Angaben des Betreibers (30.12.2026), inhaltlich nicht ändern. Nichts darüber schreiben, nach welchen Kriterien Kabinen geteilt werden (z. B. Geschlecht).
+- **Formulare:** `CabinRequestForm`, Name `kabinen-buchung` nicht ändern (`generate_lead`), voreingestellt unverbindliche Anfrage (nur Reise, Name, E-Mail Pflicht);
+  Adresse, Zahlungsart und AGB erst bei „Verbindlich buchen“. `CabinWishForm` („Kein passender Termin?“), Name `kabinen-wunschtermin`, ohne Namensfeld (siehe `composeMail()`).
+- Gästebewertungen kommen aus `src/data/reviews.ts` (auch Startseite), Wortlaut nie ändern; auf Törnseiten nur, wenn sie zu Revier oder Skipper passen (Phuket: derzeit keine).
 
 ## SEO-, AEO- und GEO-Standard (verbindlich, alle 14 Tage prüfen)
 

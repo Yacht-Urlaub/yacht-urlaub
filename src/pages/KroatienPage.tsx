@@ -474,7 +474,7 @@ export default function KroatienPage() {
           <p className="kr-intro">{t.basesIntro}</p>
           <div className="kr-bases">
             {t.bases.map(b => {
-              const href = b.id === 'dubrovnik' ? t.cabinPath : pkgPath(b.id)
+              const href = b.id === 'dubrovnik' ? t.dubrovnikPath : pkgPath(b.id)
               return (
                 <article className="kr-bc" key={b.id}>
                   <div className="kr-ph"><img src={`${IMG}/${b.img}.jpg`} alt={b.alt} loading="lazy" width={720} height={405} /><b>{b.name}</b></div>
@@ -555,7 +555,7 @@ export default function KroatienPage() {
                 <div className="kr-ext">
                   <div><p className="kr-kick gold" style={{ margin: 0 }}>{r.tip[0]}</p><h3>{r.tip[1]}</h3><p>{r.tip[2]}</p></div>
                   <div className="kr-extbtns">
-                    {(cur === 'dubrovnik' ? t.cabinPath : pkgPath(cur)) && <Link className="btn kr-ghost" to={(cur === 'dubrovnik' ? t.cabinPath : pkgPath(cur)) as string}>{r.linkLabel}</Link>}
+                    {(cur === 'dubrovnik' ? t.dubrovnikPath : pkgPath(cur)) && <Link className="btn kr-ghost" to={(cur === 'dubrovnik' ? t.dubrovnikPath : pkgPath(cur)) as string}>{r.linkLabel}</Link>}
                     <a className="btn btn-gold" href="#anfrage" onClick={() => askRoute(cur)}>{t.askRoute}</a>
                   </div>
                 </div>

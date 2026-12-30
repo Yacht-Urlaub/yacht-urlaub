@@ -8,11 +8,19 @@
     "lastmod": "2026-12-06"
   },
   "https://www.yacht-holiday.net/cabin-offers/": {
-    "hash": "0225748a43df3488",
+    "hash": "85fc03dd85789692",
+    "lastmod": "2026-12-30"
+  },
+  "https://www.yacht-holiday.net/cabin-offers/british-virgin-islands/": {
+    "hash": "d7a4f51c08d13493",
     "lastmod": "2026-12-30"
   },
   "https://www.yacht-holiday.net/cabin-offers/dubrovnik/": {
-    "hash": "67ef0ed31e23271d",
+    "hash": "43a58d82cc8e2fba",
+    "lastmod": "2026-12-30"
+  },
+  "https://www.yacht-holiday.net/cabin-offers/phuket/": {
+    "hash": "6004cac8b718fe0f",
     "lastmod": "2026-12-30"
   },
   "https://www.yacht-holiday.net/charter/crew-charter/": {
@@ -52,8 +60,8 @@
     "lastmod": "2026-12-14"
   },
   "https://www.yacht-holiday.net/cruises/for-beginners/": {
-    "hash": "651f6b1aa5a60195",
-    "lastmod": "2026-12-23"
+    "hash": "e13d972de90dd2a9",
+    "lastmod": "2026-12-30"
   },
   "https://www.yacht-holiday.net/cruises/for-families/": {
     "hash": "0f472aa5e5322e8d",
@@ -96,15 +104,15 @@
     "lastmod": "2026-12-15"
   },
   "https://www.yacht-holiday.net/destinations/caribbean-british-virgin-islands/": {
-    "hash": "e921de7987ae8501",
-    "lastmod": "2026-12-24"
+    "hash": "5d55397514c9b5a8",
+    "lastmod": "2026-12-30"
   },
   "https://www.yacht-holiday.net/destinations/caribbean-windward-islands/": {
     "hash": "41f63e2c5f79349d",
     "lastmod": "2026-12-23"
   },
   "https://www.yacht-holiday.net/destinations/croatia/": {
-    "hash": "3025471be69a11d1",
+    "hash": "9dacaeee8913af8d",
     "lastmod": "2026-12-30"
   },
   "https://www.yacht-holiday.net/destinations/greece/": {
@@ -116,8 +124,8 @@
     "lastmod": "2026-12-08"
   },
   "https://www.yacht-holiday.net/destinations/thailand/": {
-    "hash": "b7adcb3db04fe85e",
-    "lastmod": "2026-12-08"
+    "hash": "f7710de47d517f64",
+    "lastmod": "2026-12-30"
   },
   "https://www.yacht-holiday.net/destinations/turkey/": {
     "hash": "3eabcc389a03ab4c",
@@ -144,8 +152,8 @@
     "lastmod": "2026-12-23"
   },
   "https://www.yacht-holiday.net/sailing-holiday/": {
-    "hash": "e818c4f87013de79",
-    "lastmod": "2026-12-23"
+    "hash": "ffe458031f70adcf",
+    "lastmod": "2026-12-30"
   },
   "https://www.yacht-holiday.net/terms/": {
     "hash": "913249d64ee7d60c",
@@ -472,15 +480,15 @@
     "lastmod": "2026-12-27"
   },
   "https://www.yacht-urlaub.net/destinationen/karibik-bvi/": {
-    "hash": "039eb7c558051f4c",
-    "lastmod": "2026-12-23"
+    "hash": "a174ff8a153daf79",
+    "lastmod": "2026-12-30"
   },
   "https://www.yacht-urlaub.net/destinationen/karibik-windward-islands/": {
     "hash": "8e1f79414582cd4a",
     "lastmod": "2026-12-21"
   },
   "https://www.yacht-urlaub.net/destinationen/kroatien/": {
-    "hash": "16deaf16e4bef6a4",
+    "hash": "3a5164df934c7191",
     "lastmod": "2026-12-30"
   },
   "https://www.yacht-urlaub.net/destinationen/seychellen/": {
@@ -488,8 +496,8 @@
     "lastmod": "2026-12-21"
   },
   "https://www.yacht-urlaub.net/destinationen/thailand/": {
-    "hash": "d05a77d2c27241f8",
-    "lastmod": "2026-12-21"
+    "hash": "403dd11e4e44c90b",
+    "lastmod": "2026-12-30"
   },
   "https://www.yacht-urlaub.net/destinationen/tuerkei/": {
     "hash": "8673b8d6a76cfccb",
@@ -504,11 +512,19 @@
     "lastmod": "2026-12-21"
   },
   "https://www.yacht-urlaub.net/kabinen/": {
-    "hash": "d61d557a2b46ebc4",
+    "hash": "67eced645ba141a7",
     "lastmod": "2026-12-30"
   },
   "https://www.yacht-urlaub.net/kabinen/dubrovnik/": {
-    "hash": "72b466a4420dc4be",
+    "hash": "23b22260836eadbd",
+    "lastmod": "2026-12-30"
+  },
+  "https://www.yacht-urlaub.net/kabinen/karibik-bvi/": {
+    "hash": "a21593c277a1184a",
+    "lastmod": "2026-12-30"
+  },
+  "https://www.yacht-urlaub.net/kabinen/phuket/": {
+    "hash": "3f26dd2593b056fd",
     "lastmod": "2026-12-30"
   },
   "https://www.yacht-urlaub.net/kontakt/": {
@@ -520,7 +536,7 @@
     "lastmod": "2026-12-21"
   },
   "https://www.yacht-urlaub.net/news/sail-into-the-seasons-2026/": {
-    "hash": "d229974d70227699",
+    "hash": "8e37694449bf1866",
     "lastmod": "2026-12-30"
   },
   "https://www.yacht-urlaub.net/packages/dalmatien/": {
@@ -556,8 +572,8 @@
     "lastmod": "2026-12-21"
   },
   "https://www.yacht-urlaub.net/segelurlaub/": {
-    "hash": "491075e1d724d94f",
-    "lastmod": "2026-12-21"
+    "hash": "1f2305f0811e375e",
+    "lastmod": "2026-12-30"
   },
   "https://www.yacht-urlaub.net/toernberichte/": {
     "hash": "44f1d92cbd1ac3e8",
@@ -620,8 +636,8 @@
     "lastmod": "2026-12-21"
   },
   "https://www.yacht-urlaub.net/toerns/einsteiger/": {
-    "hash": "faef908bf7823745",
-    "lastmod": "2026-12-23"
+    "hash": "be1bbbdba9398014",
+    "lastmod": "2026-12-30"
   },
   "https://www.yacht-urlaub.net/toerns/familien/": {
     "hash": "4b8b1ff3179d7da2",
