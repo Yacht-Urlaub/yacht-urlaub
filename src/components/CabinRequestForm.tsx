@@ -4,7 +4,7 @@ import { Link } from '../router'
 import { useLang, MAIL } from '../i18n'
 import { sendForm } from '../lib/sendForm'
 import RecaptchaHinweis from './RecaptchaHinweis'
-import { TRIP_OPTIONS } from '../data/cabinOffers'
+import { CABIN_OFFERS, TRIP_OPTIONS, isPast } from '../data/cabinOffers'
 
 /**
  * Anfrageformular fuer Kojen und Kabinen (Uebersicht /kabinen und Toernseiten). Der Formularname "kabinen-buchung" bleibt
@@ -87,7 +87,7 @@ export default function CabinRequestForm({ reise, onReise }: { reise: string; on
           <label htmlFor="kab-reise">{s.trip}</label>
           <select id="kab-reise" required name="reise" value={reise} onChange={e => onReise(e.target.value)}>
             <option value="">{s.choose}</option>
-            {Object.values(TRIP_OPTIONS[lang]).map(o => <option key={o} value={o}>{o}</option>)}
+            {Object.entries(TRIP_OPTIONS[lang]).filter(([id]) => !(id in CABIN_OFFERS && isPast(CABIN_OFFERS[id as keyof typeof CABIN_OFFERS]))).map(([, o]) => <option key={o} value={o}>{o}</option>)}
           </select>
         </div>
         <div>

@@ -4,6 +4,7 @@ import { Link } from '../router'
 import { WhatsAppIcon } from './Icons'
 import Lightbox, { type LightboxState } from './Lightbox'
 import { CABIN_OFFERS } from '../data/cabinOffers'
+import { cabinPrice, seatsText, usdApprox } from '../lib/cabinTrip'
 import { eurDe, eurEn } from '../lib/productSchema'
 
 // Kojen-Angebot British Virgin Islands — Februar/März 2027. Einmaliges
@@ -117,7 +118,7 @@ const t = {
     perCabin: 'pro Koje (pro Person)',
     intro: 'Mit dem Katamaran ab Tortola durch die British Virgin Islands: Schnorcheln am Wrack der RMS Rhone, die Granitfelsen von The Baths auf Virgin Gorda, Hummer und endlose Strände auf Anegada, Sundowner auf Marina Cay und Painkiller an der White Bay auf Jost Van Dyke. Kurze Etappen, türkises Wasser und konstanter Passatwind, während bei uns noch Winter ist. Gebucht wird die einzelne Koje – ideal für Alleinreisende, Paare und kleine Gruppen.',
     skipperName: 'Dein Skipper: Manuel', skipperText: 'führt die Yacht und begleitet dich die ganze Reise.',
-    priceLabel: 'Preis pro Koje (pro Person)', priceOld: 'statt € 2.910,–', pricePP: 'Doppelkabine zu zweit: € 4.660,–',
+    priceLabel: 'Preis pro Koje (pro Person)', priceOld: `statt ${cabinPrice(CABIN_OFFERS.bvi.oldPrice ?? 0, 'de')}`, pricePP: `Doppelkabine zu zweit: ${cabinPrice(CABIN_OFFERS.bvi.price * 2, 'de')}`,
     minHint: 'Die Reise findet ab 6 Teilnehmern statt.',
     checkin: 'Check-in', checkinVal: 'Sa, 27.02.2027 ab 17:00',
     checkout: 'Check-out', checkoutVal: 'Di, 09.03.2027 bis 10:00',
@@ -158,10 +159,10 @@ const t = {
     heroAlt: 'Catamaran Bali 4.2 seen from above',
     badgeDate: '27 Feb–9 Mar 2027', badgeCabins: '4 double cabins',
     close: 'Close details', show: 'Show details',
-    perCabin: 'per berth (per person)',
+    perCabin: `per person (about ${usdApprox(CABIN_OFFERS.bvi.price)})`,
     intro: "Sail by catamaran from Tortola through the British Virgin Islands: snorkelling at the wreck of the RMS Rhone, the granite boulders of the Baths on Virgin Gorda, lobster and endless beaches on Anegada, sundowners on Marina Cay and a Painkiller at White Bay on Jost Van Dyke. Short legs, turquoise water and a steady trade wind, while it's still winter back home. You book a single berth — ideal for solo travellers, couples and small groups.",
     skipperName: 'Your skipper: Manuel', skipperText: 'sails the yacht and accompanies you for the whole trip.',
-    priceLabel: 'Price per berth (per person)', priceOld: 'instead of € 2,910.–', pricePP: 'Double cabin for two: € 4,660.–',
+    priceLabel: 'Price per berth (per person)', priceOld: `was ${cabinPrice(CABIN_OFFERS.bvi.oldPrice ?? 0, 'en')}`, pricePP: `About ${usdApprox(CABIN_OFFERS.bvi.price)}, flights not included. Double cabin for two: ${cabinPrice(CABIN_OFFERS.bvi.price * 2, 'en')}`,
     minHint: 'This trip runs with a minimum of 6 participants.',
     checkin: 'Check-in', checkinVal: 'Sat, 27 Feb 2027 from 17:00',
     checkout: 'Check-out', checkoutVal: 'Tue, 9 Mar 2027 until 10:00',
@@ -203,9 +204,6 @@ const factLabel = { fontSize: '0.72rem', color: 'var(--gray)', textTransform: 'u
 const factValue = { fontSize: '1rem', fontWeight: 700, color: 'var(--navy)' }
 const h2Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.4rem', fontWeight: 700, color: 'var(--navy)', margin: 0 }
 
-const PLAETZE = 8 // Gästeplätze (Skipper hat eigene Kabine)
-const GEBUCHT = 0 // Buchungsstand: Anzahl gebuchter Plätze
-const MIN_TEILNEHMER = 6 // Reise findet ab dieser Teilnehmerzahl fix statt
 
 export default function BviOffer({ onRequest }: { onRequest: () => void }) {
   const lang = useLang()
@@ -215,13 +213,6 @@ export default function BviOffer({ onRequest }: { onRequest: () => void }) {
   const openLightbox = (images: LightboxState['images'], index: number) => setLightbox({ images, index })
   const lightboxPrev = () => setLightbox(s => s && { ...s, index: (s.index - 1 + s.images.length) % s.images.length })
   const lightboxNext = () => setLightbox(s => s && { ...s, index: (s.index + 1) % s.images.length })
-  const bookedPct = (GEBUCHT / PLAETZE) * 100
-  const minMarkerPct = (MIN_TEILNEHMER / PLAETZE) * 100
-  const bookedLabel = lang === 'en' ? `${GEBUCHT}/${PLAETZE} booked` : `${GEBUCHT}/${PLAETZE} gebucht`
-  const freeLabel = GEBUCHT >= PLAETZE
-    ? (lang === 'en' ? 'fully booked' : 'ausgebucht')
-    : (lang === 'en' ? `${PLAETZE - GEBUCHT} spots left` : `noch ${PLAETZE - GEBUCHT} frei`)
-  const minMarkerLabel = lang === 'en' ? `guaranteed from ${MIN_TEILNEHMER}` : `ab ${MIN_TEILNEHMER} fix`
 
   return (
     <div style={{ maxWidth: '980px', margin: '0 auto 3rem' }}>
@@ -250,25 +241,18 @@ export default function BviOffer({ onRequest }: { onRequest: () => void }) {
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', fontSize: '0.82rem', fontWeight: 600, color: '#3d4a5c' }}>
             <span style={{ padding: '4px 11px', borderRadius: '999px', background: 'var(--gray-light)' }}>{s.badgeDate}</span>
-            <span style={{ padding: '4px 11px', borderRadius: '999px', background: 'var(--gray-light)' }}>Katamaran Bali 4.2</span>
+            <span style={{ padding: '4px 11px', borderRadius: '999px', background: 'var(--gray-light)' }}>{lang === 'en' ? 'Bali 4.2 catamaran' : 'Katamaran Bali 4.2'}</span>
             <span style={{ padding: '4px 11px', borderRadius: '999px', background: 'var(--gray-light)' }}>{s.badgeCabins}</span>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem 0.9rem', marginTop: '1.25rem' }}>
-            <div style={{ position: 'relative', width: '240px', maxWidth: '100%', height: '10px', borderRadius: '999px', background: '#e8ecf3' }}>
-              <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${bookedPct}%`, borderRadius: '999px', background: 'var(--blue)' }} />
-              <div style={{ position: 'absolute', left: `${minMarkerPct}%`, top: '-5px', bottom: '-5px', width: '2px', background: 'var(--gold)' }} />
-              <span style={{ position: 'absolute', left: `${minMarkerPct}%`, top: '-19px', transform: 'translateX(-50%)', fontSize: '0.69rem', fontWeight: 700, color: '#8a6d00', whiteSpace: 'nowrap' }}>
-                {minMarkerLabel}
-              </span>
-            </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem 0.9rem', marginTop: '0.25rem' }}>
             <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#3d4a5c' }}>
-              <strong style={{ color: 'var(--blue)' }}>{bookedLabel}</strong> · {freeLabel}
+              {seatsText(CABIN_OFFERS.bvi, lang)}
             </span>
           </div>
         </div>
         <div className="bvi-header-price" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', textAlign: 'right' }}>
-          <span style={{ fontSize: '0.8rem', color: '#9aa1ac', textDecoration: 'line-through' }}>€ 2.910,–</span>
-          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{eurDe(CABIN_OFFERS.bvi.price)}</span>
+          <span style={{ fontSize: '0.8rem', color: '#9aa1ac', textDecoration: 'line-through' }}>{cabinPrice(CABIN_OFFERS.bvi.oldPrice ?? 0, lang)}</span>
+          <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.7rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{cabinPrice(CABIN_OFFERS.bvi.price, lang)}</span>
           <span style={{ fontSize: '0.75rem', color: 'var(--gray)' }}>{s.perCabin}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--blue)' }}>
             {open ? s.close : s.show}
@@ -310,7 +294,7 @@ export default function BviOffer({ onRequest }: { onRequest: () => void }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <span style={{ fontSize: '0.85rem', color: 'var(--gray)' }}>{s.priceLabel}</span>
                 <span style={{ fontSize: '1rem', color: '#9aa1ac', textDecoration: 'line-through' }}>{s.priceOld}</span>
-                <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{eurDe(CABIN_OFFERS.bvi.price)}</span>
+                <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.3rem', fontWeight: 800, lineHeight: 1, color: 'var(--navy)' }}>{cabinPrice(CABIN_OFFERS.bvi.price, lang)}</span>
                 <span style={{ fontSize: '0.88rem', color: '#3d4a5c' }}>{s.pricePP}</span>
               </div>
               <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', padding: '0.7rem 0.85rem', borderRadius: '6px', background: '#fbf4d6', fontSize: '0.85rem', lineHeight: 1.4, color: '#5a4a10' }}>
