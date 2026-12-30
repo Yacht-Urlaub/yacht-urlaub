@@ -63,8 +63,12 @@ export const freeSeats = (o: CabinOffer): number => (o.soldOut ? 0 : Math.max(0,
 export const perPerson = (o: CabinOffer): number => (o.unit === 'cabin' ? o.price / 2 : o.price)
 /** Toern hat schon begonnen (Ortszeit des Besuchers) */
 export const isPast = (o: CabinOffer): boolean => o.from <= new Date().toLocaleDateString('sv-SE')
+/** Alle Plaetze vergeben */
+export const isFull = (o: CabinOffer): boolean => !!o.soldOut || (o.unit === 'berth' && freeSeats(o) === 0)
+/** Termin noch buchbar: sonst zeigen Toernseite und Karte weder Termin noch Preis */
+export const isOpen = (o: CabinOffer): boolean => !isPast(o) && !isFull(o)
 const byDate = (a: CabinOffer, b: CabinOffer) => a.from.localeCompare(b.from)
 /** Buchbare Toerns nach Datum; vergangene fallen automatisch heraus */
-export const bookableOffers = (): CabinOffer[] => Object.values(CABIN_OFFERS).filter(o => !o.soldOut && !isPast(o)).sort(byDate)
+export const bookableOffers = (): CabinOffer[] => Object.values(CABIN_OFFERS).filter(isOpen).sort(byDate)
 /** Ausgebuchte, noch nicht begonnene Toerns */
-export const soldOutOffers = (): CabinOffer[] => Object.values(CABIN_OFFERS).filter(o => o.soldOut && !isPast(o)).sort(byDate)
+export const soldOutOffers = (): CabinOffer[] => Object.values(CABIN_OFFERS).filter(o => isFull(o) && !isPast(o)).sort(byDate)

@@ -6,6 +6,7 @@
  */
 import { CABIN_OFFERS, offerDates } from '../cabinOffers'
 import { cabinPrice, usdApprox as usd } from '../../lib/cabinTrip'
+import { FAQ_COMMON } from './faqCommon'
 import type { CabinTrip } from './types'
 
 const O = CABIN_OFFERS.dubrovnik
@@ -22,12 +23,12 @@ export const dubrovnikTrip: CabinTrip = {
   offer: O,
   option: 'dubrovnik',
   path: { de: '/kabinen/dubrovnik', en: '/en/cabin-offers/dubrovnik' },
-  anchor: 'dubrovnik',
   hero: { src: `${G}dubrovnik-festung-lovrijenac-1400.webp`, small: `${G}dubrovnik-festung-lovrijenac-800.webp`, w: 1400, h: 933, og: `${G}g-dubrovnik-lovrijenac-1200x675.jpg` },
   cardImg: `${G}dubrovnik-festung-lovrijenac-800.webp`,
-  layout: `${Y}grundriss.webp`,
-  map: `${Y}routenkarte.svg`,
-  skipperImg: `${Y}skipper-manuel.webp`,
+  layout: { src: `${Y}grundriss.webp`, w: 418, h: 800 },
+  map: { src: `${Y}routenkarte.svg`, w: 1000, h: 561 },
+  skipperImg: { src: `${Y}skipper-manuel.webp`, w: 133, h: 185 },
+  area: { de: 'Kroatien', en: 'Croatia' },
   schemaImages: [KORCULA, `${G}g-dubrovnik-lovrijenac.webp`, `${Y}hero.webp`],
   related: {
     de: [['/kabinen', 'Alle Törns zum Mitsegeln'], ['/destinationen/kroatien', 'Segelrevier Kroatien'], ['/toerns/einsteiger', 'Segeln für Einsteiger']],
@@ -37,6 +38,7 @@ export const dubrovnikTrip: CabinTrip = {
     de: {
       seoTitle: `Mitsegeln ab Dubrovnik: Segeltörn Kroatien ${year}`,
       seoDesc: `Segeltörn ab Dubrovnik zum Mitsegeln: ${dates.de} auf dem Katamaran mit Skipper, ${O.price.toLocaleString('de-DE')} € pro Koje. Elaphiten, Korčula und Mljet.`,
+      closed: { seoTitle: 'Mitsegeln ab Dubrovnik: Segeltörn in Kroatien', seoDesc: 'Segeltörn ab Dubrovnik zum Mitsegeln: auf dem Katamaran mit Skipper zu Elaphiten, Korčula und Mljet. Der nächste Termin ist in Planung.', waMsg: 'Hallo! Ich möchte ab Dubrovnik mitsegeln. Wann ist der nächste Termin?' },
       h1: 'Mitsegeln ab Dubrovnik: 7 Nächte Segeltörn in Kroatien',
       tag: 'Mitsegeln · Kroatien',
       cardTitle: 'Mitsegeln ab Dubrovnik: Elaphiten, Korčula und Mljet',
@@ -47,7 +49,8 @@ export const dubrovnikTrip: CabinTrip = {
       intro: 'Mit dem Katamaran ab Dubrovnik durch die süddalmatinische Inselwelt: die Altstadt vom Wasser aus, die Elaphiten mit Blue Cave und Sandstrand auf Lopud, die Austern von Ston, das mittelalterliche Korčula und der Nationalpark Mljet mit seinen Salzseen. Kurze Etappen, ruhige Buchten und Frühsommer-Wetter im Juni. Gebucht wird die einzelne Koje, ideal für Alleinreisende, Paare und kleine Gruppen.',
       skipperName: 'Dein Skipper: Manuel', skipperText: 'führt die Yacht und begleitet dich die ganze Reise.',
       yachtName: 'Katamaran Bali 4.1', nights: '7 Nächte', cabins: '4 Doppelkabinen, davon 3 für Gäste',
-      facts: [['Check-in', 'Sa, 05.06.2027 ab 17:00'], ['Check-out', 'Sa, 12.06.2027 bis 09:00'], ['Hafen', 'ACI Marina Dubrovnik, Komolac'], ['Yacht', 'Bali 4.1, 4 Doppelkabinen, davon 3 für Gäste'], ['Kaution', '€ 500,–, wird nach der Reise rückerstattet']],
+      dateFacts: [['Check-in', 'Sa, 05.06.2027 ab 17:00'], ['Check-out', 'Sa, 12.06.2027 bis 09:00']],
+      facts: [['Hafen', 'ACI Marina Dubrovnik, Komolac'], ['Yacht', 'Bali 4.1, 4 Doppelkabinen, davon 3 für Gäste'], ['Kaution', '€ 500,–, wird nach der Reise rückerstattet']],
       gallery: [
         { src: KORCULA, small: `${G}korcula-altstadt-576.webp`, w: 1400, h: 1750, alt: 'Altstadt von Korčula von oben' },
         { src: `${G}g-mljet-klosterinsel.webp`, small: `${G}g-mljet-klosterinsel-640.webp`, w: 1100, h: 619, alt: 'Klosterinsel St. Maria im Großen See, Nationalpark Mljet' },
@@ -99,17 +102,14 @@ export const dubrovnikTrip: CabinTrip = {
         ['Nationalpark Mljet', 'Der Eintritt (Salzseen, Klosterinsel St. Maria) wird vor Ort in Polače bezahlt und kommt aus der Bordkasse.'],
         ['Gepäck', 'Weiche Reisetasche statt Hartschalenkoffer. Badeschuhe gegen Seeigel, Schnorchelbrille und Sonnenschutz einpacken.'],
       ],
-      reviewNames: ['Markus und Alexandra', 'Stefanie', 'Alexandra'],
+      reviewNames: ['Markus und Alexandra', 'Stefanie', 'Alexandra'], reviewsSub: 'Echte Google-Rezensionen zu Törns in Kroatien, im Original-Wortlaut.',
       faqH: 'Häufige Fragen zum Mitsegeln ab Dubrovnik',
       faq: [
         ['Was passiert, wenn die Mindestteilnehmerzahl nicht erreicht wird?', `Dieser Törn findet ab ${O.minGuests} Teilnehmern statt. Kommen nicht genug zusammen, sagen wir spätestens 4 Wochen vor Reisebeginn ab. Du bekommst dann alle an uns geleisteten Zahlungen zurück. Buch deinen Flug am besten erst, wenn wir die Reisedurchführung bestätigen.`],
-        ['Kann ich allein buchen und die Kabine teilen?', `Ja. Du buchst eine einzelne Koje und teilst dir die Doppelkabine mit einem anderen Gast. Die Koje kostet ${de(O.price)}.`],
-        ['Kann ich eine Kabine für mich allein haben?', `Ja. Für die Einzelnutzung einer Doppelkabine beträgt der Aufpreis 100 %, du zahlst also beide Plätze. Das sind ${de(O.price * 2)}.`],
+        ['Kann ich allein buchen und die Kabine teilen?', `Ja. Du buchst eine einzelne Koje und teilst dir die Doppelkabine mit einem anderen Gast. Die Koje kostet ${de(O.price)}.`, true],
+        ['Kann ich eine Kabine für mich allein haben?', `Ja. Für die Einzelnutzung einer Doppelkabine beträgt der Aufpreis 100 %, du zahlst also beide Plätze. Das sind ${de(O.price * 2)}.`, true],
         [`Warum gibt es nur ${O.seats} Plätze bei 4 Doppelkabinen?`, 'Eine Kabine belegt dein Skipper. Für Gäste bleiben drei Doppelkabinen.'],
-        ['Wie viel kommt in die Bordkasse?', 'Wir schätzen € 250,– bis € 600,– pro Person und Woche, je nach persönlichen Bedürfnissen. Was dazugehört, liest du in unseren [allgemeinen FAQ](/faq#bordkassa).'],
-        ['Wie bezahle ich?', '25 % bei der Buchung, 25 % später und 50 % sechs Wochen vor Reiseantritt.'],
-        ['Was passiert, wenn ich storniere?', 'Bereits geleistete Zahlungen bleiben bei Yacht-Urlaub. Bei einer Stornierung innerhalb von 8 Wochen vor Reisebeginn gelten die Regeln unserer [AGB](/agb). Sagen wir den Törn ab, bekommst du deine Zahlungen zurück. Wir empfehlen eine Reiserücktrittsversicherung, frag uns bei der Buchung nach Angeboten.'],
-        ['Brauche ich einen Segelschein oder Erfahrung?', 'Nein, Vorkenntnisse sind nicht nötig. Der Skipper führt die Yacht.'],
+        FAQ_COMMON.de.kitty, FAQ_COMMON.de.pay, FAQ_COMMON.de.cancel, FAQ_COMMON.de.licence,
       ],
       closing: ['4 Doppelkabinen, davon 3 für Gäste', dates.de, `${de(O.price)} pro Koje`],
       waMsg: `Hallo! Ich interessiere mich für das Mitsegeln ab Dubrovnik (${dates.de}) und hätte dazu noch eine Frage.`,
@@ -119,6 +119,7 @@ export const dubrovnikTrip: CabinTrip = {
     en: {
       seoTitle: `Cabin Charter Croatia: Dubrovnik ${year} | Yacht-Holiday`,
       seoDesc: `Book a berth on a skippered catamaran: 7-night sailing trip from Dubrovnik, ${dates.en}, ${en(O.price)} (about ${usd(O.price)}) per person. Korčula, Mljet and more.`,
+      closed: { seoTitle: 'Cabin Charter Croatia from Dubrovnik | Yacht-Holiday', seoDesc: 'Book a berth on a skippered catamaran and sail from Dubrovnik to the Elaphiti Islands, Korčula and Mljet. Next dates being planned.', waMsg: 'Hi! I would like to join a sailing trip from Dubrovnik. When is the next date?' },
       h1: 'Cabin charter in Croatia: a 7-night sailing trip from Dubrovnik',
       tag: 'Cabin charter · Croatia',
       cardTitle: 'Sail from Dubrovnik: Elaphiti Islands, Korčula and Mljet',
@@ -129,7 +130,8 @@ export const dubrovnikTrip: CabinTrip = {
       intro: 'You leave Dubrovnik by catamaran and see the old town the way sailors always have: from the water. Then come the Elaphiti Islands with the Blue Cave and a sandy beach on Lopud, fresh oysters in Ston, the medieval town of Korčula and the salt lakes of Mljet National Park. Expect short sailing days, calm bays and warm early-summer weather in June. You book a single berth, which makes this trip ideal for solo travelers, couples and small groups.',
       skipperName: 'Your skipper: Manuel', skipperText: 'sails the yacht and is on board with you for the whole trip.',
       yachtName: 'Bali 4.1 catamaran', nights: '7 nights', cabins: '4 double cabins, 3 of them for guests',
-      facts: [['Check-in', 'Sat, June 5, 2027, from 5 pm'], ['Check-out', 'Sat, June 12, 2027, by 9 am'], ['Marina', 'ACI Marina Dubrovnik, Komolac'], ['Yacht', 'Bali 4.1, 4 double cabins, 3 of them for guests'], ['Security deposit', '€500, refunded after the trip']],
+      dateFacts: [['Check-in', 'Sat, June 5, 2027, from 5 pm'], ['Check-out', 'Sat, June 12, 2027, by 9 am']],
+      facts: [['Marina', 'ACI Marina Dubrovnik, Komolac'], ['Yacht', 'Bali 4.1, 4 double cabins, 3 of them for guests'], ['Security deposit', '€500, refunded after the trip']],
       gallery: [
         { src: KORCULA, small: `${G}korcula-altstadt-576.webp`, w: 1400, h: 1750, alt: 'The old town of Korčula seen from above' },
         { src: `${G}g-mljet-klosterinsel.webp`, small: `${G}g-mljet-klosterinsel-640.webp`, w: 1100, h: 619, alt: "St. Mary's monastery island in the Great Lake, Mljet National Park" },
@@ -181,17 +183,14 @@ export const dubrovnikTrip: CabinTrip = {
         ['Mljet National Park', "The entrance fee (salt lakes, St. Mary's monastery island) is paid in Polače and comes out of the onboard kitty."],
         ['Luggage', 'Pack a soft bag rather than a hard-shell suitcase. Bring water shoes, a snorkel mask and sunscreen.'],
       ],
-      reviewNames: ['Markus und Alexandra', 'Stefanie', 'Alexandra'],
+      reviewNames: ['Markus und Alexandra', 'Stefanie', 'Alexandra'], reviewsSub: 'Real Google reviews of trips in Croatia, translated from the German originals.',
       faqH: 'FAQ: joining the sailing trip from Dubrovnik',
       faq: [
         ['What happens if not enough people sign up?', `This trip goes ahead with at least ${O.minGuests} guests. If there are not enough bookings, we cancel no later than 4 weeks before departure, and you get back everything you have paid us. It is best to book your flight only once we have confirmed that the trip will go ahead.`],
-        ['Can I book on my own and share a cabin?', `Yes. You book a single berth and share the double cabin with another guest. The berth costs ${en(O.price)} (about ${usd(O.price)}), flights not included.`],
-        ['Can I have a cabin to myself?', `Yes. The surcharge for single use of a double cabin is 100%, so you pay for both berths. That comes to ${en(O.price * 2)} (about ${usd(O.price * 2)}).`],
+        ['Can I book on my own and share a cabin?', `Yes. You book a single berth and share the double cabin with another guest. The berth costs ${en(O.price)} (about ${usd(O.price)}), flights not included.`, true],
+        ['Can I have a cabin to myself?', `Yes. The surcharge for single use of a double cabin is 100%, so you pay for both berths. That comes to ${en(O.price * 2)} (about ${usd(O.price * 2)}).`, true],
         [`Why are there only ${O.seats} places in 4 double cabins?`, 'Your skipper uses one cabin. That leaves three double cabins for guests.'],
-        ['How much goes into the onboard kitty?', `We estimate €250 to €600 (about ${usd(250)} to ${usd(600)}) per person and week, depending on personal needs. Our [general FAQ](/en/faq#bordkassa) explains what it covers.`],
-        ['How do I pay?', '25% when you book, 25% later and 50% six weeks before departure.'],
-        ['What happens if I cancel?', 'Payments already made stay with Yacht-Holiday. If you cancel within 8 weeks of departure, the rules in our [terms and conditions](/en/terms) apply. If we cancel the trip, you get your payments back. We recommend travel cancellation insurance; ask us about options when you book.'],
-        ['Do I need a sailing license or experience?', 'No, you need no previous experience. The skipper sails the yacht.'],
+        FAQ_COMMON.en.kitty, FAQ_COMMON.en.pay, FAQ_COMMON.en.cancel, FAQ_COMMON.en.licence,
       ],
       closing: ['4 double cabins, 3 of them for guests', dates.en, `${en(O.price)} per berth`],
       waMsg: `Hi! I'm interested in the sailing trip from Dubrovnik (${dates.en}) and have a question.`,

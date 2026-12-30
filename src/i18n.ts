@@ -130,6 +130,8 @@ export const routePairs: [de: string, en: string][] = [
   ['/packages/karibik-grenadinen', '/en/cruises/caribbean-grenadines'],
   ['/kabinen', '/en/cabin-offers'],
   ['/kabinen/dubrovnik', '/en/cabin-offers/dubrovnik'],
+  ['/kabinen/karibik-bvi', '/en/cabin-offers/british-virgin-islands'],
+  ['/kabinen/phuket', '/en/cabin-offers/phuket'],
   ['/urlaubsplaner', '/en/holiday-planner'],
   ['/buchen', '/en/book-now'],
   ['/toernberichte', '/en/trip-reports'],

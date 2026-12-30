@@ -18,10 +18,11 @@ const T = {
   },
 }
 
-export default function CabinWishForm() {
+/** area: vorausgewaehltes Revier (Toernseiten ohne buchbaren Termin) */
+export default function CabinWishForm({ area }: { area?: string }) {
   const lang = useLang()
   const s = T[lang]
-  const [f, setF] = useState({ revier: s.areas[0], zeitraum: '', personen: '1', email: '' })
+  const [f, setF] = useState({ revier: area && s.areas.includes(area) ? area : s.areas[0], zeitraum: '', personen: '1', email: '' })
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
   const set = (k: keyof typeof f, v: string) => setF(o => ({ ...o, [k]: v }))
 

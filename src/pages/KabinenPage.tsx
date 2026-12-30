@@ -1,18 +1,17 @@
 import { useState } from 'react'
-import { useLocation } from 'react-router-dom'
 import { Link } from '../router'
 import SEO from '../components/SEO'
 import HeroImage from '../components/HeroImage'
 import RichText from '../components/RichText'
 import CabinRequestForm from '../components/CabinRequestForm'
 import CabinWishForm from '../components/CabinWishForm'
-import PhuketOffer from '../components/PhuketOffer'
-import BviOffer from '../components/BviOffer'
 import CabinTripCard from '../components/CabinTripCard'
 import { useLang } from '../i18n'
+import { bviTrip } from '../data/cabinTrips/karibikBvi'
 import { dubrovnikTrip } from '../data/cabinTrips/dubrovnik'
+import { phuketTrip } from '../data/cabinTrips/phuket'
 import { OVERVIEW } from '../data/cabinTrips/overview'
-import { CABIN_OFFERS, TRIP_OPTIONS, bookableOffers, isPast, offerDates, perPerson, soldOutOffers } from '../data/cabinOffers'
+import { TRIP_OPTIONS, bookableOffers, offerDates, perPerson, soldOutOffers } from '../data/cabinOffers'
 import { cabinPrice, seatsText, usdApprox } from '../lib/cabinTrip'
 import { plainText } from '../lib/plainText'
 import '../styles/cabin-trip.css'
@@ -26,7 +25,6 @@ export default function KabinenPage() {
   const lang = useLang()
   const en = lang === 'en'
   const s = OVERVIEW[lang]
-  const { hash } = useLocation()
   const [reise, setReise] = useState('')
   const offers = bookableOffers()
   const soldOut = soldOutOffers()
@@ -94,17 +92,12 @@ export default function KabinenPage() {
         </div>
       </section>
 
-      {/* key: beim Klick auf "Zum Törn" (#phuket, #bvi) wird die Karte aufgeklappt neu aufgebaut */}
-      <section id="phuket" style={{ scrollMarginTop: '96px' }}>
-        {!isPast(CABIN_OFFERS.phuket) && <div className="container"><PhuketOffer key={String(hash === '#phuket')} onRequest={() => setReise(TRIP_OPTIONS[lang].phuket)} /></div>}
-      </section>
-      <section id="bvi" style={{ scrollMarginTop: '96px' }}>
-        {!isPast(CABIN_OFFERS.bvi) && <div className="container"><BviOffer key={String(hash === '#bvi')} onRequest={() => setReise(TRIP_OPTIONS[lang].bvi)} /></div>}
-      </section>
-      {/* Der Anker #dubrovnik muss bleiben (Google Ads) */}
-      <section id="dubrovnik" style={{ scrollMarginTop: '96px' }}>
-        <div className="container"><CabinTripCard trip={dubrovnikTrip} onRequest={() => setReise(TRIP_OPTIONS[lang].dubrovnik)} /></div>
-      </section>
+      {/* Die Anker muessen bleiben (#dubrovnik: Google Ads); die Karten bleiben auch nach dem Termin stehen */}
+      {([['phuket', phuketTrip], ['bvi', bviTrip], ['dubrovnik', dubrovnikTrip]] as const).map(([id, trip]) => (
+        <section key={id} id={id} style={{ scrollMarginTop: '96px' }}>
+          <div className="container"><CabinTripCard trip={trip} onRequest={() => setReise(TRIP_OPTIONS[lang][id])} /></div>
+        </section>
+      ))}
 
       <section className="ct ct-sec ct-grey">
         <div className="container">

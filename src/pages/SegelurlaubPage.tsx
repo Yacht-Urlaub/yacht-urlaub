@@ -134,10 +134,10 @@ const T = {
         },
         {
           id: 'thailand', title: 'Segelurlaub in Thailand',
-          text: 'Phuket und Koh Chang: Segeln in der Andamanensee und im Golf von Thailand, zum Beispiel mit unseren Kabinen-Angeboten.',
+          text: 'Phuket und Koh Chang: Segeln in der Andamanensee und im Golf von Thailand, zum Beispiel beim Mitsegeln auf einem Katamaran mit Skipper.',
           link: [
             { to: '/destinationen/thailand', label: 'Revier Thailand' },
-            { to: '/kabinen', label: 'Kabinen-Angebote' },
+            { to: '/kabinen/phuket', label: 'Mitsegeln ab Phuket' },
           ],
         },
       ],
@@ -174,7 +174,7 @@ const T = {
         { title: 'Für Freunde', text: 'Gemeinsam segeln, baden und feiern.', link: [{ to: '/toerns/freunde', label: 'Freunde-Törns' }], img: '/images/toerns/card-freunde.webp', alt: 'Segelurlaub mit Freunden auf dem Vordeck' },
         { title: 'Segelurlaub mit Familie', text: 'Ein Abenteuer, das Kinder staunen und Eltern durchatmen lässt.', link: [{ to: '/toerns/familien', label: 'Familien-Törns' }], img: '/images/toerns/card-familien.webp', alt: 'Segelurlaub mit Familie: Eltern und Kinder an Bord' },
         { title: 'Luxury', text: 'Yachtcharter der Extraklasse mit Crew.', link: [{ to: '/toerns/luxury', label: 'Luxury-Törns' }], img: '/images/toerns/card-luxury.webp', alt: 'Luxus-Yachtreise auf einer Motoryacht' },
-        { title: 'Kabinen-Angebote', text: 'Einzelne Kabine buchen – ideal für Alleinreisende und Paare.', link: [{ to: '/kabinen', label: 'Kabinen-Angebote' }], img: '/images/kabinen/dubrovnik/doppelkabine.webp', alt: 'Doppelkabine auf einer Gemeinschaftsyacht für Kabinen-Angebote' },
+        { title: 'Mitsegeln', text: 'Einzelne Koje oder Kabine buchen, ideal für Alleinreisende und Paare.', link: [{ to: '/kabinen', label: 'Törns zum Mitsegeln' }], img: '/images/kabinen/dubrovnik/doppelkabine.webp', alt: 'Doppelkabine auf einer Gemeinschaftsyacht für Kabinen-Angebote' },
         { title: 'Yoga-Retreat', text: 'Yoga und Segeln: Entspannung an Bord und an Land.', link: [{ to: '/yoga', label: 'Yoga-Törn' }], img: '/images/yoga/Rebecca_Yoga_Bucht.jpg', pos: '50% 46%', alt: 'Yoga-Übung über einer Bucht mit Booten beim Yoga-Segeltörn' },
         { title: 'SailAway', text: 'Die Partyflotte für junge Gruppen.', link: [{ to: '/sailaway', label: 'SailAway Partyflotte' }] },
       ] as (Card & { img?: string; alt?: string; pos?: string })[],
@@ -324,10 +324,10 @@ const T = {
         },
         {
           id: 'thailand', title: 'Sailing holiday in Thailand',
-          text: 'Phuket and Koh Chang: sailing in the Andaman Sea and the Gulf of Thailand, for example with our cabin offers.',
+          text: 'Phuket and Koh Chang: sailing in the Andaman Sea and the Gulf of Thailand, for example by the cabin on a skippered catamaran.',
           link: [
             { to: '/en/destinations/thailand', label: 'Thailand' },
-            { to: '/en/cabin-offers', label: 'Cabin offers' },
+            { to: '/en/cabin-offers/phuket', label: 'Cabin charter from Phuket' },
           ],
         },
       ],
@@ -364,7 +364,7 @@ const T = {
         { title: 'For friends', text: 'Sail, swim and celebrate together.', link: [{ to: '/en/cruises/for-friends', label: 'Cruises for friends' }], img: '/images/toerns/card-freunde.webp', alt: 'Sailing holiday with friends on the foredeck' },
         { title: 'Sailing holiday with family', text: 'An adventure that amazes the kids and lets parents breathe out.', link: [{ to: '/en/cruises/for-families', label: 'Family cruises' }], img: '/images/toerns/card-familien.webp', alt: 'Sailing holiday with family: parents and children on board' },
         { title: 'Luxury', text: 'Premium yacht charter with crew.', link: [{ to: '/en/cruises/luxury', label: 'Luxury cruises' }], img: '/images/toerns/card-luxury.webp', alt: 'Luxury yacht trip on a motor yacht' },
-        { title: 'Cabin offers', text: 'Book a single cabin – ideal for solo travellers and couples.', link: [{ to: '/en/cabin-offers', label: 'Cabin offers' }], img: '/images/kabinen/dubrovnik/doppelkabine.webp', alt: 'Double cabin on a shared yacht for single cabin bookings' },
+        { title: 'Cabin charter', text: 'Book a single berth or cabin, ideal for solo travelers and couples.', link: [{ to: '/en/cabin-offers', label: 'Cabin charter trips' }], img: '/images/kabinen/dubrovnik/doppelkabine.webp', alt: 'Double cabin on a shared yacht for single cabin bookings' },
         { title: 'Yoga retreat', text: 'Yoga and sailing: relaxation on board and ashore.', link: [{ to: '/en/yoga', label: 'Yoga cruise' }], img: '/images/yoga/Rebecca_Yoga_Bucht.jpg', pos: '50% 46%', alt: 'Yoga pose above a bay with small boats on a yoga sailing cruise' },
       ] as (Card & { img?: string; alt?: string; pos?: string })[],
     },

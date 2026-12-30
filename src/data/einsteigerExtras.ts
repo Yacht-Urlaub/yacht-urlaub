@@ -47,8 +47,8 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
       {
         k: 'Kabine oder Koje einzeln buchbar',
         why: 'Ohne eigene Gruppe musst du nicht gleich eine ganze Yacht chartern.',
-        we: 'Ausgewählte Routen gibt es als Kojenreise: Du buchst einzelne Plätze in einer Kabine und segelst mit anderen Gästen. Aktuelle Termine findest du bei den Kabinen-Angeboten.',
-        link: { to: '/kabinen', label: 'Kabinen-Angebote »' },
+        we: 'Ausgewählte Routen gibt es als Kojenreise: Du buchst einzelne Plätze in einer Kabine und segelst mit anderen Gästen. Aktuelle Termine findest du bei den Törns zum Mitsegeln.',
+        link: { to: '/kabinen', label: 'Törns zum Mitsegeln »' },
       },
       {
         k: 'Ruhiges Revier, kurze Etappen',
@@ -121,7 +121,7 @@ export const einsteigerExtras: Record<'de' | 'en', EinsteigerExtras> = {
         k: 'Single cabin or berth bookable',
         why: 'Without a group of your own you do not have to charter a whole yacht.',
         we: 'Selected routes are available as berth trips: you book individual places in a cabin and sail with other guests. Current dates are listed under our cabin offers.',
-        link: { to: '/en/cabin-offers', label: 'Cabin offers »' },
+        link: { to: '/en/cabin-offers', label: 'Cabin charter trips »' },
       },
       {
         k: 'Calm area, short legs',

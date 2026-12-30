@@ -24,6 +24,7 @@ main.ct { padding-top: 72px; }
 .ct .ct-usd { font-size: 0.85rem; line-height: 1.4; margin-top: 0.25rem; }
 .ct-buy ul { list-style: none; margin: 0.9rem 0 1.1rem; display: grid; gap: 0.4rem; font-size: 0.95rem; color: var(--text); }
 .ct-buy li { display: flex; flex-wrap: wrap; gap: 0 0.35rem; }
+.ct .ct-closed { font-size: 1.3rem; font-weight: 700; color: var(--navy); line-height: 1.3; }
 .ct-cta { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.6rem; }
 .ct-cta .btn { padding: 13px 10px; white-space: nowrap; }
 .ct-wa { border: 1.5px solid #128c4a; color: #0b6b37; background: #fff; }
@@ -44,6 +45,9 @@ main.ct { padding-top: 72px; }
 .ct-gal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 2.25rem; }
 .ct-gal > *, .ct-gal video { aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; width: 100%; height: 100%; }
 .ct-gal video { object-fit: cover; background: var(--navy); }
+.ct-pic { position: relative; }
+.ct-pic small { position: absolute; right: 0; bottom: 0; background: rgba(7,27,47,0.75); color: #fff; font-size: 0.7rem; padding: 2px 7px; }
+.ct-pic small a { text-decoration: underline; }
 .ct-zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .ct-zoom img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -74,8 +78,12 @@ main.ct { padding-top: 72px; }
 .ct-yacht figcaption { font-size: 0.85rem; color: var(--gray); margin-top: 0.35rem; }
 .ct-equip { display: grid; grid-template-columns: 1fr auto; gap: 2rem; padding: 0.25rem 1.25rem 1.5rem; align-items: center; }
 .ct-equip img { width: 170px; height: auto; }
+.ct-equip img.wide { width: 320px; max-width: 100%; }
+.ct-model { margin-top: 0.6rem; }
+.ct-model a { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .ct-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2.5rem; }
+.ct-cols.ct-two { grid-template-columns: 1fr 1fr; }
 .ct ul.ct-dots, .ct ul.ct-yes, .ct ul.ct-no { list-style: none; display: grid; gap: 0.55rem; color: #44546a; font-size: 0.96rem; }
 .ct-dots li, .ct-yes li, .ct-no li { position: relative; padding-left: 1.5rem; line-height: 1.6; }
 .ct-dots li::before { content: ''; position: absolute; left: 0.3rem; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
@@ -182,7 +190,7 @@ main.ct { padding-top: 72px; }
   .ct-yacht figure, .ct-yacht figure:nth-child(-n+2) { grid-column: span 3; }
   .ct-yacht figure:first-child { grid-column: 1 / -1; }
   .ct-yacht figure:nth-child(2) .ct-zoom { aspect-ratio: 3 / 2; }
-  .ct-cols { grid-template-columns: 1fr; }
+  .ct-cols, .ct-cols.ct-two { grid-template-columns: 1fr; }
   /* Bewertungen am Handy seitlich wischen */
   .ct-rev { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
   .ct-rev figure { scroll-snap-align: start; padding: 1.1rem; }
@@ -211,6 +219,7 @@ main.ct { padding-top: 72px; }
   .ctc-buy b { order: 1; }
   .ctc-buy small { order: 2; margin: 0; }
   .ctc-buy s { order: 3; }
+  .ctc-buy .ctc-cabin { order: 3; grid-column: 1 / -1; }
   .ctc-buy .btn { order: 4; grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {

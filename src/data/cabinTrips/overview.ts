@@ -29,8 +29,8 @@ export const OVERVIEW: Record<'de' | 'en', {
     cols: ['Törn', 'Datum', 'Yacht', 'Preis pro Person', 'Freie Plätze'], more: 'Zum Törn', soldOut: 'Ausgebucht', none: 'Die nächsten Termine sind in Planung. Sag uns unten, wann und wo du segeln möchtest.',
     cabinNote: p => `bei 2 Personen, Kabine ${p}`,
     trips: {
-      phuket: { name: 'Phuket und Phang-Nga-Bucht', region: 'Thailand', yacht: 'Katamaran Saona 47', link: '/kabinen#phuket' },
-      bvi: { name: 'British Virgin Islands ab Tortola', region: 'Karibik', yacht: 'Katamaran Bali 4.2', link: '/kabinen#bvi' },
+      phuket: { name: 'Phuket und Phang-Nga-Bucht', region: 'Thailand', yacht: 'Katamaran Saona 47', link: '/kabinen/phuket' },
+      bvi: { name: 'British Virgin Islands ab Tortola', region: 'Karibik', yacht: 'Katamaran Bali 4.2', link: '/kabinen/karibik-bvi' },
       dubrovnik: { name: 'Dubrovnik, Korčula und Mljet', region: 'Kroatien', yacht: 'Katamaran Bali 4.1', link: '/kabinen/dubrovnik' },
       kohChang: { name: 'Koh Chang', region: 'Thailand', yacht: 'Katamaran Island Spirit 410' },
     },
@@ -52,7 +52,7 @@ export const OVERVIEW: Record<'de' | 'en', {
     formH: 'Koje oder Kabine anfragen', formSub: 'Unverbindlich: Reise auswählen, Name und E-Mail dazu, fertig.',
     faqH: 'Häufige Fragen zum Mitsegeln',
     faq: [
-      ['Findet mein Törn sicher statt?', 'Für Törns mit Kojenbuchung gibt es eine Mindestteilnehmerzahl, du findest sie beim jeweiligen Törn. Kommt sie nicht zustande, sagen wir spätestens 4 Wochen vor Reisebeginn ab und du bekommst alle an uns geleisteten Zahlungen zurück. Buch deinen Flug daher am besten erst nach unserer Bestätigung.'],
+      ['Findet mein Törn sicher statt?', 'Unsere Törns brauchen eine Mindestteilnehmerzahl. Kommt sie nicht zustande, sagen wir spätestens 4 Wochen vor Reisebeginn ab und du bekommst alle an uns geleisteten Zahlungen zurück. Buch deinen Flug daher am besten erst nach unserer Bestätigung.'],
       ['Muss ich meine Kabine teilen?', 'Buchst du eine einzelne Koje, teilst du die Doppelkabine mit einem anderen Gast. Möchtest du sie für dich allein, zahlst du beide Plätze, also 100 % Aufpreis. Bei Törns mit Kabinenpreis gehört die Kabine immer dir, egal ob ihr zu zweit kommt oder du allein reist.'],
       ['Welche Kosten kommen noch dazu?', 'Deine Anreise und die Bordkasse, aus der ihr gemeinsam zum Beispiel Lebensmittel und Hafengebühren bezahlt. Wir schätzen € 250,– bis € 600,– pro Person und Woche. Mehr dazu in den [FAQ zur Bordkassa](/faq#bordkassa).'],
       ['Wann muss ich bezahlen?', 'In drei Schritten: 25 % bei der Buchung, 25 % später und den Rest sechs Wochen vor Reiseantritt.'],
@@ -73,8 +73,8 @@ export const OVERVIEW: Record<'de' | 'en', {
     cols: ['Trip', 'Dates', 'Yacht', 'Price per person', 'Availability'], more: 'See the trip', soldOut: 'Fully booked', none: 'We are planning the next dates. Tell us below when and where you would like to sail.',
     cabinNote: p => `for 2 people, cabin ${p}`,
     trips: {
-      phuket: { name: 'Phuket and Phang Nga Bay', region: 'Thailand', yacht: 'Saona 47 catamaran', link: '/en/cabin-offers#phuket' },
-      bvi: { name: 'British Virgin Islands from Tortola', region: 'the Caribbean', yacht: 'Bali 4.2 catamaran', link: '/en/cabin-offers#bvi' },
+      phuket: { name: 'Phuket and Phang Nga Bay', region: 'Thailand', yacht: 'Saona 47 catamaran', link: '/en/cabin-offers/phuket' },
+      bvi: { name: 'British Virgin Islands from Tortola', region: 'the Caribbean', yacht: 'Bali 4.2 catamaran', link: '/en/cabin-offers/british-virgin-islands' },
       dubrovnik: { name: 'Dubrovnik, Korčula and Mljet', region: 'Croatia', yacht: 'Bali 4.1 catamaran', link: '/en/cabin-offers/dubrovnik' },
       kohChang: { name: 'Koh Chang', region: 'Thailand', yacht: 'Island Spirit 410 catamaran' },
     },
@@ -96,7 +96,7 @@ export const OVERVIEW: Record<'de' | 'en', {
     formH: 'Request a berth or cabin', formSub: 'No obligation: pick a trip, add your name and email, done.',
     faqH: 'Cabin charter FAQ',
     faq: [
-      ['Is my trip guaranteed to go ahead?', 'Trips booked by the berth need a minimum number of guests, which you will find with each trip. If we do not reach it, we cancel no later than 4 weeks before departure and refund everything you have paid us. So it is best to book your flights only after we have confirmed.'],
+      ['Is my trip guaranteed to go ahead?', 'Our trips need a minimum number of guests. If we do not reach it, we cancel no later than 4 weeks before departure and refund everything you have paid us. So it is best to book your flights only after we have confirmed.'],
       ['Do I have to share my cabin?', 'If you book a single berth, you share the double cabin with another guest. If you want it to yourself, you pay for both berths, a 100% surcharge. On trips priced per cabin, the cabin is always yours, whether you come as a couple or on your own.'],
       ['What other costs should I expect?', 'Your flights and the onboard kitty, which the group uses for things like groceries and mooring fees. We estimate €250 to €600 per person and week. Read more in our [FAQ on the onboard kitty](/en/faq#bordkassa).'],
       ['When do I pay?', 'In three steps: 25% when you book, 25% later and the rest six weeks before departure.'],

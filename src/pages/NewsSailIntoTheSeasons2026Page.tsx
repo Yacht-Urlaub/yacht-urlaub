@@ -61,7 +61,7 @@ const angebote = [
     facts: ['Katamaran Bali 4.2 mit Skipper Manuel', 'Start ab Tortola', 'The Baths, Anegada-Hummer, Painkiller an der White Bay'],
     old: '€ 2.910,–',
     price: eurDe(CABIN_OFFERS.bvi.price),
-    href: '/kabinen#bvi',
+    href: '/kabinen/karibik-bvi',
   },
 ]
 
