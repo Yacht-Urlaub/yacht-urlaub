@@ -19,7 +19,7 @@ export type HrTexts = {
   sideH: string; sideBtn: string; side: [string, string][]
   basesKick: string; basesH2: string; basesIntro: string; baseLabels: string[]; baseBtn: string; bases: HrBase[]
   routesKick: string; routesH2: string; routesIntro: string; tabsLabel: string; tabAll: [string, string]; zoomOut: string; mapTitle: string
-  legend: string[]; mapCap: string; mapWords: { autobahn: string; delfine: string; wrack: string; wrackTitle: string; arena: string; airport: string }
+  legend: string[]; mapCap: string; mapWords: { autobahn: string; delfine: string; wrack: string; wrackTitle: string; arena: string; airport: string; open: string }
   nights7: string; changeDay: string; loop: string; pkgFrom: string; alsoCabin: string; routeNote: string; askRoute: string
   routes: Record<HrRouteKey, HrRoute>
   expKick: string; expH2: string; expIntro: string; tiles: [string, string, string, string][]
@@ -138,12 +138,12 @@ export const DE: HrTexts = {
   ],
   routesKick: "Routenvorschläge · je 7 Nächte",
   routesH2: "Segeltörn Kroatien: vier Routen von Istrien bis Dubrovnik",
-  routesIntro: "Wähle eine Route, die Karte zoomt in das Revier. Die Routen sind ein Rahmen, kein Fahrplan: Dein Skipper passt die Etappen an Wind, Wetter und deine Wünsche an.",
+  routesIntro: "Wähle eine Route oder klicke auf einen Anker, die Karte zoomt in das Revier. Die Routen sind ein Rahmen, kein Fahrplan: Dein Skipper passt die Etappen an Wind, Wetter und deine Wünsche an.",
   tabsLabel: "Route wählen",
   tabAll: ["Übersicht","Alle vier Reviere"],
   zoomOut: "Gesamte Küste",
   mapTitle: "Revierkarte Kroatien mit den Routen ab Split, Krk, Zadar und Dubrovnik",
-  legend: ["Ausgangshafen","Zwischenstopp","Gewählte Route","Variante / Verlängerung","Autobahn","Flughafen"],
+  legend: ["Ausgangshafen (anklicken zum Zoomen)","Zwischenstopp","Gewählte Route","Variante / Verlängerung","Autobahn","Flughafen"],
   mapCap: "Schematische Revierkarte, nicht zur Navigation. Küstenlinie © OpenStreetMap-Mitwirkende. Grau: Nachbarländer, z. B. (BA) Bosnien und Herzegowina.",
   mapWords: {
     autobahn: "Autobahn",
@@ -152,6 +152,7 @@ export const DE: HrTexts = {
     wrackTitle: "Schiffswrack zum Schnorcheln",
     arena: "Amphitheater von Pula",
     airport: "Flughafen",
+    open: "Route anzeigen:",
   },
   nights7: "7 Nächte",
   changeDay: "Wechseltag Samstag",
@@ -491,12 +492,12 @@ export const EN: HrTexts = {
   ],
   routesKick: "Route suggestions · 7 nights each",
   routesH2: "Sailing cruise Croatia: four routes from Istria to Dubrovnik",
-  routesIntro: "Choose a route and the map zooms into the sailing area. The routes are a framework, not a timetable: your skipper adapts the legs to wind, weather and your wishes.",
+  routesIntro: "Choose a route or click an anchor and the map zooms into the sailing area. The routes are a framework, not a timetable: your skipper adapts the legs to wind, weather and your wishes.",
   tabsLabel: "Choose a route",
   tabAll: ["Overview","All four areas"],
   zoomOut: "Whole coast",
   mapTitle: "Map of Croatia’s sailing areas with the routes from Split, Krk, Zadar and Dubrovnik",
-  legend: ["Departure port","Stopover","Selected route","Variation / extension","Motorway","Airport"],
+  legend: ["Departure port (click to zoom)","Stopover","Selected route","Variation / extension","Motorway","Airport"],
   mapCap: "Schematic map, not for navigation. Coastline © OpenStreetMap contributors. Grey: neighbouring countries, e.g. (BA) Bosnia and Herzegovina.",
   mapWords: {
     autobahn: "Motorway",
@@ -505,6 +506,7 @@ export const EN: HrTexts = {
     wrackTitle: "Shipwreck for snorkelling",
     arena: "Amphitheatre of Pula",
     airport: "Airport",
+    open: "Show route:",
   },
   nights7: "7 nights",
   changeDay: "Changeover Saturday",

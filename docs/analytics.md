@@ -124,7 +124,8 @@ Seiten, u. a. Yoga), `kontakt` (Kontaktseite), `urlaubsplaner`,
 `partner-anfrage` (Reisebüro), `sailaway-anfrage`, `yachtmodell-anfrage`
 (Yachtmodell-Detailseiten), `porto-heli-buchung`, `tuerkei-anfrage` (Anfrage auf der
 Destination Türkei), `kroatien-anfrage` (Anfrage auf der Destination Kroatien),
-`kanaren-anfrage` (Anfrage auf der Destination Kanaren), `jci-sailing-anfrage`
+`kanaren-anfrage` (Anfrage auf der Destination Kanaren), `griechenland-anfrage` (Anfrage auf der
+Destination Griechenland), `jci-sailing-anfrage`
 (JCI-Landingpage `/jci-sailing`, nur EN; keine Feldinhalte, nur nach Einwilligung).
 
 `link_location`: `fab` = schwebender WhatsApp-Button, `side_contact` =
