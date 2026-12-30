@@ -258,7 +258,7 @@ Die Seite `/toerns/porto-heli` (EN `/cruises/porto-heli`,
 Manager: `PH_PRICES` (Freitag -> Yacht -> [Liste, nach Rabatt, Rabatt %];
 fehlt eine Yacht, ist die Woche belegt) und `PH_CONFIG.stand` (Preisstand)
 anpassen, danach den normalen Snapshot-Ablauf (siehe oben) laufen lassen und
-mit committen. Der Endpreis wird in `priceOf()` berechnet (Charter nach
+mit committen. Der Endpreis wird in `priceOf()` (`src/lib/portoHeliPrice.ts`) berechnet (Charter nach
 Rabatt + Nebenkosten + Skipper, dann "schoener" Preis: Ankerpreis X.490/X.990
 wenn hoechstens 100 EUR darunter oder 150 EUR darueber, sonst aufrunden auf
 ...50 oder ...90; Preis p. P. in `ppOf()`). Diese Rundungsregeln kommen aus
@@ -327,6 +327,13 @@ und `en.html` (Aufbau bewusst verschieden), interne Links dort als `href="@/pfad
 `src/data/bvi/prices.ts`** (Platzhalter `{{price:...}}`; EN in US-Dollar aus `src/data/exchangeRate.ts`, verbindlich bleibt Euro). Die Preise
 stammen 1:1 aus der Artefakt-Vorlage des Betreibers und werden nicht automatisch mit Planyo oder der Package-Seite
 abgeglichen. Das FAQ-Schema entsteht aus den `<details>` der HTML-Dateien. Kein Product-/Offer-Schema.
+
+## Griechenland-Seite (`/destinationen/griechenland`, EN `/destinations/greece`)
+
+Eigene Seite `src/pages/GriechenlandPage.tsx` (Aufbau wie Kroatien). Texte als Paare [DE, EN] in `src/data/griechenlandTexts.ts`,
+Karte in `src/data/griechenland-karte.ts` + `.svg`. **Package-Preise je Monat nur in `src/data/griechenlandPrices.ts`** (mit `stand`),
+Porto-Heli-Preise aus `src/lib/portoHeliPrice.ts` (gemeinsam mit der Porto-Heli-Seite, ändern sich also mit deren wöchentlichem
+Update; dann auch diese Seite neu prerendern). Die Wikimedia-Bildnachweise am Seitenende sind Lizenzpflicht. Kein Product-/Offer-Schema.
 
 ## JCI-Landingpage (`/jci-sailing`, nur Englisch)
 
