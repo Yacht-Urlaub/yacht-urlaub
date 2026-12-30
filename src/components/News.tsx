@@ -52,7 +52,7 @@ const offersEn: Offer[] = [
     title: 'DUBROVNIK, KORČULA & MLJET: YOUR BERTH ON A CATAMARAN',
     text: `June 5 to 12, 2027: seven nights with a skipper from Dubrovnik to the Elaphiti Islands, Ston, Korčula and Mljet. Book just your own berth for €${CABIN_OFFERS.dubrovnik.price.toLocaleString('en-US')} per person (about ${usdApprox(CABIN_OFFERS.dubrovnik.price)}), flights not included.`,
     cta: 'See the Dubrovnik offer',
-    href: '/en/cabin-offers#dubrovnik',
+    href: '/en/cabin-offers/dubrovnik',
   },
   // Nur auf der englischen Startseite (Vorgabe des Betreibers)
   {
@@ -95,7 +95,7 @@ const offersDe: Offer[] = [
     title: 'DUBROVNIK, KORČULA & MLJET: KOJE AUF DEM KATAMARAN',
     text: `5. bis 12. Juni 2027: sieben Nächte mit Skipper ab Dubrovnik zu den Elaphiten, nach Ston, Korčula und Mljet. Du buchst nur deine Koje, für ${eurDe(CABIN_OFFERS.dubrovnik.price).replace(' ', '\u00a0')} pro\u00a0Person.`,
     cta: 'Zum Dubrovnik-Angebot',
-    href: '/kabinen#dubrovnik',
+    href: '/kabinen/dubrovnik',
   },
 ]
 

@@ -38,6 +38,7 @@ const PackageDetailPage = lazy(() => import('./pages/PackageDetailPage'))
 const YachtModelleOverviewPage = lazy(() => import('./pages/yachtmodelle/Overview'))
 const YachtModellDetailPage = lazy(() => import('./pages/yachtmodelle/Detail'))
 const KabinenPage = lazy(() => import('./pages/KabinenPage'))
+const KabinenDubrovnikPage = lazy(() => import('./pages/KabinenDubrovnikPage'))
 const UrlaubsplanerPage = lazy(() => import('./pages/UrlaubsplanerPage'))
 const CrewPage = lazy(() => import('./pages/CrewPage'))
 const ReisebueroPage = lazy(() => import('./pages/ReisebueroPage'))
@@ -178,6 +179,7 @@ function AnimatedRoutes() {
           <Route path="/toernberichte" element={<ToernberichtePage />} />
           <Route path="/toernberichte/:slug" element={<ToernberichtDetailPage />} />
           <Route path="/kabinen" element={<KabinenPage />} />
+          <Route path="/kabinen/dubrovnik" element={<KabinenDubrovnikPage />} />
           <Route path="/urlaubsplaner" element={<UrlaubsplanerPage />} />
           <Route path="/crew" element={<CrewPage />} />
           <Route path="/reisebuero" element={<ReisebueroPage />} />
@@ -212,6 +214,7 @@ function AnimatedRoutes() {
           <Route path={toHref("/en/cruises/porto-heli")} element={<PortoHeliPage />} />
           <Route path={toHref("/en/cruises/:id")} element={<CruiseOrPackage />} />
           <Route path={toHref("/en/cabin-offers")} element={<KabinenPage />} />
+          <Route path={toHref("/en/cabin-offers/dubrovnik")} element={<KabinenDubrovnikPage />} />
           <Route path={toHref("/en/holiday-planner")} element={<UrlaubsplanerPage />} />
           <Route path={toHref("/en/charter/yacht-charter")} element={<CharterPage />} />
           <Route path={toHref("/en/charter/crew-charter")} element={<SkipperServicePage />} />

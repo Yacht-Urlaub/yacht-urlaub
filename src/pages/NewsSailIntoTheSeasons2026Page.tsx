@@ -48,7 +48,7 @@ const angebote = [
     facts: ['Katamaran Bali 4.1 mit Skipper Manuel', 'ACI Marina Dubrovnik', 'Altstadt vom Wasser, Austern in Ston, Nationalpark Mljet'],
     old: '€ 1.980,–',
     price: eurDe(CABIN_OFFERS.dubrovnik.price),
-    href: '/kabinen#dubrovnik',
+    href: '/kabinen/dubrovnik',
   },
   {
     img: '/images/kabinen/karibik-bvi/gallery/g-baths-strand-yacht.webp',

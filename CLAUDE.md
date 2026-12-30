@@ -350,6 +350,20 @@ werden ueber `STANDALONE_PAGES` in `App.tsx` ausgeblendet (Cookie-Hinweis bleibt
 Preise aus einer Quelle (`COST`; Hostess EUR 250/Tag x 7 Tage: bei Kabinenbuchung automatisch im Preis pro Person enthalten (Yacht + Hostess, durch 10), bei der ganzen Yacht optional per Checkbox), Formular `jci-sailing-anfrage` (`sendForm`, englische Eingangsbestaetigung in `netlify/functions/contact.mjs`), Event-Schema ohne Offer
 (Ausnahme in `EXCLUDE` von `check-schema.cjs`). Aenderungen an Text oder Preisen: nur EN, kein DE-Pendant anlegen.
 
+## Kabinen-Angebote und Törnseiten (`/kabinen`, `/kabinen/dubrovnik`, EN `/cabin-offers/…`)
+
+- **`/kabinen/#dubrovnik` muss immer funktionieren** (Google Ads): Karte `CabinTripCard` mit `id="dubrovnik"` bleibt auf `/kabinen`, keine
+  automatische Weiterleitung des Ankers (Klick-Parameter `gclid`, `utm_*`).
+- **Eigene Törnseite:** `src/pages/CabinTripPage.tsx` (Aufbau), Texte je Törn in `src/data/cabinTrips/<slug>.ts`, Adresse ohne Datum.
+  Preis, Termin, Belegung (`seats`, `booked`) und Mindestteilnehmer **nur** in `src/data/cabinOffers.ts`; bei neuer Buchung `booked` anpassen
+  und Snapshots neu erzeugen.
+- **Dubrovnik:** überall „4 Doppelkabinen, davon 3 für Gäste“ (eine belegt der Skipper). BVI: 8 Gästeplätze, nicht ändern.
+- Mindestteilnehmer-Regel und Einzelnutzung stehen auf der Törnseite nur in der FAQ. FAQ-Antworten sind Angaben des Betreibers (30.12.2026),
+  inhaltlich nicht ändern. Nichts darüber schreiben, nach welchen Kriterien Kabinen geteilt werden (z. B. Geschlecht).
+- **Formular** `CabinRequestForm` (gemeinsam): Formularname `kabinen-buchung` nicht ändern (`generate_lead`). Voreingestellt ist die
+  unverbindliche Anfrage (nur Reise, Name, E-Mail Pflicht); Adresse, Zahlungsart und AGB erst bei „Verbindlich buchen“.
+- Gästebewertungen kommen aus `src/data/reviews.ts` (auch Startseite), Wortlaut nie ändern.
+
 ## SEO-, AEO- und GEO-Standard (verbindlich, alle 14 Tage prüfen)
 
 Für jede neue oder geänderte Seite, jeden Text und jedes Bild gilt `docs/seo-aeo-geo-standards.md`

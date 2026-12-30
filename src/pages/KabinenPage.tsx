@@ -1,18 +1,17 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
 import { m } from 'framer-motion'
 import { Link } from '../router'
 import SEO from '../components/SEO'
 import HeroImage from '../components/HeroImage'
-import { useLang, MAIL } from '../i18n'
-import { sendForm } from '../lib/sendForm'
+import { useLang } from '../i18n'
 import { SparklesIcon } from '../components/Icons'
-import RecaptchaHinweis from '../components/RecaptchaHinweis'
+import CabinRequestForm from '../components/CabinRequestForm'
 import KohChangOffer from '../components/KohChangOffer'
 import PhuketOffer from '../components/PhuketOffer'
-import DubrovnikOffer from '../components/DubrovnikOffer'
+import CabinTripCard from '../components/CabinTripCard'
+import { dubrovnikTrip } from '../data/cabinTrips/dubrovnik'
 import BviOffer from '../components/BviOffer'
-import { CABIN_OFFERS } from '../data/cabinOffers'
+import { CABIN_OFFERS, TRIP_OPTIONS } from '../data/cabinOffers'
 import type { ProductInput } from '../lib/productSchema'
 
 // Angebote 1:1 von der Originalseite (yacht-urlaub.net/kabinenangebote)
@@ -51,40 +50,20 @@ const angebote = [
   },
 ]
 
-const reiseOptionen = [
-  'Phuket Thailand - 02.-13.02.2027',
-  'British Virgin Islands Karibik - 27.02.-09.03.2027',
-  'Dubrovnik Kroatien - 05.-12.06.2027',
-  'Dalmatien ab Split - Termin Anfrage',
-]
 
 const kl = {
   de: { tag: 'Für Alleinreisende & kleine Gruppen', h1: 'Kabinen Angebote',
     sub: 'Buch dir eine einzelne Kabine auf einer Gemeinschaftsyacht — und teil dir die Yacht mit einer netten Crew.',
     current: 'Aktuelle Termine', avail: 'Verfügbare Kabinen-Angebote', dep: 'Abfahrt', book: 'JETZT BUCHEN →',
-    formH: 'Buchungsformular', choose: 'Wähle deine Reise *', pax: 'Personen *', contact: 'Kontaktdaten',
-    vn: 'Vorname *', nn: 'Nachname *', adr: 'Adresse *', plz: 'PLZ *', ort: 'Ort *',
-    tel: 'Telefon/Handy *', telHint: '(+43, +49, ..)', mail: 'E-Mail *', notes: 'Anmerkungen',
-    pay: 'Zahlungsart *', trans: 'Überweisung', cc: 'Kreditkarte',
-    bind: 'gelesen und buche verbindlich zu oben angegebenen Wunschdaten!', agb: 'AGB', agbPre: 'Ich habe die',
-    ask: 'Ich frage nur an und benötige mehr Infos', send: 'Senden', sending: 'wird gesendet …',
-    thanks: 'Vielen Dank!', interest: 'Interesse an einem Kabinentörn?',
+    formH: 'Koje oder Kabine anfragen', interest: 'Interesse an einem Kabinentörn?',
     interestSub: 'Frag uns einfach — wir finden das passende Angebot für dich.', start: 'Anfrage starten →',
-    wahl: 'Bitte wählen …',
     altHint: 'Falls die aktuellen Angebote nicht passen:',
     noOffersCta: 'Zu unseren Packages →', packagesHref: '/buchen' },
   en: { tag: 'For solo travellers & small groups', h1: 'Cabin offers',
     sub: 'Book a single cabin on a shared yacht — and share the yacht with a lovely crew.',
     current: 'Current dates', avail: 'Available cabin offers', dep: 'Departure', book: 'BOOK NOW →',
-    formH: 'Booking form', choose: 'Choose date *', pax: 'Pax *', contact: 'Contact details',
-    vn: 'First name *', nn: 'Last name *', adr: 'Address *', plz: 'Postal code *', ort: 'City *',
-    tel: 'Phone/mobile *', telHint: '(+43, +49, ..)', mail: 'Email *', notes: 'Notes',
-    pay: 'Payment method *', trans: 'Bank transfer', cc: 'Credit card',
-    bind: 'and book bindingly for the requested dates above!', agb: 'terms & conditions', agbPre: 'I have read the',
-    ask: 'I am only inquiring and need more information', send: 'Send', sending: 'sending …',
-    thanks: 'Thank you!', interest: 'Interested in a cabin cruise?',
+    formH: 'Request a berth or cabin', interest: 'Interested in a cabin cruise?',
     interestSub: 'Just ask us — we will find the right offer for you.', start: 'Get a quote →',
-    wahl: 'Please choose …',
     altHint: "If the current offers don't suit you:",
     noOffersCta: 'Browse our packages →', packagesHref: '/en/book-now' },
 }
@@ -105,48 +84,12 @@ const angeboteEn = [
     img: '/images/packages/Kornaten/gallery/Mono Kornaten.webp',
   },
 ]
-const reiseOptionenEn = [
-  'Phuket Thailand - 02-13 Feb 2027',
-  'British Virgin Islands Caribbean - 27 Feb-9 Mar 2027',
-  'Dubrovnik Croatia - 5-12 Jun 2027',
-  'Dalmatia from Split - date on request',
-]
 
 export default function KabinenPage() {
   const lang = useLang()
   const s = kl[lang]
   const list = lang === 'en' ? angeboteEn : angebote
-  const optionen = lang === 'en' ? reiseOptionenEn : reiseOptionen
-  const [form, setForm] = useState({
-    reise: '', personen: '1',
-    vorname: '', nachname: '', adresse: '', plz: '', ort: '',
-    telefon: '', email: '', anmerkungen: '',
-    zahlungsart: 'Überweisung', modus: 'buchen',
-  })
-  const [sent, setSent] = useState(false)
-  const [sending, setSending] = useState(false)
-  const [failed, setFailed] = useState(false)
-
-  const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }))
-
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault()
-    setSending(true)
-    setFailed(false)
-    // Ging frueher an Netlify Forms — dort kam nichts an, weil die Formulare
-    // erst zur Laufzeit entstehen. Jetzt ueber dieselbe Function wie das
-    // Kontaktformular.
-    const ok = await sendForm('kabinen-buchung', form)
-    setSending(false)
-    if (ok) setSent(true)
-    else setFailed(true)
-  }
-
-  const inputStyle = {
-    width: '100%', padding: '11px 14px', borderRadius: '4px',
-    border: '1px solid var(--gray-mid)', fontSize: '0.9rem', background: '#fff',
-  } as const
-  const labelStyle = { fontSize: '0.78rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '5px', display: 'block' } as const
+  const [reise, setReise] = useState('')
 
   // Produkt-Snippet: EIN Product mit AggregateOffer aus den buchbaren Kabinen-Angeboten (Preise = CABIN_OFFERS, dieselbe
   // Quelle wie die sichtbare Anzeige). Ausgebuchte Angebote (Koh Chang) bekommen kein Offer.
@@ -204,7 +147,7 @@ export default function KabinenPage() {
       </div>
 
       {/* Koh Chang Kabinen-Angebot (Dezember 2026) — AUSGEBUCHT: ausgegraut, nicht aufklappbar,
-          nicht mehr im Anfrageformular (reiseOptionen) und nicht mehr im Produkt-Schema */}
+          nicht mehr im Anfrageformular (TRIP_OPTIONS) und nicht mehr im Produkt-Schema */}
       <section style={{ background: '#fff', padding: '3.5rem 0 0' }}>
         <div className="container">
           <KohChangOffer soldOut />
@@ -214,21 +157,21 @@ export default function KabinenPage() {
       {/* Phuket Kabinen-Angebot (Februar 2027) */}
       <section style={{ background: '#fff', padding: '0' }}>
         <div className="container">
-          <PhuketOffer onRequest={() => set('reise', lang === 'en' ? 'Phuket Thailand - 02-13 Feb 2027' : 'Phuket Thailand - 02.-13.02.2027')} />
+          <PhuketOffer onRequest={() => setReise(TRIP_OPTIONS[lang].phuket)} />
         </div>
       </section>
 
       {/* British Virgin Islands Kojen-Angebot (Februar/März 2027) */}
       <section id="bvi" style={{ background: '#fff', padding: '0', scrollMarginTop: '96px' }}>
         <div className="container">
-          <BviOffer onRequest={() => set('reise', lang === 'en' ? 'British Virgin Islands Caribbean - 27 Feb-9 Mar 2027' : 'British Virgin Islands Karibik - 27.02.-09.03.2027')} />
+          <BviOffer onRequest={() => setReise(TRIP_OPTIONS[lang].bvi)} />
         </div>
       </section>
 
-      {/* Dubrovnik Kojen-Angebot (Juni 2027) */}
+      {/* Dubrovnik (Juni 2027): Karte mit Link auf die eigene Toernseite. Der Anker #dubrovnik muss bleiben (Google Ads). */}
       <section id="dubrovnik" style={{ background: '#fff', padding: '0', scrollMarginTop: '96px' }}>
         <div className="container">
-          <DubrovnikOffer onRequest={() => set('reise', lang === 'en' ? 'Dubrovnik Croatia - 5-12 Jun 2027' : 'Dubrovnik Kroatien - 05.-12.06.2027')} />
+          <CabinTripCard trip={dubrovnikTrip} onRequest={() => setReise(TRIP_OPTIONS[lang].dubrovnik)} />
         </div>
       </section>
 
@@ -300,7 +243,7 @@ export default function KabinenPage() {
                     <div style={{ textAlign: 'right' }}>
                       <p style={{ fontSize: '0.78rem', fontWeight: 700, color: a.plaetzeColor, marginBottom: '0.5rem' }}>{a.plaetze}</p>
                       <a href="#buchungsformular" className="btn btn-primary" style={{ fontSize: '0.82rem', padding: '10px 20px' }}
-                        onClick={() => set('reise', a.reiseOption)}>
+                        onClick={() => setReise(a.reiseOption)}>
                         {s.book}
                       </a>
                     </div>
@@ -313,129 +256,14 @@ export default function KabinenPage() {
         </div>
       </section>
 
-      {/* Buchungsformular (wie auf der Originalseite) */}
+      {/* Anfrageformular (gemeinsam mit den Toernseiten, Standard: unverbindliche Anfrage) */}
       <section id="buchungsformular" style={{ background: '#fff', padding: '4.5rem 0' }}>
         <div className="container" style={{ maxWidth: '720px' }}>
           <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)', color: 'var(--navy)', marginBottom: '2rem', fontWeight: 700 }}>
             {s.formH}
           </h2>
 
-          {sent ? (
-            <div style={{ background: '#ecfdf5', border: '1px solid #10b981', borderRadius: '6px', padding: '2rem', textAlign: 'center' }}>
-              <p style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>✅</p>
-              <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', marginBottom: '0.5rem' }}>{s.thanks}</h3>
-              <p style={{ color: 'var(--gray)', fontSize: '0.92rem' }}>
-                Deine {form.modus === 'buchen' ? 'Buchung' : 'Anfrage'} wurde erfolgreich übermittelt. Wir melden uns schnellstmöglich bei dir.
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} data-form-name="kabinen-buchung">
-
-              {/* Reise + Personen */}
-              <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
-                <div>
-                  <label htmlFor="kab-reise" style={labelStyle}>{s.choose}</label>
-                  <select id="kab-reise" required name="reise" value={form.reise} onChange={e => set('reise', e.target.value)} style={inputStyle}>
-                    <option value="">{s.wahl}</option>
-                    {optionen.map(o => <option key={o} value={o}>{o}</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="kab-personen" style={labelStyle}>{s.pax}</label>
-                  <select id="kab-personen" required name="personen" value={form.personen} onChange={e => set('personen', e.target.value)} style={inputStyle}>
-                    {['1', '2', '3', '4'].map(n => <option key={n} value={n}>{n}</option>)}
-                  </select>
-                </div>
-              </div>
-
-              <h3 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.05rem', fontWeight: 700, margin: '1.5rem 0 1rem' }}>{s.contact}</h3>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
-                <div>
-                  <label htmlFor="kab-vorname" style={labelStyle}>{s.vn}</label>
-                  <input id="kab-vorname" required name="vorname" value={form.vorname} onChange={e => set('vorname', e.target.value)} style={inputStyle} />
-                </div>
-                <div>
-                  <label htmlFor="kab-nachname" style={labelStyle}>{s.nn}</label>
-                  <input id="kab-nachname" required name="nachname" value={form.nachname} onChange={e => set('nachname', e.target.value)} style={inputStyle} />
-                </div>
-              </div>
-
-              <div style={{ marginBottom: '1rem' }}>
-                <label htmlFor="kab-adresse" style={labelStyle}>{s.adr}</label>
-                <input id="kab-adresse" required name="adresse" value={form.adresse} onChange={e => set('adresse', e.target.value)} style={inputStyle} />
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', marginBottom: '1rem' }}>
-                <div>
-                  <label htmlFor="kab-plz" style={labelStyle}>{s.plz}</label>
-                  <input id="kab-plz" required name="plz" value={form.plz} onChange={e => set('plz', e.target.value)} style={inputStyle} />
-                </div>
-                <div>
-                  <label htmlFor="kab-ort" style={labelStyle}>{s.ort}</label>
-                  <input id="kab-ort" required name="ort" value={form.ort} onChange={e => set('ort', e.target.value)} style={inputStyle} />
-                </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
-                <div>
-                  <label htmlFor="kab-telefon" style={labelStyle}>{s.tel} <span style={{ fontWeight: 400, color: 'var(--gray)' }}>{s.telHint}</span></label>
-                  <input id="kab-telefon" required type="tel" name="telefon" value={form.telefon} onChange={e => set('telefon', e.target.value)} style={inputStyle} />
-                </div>
-                <div>
-                  <label htmlFor="kab-email" style={labelStyle}>{s.mail}</label>
-                  <input id="kab-email" required type="email" name="email" value={form.email} onChange={e => set('email', e.target.value)} style={inputStyle} />
-                </div>
-              </div>
-
-              <div style={{ marginBottom: '1.25rem' }}>
-                <label htmlFor="kab-anmerkungen" style={labelStyle}>{s.notes}</label>
-                <textarea id="kab-anmerkungen" name="anmerkungen" rows={4} value={form.anmerkungen} onChange={e => set('anmerkungen', e.target.value)} style={{ ...inputStyle, resize: 'vertical' }} />
-              </div>
-
-              <div style={{ marginBottom: '1.25rem' }}>
-                <label style={labelStyle}>{s.pay}</label>
-                <div style={{ display: 'flex', gap: '1.5rem' }}>
-                  {[s.trans, s.cc].map(z => (
-                    <label key={z} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.9rem', color: '#444', cursor: 'pointer' }}>
-                      <input type="radio" name="zahlungsart" value={z} checked={form.zahlungsart === z} onChange={e => set('zahlungsart', e.target.value)} />
-                      {z}
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              <div style={{ background: 'var(--gray-light)', borderRadius: '6px', padding: '1.25rem', marginBottom: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', fontSize: '0.87rem', color: '#444', cursor: 'pointer', lineHeight: 1.5 }}>
-                  <input type="radio" name="modus" value="buchen" checked={form.modus === 'buchen'} onChange={e => set('modus', e.target.value)} style={{ marginTop: '3px' }} />
-                  <span>{s.agbPre} <Link to={lang === 'en' ? '/en/terms' : '/agb'} style={{ color: 'var(--blue)', fontWeight: 600 }}>{s.agb}</Link> {s.bind}</span>
-                </label>
-                <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', fontSize: '0.87rem', color: '#444', cursor: 'pointer', lineHeight: 1.5 }}>
-                  <input type="radio" name="modus" value="anfrage" checked={form.modus === 'anfrage'} onChange={e => set('modus', e.target.value)} style={{ marginTop: '3px' }} />
-                  <span>{s.ask}</span>
-                </label>
-              </div>
-
-              {failed && (
-
-                <p style={{ fontSize: '0.82rem', color: '#e53e3e', marginBottom: '0.75rem', lineHeight: 1.5 }}>
-
-                  {lang === 'en'
-
-                    ? `Your request could not be sent. Please try again or email us at ${MAIL.en}.`
-
-                    : 'Deine Anfrage konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib an info@yacht-urlaub.net.'}
-
-                </p>
-
-              )}
-
-              <button type="submit" disabled={sending} className="btn btn-primary" style={{ fontSize: '0.95rem', padding: '14px 40px', opacity: sending ? 0.6 : 1 }}>
-                {sending ? s.sending : s.send}
-              </button>
-              <RecaptchaHinweis align="center" />
-            </form>
-          )}
+          <CabinRequestForm reise={reise} onReise={setReise} />
         </div>
       </section>
 
@@ -456,12 +284,6 @@ export default function KabinenPage() {
           </m.div>
         </div>
       </section>
-
-      <style>{`
-        @media (max-width: 640px) {
-          #buchungsformular form > div[style*="grid"] { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
     </main>
   )
 }

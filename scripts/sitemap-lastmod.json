@@ -1,6 +1,6 @@
 {
   "https://www.yacht-holiday.net/": {
-    "hash": "ef28fb931d0c22c1",
+    "hash": "0714ca42506cacd1",
     "lastmod": "2026-12-30"
   },
   "https://www.yacht-holiday.net/book-now/": {
@@ -8,8 +8,12 @@
     "lastmod": "2026-12-06"
   },
   "https://www.yacht-holiday.net/cabin-offers/": {
-    "hash": "83c2b20d1da8c8da",
-    "lastmod": "2026-12-12"
+    "hash": "f68044916208c95d",
+    "lastmod": "2026-12-30"
+  },
+  "https://www.yacht-holiday.net/cabin-offers/dubrovnik/": {
+    "hash": "8d841656ed690a92",
+    "lastmod": "2026-12-30"
   },
   "https://www.yacht-holiday.net/charter/crew-charter/": {
     "hash": "90c3d49fe3a00103",
@@ -120,8 +124,8 @@
     "lastmod": "2026-12-06"
   },
   "https://www.yacht-holiday.net/faq/": {
-    "hash": "24507be1d6492e69",
-    "lastmod": "2026-12-06"
+    "hash": "f7203dccb35faf05",
+    "lastmod": "2026-12-30"
   },
   "https://www.yacht-holiday.net/holiday-planner/": {
     "hash": "88e3e3d21e2bea0c",
@@ -424,7 +428,7 @@
     "lastmod": "2026-12-23"
   },
   "https://www.yacht-urlaub.net/": {
-    "hash": "d4ba88dcf7ca56b4",
+    "hash": "15237d5e9d6de3f1",
     "lastmod": "2026-12-30"
   },
   "https://www.yacht-urlaub.net/agb/": {
@@ -492,16 +496,20 @@
     "lastmod": "2026-12-27"
   },
   "https://www.yacht-urlaub.net/faq/": {
-    "hash": "bdde9a23a2cddb1b",
-    "lastmod": "2026-12-21"
+    "hash": "90385e00c92250ab",
+    "lastmod": "2026-12-30"
   },
   "https://www.yacht-urlaub.net/impressum/": {
     "hash": "7b481544342c8eff",
     "lastmod": "2026-12-21"
   },
   "https://www.yacht-urlaub.net/kabinen/": {
-    "hash": "b045f22ad66f6507",
-    "lastmod": "2026-12-27"
+    "hash": "ace5ca3cadf4d90e",
+    "lastmod": "2026-12-30"
+  },
+  "https://www.yacht-urlaub.net/kabinen/dubrovnik/": {
+    "hash": "470bb2cdfd4aa5da",
+    "lastmod": "2026-12-30"
   },
   "https://www.yacht-urlaub.net/kontakt/": {
     "hash": "416b65165b9d0454",
@@ -512,8 +520,8 @@
     "lastmod": "2026-12-21"
   },
   "https://www.yacht-urlaub.net/news/sail-into-the-seasons-2026/": {
-    "hash": "99fc72aa4713b225",
-    "lastmod": "2026-12-21"
+    "hash": "d229974d70227699",
+    "lastmod": "2026-12-30"
   },
   "https://www.yacht-urlaub.net/packages/dalmatien/": {
     "hash": "9162cb7f151269f9",

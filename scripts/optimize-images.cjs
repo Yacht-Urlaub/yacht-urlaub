@@ -41,6 +41,18 @@ const JOBS = [
   { src: 'kabinen/kornaten-bucht-hd.jpg', out: [
     { name: 'kabinen/kornaten-bucht-1600.webp', w: 1600, q: 72, maxKB: 150, minQ: 60 },
     { name: 'kabinen/kornaten-bucht-800.webp', w: 800, q: 70, maxKB: 60, minQ: 54 } ] },
+  // Toernseite Dubrovnik (/kabinen/dubrovnik): Hero in 1400/800, Galerie- und Yachtfotos als 640er-Vorschau
+  { src: 'kabinen/dubrovnik/gallery/g-dubrovnik-lovrijenac.webp', out: [
+    { name: 'kabinen/dubrovnik/gallery/dubrovnik-festung-lovrijenac-1400.webp', w: 1400, q: 72, maxKB: 150, minQ: 60 },
+    { name: 'kabinen/dubrovnik/gallery/dubrovnik-festung-lovrijenac-800.webp', w: 800, q: 68, maxKB: 60, minQ: 50 } ] },
+  { src: 'kabinen/dubrovnik/gallery/g-mljet-klosterinsel.webp', out: [ { name: 'kabinen/dubrovnik/gallery/g-mljet-klosterinsel-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/dubrovnik/gallery/g-ston-festung.webp', out: [ { name: 'kabinen/dubrovnik/gallery/g-ston-festung-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'destinationen/kroatien/hr-korcula.jpg', out: [ { name: 'kabinen/dubrovnik/gallery/korcula-altstadt-576.webp', w: 576, q: 70, maxKB: 80, minQ: 50 } ] },
+  { src: 'kabinen/dubrovnik/hero.webp', out: [ { name: 'kabinen/dubrovnik/hero-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/dubrovnik/flybridge.webp', out: [ { name: 'kabinen/dubrovnik/flybridge-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/dubrovnik/cockpit.webp', out: [ { name: 'kabinen/dubrovnik/cockpit-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/dubrovnik/salon.webp', out: [ { name: 'kabinen/dubrovnik/salon-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/dubrovnik/doppelkabine.webp', out: [ { name: 'kabinen/dubrovnik/doppelkabine-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
   { src: 'Zielgruppen/beach-blue-sky-cheerful.jpg', out: [
     { name: 'Zielgruppen/beach-blue-sky-1140.webp', w: 1140, q: 72, maxKB: 90, minQ: 60 },
     { name: 'Zielgruppen/beach-blue-sky-800.webp', w: 800, q: 70, maxKB: 60, minQ: 54 } ] },
