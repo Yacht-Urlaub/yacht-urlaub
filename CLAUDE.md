@@ -335,6 +335,12 @@ Karte in `src/data/griechenland-karte.ts` + `.svg`. **Package-Preise je Monat nu
 Porto-Heli-Preise aus `src/lib/portoHeliPrice.ts` (gemeinsam mit der Porto-Heli-Seite, ändern sich also mit deren wöchentlichem
 Update; dann auch diese Seite neu prerendern). Die Wikimedia-Bildnachweise am Seitenende sind Lizenzpflicht. Kein Product-/Offer-Schema.
 
+## Revierkarten (Kroatien, Griechenland, Türkei, Kanaren)
+
+Inline-SVG über `dangerouslySetInnerHTML`: immer dasselbe Objekt übergeben (`mapHtml` per `useMemo`), sonst setzt React 19 das SVG bei
+jedem Rendern neu und Zoom/Auswahl gehen verloren (z. B. beim Tippen im Formular). Der `ResizeObserver` darf nur bei echter Größenänderung
+eingreifen, sonst bricht er den laufenden Zoom ab. Häfen sind klickbar (`HR_BASEROUTE`, `GR_BASEROUTE`).
+
 ## JCI-Landingpage (`/jci-sailing`, nur Englisch)
 
 `src/pages/JciSailingPage.tsx`: eigenstaendige Event-Landingpage "JCI Sail Retreat 2027" nur auf yacht-holiday.net (`/jci-sailing`, intern `/en/jci-sailing`),

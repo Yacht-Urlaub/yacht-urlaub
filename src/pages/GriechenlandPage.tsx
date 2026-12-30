@@ -91,6 +91,8 @@ export default function GriechenlandPage() {
   const pageUrl = `${base}${withSlash(en ? '/destinations/greece' : '/destinationen/griechenland')}`
   const destUrl = `${base}${withSlash(en ? '/destinations' : '/destinationen')}`
   const svg = useMemo(() => buildGrMap(l, GR_T.mapTitle[l], GR_T.mapOpen[l], Object.fromEntries(GR_ORDER.map(k => [k, GR_ROUTES[k].tab[l]])) as Record<GrRouteKey, string>), [l])
+  // Gleiches Objekt bei jedem Rendern: sonst setzt React das innerHTML neu und die Karte verliert Zoom und Auswahl
+  const mapHtml = useMemo(() => ({ __html: svg }), [svg])
 
   const [cur, setCur] = useState<Key>('all')
   const [lb, setLb] = useState<number | null>(null)
@@ -223,7 +225,16 @@ export default function GriechenlandPage() {
   useEffect(() => {
     const el = getSvg()
     if (!el) return
-    const ro = new ResizeObserver(() => { cancelAnimationFrame(animRef.current); applyVB(targetVB(curRef.current, el)); fitLabels() })
+    // Nur bei echter Groessenaenderung neu einpassen, sonst wuerde der laufende Zoom abgebrochen
+    let size = ''
+    const ro = new ResizeObserver(() => {
+      const now = `${el.clientWidth}x${el.clientHeight}`
+      if (now === size) return
+      size = now
+      cancelAnimationFrame(animRef.current)
+      applyVB(targetVB(curRef.current, el))
+      fitLabels()
+    })
     ro.observe(el)
     document.fonts?.ready.then(fitLabels)
     return () => { ro.disconnect(); cancelAnimationFrame(animRef.current) }
@@ -495,7 +506,7 @@ export default function GriechenlandPage() {
           <figure className="gr-mapbox">
             <div className="gr-mapwrap">
               <button className="btn btn-navy gr-zoomout" type="button" hidden={cur === 'all'} onClick={() => showRoute('all')}>{s('zoomOut')}</button>
-              <div ref={mapBox} onClick={onMapClick} onKeyDown={onMapKey} dangerouslySetInnerHTML={{ __html: svg }} />
+              <div ref={mapBox} onClick={onMapClick} onKeyDown={onMapKey} dangerouslySetInnerHTML={mapHtml} />
             </div>
             <div className="gr-legend2">
               <span><svg viewBox="-26 -26 52 52" aria-hidden="true"><circle r="21" fill="#e3b83a" /><g fill="none" stroke="#2b2b2b" strokeWidth="3.6" strokeLinecap="round" transform="scale(.58)"><circle cy="-17" r="6" /><path d="M0 -11V20M-11 -3H11M-19 5Q-17 21 0 21Q17 21 19 5" /></g></svg>{s('lgBase')}</span>

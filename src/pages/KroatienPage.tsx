@@ -25,7 +25,7 @@ import { useLang, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
 import { sendForm } from '../lib/sendForm'
 import { DE, EN } from '../data/kroatienTexts'
 import type { HrTexts } from '../data/kroatienTexts'
-import { HR_AIRPORTS, HR_BASEIDS, HR_GEO, HR_PTS } from '../data/kroatien-karte'
+import { HR_AIRPORTS, HR_BASEIDS, HR_BASEROUTE, HR_GEO, HR_PTS } from '../data/kroatien-karte'
 import type { HrRouteKey } from '../data/kroatien-karte'
 import mapSvg from '../data/kroatien-karte.svg?raw'
 
@@ -84,6 +84,12 @@ function svgFor(lang: Lang, t: HrTexts): string {
     .replace('<desc>Schiffswrack zum Schnorcheln</desc>', `<desc>${w.wrackTitle}</desc>`).replace('<desc>Amphitheater von Pula</desc>', `<desc>${w.arena}</desc>`)
     .replace('>Wrack</text>', `>${w.wrack}</text>`)
   if (lang === 'en') s = s.replace('>Istrien<', '>Istria<').replace('>O</text>', '>E</text>')
+  // Ausgangshaefen als Knoepfe: Klick, Tippen oder Enter oeffnet die passende Route; Anker (Kreis + Symbol) in .anc fuer den Hover-Effekt
+  s = s.replace(/class="base" data-b="(\w+)"/g, (m, id: string) => {
+    const k = HR_BASEROUTE[id]
+    return k ? `${m} role="button" tabindex="0" aria-label="${t.mapWords.open} ${t.routes[k].tab}, ${t.routes[k].sub.replace('&', '&amp;')}"` : m
+  })
+  s = s.replace(/<circle r="15" fill="#e3b83a"[^>]*><\/circle><g fill="none" stroke="#2b2b2b"[^>]*>.*?<\/g>/g, '<g class="anc">$&</g>')
   return s
 }
 
@@ -123,6 +129,8 @@ export default function KroatienPage() {
   const pageUrl = `${base}${withSlash(en ? '/destinations/croatia' : '/destinationen/kroatien')}`
   const destUrl = `${base}${withSlash(en ? '/destinations' : '/destinationen')}`
   const svg = useMemo(() => svgFor(lang, t), [lang, t])
+  // Gleiches Objekt bei jedem Rendern: sonst setzt React das innerHTML neu und die Karte verliert Zoom und Auswahl
+  const mapHtml = useMemo(() => ({ __html: svg }), [svg])
   const pkgPath = (id: string) => (en ? PKG_PATH[id]?.en : PKG_PATH[id]?.de)
 
   const [cur, setCur] = useState<Key>('all')
@@ -161,7 +169,7 @@ export default function KroatienPage() {
     const placed: DOMRect[] = []
     const out = (r: DOMRect) => r.left < b.left + 2 || r.right > b.right - 2 || r.top < b.top + 2 || r.bottom > b.bottom - 2
     const hit = (r: DOMRect) => placed.some(q => r.left < q.right + 2 && r.right > q.left - 2 && r.top < q.bottom + 1 && r.bottom > q.top - 1)
-    svgEl.querySelectorAll('.base > .z > circle, .st.on circle, .base .arena, .wreck.on path, .deco .z > g, .msign rect, .dolph.on path').forEach(c => placed.push(c.getBoundingClientRect()))
+    svgEl.querySelectorAll('.base .anc > circle, .st.on circle, .base .arena, .wreck.on path, .deco .z > g, .msign rect, .dolph.on path').forEach(c => placed.push(c.getBoundingClientRect()))
     const narrow = b.width < 600
     svgEl.querySelectorAll<SVGGElement>('.air').forEach(g => { // Flughaefen immer sichtbar, Text weicht aus
       const tx = g.querySelector('text') as SVGTextElement, a = HR_AIRPORTS[g.dataset.a || '']
@@ -244,7 +252,16 @@ export default function KroatienPage() {
   useEffect(() => {
     const el = getSvg()
     if (!el) return
-    const ro = new ResizeObserver(() => { applyVB(targetVB(curRef.current, el)); fitLabels() })
+    // Nur bei echter Groessenaenderung neu einpassen, sonst wuerde der laufende Zoom gestoert
+    let size = ''
+    const ro = new ResizeObserver(() => {
+      const now = `${el.clientWidth}x${el.clientHeight}`
+      if (now === size) return
+      size = now
+      cancelAnimationFrame(animRef.current)
+      applyVB(targetVB(curRef.current, el))
+      fitLabels()
+    })
     ro.observe(el)
     return () => { ro.disconnect(); cancelAnimationFrame(animRef.current) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -261,6 +278,25 @@ export default function KroatienPage() {
   const showRoute = (k: Key, scroll = false) => {
     setCur(k)
     if (scroll) document.getElementById('routen')?.scrollIntoView()
+  }
+  // Klick auf einen Hafen oeffnet die Route; liegen Haefen eng beieinander (Split/Trogir), gewinnt der naechste
+  const openBase = (g: Element | null) => {
+    const k = HR_BASEROUTE[(g as SVGElement | null)?.dataset.b || '']
+    if (k && k !== cur) showRoute(k)
+  }
+  const onMapClick = (e: MouseEvt) => {
+    let best: Element | null = null, bd = 26
+    getSvg()?.querySelectorAll('.base').forEach(g => {
+      const r = (g.querySelector('.anc') as Element).getBoundingClientRect()
+      const d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2)
+      if (d < bd) { bd = d; best = g }
+    })
+    openBase(best || (e.target as Element).closest('.base'))
+  }
+  const onMapKey = (e: KeyEvt) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return
+    const g = (e.target as Element).closest('.base')
+    if (g) { e.preventDefault(); openBase(g) }
   }
   const TABS: Key[] = ['all', ...ORDER]
   const onTabKey = (e: KeyEvt) => {
@@ -473,7 +509,7 @@ export default function KroatienPage() {
           <figure className="kr-mapbox">
             <div className="kr-mapwrap">
               <button className="btn btn-navy kr-zoomout" type="button" hidden={cur === 'all'} onClick={() => showRoute('all')}>{t.zoomOut}</button>
-              <div ref={mapBox} dangerouslySetInnerHTML={{ __html: svg }} />
+              <div ref={mapBox} onClick={onMapClick} onKeyDown={onMapKey} dangerouslySetInnerHTML={mapHtml} />
             </div>
             <div className="kr-legend2">
               <span><svg viewBox="-26 -26 52 52" aria-hidden="true"><circle r="21" fill="#e3b83a" /><g fill="none" stroke="#2b2b2b" strokeWidth="3.6" strokeLinecap="round" transform="scale(.58)"><circle cx="0" cy="-17" r="6" /><path d="M0 -11V20M-11 -3H11M-19 5Q-17 21 0 21Q17 21 19 5" /></g></svg>{t.legend[0]}</span>
@@ -899,6 +935,12 @@ const CSS = `
 .kr-mapbox svg .st.hl circle{r:8}
 .kr-mapbox svg .base{opacity:.6}
 .kr-mapbox svg .base.on{opacity:1}
+.kr-mapbox svg .base{cursor:pointer;outline:none}
+.kr-mapbox svg .anc{transition:transform .18s}
+.kr-mapbox svg .base:hover .anc,.kr-mapbox svg .base:focus-visible .anc{transform:scale(1.25)}
+.kr-mapbox svg .base:focus-visible .anc>circle{stroke:#0b5ea8;stroke-width:4}
+.kr-mapbox svg .st,.kr-mapbox svg .air{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.kr-mapbox svg .anc{transition:none}}
 .kr-mapbox figcaption{font-size:12.8px;color:var(--mut);margin-top:8px;text-align:center}
 .kr-tab{min-width:0}
 .kr-facts span.hi{background:#fff4dc;border-color:#e3b83a;color:#7a5400}

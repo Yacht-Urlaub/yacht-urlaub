@@ -86,6 +86,8 @@ export default function KanarenPage() {
   const pageUrl = `${base}${withSlash(en ? '/destinations/canaries' : '/destinationen/kanaren')}`
   const destUrl = `${base}${withSlash(en ? '/destinations' : '/destinationen')}`
   const svg = useMemo(() => svgFor(t), [t])
+  // Gleiches Objekt bei jedem Rendern: sonst setzt React das innerHTML neu und die Karte verliert Zoom und Auswahl
+  const mapHtml = useMemo(() => ({ __html: svg }), [svg])
 
   const [cur, setCur] = useState<KnRouteKey>('sued')
   const [lb, setLb] = useState<number | null>(null)
@@ -389,7 +391,7 @@ export default function KanarenPage() {
             ))}
           </div>
           <figure className="kn-mapbox">
-            <div ref={mapBox} dangerouslySetInnerHTML={{ __html: svg }} />
+            <div ref={mapBox} dangerouslySetInnerHTML={mapHtml} />
             <div className="kn-legend2">
               <span><svg viewBox="-26 -26 52 52" aria-hidden="true"><circle r="21" fill="#e3b83a" /><g fill="none" stroke="#2b2b2b" strokeWidth="3.6" strokeLinecap="round" transform="scale(.58)"><circle cx="0" cy="-17" r="6" /><path d="M0 -11V20M-11 -3H11M-19 5Q-17 21 0 21Q17 21 19 5" /></g></svg>{t.legend[0]}</span>
               <span><i className="dot" />{t.legend[1]}</span>
