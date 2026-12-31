@@ -56,9 +56,10 @@ const T = {
     belPreis: (upgrade: string | null, mono: boolean) => `Den Preis ${mono ? '' : 'für Segelyacht oder Katamaran '}siehst du für deinen Termin unter „Termine & Preise“.${upgrade ? ` Neuwertige Yacht (max. 3 Jahre): zzgl. ${upgrade} € pro Person.` : ''}`,
     nkTitel: 'Was noch dazukommt',
     nkFix: 'Fix, vorab bekannt', nkOffen: 'Offen, vor Ort über die Bordkassa',
-    fix: (rein: number, sprit: string | null, comfort: string | null) => [
-      `Endreinigung: ${rein} € pro Person${comfort ? ` (im Comfort-Package für ${comfort} € enthalten, dazu Beibootmotor, WLAN${sprit ? ' und Bettwäsche' : ', Bettwäsche, Sprit und Marinagebühren im Heimathafen'})` : ''}`,
+    fix: (rein: number, proYacht: boolean, sprit: string | null, comfort: string | null, gebuehr: string | null) => [
+      `Endreinigung: ${proYacht ? `ca. ${rein} € pro Yacht, geteilt` : `${rein} € pro Person`}${comfort ? ` (im Comfort-Package für ${comfort} € enthalten, dazu Beibootmotor, WLAN${sprit ? ' und Bettwäsche' : ', Bettwäsche, Sprit und Marinagebühren im Heimathafen'})` : ''}`,
       ...(sprit ? [`Spritpauschale: ${sprit} € pro Person, optional bei der Buchung`] : []),
+      ...(gebuehr ? [`Gebühren-Package: ${gebuehr} € pro Person, optional bei der Buchung, enthält alle Anlegegebühren`] : []),
     ],
     offenSprit: (pauschale: boolean) => pauschale ? 'Sprit nach Verbrauch, wenn du keine Pauschale buchst' : 'Sprit nach Verbrauch, wenn du kein Comfort-Package buchst',
     offen: [
@@ -110,9 +111,10 @@ const T = {
     belPreis: (upgrade: string | null, mono: boolean) => `You’ll see the price ${mono ? '' : 'for a sailing yacht or catamaran '}for your dates under “Dates & prices”.${upgrade ? ` Nearly new yacht (max. 3 years old): plus €${upgrade} per person.` : ''}`,
     nkTitel: 'What comes on top',
     nkFix: 'Fixed, known in advance', nkOffen: 'Open, paid on site from the onboard kitty',
-    fix: (rein: number, sprit: string | null, comfort: string | null) => [
-      `Final cleaning: €${rein} per person${comfort ? ` (included in the Comfort package for €${comfort}, together with dinghy engine, Wi-Fi${sprit ? ' and bed linen' : ', bed linen, fuel and marina fees in the home port'})` : ''}`,
+    fix: (rein: number, proYacht: boolean, sprit: string | null, comfort: string | null, gebuehr: string | null) => [
+      `Final cleaning: ${proYacht ? `approx. €${rein} per yacht, shared` : `€${rein} per person`}${comfort ? ` (included in the Comfort package for €${comfort}, together with dinghy engine, Wi-Fi${sprit ? ' and bed linen' : ', bed linen, fuel and marina fees in the home port'})` : ''}`,
       ...(sprit ? [`Fuel flat rate: €${sprit} per person, optional when booking`] : []),
+      ...(gebuehr ? [`Fees package: €${gebuehr} per person, optional when booking, includes all mooring fees`] : []),
     ],
     offenSprit: (pauschale: boolean) => pauschale ? 'Fuel as used, if you don’t book the flat rate' : 'Fuel as used, if you don’t book the Comfort package',
     offen: [
@@ -180,7 +182,7 @@ export function Belegung({ pkgDe }: { pkgDe: Package }) {
   )
 }
 
-export function Nebenkosten({ pkgDe, reinigung }: { pkgDe: Package; reinigung: number }) {
+export function Nebenkosten({ pkgDe, reinigung, proYacht = false }: { pkgDe: Package; reinigung: number; proYacht?: boolean }) {
   const lang = useLang()
   const t = T[lang]
   const z = (name: string) => pkgDe.priceBlocks[0]?.zusatz.find(a => a.name === name)?.price ?? null
@@ -190,7 +192,7 @@ export function Nebenkosten({ pkgDe, reinigung }: { pkgDe: Package; reinigung: n
       <div className="dz-nk-spalten">
         <div>
           <h4>{t.nkFix}</h4>
-          <ul>{t.fix(reinigung, z('Spritpauschale'), z('Comfort-Package')).map(x => <li key={x}>{x}</li>)}</ul>
+          <ul>{t.fix(reinigung, proYacht, z('Spritpauschale'), z('Comfort-Package'), z('Gebühren-Package')).map(x => <li key={x}>{x}</li>)}</ul>
         </div>
         <div>
           <h4>{t.nkOffen}</h4>

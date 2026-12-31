@@ -22,7 +22,7 @@ function waLink(lang: 'de' | 'en', titel: string) {
 }
 
 // Zusatzpakete des Rechners → Namen der Extras in Planyo (netlify/lib/packages.mjs)
-const PLANYO_ID: Record<string, string> = { Spritpauschale: 'Spritpauschale', 'Comfort-Package': 'Comfort_Package', 'Premium-Yacht-Upgrade': 'Premium_Yacht_Upgrade', 'Bord-Service': 'Bord_Service' }
+const PLANYO_ID: Record<string, string> = { Spritpauschale: 'Spritpauschale', 'Comfort-Package': 'Comfort_Package', 'Gebühren-Package': 'Geb__hren_Package', 'Premium-Yacht-Upgrade': 'Premium_Yacht_Upgrade', 'Bord-Service': 'Bord_Service' }
 const tagText = (iso: string, lang: 'de' | 'en') =>
   new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'de-AT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'))
 const eurTsd = (x: number, lang: 'de' | 'en') => `€ ${Math.round(x).toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')}`
@@ -42,7 +42,7 @@ const T = {
     hinweis: 'Richtwerte aus den Hinweisen dieses Packages und unseren FAQ. Verbindlich ist der Preis bei der Buchung. Sprit, Liegegebühren und Proviant zahlt ihr gemeinsam über die Bordkassa, außer ihr bucht die Pauschalen. Nicht enthalten: Anreise, Ausflüge, lokale Abgaben und Trinkgeld.',
     kat: 'Aufpreis Katamaran', ab: (d: string) => `ab ${tagText(d, 'de')}`, verbunden: 'Deine Auswahl gilt gleich für die Buchung weiter unten.',
     optTitel: 'Was möchtet ihr dazubuchen?', rest: 'Sprit nach Verbrauch, Richtwert', zugebucht: 'zugebucht, pro Person',
-    opt: { Spritpauschale: 'Spritpauschale', 'Comfort-Package': 'Comfort-Package (mit Endreinigung)', 'Premium-Yacht-Upgrade': 'Premium-Yacht-Upgrade', 'Bord-Service': 'Bord-Service', Einzelkabine: 'Einzelkabine' } as Record<string, string>,
+    opt: { Spritpauschale: 'Spritpauschale', 'Comfort-Package': 'Comfort-Package (mit Endreinigung)', 'Gebühren-Package': 'Gebühren-Package (alle Anlegegebühren)', 'Premium-Yacht-Upgrade': 'Premium-Yacht-Upgrade', 'Bord-Service': 'Bord-Service', Einzelkabine: 'Einzelkabine' } as Record<string, string>,
     alleFaq: 'Alle Kosten im Detail (FAQ)', faqPfad: '/faq',
     schritteTitel: 'So einfach geht’s',
     schritte: (direkt: boolean): [string, string][] => [
@@ -71,7 +71,7 @@ const T = {
     hinweis: 'Guide values from this package’s notes and our FAQ. The price at booking is binding. Fuel, mooring fees and provisions are paid together from the onboard kitty unless you book the flat rates. Not included: travel, excursions, local taxes and tips.',
     kat: 'Catamaran surcharge', ab: (d: string) => `from ${tagText(d, 'en')}`, verbunden: 'Your choices carry over to the booking below.',
     optTitel: 'What would you like to add?', rest: 'fuel by consumption, guide value', zugebucht: 'added, per person',
-    opt: { Spritpauschale: 'Fuel flat rate', 'Comfort-Package': 'Comfort Package (with final cleaning)', 'Premium-Yacht-Upgrade': 'Premium yacht upgrade', 'Bord-Service': 'Onboard service', Einzelkabine: 'Single cabin' } as Record<string, string>,
+    opt: { Spritpauschale: 'Fuel flat rate', 'Comfort-Package': 'Comfort Package (with final cleaning)', 'Gebühren-Package': 'Fees package (all mooring fees)', 'Premium-Yacht-Upgrade': 'Premium yacht upgrade', 'Bord-Service': 'Onboard service', Einzelkabine: 'Single cabin' } as Record<string, string>,
     alleFaq: 'All costs in detail (FAQ)', faqPfad: '/en/faq',
     schritteTitel: 'It’s this easy',
     schritte: (direkt: boolean): [string, string][] => [
@@ -129,7 +129,10 @@ function Station({ nr, name, text }: { nr: number; name: string; text: string })
   )
 }
 
-export function Reiseverlauf({ sections }: { sections: DetailSection[] }) {
+// Karte zur Route über den Buchstaben in Überschrift („Route A1 …“) und Bildunterschrift („Route A (…)“, „Routes A & B (…)“)
+const kartenBuchstabe = (h?: string) => /route\s+([A-Z])/i.exec(h ?? '')?.[1].toUpperCase()
+
+export function Reiseverlauf({ sections, karten }: { sections: DetailSection[]; karten?: { src: string; caption: string }[] }) {
   const lang = useLang()
   const routen = sections.filter(s => s.stops.length > 1)
   const nurText = sections.filter(s => s.stops.length <= 1)
@@ -148,7 +151,7 @@ export function Reiseverlauf({ sections }: { sections: DetailSection[] }) {
         <div className="pl-routen-wahl" role="tablist">
           {routen.map((s, i) => (
             <button key={i} type="button" role="tab" aria-selected={aktiv === i} className={aktiv === i ? 'an' : undefined} onClick={() => setAktiv(i)}>
-              {(s.heading ?? `Route ${i + 1}`).replace(/^Details zur /, '').replace(/^Route details /i, '')}
+              {(s.heading ?? `Route ${i + 1}`).replace(/^Details zur /, '').replace(/^(Route details|Details for route) /i, 'Route ')}
             </button>
           ))}
         </div>
@@ -157,6 +160,12 @@ export function Reiseverlauf({ sections }: { sections: DetailSection[] }) {
         // Alle Routen bleiben im HTML (Suchmaschinen, Snapshot); sichtbar ist nur die gewählte
         <div key={i} hidden={routen.length > 1 && aktiv !== i}>
           {s.heading && <h3 className="pl-verlauf-h3">{s.heading}</h3>}
+          {karten?.filter(k => new RegExp(`\\b${kartenBuchstabe(s.heading) ?? '-'}\\b`).test(k.caption.split('(')[0])).map(k => (
+            <figure key={k.src} className="pl-routen-karte">
+              <img src={k.src} alt={k.caption} loading="lazy" decoding="async" />
+              <figcaption>{k.caption}</figcaption>
+            </figure>
+          ))}
           {s.intro && <p className="pl-verlauf-intro">{s.intro}</p>}
           <ol className="pl-ablauf">
             {s.stops.map((st, j) => <Station key={st.name} nr={j + 1} name={st.name} text={st.text} />)}
@@ -212,6 +221,7 @@ export function KostenRechner({ pkgDe, ab, direkt = false }: { pkgDe: Package; a
   const optionen = direkt ? [...block.zusatz, ...block.premium].filter(a => t.opt[a.name]) : []
   const an = (name: string) => optionen.some(a => a.name === name) && opt.includes(name)
   const spritFix = spritP && (!direkt || an('Spritpauschale')) ? spritP : null
+  const gebuehrFix = gebuehrP && (!direkt || an('Gebühren-Package')) ? gebuehrP : null
   const comfort = an('Comfort-Package')
   // Istrien: Comfort-Package enthält den Sprit, eine eigene Spritpauschale gibt es dort nicht
   const spritInkl = comfort && !spritP
@@ -223,9 +233,9 @@ export function KostenRechner({ pkgDe, ab, direkt = false }: { pkgDe: Package; a
       ? { label: t.reinigung, info: t.proPerson, von: rein.von, bis: rein.bis }
       : { label: t.reinigung, info: t.proYacht(`${rein.ab ? (lang === 'en' ? 'from ' : 'ab ') : ''}€ ${rein.von}`), von: rein.von / n, bis: rein.bis / n }]),
     ...(spritInkl ? [] : [spritFix ? { label: t.sprit, info: t.spritPausch, von: spritFix * f, bis: spritFix * f } : { label: t.sprit, info: direkt ? t.rest : t.spritFaq, von: 30 * f, bis: 60 * f }]),
-    gebuehrP ? { label: t.liege, info: t.liegePausch, von: gebuehrP * f, bis: gebuehrP * f } : { label: t.liege, info: t.liegeFaq, von: 0, bis: (120 * dauer) / n },
+    gebuehrFix ? { label: t.liege, info: t.liegePausch, von: gebuehrFix * f, bis: gebuehrFix * f } : { label: t.liege, info: t.liegeFaq, von: 0, bis: (120 * dauer) / n },
     { label: t.proviant, info: t.proviantFaq, von: 150 * f, bis: 400 * f },
-    ...optionen.filter(a => a.name !== 'Spritpauschale' && opt.includes(a.name)).map(a => ({ label: t.opt[a.name], info: t.zugebucht, von: Number(a.price) * f, bis: Number(a.price) * f })),
+    ...optionen.filter(a => a.name !== 'Spritpauschale' && a.name !== 'Gebühren-Package' && opt.includes(a.name)).map(a => ({ label: t.opt[a.name], info: t.zugebucht, von: Number(a.price) * f, bis: Number(a.price) * f })),
   ]
   const von = zeilen.reduce((s, z) => s + z.von, 0)
   const bis = zeilen.reduce((s, z) => s + z.bis, 0)

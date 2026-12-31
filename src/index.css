@@ -831,7 +831,10 @@ img {
 .dz-yacht h3, .dz-h3 { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; color: var(--navy); font-size: 1.15rem; margin: 0 0 0.75rem; }
 .dz-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
 .dz-grundriss img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 4px; background: #fff; }
-.dz-route { background: var(--gray-light); border-radius: 8px; padding: 1rem 1.25rem; color: var(--navy); font-weight: 600; line-height: 1.6; max-width: 860px; margin: 0 0 1.5rem; }
+.dz-route { background: var(--gray-light); border-radius: 8px; padding: 1rem 1.25rem; color: var(--navy); font-weight: 600; line-height: 1.6; max-width: 860px; margin: 0 0 1.5rem; white-space: pre-line; }
+.pl-routen-karte { margin: 0 0 1.5rem; }
+.pl-routen-karte img { display: block; max-width: min(620px, 100%); max-height: 640px; border-radius: 4px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+.pl-routen-karte figcaption { color: var(--gray); font-size: 0.85rem; margin-top: 0.5rem; }
 .dz-inkl { list-style: none; padding: 0; margin: 0 0 2rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .dz-inkl li { position: relative; padding-left: 1.6rem; color: #444; font-size: 0.93rem; line-height: 1.55; }
 .dz-inkl li::before { content: '✔'; position: absolute; left: 0; color: var(--blue); }

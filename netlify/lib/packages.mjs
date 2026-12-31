@@ -27,6 +27,19 @@ export const PACKAGES = {
     produkte: [25643, 25644, 27901],
     nurMono: true,
   },
+  // Pflichtfeld Route (Werte wörtlich aus dem Planyo-Formular, gleiche Liste in src/lib/direktbuchung.ts), Gebühren-Package
+  // (das „ü“ wird im Parameternamen zu „__“); BBQ-Grill (25644) ist hier nicht buchbar.
+  griechenland: {
+    resourceId: 140650,
+    extras: ['Comfort_Package', 'Spritpauschale', 'Geb__hren_Package', 'Premium_Yacht_Upgrade', 'Bord_Service'],
+    routen: [
+      'A1 (ab Athen/Lavrion in die Kykladen)',
+      'A2 (ab Athen Richtung Peleponnes)',
+      'B (ab Kos in den Dodekanes)',
+      'C (Ab Corfu/Lefkas in das ionische Meer)',
+    ],
+    produkte: [25643, 27901],
+  },
 }
 
 export const DAUERN = [7, 10, 14]

@@ -130,6 +130,7 @@ const HEADER_VIDEO: Record<string, string> = {
   dalmatien: istB ? '/video/tales/dalmatien5' : '/video/packages/dalmatien2',
   kornaten: istB ? '/video/tales/kornaten2' : '/video/packages/kornaten',
   istrien: istB ? '/video/tales/istrien1' : '/video/packages/istrien',
+  griechenland: istB ? '/video/tales/griechenland1' : '/video/packages/griechenland',
 }
 // Trailer-Schlagworte im Kopfbild (Pinselschrift), Reihenfolge = Route
 const HEADER_WORTE: Record<string, Record<'de' | 'en', string[]>> = {
@@ -140,11 +141,15 @@ const HEADER_WORTE: Record<string, Record<'de' | 'en', string[]>> = {
   istrien: istB
     ? { de: ['Leinen los!', 'Pula.', 'Rab.', 'An Land.', 'Lošinj.', 'Fisch essen.'], en: ['Cast off!', 'Pula.', 'Rab.', 'Ashore.', 'Lošinj.', 'Fresh fish.'] }
     : { de: ['Leinen los!', 'Pula.', 'Fahrtwind.', 'Krk.', 'Cres.', 'Lošinj.', 'Veli Lošinj.'], en: ['Cast off!', 'Pula.', 'Sea breeze.', 'Krk.', 'Cres.', 'Lošinj.', 'Veli Lošinj.'] },
+  griechenland: istB
+    ? { de: ['Leinen los!', 'Symi.', 'Mykonos.', 'Auf uns!', 'Ithaka.', 'Barfuß.'], en: ['Cast off!', 'Symi.', 'Mykonos.', 'Cheers!', 'Ithaca.', 'Barefoot.'] }
+    : { de: ['Leinen los!', 'Hydra.', 'Mykonos.', 'Jamas!', 'Symi.', 'Navagio.'], en: ['Cast off!', 'Hydra.', 'Mykonos.', 'Yamas!', 'Symi.', 'Navagio.'] },
 }
 // Startsekunden der Worte im Header-Video (Schnittskripte footage/schnitt), letzter Wert = Länge des Videos
 const HEADER_ZEITEN: Record<string, number[]> = {
   kornaten: istB ? [0, 2.4, 4.8, 7.1, 9.5, 12.8, 16.2] : [0, 3.95, 7.05, 10.35, 13.45, 16.75, 20.05, 24],
   istrien: istB ? [0, 2.4, 4.7, 6.9, 9.1, 11.4, 13.8] : [0, 3.95, 7.05, 10.15, 13.45, 16.75, 20.05, 24],
+  griechenland: istB ? [0, 2.4, 4.7, 6.9, 9.1, 11.4, 13.8] : [0, 3.95, 7.25, 10.55, 13.65, 16.95, 21.1],
 }
 
 function HeaderVideo({ basis }: { basis: string }) {
@@ -169,7 +174,7 @@ function HeaderVideo({ basis }: { basis: string }) {
 
 // Realistische Spanne pro Person inkl. Nebenkosten (Briefing PR 108 Nr. 12): Aufschlag auf den aktuellen Grundpreis,
 // passend zur Vorgabe des Kostenrechners (6 Personen, Spritpauschale). 550 € (April) ergeben 790 bis 1.180 €, 620 € (Mai) Manuels 860 bis 1.250 €
-const REALISTISCH: Record<string, [number, number]> = { dalmatien: [240, 630], kornaten: [230, 620], istrien: [220, 640] } // Endreinigung 40 statt 50 €, Istrien ohne Spritpauschale (30 bis 60 €)
+const REALISTISCH: Record<string, [number, number]> = { dalmatien: [240, 630], kornaten: [230, 620], istrien: [220, 640], griechenland: [220, 610] } // Endreinigung 40 statt 50 €, Istrien ohne Spritpauschale (30 bis 60 €)
 const tsd = (n: number, lang: 'de' | 'en') => n.toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')
 
 const h2Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)', marginBottom: '1.25rem' } as const
@@ -529,7 +534,8 @@ export default function PackageDetailPage() {
           <h2 style={h2Style}><PinselTitel text={s.routeTitel} /></h2>
           <p className="dz-route">{pkg.route}</p>
           <Lotse pose="karte" className="lotse-linie" text={lang === 'en' ? 'That’s the plan. Your skipper decides each day with you, depending on the wind.' : 'Das ist der Plan. Den Tag selbst bespricht euer Skipper mit euch, je nach Wind.'} />
-          {pkg.routeMaps[0] && (
+          {/* mehrere Karten (Griechenland): jede steht im Reiseverlauf bei ihrer Route */}
+          {pkg.routeMaps.length === 1 && (
             <figure style={{ margin: '0 0 2rem' }}>
               <img src={pkg.routeMaps[0].src} alt={pkg.routeMaps[0].caption} loading="lazy"
                 style={{ maxWidth: '760px', width: '100%', display: 'block', borderRadius: '4px', boxShadow: '0 2px 12px rgba(0,0,0,0.1)' }} />
@@ -537,7 +543,7 @@ export default function PackageDetailPage() {
           )}
           <div id="reiseverlauf" style={{ maxWidth: '860px' }}>
             <h3 style={{ ...h2Style, fontSize: '1.2rem' }}>{s.verlaufTitel}</h3>
-            <Reiseverlauf key={pkg.id} sections={pkg.detailSections} />
+            <Reiseverlauf key={pkg.id} sections={pkg.detailSections} karten={pkg.routeMaps.length > 1 ? pkg.routeMaps : undefined} />
           </div>
         </section>
 
@@ -551,7 +557,7 @@ export default function PackageDetailPage() {
           {pkg.priceBlocks.map((block, i) => (
             <PriceBlockSection key={i} direkt block={planyoAb !== null && block.base === pkg.price ? { ...block, base: abAnzeige } : block} bookingUrl={bookingUrl} track={bookingTrack} />
           ))}
-          <Nebenkosten pkgDe={pkgDe} reinigung={ENDREINIGUNG[pkg.id]?.von ?? 0} />
+          <Nebenkosten pkgDe={pkgDe} reinigung={ENDREINIGUNG[pkg.id]?.von ?? 0} proYacht={ENDREINIGUNG[pkg.id]?.art === 'yacht'} />
           <div id="kosten" style={{ scrollMarginTop: '140px' }}><KostenRechner key={pkg.id} pkgDe={pkgDe} ab={abAnzeige} direkt /></div>
           <Storno pkgId={pkg.id} />
           <Vertrauen />

@@ -159,7 +159,7 @@ export const packagesEn: Package[] = [
     tags: ["Friends", "Family", "Explorer"],
     country: "Greece",
     included: ["Accomodation on comfortable sailing yacht", "Experienced YACHT-HOLIDAY skipper on RYA level", "Fix sailing itinerary with a mix of harbours and bays", "Insider tips for restaurants, activities, bars and trips", "Detailed travel documents"],
-    facts: ["Duration: 7, 10 or 14 days", "Group size: 4-10 pax.", "Checkin-day is saturday in pre- and post-season also wednesday possible"],
+    facts: ["Duration: 7, 10 or 14 days", "Group size: 4-12 pax.", "Checkin-day is saturday in pre- and post-season also wednesday possible"],
     route: "In the Aegean:\nRoute A1 (for experienced sailors): Lavrion – Kea – Kythnos – Syros – Serifos – Sifnos (optional, or for 14 days: Mykonos/Paros/Naxos/Milos)\nRoute A2 (for beginners): Athens – Aegina – Poros – Hydra – Dokos – Spetses (– Porto Cheli)\nRoute B: Kos – Kalymnos – Leros – Lipsi – Patmos or Rhodes – Symi – Tilos – Nisyros\n\nIn the Ionian Sea:\nRoute C: Lefkas – Lakka – Parga – Ithaka – Kefalonia – Zakynthos (optionally starting from Corfu – Gaios (Paxos) – Plataria – Syvota, or for 14 days)",
     routeMaps: [
       { src: "/images/packages/Griechenland/Griechenland_Karte_v3.3_EN_mit_Legende.png", caption: "Routes A & B (Cyclades & Dodecanese)" },
@@ -229,32 +229,38 @@ export const packagesEn: Package[] = [
     ],
     accommodations: [
       {
-        title: "Your accomodation on a sailing yacht",
-        paragraphs: ["Our yachts do have a comfortable saloon with complete kitchen, spacious dining table, spacious double cabins, bath rooms with shower and toilet, external cockpit with dining table, relaxation area and bathing platform with outside shower. With this package you book a sailing monohull.", "Learn more about sailing monohulls"],
-        layouts: [{"src": "/images/yachten/41Cr.jpg", "caption": "Yacht for a group of 4 persons (= minimum)"}, {"src": "/images/yachten/1515592333.jpg", "caption": "Yacht for a group of 6 persons"}, {"src": "/images/yachten/55Cr.jpg", "caption": "Yacht for a group of 8 persons"}],
-        link: { label: "More about our sailing yachts", to: "/en/yachts#monohull" },
+        title: "Sailing yacht",
+        paragraphs: ["Inside: saloon with a full galley and a large dining table, double cabins, bathroom with shower and toilet. Outside: cockpit with dining table, sun lounging area and swim platform with outdoor shower.", "Cabins are assigned by berth; the saloon is shared by everyone."],
+        layouts: [{"src": "/images/yachten/41Cr.jpg", "caption": "Example for 4 guests (= minimum number of participants)"}, {"src": "/images/yachten/1515592333.jpg", "caption": "Example for 6 guests"}, {"src": "/images/yachten/55Cr.jpg", "caption": "Example for 8 guests"}],
+        fotos: [{ src: "/images/destinationen/griechenland/kykladen-yachten-vor-anker.webp", alt: "Sailing yacht at anchor in the Cyclades" }, { src: "/images/yachten-original/monohull/Saloontisch.jpg", alt: "Saloon of a sailing yacht with dining table and bench seating" }],
+      },
+      {
+        title: "Sailing catamaran",
+        paragraphs: ["More space and less heeling: large saloon with galley and dining table, bright double cabins and private bathrooms with shower and toilet in each hull. Outside: big cockpit, sun pads at the bow and a swim platform with outdoor shower.", "From eight guests there are extra lounge areas. Cabins are assigned by berth; the saloon is shared by everyone."],
+        layouts: [{"src": "/images/yachten/Lagoon 380.jpg", "caption": "Example for 6 guests (= minimum number of participants)"}, {"src": "/images/yachten/Lagoon 400 S2 skizze.png", "caption": "Example for 6 guests (with premium upgrade)"}, {"src": "/images/yachten/Lagoon 450-4.jpg", "caption": "Example for 8 guests"}, {"src": "/images/yachten/Lagoon 620-6.jpg", "caption": "Example for 10-12 guests"}],
+        fotos: [{ src: "/images/destinationen/griechenland/katamaran-tuerkise-bucht.webp", alt: "Catamaran in a turquoise bay" }, { src: "/images/yachten-original/katamaran/Lagoon_400_S2_6.webp", alt: "Catamaran saloon with dining table and galley" }],
       },
     ],
     arrival: { heading: "Getting there", paragraphs: ["No matter which tour you choose, our ports of departure are all easily accessible via close-by airports:", "Route A:\n Airport Athens (ATH)", "Route B:\n Airports Kos (KGS) or Rhodes (RHO)", "Route C:\n Airports Corfu (CFU) or Preveza (PVK)"] },
-    hints: ["Currency is €uro", "Not included in the base price: end cleaning (~€130,- per yacht), fuel,  trips, mooring frees, food, beverages, travel insurance and tips", "Skipper will be feed by the boardkitty", "You need a legal travelpass for the crew list Check out actual travel restrictions »", "Changes possible"],
+    hints: ["Currency is €uro", "Not included in the base price: final cleaning (approx. €120 per yacht), fuel, trips, mooring fees, food, beverages, travel insurance and tips", "The skipper's meals are covered by the onboard kitty", "You need a valid passport or ID card for the crew list", "Changes possible"],
     priceBlocks: [
       {
-        base: "650",
+        base: "690",
         baseIncludes: ["Yacht", "Skipper"],
-        notes: ["*minimum participants: 4 people | if there is cabin booking (1-3 pax) other persons will be added. All quoted prices are final according to §19 UStg\n If you do not choose according ADDITIONAL packages, fuel and final cleaning (~€130,-) have to be payed from the boardkitty on spot"],
+        notes: ["*minimum participants: 4 people | if there is cabin booking (1-3 pax) other persons will be added. All quoted prices are final according to §19 UStg\n If you do not choose according ADDITIONAL packages, fuel and final cleaning (approx. €120 per yacht) are paid from the onboard kitty on site"],
         zusatz: [
           { name: "Fuel flate rate", price: "50", details: ["includes fuel consumption"] },
-          { name: "Comfort-Package", price: "60", details: ["Dinghymotor", "WIFI on board", "bedlinen", "final cleaning"] },
+          { name: "Comfort-Package", price: "50", details: ["Dinghymotor", "WIFI on board", "bedlinen", "final cleaning"] },
           { name: "Fees package", price: "100", details: ["includes all harbour and marina fees"] },
         ],
         premium: [
-          { name: "Premium-Yacht-Upgrade", price: "149", details: ["New yacht guaranteed (max 3 years old)"] },
+          { name: "Premium-Yacht-Upgrade", price: "250", details: ["New yacht guaranteed (max 3 years old)"] },
           { name: "Board-Service", price: "399", details: ["includes breakfast and lunch"] },
           { name: "Single cabin", price: "550", details: ["Single use in a double cabin"] },
         ],
       },
     ],
-    gallery: [{"src": "/images/packages/Griechenland/gallery/Mykonos.jpg", "alt": "Mykonos"}, {"src": "/images/packages/Griechenland/gallery/BlaueBucht.jpg", "alt": "Blue bay"}, {"src": "/images/packages/Griechenland/gallery/Poseidon.jpg", "alt": "Temple of Poseidon"}, {"src": "/images/packages/Griechenland/gallery/20181008_184812.webp", "alt": "Sailing in Greece"}, {"src": "/images/packages/Griechenland/gallery/hydra.jpg", "alt": "Hydra"}, {"src": "/images/packages/Griechenland/gallery/Poros.jpg", "alt": "Poros"}, {"src": "/images/packages/Griechenland/gallery/bar-water.jpg", "alt": "Waterfront bar"}, {"src": "/images/packages/Griechenland/gallery/image__87_.jpg", "alt": "Sailing holiday in Greece"}, {"src": "/images/packages/Griechenland/gallery/Sonnenuntergang.jpg", "alt": "Sunset"}],
+    gallery: [{"src": "/images/packages/Griechenland/gallery/Mykonos.jpg", "alt": "Mykonos with a windmill at sunset"}, {"src": "/images/destinationen/griechenland/poros-altstadt-kai.webp", "alt": "Old town of Poros with yachts at the quay"}, {"src": "/images/destinationen/griechenland/symi-hafen.webp", "alt": "Colourful houses at the harbour of Symi"}, {"src": "/images/destinationen/griechenland/ithaka-gidaki-bucht-katamaran.webp", "alt": "Catamaran off Gidaki bay on Ithaca"}, {"src": "/images/destinationen/griechenland/hydra-hafen-luftbild.webp", "alt": "Hydra harbour from the air"}, {"src": "/images/packages/Griechenland/gallery/Poros.jpg", "alt": "Yacht-Holiday yachts on the promenade of Poros"}, {"src": "/images/destinationen/griechenland/patmos-chora-johanneskloster.webp", "alt": "Chora of Patmos with the Monastery of Saint John"}, {"src": "/images/destinationen/griechenland/dokos-bucht.webp", "alt": "Yachts at anchor in the bay of Dokos"}, {"src": "/images/destinationen/griechenland/fiskardo-hafen-abend.webp", "alt": "Fiskardo harbour on Kefalonia in the evening"}, {"src": "/images/destinationen/griechenland/parga-hafen.webp", "alt": "Parga seen from the water"}, {"src": "/images/packages/Griechenland/gallery/hydra.jpg", "alt": "Seaside taverna on Hydra in the evening"}, {"src": "/images/packages/Griechenland/gallery/Sonnenuntergang.jpg", "alt": "Sailing yacht at anchor at sunset"}],
   },
   {
     id: "karibik-grenadinen",

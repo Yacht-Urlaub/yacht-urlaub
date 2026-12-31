@@ -35,6 +35,7 @@ Prototyp am Beispiel Dalmatien: Claude-Artefakt „Planyo-Modul Dalmatien“.
 | 139428 | Karibik-BVI |
 | 140041 | Kornaten |
 | 140043 | Karibik-Grenadinen |
+| 140650 | Griechenland |
 
 `list_resources` liefert 9 Ressourcen, weitere dort nachsehen.
 
@@ -53,6 +54,13 @@ Istrien (139296) ist am selben Tag dazugekommen: nur Einrumpfyachten
 (`nurMono`, `NUR_SEGELYACHT`), Comfort-Package 120 inklusive Sprit, keine
 Spritpauschale. Ebenfalls noch gegen Planyo zu prüfen, dazu die höchste
 Personenzahl je Yacht.
+
+Griechenland (140650), ebenfalls 31.12.2026: Pflichtfeld `Route`
+(`ROUTEN` in `src/lib/direktbuchung.ts`, Werte wörtlich aus dem
+Formular, gleiche Liste als `routen` in `netlify/lib/packages.mjs`),
+ohne Route kein Preisaufruf. Zusätzlich `Geb__hren_Package`. Noch zu
+prüfen: Website gegen Planyo bei Comfort (50/60) und Premium (250/350),
+Endreinigung je Yacht.
 
 ## Preis-Manager per API
 

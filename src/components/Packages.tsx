@@ -68,27 +68,7 @@ const KAT_LAYOUTS = [
 ]
 
 // Unterkunftstexte (1:1 von der Originalseite)
-const SEGELYACHT_UNTERKUNFT: Accommodation = {
-  title: 'Segelyacht als Unterkunft',
-  paragraphs: [
-    'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, großzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche. Die Belegung erfolgt entsprechend den Kabinenplätzen, während der Salon allen Gästen frei zur Verfügung steht!',
-  ],
-  layouts: MONO_LAYOUTS,
-  link: { label: 'Mehr Details zu Segel-Yachten', to: '/yachten#monohull' },
-}
-const KATAMARAN_UNTERKUNFT: Accommodation = {
-  title: 'Segel-Katamaran als Unterkunft',
-  paragraphs: [
-    'Unsere Segel-Katamarane bieten einen großzügigen und komfortablen Innenraum mit einer voll ausgestatteten Küche, einem geräumigen Esstisch sowie lichtdurchfluteten Doppelbettkabinen. Jeder Rumpf verfügt über eigene Nassräume mit Dusche und WC. Draußen lädt das weitläufige Cockpit mit Esstisch und Relaxbereich zum Verweilen ein, während die große Badeplattform mit Außendusche direkten Zugang zum Wasser ermöglicht.',
-    'Im Vorderbereich eines jeden Katamarans befinden sich zusätzliche Relaxbereiche zum Sonnen und Entspannen. Bei größeren Katamaranen ab acht Personen stehen außerdem erweiterte Aufenthaltsbereiche zur Verfügung, die zusätzlichen Komfort und Raum für geselliges Beisammensein bieten.',
-    'Die Belegung erfolgt entsprechend den Kabinenplätzen, während der Salon allen Gästen frei zur Verfügung steht!',
-  ],
-  layouts: KAT_LAYOUTS,
-  link: { label: 'Mehr Details zu Katamaran-Yachten', to: '/yachten#katamaran' },
-}
-
 // Packages mit Direktbuchung (Briefing PR 108, Nr. 25/40/41): eigene Unterkunftstexte ohne Absprung auf /yachten, mit echten Yachtfotos.
-// Die übrigen Packages behalten SEGELYACHT_UNTERKUNFT / KATAMARAN_UNTERKUNFT, bis sie auf die Direktbuchung umgestellt sind.
 const DIREKT_SEGELYACHT: Accommodation = {
   title: 'Segelyacht',
   paragraphs: [
@@ -430,7 +410,7 @@ export const packages: Package[] = [
       {
         heading: 'Packagebeschreibung',
         intro:
-          'Unser Griechenland-Package umfasst 3 Routen. Route A und B finden in der Ägäis statt. Die Route C führt hingegen ins ionische Meer, wo du gemäßigtere Bedingungen vorfindest. Egal, für welche Route du dich am Ende entscheidest: Der griechischen Leichtigkeit und Gastfreundlichkeit begegnest du überall. Unsere Stammgäste wissen: Griechenland lässt sich nicht in einem Urlaub erkunden. Selbst erfahrene Griechenland-Urlauber finden immer wieder neue Flecken. Wenn du dich gern von Wind, Wellen und heimischer Kultur treiben lässt, bist du hier richtig!',
+          'Unser Griechenland-Package umfasst 4 Routen. Die Routen A1, A2 und B finden in der Ägäis statt. Die Route C führt hingegen ins ionische Meer, wo du gemäßigtere Bedingungen vorfindest. Egal, für welche Route du dich am Ende entscheidest: Der griechischen Leichtigkeit und Gastfreundlichkeit begegnest du überall. Unsere Stammgäste wissen: Griechenland lässt sich nicht in einem Urlaub erkunden. Selbst erfahrene Griechenland-Urlauber finden immer wieder neue Flecken. Wenn du dich gern von Wind, Wellen und heimischer Kultur treiben lässt, bist du hier richtig!',
         stops: [],
       },
       {
@@ -589,14 +569,8 @@ export const packages: Package[] = [
       },
     ],
     accommodations: [
-      {
-        ...SEGELYACHT_UNTERKUNFT,
-        paragraphs: [
-          'Unsere Segelyachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, großzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
-          'Die Belegung erfolgt entsprechend den Kabinenplätzen. Der Salon bleibt frei zur Verfügung für alle!',
-        ],
-      },
-      KATAMARAN_UNTERKUNFT,
+      { ...DIREKT_SEGELYACHT, fotos: [{ src: '/images/destinationen/griechenland/kykladen-yachten-vor-anker.webp', alt: 'Segelyacht vor Anker in den Kykladen' }, DIREKT_SEGELYACHT.fotos![1]] },
+      { ...DIREKT_KATAMARAN, fotos: [{ src: '/images/destinationen/griechenland/katamaran-tuerkise-bucht.webp', alt: 'Katamaran in einer türkisen Bucht' }, DIREKT_KATAMARAN.fotos![1]] },
     ],
     arrival: {
       heading: 'Anreise',
@@ -621,7 +595,7 @@ export const packages: Package[] = [
         baseIncludes: ['Segelyacht', 'Skipper'],
         notes: [
           '*Mindestteilnehmer zur Durchführung: 4 Personen (6 für Katamarane). Für Einzelreisende oder 2 Personen: Mitsegler in der Yacht-Urlaub Törnbörse finden oder Kabinenangebote ansehen.',
-          'Ohne gebuchte ZUSATZpakete sind Endreinigung (~€200,- pro Yacht) und Sprit nach Verbrauch von der Bordkassa vor Ort zu zahlen. Die Crew wird von Bordkassa mitverpflegt.',
+          'Ohne gebuchte ZUSATZpakete sind Endreinigung (ca. €120,- pro Yacht) und Sprit nach Verbrauch von der Bordkassa vor Ort zu zahlen. Die Crew wird von Bordkassa mitverpflegt.',
         ],
         zusatz: [
           { name: 'Spritpauschale', price: '50', details: ['inkludiert den Spritverbrauch'] },
@@ -636,15 +610,18 @@ export const packages: Package[] = [
       },
     ],
     gallery: [
-      { src: '/images/packages/Griechenland/gallery/Mykonos.jpg', alt: 'Mykonos' },
-      { src: '/images/packages/Griechenland/gallery/BlaueBucht.jpg', alt: 'Blaue Bucht' },
-      { src: '/images/packages/Griechenland/gallery/Poseidon.jpg', alt: 'Poseidon-Tempel' },
-      { src: '/images/packages/Griechenland/gallery/20181008_184812.webp', alt: 'Segeln in Griechenland' },
-      { src: '/images/packages/Griechenland/gallery/hydra.jpg', alt: 'Hydra' },
-      { src: '/images/packages/Griechenland/gallery/Poros.jpg', alt: 'Poros' },
-      { src: '/images/packages/Griechenland/gallery/bar-water.jpg', alt: 'Bar am Wasser' },
-      { src: '/images/packages/Griechenland/gallery/image (87).jpg', alt: 'Segelurlaub in Griechenland' },
-      { src: '/images/packages/Griechenland/gallery/Sonnenuntergang.jpg', alt: 'Sonnenuntergang' },
+      { src: '/images/packages/Griechenland/gallery/Mykonos.jpg', alt: 'Mykonos mit Windmühle bei Sonnenuntergang' },
+      { src: '/images/destinationen/griechenland/poros-altstadt-kai.webp', alt: 'Altstadt von Poros mit Yachten am Kai' },
+      { src: '/images/destinationen/griechenland/symi-hafen.webp', alt: 'Bunte Häuser am Hafen von Symi' },
+      { src: '/images/destinationen/griechenland/ithaka-gidaki-bucht-katamaran.webp', alt: 'Katamaran vor der Gidaki-Bucht auf Ithaka' },
+      { src: '/images/destinationen/griechenland/hydra-hafen-luftbild.webp', alt: 'Hafen von Hydra aus der Luft' },
+      { src: '/images/packages/Griechenland/gallery/Poros.jpg', alt: 'Yacht-Urlaub-Yachten an der Promenade von Poros' },
+      { src: '/images/destinationen/griechenland/patmos-chora-johanneskloster.webp', alt: 'Chora von Patmos mit dem Johanneskloster' },
+      { src: '/images/destinationen/griechenland/dokos-bucht.webp', alt: 'Yachten vor Anker in der Bucht von Dokos' },
+      { src: '/images/destinationen/griechenland/fiskardo-hafen-abend.webp', alt: 'Hafen von Fiskardo auf Kefalonia am Abend' },
+      { src: '/images/destinationen/griechenland/parga-hafen.webp', alt: 'Parga vom Wasser aus' },
+      { src: '/images/packages/Griechenland/gallery/hydra.jpg', alt: 'Taverne am Meer auf Hydra am Abend' },
+      { src: '/images/packages/Griechenland/gallery/Sonnenuntergang.jpg', alt: 'Segelyacht vor Anker bei Sonnenuntergang' },
     ],
   },
 

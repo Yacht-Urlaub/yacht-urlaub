@@ -21,7 +21,7 @@ import {
   type Auswahl, type Buchung, type Dauer, type Kalender, type Kontakt, type Preis,
 } from '../lib/planyo'
 import { istB } from '../lib/seite'
-import { NUR_SEGELYACHT, RECHNER_EVENT, STAND_EVENT, WAHL_EVENT, type BuchungsStand, type RechnerWahl, type TerminWahl } from '../lib/direktbuchung'
+import { NUR_SEGELYACHT, ROUTEN, routeZu, RECHNER_EVENT, STAND_EVENT, WAHL_EVENT, type BuchungsStand, type RechnerWahl, type TerminWahl } from '../lib/direktbuchung'
 
 /* ------------------------------------------------------------------ Texte */
 
@@ -30,12 +30,14 @@ const EXTRAS: Record<Lang, Record<string, Extra>> = {
   de: {
     Comfort_Package: { id: 'Comfort_Package', name: 'Comfort-Package', text: 'Beibootmotor, WLAN, Bettwäsche, Endreinigung' },
     Spritpauschale: { id: 'Spritpauschale', name: 'Spritpauschale', text: 'Spritverbrauch inklusive' },
+    Geb__hren_Package: { id: 'Geb__hren_Package', name: 'Gebühren-Package', text: 'Alle Anlegegebühren inklusive' },
     Premium_Yacht_Upgrade: { id: 'Premium_Yacht_Upgrade', name: 'Premium-Yacht-Upgrade', text: 'Neuwertige Yacht, höchstens 3 Jahre alt' },
     Bord_Service: { id: 'Bord_Service', name: 'Bord-Service', text: 'Frühstück und Mittagssnack, Küche wird sauber gehalten' },
   },
   en: {
     Comfort_Package: { id: 'Comfort_Package', name: 'Comfort package', text: 'Dinghy outboard, Wi-Fi, bed linen, final cleaning' },
     Spritpauschale: { id: 'Spritpauschale', name: 'Fuel flat rate', text: 'Fuel consumption included' },
+    Geb__hren_Package: { id: 'Geb__hren_Package', name: 'Fees package', text: 'All mooring fees included' },
     Premium_Yacht_Upgrade: { id: 'Premium_Yacht_Upgrade', name: 'Premium yacht upgrade', text: 'Nearly new yacht, at most 3 years old' },
     Bord_Service: { id: 'Bord_Service', name: 'On-board service', text: 'Breakfast and lunch snack, galley kept clean' },
   },
@@ -46,6 +48,10 @@ const COMFORT_MIT_SPRIT: Record<Lang, string> = {
   de: 'Beibootmotor, WLAN, Bettwäsche, Endreinigung, Sprit, Marinagebühren im Heimathafen',
   en: 'Dinghy outboard, Wi-Fi, bed linen, final cleaning, fuel, marina fees in the home port',
 }
+// Nur die Extras anbieten, die es für das Package gibt (Server: extras in netlify/lib/packages.mjs)
+const MIT_GEBUEHREN = new Set(['griechenland'])
+const gibtExtra = (pkg: string, e: string) => Object.hasOwn(EXTRAS.de, e)
+  && (e !== 'Spritpauschale' || !NUR_SPRIT_IM_COMFORT.has(pkg)) && (e !== 'Geb__hren_Package' || MIT_GEBUEHREN.has(pkg))
 // Englische Namen der Zusatzprodukte (Planyo liefert sie nur deutsch)
 const PRODUKT_EN: Record<number, [string, string]> = {
   25643: ['SUP (stand-up paddle board)', 'Board for the whole trip, per piece'],
@@ -70,7 +76,7 @@ const T = {
     nichtMit: (d: string, n: number) => `Ab ${d} ist keine Reise mit ${n} Tagen möglich, weil der Abreisetag nicht passt. Mit dieser Dauer geht es:`,
     frei: (n: number) => (n <= 4 ? `noch ${n} Plätze` : ''),
     yacht: 'Yacht', mono: 'Segelyacht', monoText: 'Einrumpfyacht mit Doppelkabinen', kat: 'Segel-Katamaran', katText: 'Mehr Platz und Stabilität',
-    extras: 'Extras', zusatz: 'Zusätzlich an Bord', kabinen: 'Einzelkabinen', kabinenText: 'Kabine für eine Person allein, je Kabine',
+    route: 'Route', routeFehlt: 'Bitte eine Route wählen.', extras: 'Extras', zusatz: 'Zusätzlich an Bord', kabinen: 'Einzelkabinen', kabinenText: 'Kabine für eine Person allein, je Kabine',
     nichtVerfuegbar: 'für diesen Termin nicht buchbar', inkl: 'inklusive', pauschal: 'pauschal',
     min4: 'Die Durchführung wird bestätigt, sobald mindestens 4 Personen gebucht haben.',
     min6: 'Beim Katamaran wird die Durchführung bestätigt, sobald mindestens 6 Personen gebucht haben.',
@@ -101,7 +107,7 @@ const T = {
     nichtMit: (d: string, n: number) => `A ${n}-day trip is not possible from ${d} because the return day does not fit. Available instead:`,
     frei: (n: number) => (n <= 4 ? `${n} places left` : ''),
     yacht: 'Yacht', mono: 'Sailing yacht', monoText: 'Monohull with double cabins', kat: 'Sailing catamaran', katText: 'More space and stability',
-    extras: 'Extras', zusatz: 'Also on board', kabinen: 'Single cabins', kabinenText: 'Cabin for one person, per cabin',
+    route: 'Route', routeFehlt: 'Please choose a route.', extras: 'Extras', zusatz: 'Also on board', kabinen: 'Single cabins', kabinenText: 'Cabin for one person, per cabin',
     nichtVerfuegbar: 'not available for these dates', inkl: 'included', pauschal: 'flat',
     min4: 'The trip will be confirmed once at least 4 people have booked.',
     min6: 'For the catamaran, the trip will be confirmed once at least 6 people have booked.',
@@ -175,7 +181,7 @@ function startZustand(pkg: string): Zustand {
 
 /* ------------------------------------------------------------- Komponente */
 
-const TEIL_PARAMETER = ['termin', 'dauer', 'personen', 'yacht', 'extras', 'kabinen', 'produkte']
+const TEIL_PARAMETER = ['termin', 'dauer', 'personen', 'yacht', 'extras', 'kabinen', 'produkte', 'route']
 
 function ladeZustand(pkg: string, speicherKey: string): Zustand {
   let basis = startZustand(pkg)
@@ -194,7 +200,8 @@ function ladeZustand(pkg: string, speicherKey: string): Zustand {
     if (q.has('extras')) {
       const x = basis.auswahl
       x.yacht = q.get('yacht') === 'kat' && !NUR_SEGELYACHT.has(pkg) ? 'kat' : 'mono'
-      x.extras = (q.get('extras') || '').split(',').filter((e, i, alle) => Object.hasOwn(EXTRAS.de, e) && alle.indexOf(e) === i)
+      x.extras = (q.get('extras') || '').split(',').filter((e, i, alle) => gibtExtra(pkg, e) && alle.indexOf(e) === i)
+      x.route = ROUTEN[pkg]?.find((r) => r.id === q.get('route'))?.planyo ?? null
       x.kabinen = Math.max(0, Math.min(5, x.personen, Math.floor(Number(q.get('kabinen'))) || 0))
       x.produkte = Object.fromEntries((q.get('produkte') || '').split(',').map((p) => p.split(':').map(Number))
         .filter(([id, n]) => Object.hasOwn(PRODUKT_DE, id) && Number.isInteger(n) && n > 0 && n <= 5))
@@ -232,7 +239,10 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
   const oben = useRef<HTMLDivElement>(null)
 
   const a = z.auswahl
-  const setA = (p: Partial<Auswahl>) => setZ((v) => ({ ...v, gewaehlt: true, auswahl: { ...v.auswahl, ...p }, kennung: v.schritt === 5 ? v.kennung : null }))
+  const setA = (p: Partial<Auswahl>) => {
+    setFehler(null) // nach einer neuen Auswahl gilt die alte Meldung nicht mehr
+    setZ((v) => ({ ...v, gewaehlt: true, auswahl: { ...v.auswahl, ...p }, kennung: v.schritt === 5 ? v.kennung : null }))
+  }
   const setK = (p: Partial<Kontakt>) => setZ((v) => ({ ...v, kontakt: { ...v.kontakt, ...p } }))
 
 
@@ -271,9 +281,10 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
 
   // Preis bei jeder Änderung der Auswahl neu holen (Planyo rechnet)
   const nurReise = z.schritt === 1
-  const preisSchluessel = JSON.stringify([a.start, a.dauer, a.personen, a.yacht, a.extras, a.kabinen, a.gutschein, nurReise])
+  const routeFehlt = !!ROUTEN[pkg] && !routeZu(pkg, a.route) // ohne Route rechnet Planyo keinen Preis
+  const preisSchluessel = JSON.stringify([a.start, a.dauer, a.personen, a.yacht, a.extras, a.kabinen, a.gutschein, a.route, nurReise])
   useEffect(() => {
-    if (!a.start || !buchbar(a.start, a.dauer)) { setPreis(null); return }
+    if (!a.start || !buchbar(a.start, a.dauer) || routeFehlt) { setPreis(null); return }
     const ctrl = new AbortController()
     setPreisLaedt(true)
     const timer = setTimeout(() => {
@@ -360,6 +371,7 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
 
   const sperrGrund = (): string | null => {
     if (z.schritt === 1 && (!a.start || !buchbar(a.start, a.dauer))) return lang === 'en' ? 'Please choose a start date.' : 'Bitte einen Starttermin wählen.'
+    if (routeFehlt) return t.routeFehlt
     if (z.schritt === 3) return kontaktFehler()
     if ((z.schritt === 2 || z.schritt === 4) && preisFehler) return preisFehler
     return null
@@ -404,6 +416,8 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
     u.searchParams.set('termin', a.start); u.searchParams.set('dauer', String(a.dauer)); u.searchParams.set('personen', String(a.personen))
     // Ganze Auswahl mitgeben; Kontaktdaten und Gutschein bleiben bewusst draußen
     u.searchParams.set('yacht', a.yacht); u.searchParams.set('extras', a.extras.join(','))
+    const r = routeZu(pkg, a.route)
+    if (r) u.searchParams.set('route', r.id)
     if (a.kabinen) u.searchParams.set('kabinen', String(a.kabinen))
     const prod = Object.entries(a.produkte).filter(([, n]) => n > 0).map(([pid, n]) => `${pid}:${n}`).join(',')
     if (prod) u.searchParams.set('produkte', prod)
@@ -445,6 +459,7 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
           {z.schritt === 1 && vonCrew && a.start && (
             <p className="bs-crew"><strong>{t.vonCrew}</strong> {[
               `${datum(a.start, lang)} – ${datum(plusTage(a.start, a.dauer), lang)}`, `${a.personen} ${a.personen === 1 ? t.person : t.personen}`, a.yacht === 'kat' ? t.kat : t.mono,
+              ...(a.route ? [routeZu(pkg, a.route)?.name[lang] ?? a.route] : []),
               ...a.extras.map((e) => EXTRAS[lang][e]?.name || e),
               ...(a.kabinen > 0 ? [`${t.kabinen}: ${a.kabinen}`] : []),
               ...Object.entries(a.produkte).filter(([, n]) => n > 0).map(([pid, n]) => `${n > 1 ? `${n} × ` : ''}${((lang === 'en' ? PRODUKT_EN : PRODUKT_DE)[Number(pid)] || [pid])[0]}`),
@@ -469,7 +484,7 @@ export default function Buchungsstrecke({ pkg, titel, id = 'buchen' }: { pkg: st
             ) : <p className="bs-summe-termin">&nbsp;</p>}
             <div className="bs-summe-zeile">
               <span>{a.personen > 1 ? t.gesamtAlle(a.personen) : t.gesamt}</span>
-              <strong>{gesamt !== null ? eur(gesamt, lang) : a.start && buchbar(a.start, a.dauer) && !preisFehler ? '…' : '–'}</strong>
+              <strong>{gesamt !== null ? eur(gesamt, lang) : a.start && buchbar(a.start, a.dauer) && !preisFehler && !routeFehlt ? '…' : '–'}</strong>
             </div>
             <div className="bs-summe-zeile klein">
               <span>{t.anzahlung}{anteil !== null ? ` ${Math.round(anteil * 100)} %` : ''}</span>
@@ -520,6 +535,20 @@ function SchrittTermin({ lang, kal, kalFehler, onNochmal, z, setZ, setA, hinweis
 
   return (
     <div>
+      {ROUTEN[a.pkg] && (
+        <div className="bs-feld">
+          <span className="bs-label" id="bs-route">{t.route}</span>
+          <div className="bs-optionen zwei" role="radiogroup" aria-labelledby="bs-route">
+            {ROUTEN[a.pkg].map((r) => (
+              <label key={r.id} className={`bs-opt${a.route === r.planyo ? ' an' : ''}`}>
+                <input type="radio" name="route" checked={a.route === r.planyo} onChange={() => setA({ route: r.planyo })} />
+                <span className="n">{r.name[lang]}</span>
+                <span className="d">{r.text[lang]}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="bs-feld">
         <span className="bs-label">{t.dauer}</span>
         <div className="bs-segment" role="group" aria-label={t.dauer}>
@@ -624,7 +653,7 @@ function SchrittExtras({ lang, a, setA, preis, produkte }: {
       <div className="bs-feld">
         <span className="bs-label">{t.extras}</span>
         <div className="bs-optionen">
-          {extras.filter((e) => opt[e.id] !== null).map((e) => (
+          {extras.filter((e) => gibtExtra(a.pkg, e.id) && opt[e.id] !== null).map((e) => (
             <label key={e.id} className={`bs-opt${a.extras.includes(e.id) ? ' an' : ''}`}>
               <input type="checkbox" checked={a.extras.includes(e.id)} onChange={() => umschalten(e.id)} />
               <span className="n">{e.name}</span>
@@ -730,6 +759,7 @@ function SchrittPruefen({ lang, z, preis, produkte, gesamt, anzahlung, titel }: 
     <dl className="bs-pruefen">
       <div><dt>{lang === 'en' ? 'Trip' : 'Reise'}</dt><dd>{titel}</dd></div>
       <div><dt>{t.termin}</dt><dd>{datum(a.start, lang, true)} – {datum(plusTage(a.start, a.dauer), lang, true)} ({a.dauer} {t.tage})</dd></div>
+      {a.route && <div><dt>{t.route}</dt><dd>{routeZu(a.pkg, a.route)?.name[lang] ?? a.route}</dd></div>}
       <div><dt>{t.personen}</dt><dd>{a.personen} · {a.yacht === 'kat' ? t.kat : t.mono}</dd></div>
       {a.extras.length > 0 && <div><dt>{t.extras}</dt><dd>{a.extras.map((e) => ex[e]?.name || e).join(', ')}</dd></div>}
       {a.kabinen > 0 && <div><dt>{t.kabinen}</dt><dd>{a.kabinen}</dd></div>}
