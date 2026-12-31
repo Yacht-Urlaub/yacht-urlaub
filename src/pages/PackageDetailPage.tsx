@@ -129,11 +129,22 @@ function PreisLeiste({ children }: { children: React.ReactNode }) {
 const HEADER_VIDEO: Record<string, string> = {
   dalmatien: istB ? '/video/tales/dalmatien5' : '/video/packages/dalmatien2',
   kornaten: istB ? '/video/tales/kornaten2' : '/video/packages/kornaten',
+  istrien: istB ? '/video/tales/istrien1' : '/video/packages/istrien',
 }
 // Trailer-Schlagworte im Kopfbild (Pinselschrift), Reihenfolge = Route
 const HEADER_WORTE: Record<string, Record<'de' | 'en', string[]>> = {
   dalmatien: { de: ['Leinen los!', 'Brač.', 'Hvar.', 'Korčula.', 'Vis.', 'Šolta.'], en: ['Cast off!', 'Brač.', 'Hvar.', 'Korčula.', 'Vis.', 'Šolta.'] },
-  kornaten: { de: ['Leinen los!', 'Murter.', 'Kornaten.', 'Dugi Otok.', 'Žirje.', 'Krka.'], en: ['Cast off!', 'Murter.', 'Kornati.', 'Dugi Otok.', 'Žirje.', 'Krka.'] },
+  kornaten: istB
+    ? { de: ['Leinen los!', 'Kornaten.', 'Ankern.', 'Baden.', 'Skradin.', 'Krka-Fälle.'], en: ['Cast off!', 'Kornati.', 'Drop anchor.', 'Swim.', 'Skradin.', 'Krka falls.'] }
+    : { de: ['Leinen los!', 'Fahrtwind.', 'Kornaten.', 'Dugi Otok.', 'Zadar.', 'Krka-Fälle.', 'Ankern.'], en: ['Cast off!', 'Sea breeze.', 'Kornati.', 'Dugi Otok.', 'Zadar.', 'Krka falls.', 'Drop anchor.'] },
+  istrien: istB
+    ? { de: ['Leinen los!', 'Pula.', 'Rab.', 'An Land.', 'Lošinj.', 'Fisch essen.'], en: ['Cast off!', 'Pula.', 'Rab.', 'Ashore.', 'Lošinj.', 'Fresh fish.'] }
+    : { de: ['Leinen los!', 'Pula.', 'Fahrtwind.', 'Krk.', 'Cres.', 'Lošinj.', 'Veli Lošinj.'], en: ['Cast off!', 'Pula.', 'Sea breeze.', 'Krk.', 'Cres.', 'Lošinj.', 'Veli Lošinj.'] },
+}
+// Startsekunden der Worte im Header-Video (Schnittskripte footage/schnitt), letzter Wert = Länge des Videos
+const HEADER_ZEITEN: Record<string, number[]> = {
+  kornaten: istB ? [0, 2.4, 4.8, 7.1, 9.5, 12.8, 16.2] : [0, 3.95, 7.05, 10.35, 13.45, 16.75, 20.05, 24],
+  istrien: istB ? [0, 2.4, 4.7, 6.9, 9.1, 11.4, 13.8] : [0, 3.95, 7.05, 10.15, 13.45, 16.75, 20.05, 24],
 }
 
 function HeaderVideo({ basis }: { basis: string }) {
@@ -158,7 +169,7 @@ function HeaderVideo({ basis }: { basis: string }) {
 
 // Realistische Spanne pro Person inkl. Nebenkosten (Briefing PR 108 Nr. 12): Aufschlag auf den aktuellen Grundpreis,
 // passend zur Vorgabe des Kostenrechners (6 Personen, Spritpauschale). 550 € (April) ergeben 790 bis 1.180 €, 620 € (Mai) Manuels 860 bis 1.250 €
-const REALISTISCH: Record<string, [number, number]> = { dalmatien: [240, 630], kornaten: [230, 620] } // Kornaten: Endreinigung 40 statt 50 €
+const REALISTISCH: Record<string, [number, number]> = { dalmatien: [240, 630], kornaten: [230, 620], istrien: [220, 640] } // Endreinigung 40 statt 50 €, Istrien ohne Spritpauschale (30 bis 60 €)
 const tsd = (n: number, lang: 'de' | 'en') => n.toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')
 
 const h2Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)', marginBottom: '1.25rem' } as const
@@ -400,7 +411,7 @@ export default function PackageDetailPage() {
         />
         {HEADER_VIDEO[pkg.id] && <HeaderVideo basis={HEADER_VIDEO[pkg.id]} />}
         <div className="pl-hero-verlauf" />
-        {HEADER_WORTE[pkg.id] && <PinselWorte worte={HEADER_WORTE[pkg.id][lang]} takt={2400} />}
+        {HEADER_WORTE[pkg.id] && <PinselWorte worte={HEADER_WORTE[pkg.id][lang]} takt={2400} zeiten={HEADER_ZEITEN[pkg.id]?.slice(0, -1)} dauer={HEADER_ZEITEN[pkg.id]?.at(-1)} />}
         <div className="container pl-hero-inhalt">
           <div className="pl-tags">
             {pkg.tags.map(tag => <span key={tag}>{tag}</span>)}
@@ -542,7 +553,7 @@ export default function PackageDetailPage() {
           ))}
           <Nebenkosten pkgDe={pkgDe} reinigung={ENDREINIGUNG[pkg.id]?.von ?? 0} />
           <div id="kosten" style={{ scrollMarginTop: '140px' }}><KostenRechner key={pkg.id} pkgDe={pkgDe} ab={abAnzeige} direkt /></div>
-          <Storno />
+          <Storno pkgId={pkg.id} />
           <Vertrauen />
           <Buchungsstrecke key={pkg.id} pkg={pkg.id} titel={pkg.title} />
         </section>

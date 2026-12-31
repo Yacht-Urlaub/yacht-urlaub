@@ -21,7 +21,7 @@ import {
   type Auswahl, type Buchung, type Dauer, type Kalender, type Kontakt, type Preis,
 } from '../lib/planyo'
 import { istB } from '../lib/seite'
-import { RECHNER_EVENT, STAND_EVENT, WAHL_EVENT, type BuchungsStand, type RechnerWahl, type TerminWahl } from '../lib/direktbuchung'
+import { NUR_SEGELYACHT, RECHNER_EVENT, STAND_EVENT, WAHL_EVENT, type BuchungsStand, type RechnerWahl, type TerminWahl } from '../lib/direktbuchung'
 
 /* ------------------------------------------------------------------ Texte */
 
@@ -39,6 +39,12 @@ const EXTRAS: Record<Lang, Record<string, Extra>> = {
     Premium_Yacht_Upgrade: { id: 'Premium_Yacht_Upgrade', name: 'Premium yacht upgrade', text: 'Nearly new yacht, at most 3 years old' },
     Bord_Service: { id: 'Bord_Service', name: 'On-board service', text: 'Breakfast and lunch snack, galley kept clean' },
   },
+}
+// Istrien: Comfort-Package 120 € inklusive Sprit und Heimathafen (Paketdaten), eine eigene Spritpauschale gibt es nicht
+const NUR_SPRIT_IM_COMFORT = new Set(['istrien'])
+const COMFORT_MIT_SPRIT: Record<Lang, string> = {
+  de: 'Beibootmotor, WLAN, Bettwäsche, Endreinigung, Sprit, Marinagebühren im Heimathafen',
+  en: 'Dinghy outboard, Wi-Fi, bed linen, final cleaning, fuel, marina fees in the home port',
 }
 // Englische Namen der Zusatzprodukte (Planyo liefert sie nur deutsch)
 const PRODUKT_EN: Record<number, [string, string]> = {
@@ -187,7 +193,7 @@ function ladeZustand(pkg: string, speicherKey: string): Zustand {
     // Geteilte Auswahl („mit der Crew teilen“); alte Links enthalten nur Termin, Dauer und Personen
     if (q.has('extras')) {
       const x = basis.auswahl
-      x.yacht = q.get('yacht') === 'kat' ? 'kat' : 'mono'
+      x.yacht = q.get('yacht') === 'kat' && !NUR_SEGELYACHT.has(pkg) ? 'kat' : 'mono'
       x.extras = (q.get('extras') || '').split(',').filter((e, i, alle) => Object.hasOwn(EXTRAS.de, e) && alle.indexOf(e) === i)
       x.kabinen = Math.max(0, Math.min(5, x.personen, Math.floor(Number(q.get('kabinen'))) || 0))
       x.produkte = Object.fromEntries((q.get('produkte') || '').split(',').map((p) => p.split(':').map(Number))
@@ -602,7 +608,7 @@ function SchrittExtras({ lang, a, setA, preis, produkte }: {
       <div className="bs-feld">
         <span className="bs-label">{t.yacht}</span>
         <div className="bs-optionen zwei">
-          {(['mono', 'kat'] as const).map((y) => (
+          {(['mono', 'kat'] as const).filter((y) => y === 'mono' || !NUR_SEGELYACHT.has(a.pkg)).map((y) => (
             <label key={y} className={`bs-opt${a.yacht === y ? ' an' : ''}`}>
               <input type="radio" name="yacht" checked={a.yacht === y} onChange={() => setA({ yacht: y })} />
               <span className="n">{y === 'mono' ? t.mono : t.kat}</span>
@@ -622,7 +628,7 @@ function SchrittExtras({ lang, a, setA, preis, produkte }: {
             <label key={e.id} className={`bs-opt${a.extras.includes(e.id) ? ' an' : ''}`}>
               <input type="checkbox" checked={a.extras.includes(e.id)} onChange={() => umschalten(e.id)} />
               <span className="n">{e.name}</span>
-              <span className="d">{e.text}</span>
+              <span className="d">{e.id === 'Comfort_Package' && NUR_SPRIT_IM_COMFORT.has(a.pkg) ? COMFORT_MIT_SPRIT[lang] : e.text}</span>
               <span className="p">{wert(e.id)}</span>
             </label>
           ))}

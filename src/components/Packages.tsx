@@ -76,15 +76,6 @@ const SEGELYACHT_UNTERKUNFT: Accommodation = {
   layouts: MONO_LAYOUTS,
   link: { label: 'Mehr Details zu Segel-Yachten', to: '/yachten#monohull' },
 }
-const SEGELYACHT_UNTERKUNFT_MONO_ONLY: Accommodation = {
-  title: 'Segelyacht als Unterkunft',
-  paragraphs: [
-    'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, großzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
-    'Bei diesem Package kommen Segel-Monohulls (Einrumpfer-Yachten) zum Einsatz. Die Belegung erfolgt entsprechend den Kabinenplätzen. Der Salon bleibt frei zur Verfügung für alle!',
-  ],
-  layouts: MONO_LAYOUTS,
-  link: { label: 'Mehr Details zu Segel-Yachten', to: '/yachten#monohull' },
-}
 const KATAMARAN_UNTERKUNFT: Accommodation = {
   title: 'Segel-Katamaran als Unterkunft',
   paragraphs: [
@@ -1008,7 +999,7 @@ export const packages: Package[] = [
         ],
       },
     ],
-    accommodations: [SEGELYACHT_UNTERKUNFT_MONO_ONLY],
+    accommodations: [{ ...DIREKT_SEGELYACHT, fotos: [{ src: '/images/packages/Istrien/gallery/Yacht.jpg', alt: 'Segelyacht vor Anker in einer bewaldeten Bucht' }, DIREKT_SEGELYACHT.fotos![1]] }],
     arrival: {
       heading: 'Anreise zum Starthafen',
       paragraphs: [
@@ -1025,6 +1016,7 @@ export const packages: Package[] = [
     ],
     priceBlocks: [
       {
+        label: 'für 7 Tage',
         base: '620',
         baseIncludes: ['Yacht', 'Skipper'],
         notes: [
@@ -1043,15 +1035,17 @@ export const packages: Package[] = [
       },
     ],
     gallery: [
-      { src: '/images/packages/Istrien/gallery/image (102).jpg', alt: 'Segeln in Istrien' },
-      { src: '/images/packages/Istrien/gallery/sophie.webp', alt: 'Segelurlaub in Istrien' },
-      { src: '/images/packages/Istrien/gallery/Rab.webp', alt: 'Rab' },
-      { src: '/images/packages/Istrien/gallery/Amphitheater.jpg', alt: 'Amphitheater Pula' },
-      { src: '/images/packages/Istrien/gallery/Istrien.webp', alt: 'Istrien' },
-      { src: '/images/packages/Istrien/gallery/Krk.webp', alt: 'Krk' },
-      { src: '/images/packages/Istrien/gallery/image (13).webp', alt: 'Kvarner Bucht' },
-      { src: '/images/packages/Istrien/gallery/Kleine Insel somewhere.webp', alt: 'Kleine Insel' },
-      { src: '/images/packages/Istrien/gallery/mali-losinj-2295423_1920.webp', alt: 'Mali Lošinj' },
+      { src: '/images/destinationen/kroatien/hr-rab.jpg', alt: 'Altstadt von Rab mit Glockenturm vom Wasser aus' },
+      { src: '/images/packages/Istrien/gallery/image (102).jpg', alt: 'Gäste auf der Badeplattform einer Segelyacht vor Anker' },
+      { src: '/images/packages/Istrien/gallery/image (94).jpg', alt: 'Das römische Amphitheater in Pula' },
+      { src: '/images/packages/Istrien/gallery/mali-losinj-2295423_1920.webp', alt: 'Hafen von Mali Lošinj' },
+      { src: '/images/packages/Istrien/gallery/Rab.webp', alt: 'Ankerbucht mit Sandstrand bei Rab aus der Luft' },
+      { src: '/images/packages/Istrien/gallery/Istrien.webp', alt: 'Baden im offenen Meer an der Leine hinter der Yacht' },
+      { src: '/images/packages/Istrien/gallery/Krk.webp', alt: 'Uferpromenade der Stadt Krk' },
+      { src: '/images/packages/Istrien/gallery/sophie.webp', alt: 'Frau in weißem Polo an der Winsch einer Segelyacht' },
+      { src: '/images/packages/Istrien/gallery/image (13).webp', alt: 'Mali Lošinj am Abend' },
+      { src: '/images/packages/Istrien/gallery/Kleine Insel somewhere.webp', alt: 'Flache Insel mit Kiesstrand und Lagune aus der Luft' },
+      { src: '/images/packages/Istrien/gallery/Amphitheater.jpg', alt: 'Amphitheater von Pula bei Nacht, von der Marina aus gesehen' },
     ],
   },
 ]

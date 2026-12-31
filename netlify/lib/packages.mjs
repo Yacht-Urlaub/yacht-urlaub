@@ -19,6 +19,14 @@ export const PACKAGES = {
     routen: null,
     produkte: [25643, 25644, 27901],
   },
+  // Nur Einrumpfyachten. Comfort-Package enthält hier den Sprit, die Spritpauschale ist in Planyo gesperrt.
+  istrien: {
+    resourceId: 139296,
+    extras: ['Comfort_Package', 'Premium_Yacht_Upgrade', 'Bord_Service'],
+    routen: null,
+    produkte: [25643, 25644, 27901],
+    nurMono: true,
+  },
 }
 
 export const DAUERN = [7, 10, 14]

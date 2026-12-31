@@ -22,7 +22,7 @@ export function pruefeAuswahl(quelle) {
   if (!DAUERN.includes(dauer)) return { fehler: 'Ungültige Dauer' }
   const personen = Number(get('personen'))
   if (!Number.isInteger(personen) || personen < 1 || personen > MAX_PERSONEN) return { fehler: 'Ungültige Personenzahl' }
-  const yacht = get('yacht') === 'kat' ? 'kat' : 'mono'
+  const yacht = get('yacht') === 'kat' && !pkg.nurMono ? 'kat' : 'mono'
   let extras = get('extras') || []
   if (typeof extras === 'string') extras = extras ? extras.split(',') : []
   if (!extras.every((e) => pkg.extras.includes(e))) return { fehler: 'Unbekanntes Extra' }

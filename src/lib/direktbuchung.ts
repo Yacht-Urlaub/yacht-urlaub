@@ -1,7 +1,9 @@
 // Packages mit eigener Buchungsstrecke statt Planyo-Iframe (Block 1: Pilot Dalmatien, seit 31.12.2026 Rollout, zuerst Kornaten).
 // Weitere Packages brauchen zusätzlich einen Eintrag in netlify/lib/packages.mjs
 // und hier ihre Eckdaten für die Faktenleiste der Package-Seite.
-export const DIREKTBUCHUNG = new Set(['dalmatien', 'kornaten'])
+export const DIREKTBUCHUNG = new Set(['dalmatien', 'kornaten', 'istrien'])
+/** Packages ohne Katamaran (Paketdaten: „Bei diesem Package kommen Segel-Monohulls zum Einsatz“), Server: nurMono in netlify/lib/packages.mjs */
+export const NUR_SEGELYACHT = new Set(['istrien'])
 export const DIREKT_ANKER = '#buchen'
 
 type Eckdaten = { personen: { de: string; en: string }; start: { de: string; en: string }; hafen: { de: string; en: string } }
@@ -16,6 +18,11 @@ export const DIREKT_ECKDATEN: Record<string, Eckdaten> = {
     personen: { de: 'ab 4 Personen, bis 12 möglich', en: 'from 4 people, up to 12' },
     start: { de: 'Samstag, in der Nebensaison auch Mittwoch', en: 'Saturday, off-season also Wednesday' },
     hafen: { de: 'Marina bei Zadar, Biograd oder Šibenik', en: 'Marina near Zadar, Biograd or Šibenik' },
+  },
+  istrien: {
+    personen: { de: 'ab 4 Personen', en: 'from 4 people' },
+    start: { de: 'Samstag, in der Nebensaison auch Mittwoch', en: 'Saturday, off-season also Wednesday' },
+    hafen: { de: 'Marina Punat auf Krk oder Marina Pula', en: 'Marina Punat on Krk or Marina Pula' },
   },
 }
 
@@ -49,6 +56,6 @@ export const RECHNER_EVENT = 'yu-rechner-wahl'
 
 export const zurStrecke = () => document.getElementById('buchen')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
-/** Packages, die online buchbar sind (Dalmatien und Kornaten über die eigene Strecke, die übrigen über das Planyo-Formular).
+/** Packages, die online buchbar sind (DIREKTBUCHUNG über die eigene Strecke, die übrigen über das Planyo-Formular).
  *  Für den Hinweis „Direkt online buchbar“ und „Termine & Preise“ auf den Karten (Wunsch Manuel, 13.12.2026). */
 export const ONLINE_BUCHBAR = new Set(['dalmatien', 'kornaten', 'istrien', 'griechenland', 'karibik-bvi', 'karibik-grenadinen'])

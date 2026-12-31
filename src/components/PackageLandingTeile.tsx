@@ -213,6 +213,8 @@ export function KostenRechner({ pkgDe, ab, direkt = false }: { pkgDe: Package; a
   const an = (name: string) => optionen.some(a => a.name === name) && opt.includes(name)
   const spritFix = spritP && (!direkt || an('Spritpauschale')) ? spritP : null
   const comfort = an('Comfort-Package')
+  // Istrien: Comfort-Package enthält den Sprit, eine eigene Spritpauschale gibt es dort nicht
+  const spritInkl = comfort && !spritP
   const rein = ENDREINIGUNG[pkgDe.id] ?? { art: 'person', von: 20, bis: 40 }
   const zeilen: { label: string; info: string; von: number; bis: number }[] = [
     { label: t.grund, info: `${t.pp} · ${dauer} ${lang === 'en' ? 'days' : 'Tage'}${termin ? ` ${t.ab(termin.start!)}` : ''}`, von: basis, bis: basis },
@@ -220,7 +222,7 @@ export function KostenRechner({ pkgDe, ab, direkt = false }: { pkgDe: Package; a
     ...(comfort ? [] : [rein.art === 'person'
       ? { label: t.reinigung, info: t.proPerson, von: rein.von, bis: rein.bis }
       : { label: t.reinigung, info: t.proYacht(`${rein.ab ? (lang === 'en' ? 'from ' : 'ab ') : ''}€ ${rein.von}`), von: rein.von / n, bis: rein.bis / n }]),
-    spritFix ? { label: t.sprit, info: t.spritPausch, von: spritFix * f, bis: spritFix * f } : { label: t.sprit, info: direkt ? t.rest : t.spritFaq, von: 30 * f, bis: 60 * f },
+    ...(spritInkl ? [] : [spritFix ? { label: t.sprit, info: t.spritPausch, von: spritFix * f, bis: spritFix * f } : { label: t.sprit, info: direkt ? t.rest : t.spritFaq, von: 30 * f, bis: 60 * f }]),
     gebuehrP ? { label: t.liege, info: t.liegePausch, von: gebuehrP * f, bis: gebuehrP * f } : { label: t.liege, info: t.liegeFaq, von: 0, bis: (120 * dauer) / n },
     { label: t.proviant, info: t.proviantFaq, von: 150 * f, bis: 400 * f },
     ...optionen.filter(a => a.name !== 'Spritpauschale' && opt.includes(a.name)).map(a => ({ label: t.opt[a.name], info: t.zugebucht, von: Number(a.price) * f, bis: Number(a.price) * f })),

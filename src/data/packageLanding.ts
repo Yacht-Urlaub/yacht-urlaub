@@ -24,8 +24,8 @@ export const PACKAGE_LANDING: Record<string, PackageLanding> = {
   },
   kornaten: {
     claim: {
-      de: 'Stille Buchten zwischen kargen Inseln, glasklares Wasser im Nationalpark Kornaten und die Wasserfälle der Krka bei Skradin.',
-      en: 'Quiet bays between bare islands, crystal-clear water in the Kornati National Park and the Krka waterfalls near Skradin.',
+      de: 'Stille Buchten zwischen kargen Inseln, glasklares Wasser im Nationalpark Kornaten und auf dem Festland die Krka-Wasserfälle bei Skradin.',
+      en: 'Quiet bays between bare islands, crystal-clear water in the Kornati National Park and, on the mainland, the Krka waterfalls near Skradin.',
     },
     gruende: [
       { titel: { de: 'Ein Nationalpark aus Inseln', en: 'A national park made of islands' },

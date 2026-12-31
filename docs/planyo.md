@@ -49,6 +49,11 @@ Dauer-Key in der Sandbox gilt (ab 1.1.2027): Grundpreise, Beträge der
 Extras gegen die Website (Comfort 50, Premium 250, Bord-Service 350,
 Einzelkabine 330), Katamaran, Diving-Package, Zusatzprodukte.
 
+Istrien (139296) ist am selben Tag dazugekommen: nur Einrumpfyachten
+(`nurMono`, `NUR_SEGELYACHT`), Comfort-Package 120 inklusive Sprit, keine
+Spritpauschale. Ebenfalls noch gegen Planyo zu prüfen, dazu die höchste
+Personenzahl je Yacht.
+
 ## Preis-Manager per API
 
 Eine Regel hat zwei Teile: die **Bedingung** (site-weit, z. B.
