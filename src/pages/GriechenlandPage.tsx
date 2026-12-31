@@ -417,7 +417,6 @@ export default function GriechenlandPage() {
     return i < 0 ? a : <>{a.slice(0, i)}<Link to={s('cabinPath')}>{w}</Link>{a.slice(i + w.length)}</>
   }
   const r = cur === 'all' ? null : GR_ROUTES[cur]
-  const fri = cur === 'portoheli'
   const airNote = r ? t(T.airFor, { R: r.tab[l], A: r.air.map(a => `**${GR_AIRPORTS[a][l]} (${GR_AIRPORTS[a][2]})**`).join(` ${s('airOr')} `) }) : s('airAll')
   // EN: Athen (Drehkreuz aus den USA) zuerst
   const travel = en ? [...GR_TRAVEL].sort((a, b) => +b[0].includes('ath') - +a[0].includes('ath')) : GR_TRAVEL
@@ -498,7 +497,7 @@ export default function GriechenlandPage() {
           <p className="gr-intro">{s('routesIntro')}</p>
           <div className="gr-tabs" role="tablist" aria-label={s('tabsLabel')} onKeyDown={onTabKey}>
             {TABS.map((k, i) => (
-              <button key={k} className="gr-tab" role="tab" type="button" id={`gr-t-${k}`} aria-selected={cur === k} aria-controls="gr-route" tabIndex={cur === k ? 0 : -1} onClick={() => showRoute(k)}>
+              <button key={k} className="gr-tab" role="tab" type="button" id={`gr-t-${k}`} aria-selected={cur === k} aria-controls={`gr-route-${k}`} tabIndex={cur === k ? 0 : -1} onClick={() => showRoute(k)}>
                 {k === 'all' ? s('tabAll') : GR_ROUTES[k].tab[l]}<small>{k === 'all' ? s('tabAllSub') : i <= 3 ? `${s('ionGroup')} ${'I'.repeat(i)}` : s('nights7')}</small>
               </button>
             ))}
@@ -517,8 +516,9 @@ export default function GriechenlandPage() {
             </div>
             <figcaption>{s('mapCap')}</figcaption>
           </figure>
-          <div id="gr-route" role="tabpanel" aria-live="polite">
-            {!r || cur === 'all' ? (
+          {/* Alle Routen stehen immer im HTML (Snapshot, Suche ohne JavaScript); die nicht gewaehlten nur per hidden ausgeblendet */}
+          <div id="gr-route" aria-live="polite">
+            <div id="gr-route-all" role="tabpanel" aria-labelledby="gr-t-all" hidden={cur !== 'all'}>
               <div className="gr-ovgrid">
                 {GR_ORDER.map(k => {
                   const x = GR_ROUTES[k]
@@ -529,42 +529,47 @@ export default function GriechenlandPage() {
                   )
                 })}
               </div>
-            ) : (
-              <>
-                <div className="gr-rhead">
-                  <div>
-                    <p className="gr-kick">{r.tab[l]} · {s('nights7')} · {s('ca')} {r.sm} {s('sm')}</p>
-                    <h3>{r.title[l]}</h3><p>{r.intro[l]}</p>
-                    <div className="gr-facts"><span>{s(fri ? 'chFri' : 'chSat')}</span><span>{s('loop')}</span><span className="hi">{offerText(r.offer, true)}</span></div>
+            </div>
+            {GR_ORDER.map(k => {
+              const r = GR_ROUTES[k]
+              const fri = k === 'portoheli'
+              return (
+                <div key={k} id={`gr-route-${k}`} role="tabpanel" aria-labelledby={`gr-t-${k}`} hidden={cur !== k}>
+                  <div className="gr-rhead">
+                    <div>
+                      <p className="gr-kick">{r.tab[l]} · {s('nights7')} · {s('ca')} {r.sm} {s('sm')}</p>
+                      <h3>{r.title[l]}</h3><p>{r.intro[l]}</p>
+                      <div className="gr-facts"><span>{s(fri ? 'chFri' : 'chSat')}</span><span>{s('loop')}</span><span className="hi">{offerText(r.offer, true)}</span></div>
+                    </div>
+                    <div className="gr-rimg">
+                      <img src={`${IMG}/${r.img}.webp`} alt={r.alt[l]} loading="lazy" decoding="async" width={900} height={563} />
+                      {r.img2 && <img src={`${IMG}/${r.img2[0]}.webp`} alt={r.img2[1][l]} loading="lazy" decoding="async" width={900} height={563} />}
+                    </div>
+                    <ol className="gr-days" onMouseOver={hover}>
+                      {r.days.map((d, i) => (
+                        <li key={i} className={d[3] ? 'hi' : ''} data-s={d[4]}>
+                          <p className="d">{s('day')} {i + 1}<span>{i ? `${s('ca')} ${d[0]} ${s('sm')}` : s(fri ? 'arrFri' : 'arrSat')}</span></p>
+                          <h4>{d[1][l]}{d[3] ? <i className="star" role="img" aria-label={s('hiLabel')} title={s('hiLabel')}>★</i> : null}</h4><p>{d[2][l]}</p>
+                        </li>
+                      ))}
+                      <li><p className="d">{s('day')} 8<span>{s(fri ? 'depFri' : 'depSat')}</span></p><h4>{r.days[0][1][l]}</h4><p>{s('checkout')}</p></li>
+                    </ol>
                   </div>
-                  <div className="gr-rimg">
-                    <img src={`${IMG}/${r.img}.webp`} alt={r.alt[l]} loading="lazy" decoding="async" width={900} height={563} />
-                    {r.img2 && <img src={`${IMG}/${r.img2[0]}.webp`} alt={r.img2[1][l]} loading="lazy" decoding="async" width={900} height={563} />}
+                  <p className="gr-routenote">{s('routeNote')}</p>
+                  <div className="gr-ext">
+                    <div><p className="gr-kick gold">{r.tip[0][l]}</p><h3>{r.tip[1][l]}</h3><p>{r.tip[2][l]}</p></div>
+                    <div className="gr-extbtns">
+                      {r.offer === 'own' ? <Link className="btn btn-gold" to={s('phPath')}>{s('btnDates')}</Link> : (
+                        <>
+                          {r.offer === 'pkg' && <Link className="btn gr-ghost" to={s('pkgPath')}>{s('btnPkg')}</Link>}
+                          <a className="btn btn-gold" href="#anfrage" onClick={() => pickArea(k)}>{s('askRoute')}</a>
+                        </>
+                      )}
+                    </div>
                   </div>
-                  <ol className="gr-days" onMouseOver={hover}>
-                    {r.days.map((d, i) => (
-                      <li key={`${cur}-${i}`} className={d[3] ? 'hi' : ''} data-s={d[4]}>
-                        <p className="d">{s('day')} {i + 1}<span>{i ? `${s('ca')} ${d[0]} ${s('sm')}` : s(fri ? 'arrFri' : 'arrSat')}</span></p>
-                        <h4>{d[1][l]}{d[3] ? <i className="star" role="img" aria-label={s('hiLabel')} title={s('hiLabel')}>★</i> : null}</h4><p>{d[2][l]}</p>
-                      </li>
-                    ))}
-                    <li><p className="d">{s('day')} 8<span>{s(fri ? 'depFri' : 'depSat')}</span></p><h4>{r.days[0][1][l]}</h4><p>{s('checkout')}</p></li>
-                  </ol>
                 </div>
-                <p className="gr-routenote">{s('routeNote')}</p>
-                <div className="gr-ext">
-                  <div><p className="gr-kick gold">{r.tip[0][l]}</p><h3>{r.tip[1][l]}</h3><p>{r.tip[2][l]}</p></div>
-                  <div className="gr-extbtns">
-                    {r.offer === 'own' ? <Link className="btn btn-gold" to={s('phPath')}>{s('btnDates')}</Link> : (
-                      <>
-                        {r.offer === 'pkg' && <Link className="btn gr-ghost" to={s('pkgPath')}>{s('btnPkg')}</Link>}
-                        <a className="btn btn-gold" href="#anfrage" onClick={() => pickArea(cur)}>{s('askRoute')}</a>
-                      </>
-                    )}
-                  </div>
-                </div>
-              </>
-            )}
+              )
+            })}
           </div>
         </div>
       </section>

@@ -522,7 +522,6 @@ export default function TuerkeiPage() {
     svgEl.querySelectorAll<SVGElement>('.lbl > g:not(.air)').forEach(place)
   }
 
-  const r = t.routes[cur]
   useEffect(() => {
     const svgEl = mapBox.current?.querySelector('svg')
     if (!svgEl) return
@@ -739,7 +738,7 @@ export default function TuerkeiPage() {
           <p className="tk-intro">{t.routesIntro}</p>
           <div className="tk-tabs" role="tablist" aria-label={t.tabsLabel} onKeyDown={onTabKey}>
             {ORDER.map(k => (
-              <button key={k} className="tk-tab" role="tab" type="button" id={`tk-t-${k}`} aria-selected={cur === k} aria-controls="tk-route" tabIndex={cur === k ? 0 : -1} onClick={() => showRoute(k)}>
+              <button key={k} className="tk-tab" role="tab" type="button" id={`tk-t-${k}`} aria-selected={cur === k} aria-controls={`tk-route-${k}`} tabIndex={cur === k ? 0 : -1} onClick={() => showRoute(k)}>
                 {t.routes[k].tab}<small>{t.routes[k].sub}</small>
               </button>
             ))}
@@ -755,29 +754,37 @@ export default function TuerkeiPage() {
             </div>
             <figcaption>{t.mapCap}</figcaption>
           </figure>
-          <div id="tk-route" role="tabpanel" aria-live="polite">
-            <div className="tk-rhead">
-              <div>
-                <p className="tk-kick">{r.tab} · {t.nights7} · {r.sm}</p>
-                <h3>{r.title}</h3><p>{r.intro}</p>
-                <div className="tk-facts">
-                  <span>{t.changeDay}</span><span>{r.sm}</span>
-                  {r.ow ? <><span className="warn">{t.owFee}</span><span className="warn">{t.owLimited}</span></> : <span>{t.loop}</span>}
+          {/* Alle Routen stehen immer im HTML (Snapshot, Suche ohne JavaScript); die nicht gewaehlten nur per hidden ausgeblendet */}
+          <div id="tk-route" aria-live="polite">
+            {ORDER.map(k => {
+              const r = t.routes[k]
+              return (
+                <div key={k} id={`tk-route-${k}`} role="tabpanel" aria-labelledby={`tk-t-${k}`} hidden={cur !== k}>
+                  <div className="tk-rhead">
+                    <div>
+                      <p className="tk-kick">{r.tab} · {t.nights7} · {r.sm}</p>
+                      <h3>{r.title}</h3><p>{r.intro}</p>
+                      <div className="tk-facts">
+                        <span>{t.changeDay}</span><span>{r.sm}</span>
+                        {r.ow ? <><span className="warn">{t.owFee}</span><span className="warn">{t.owLimited}</span></> : <span>{t.loop}</span>}
+                      </div>
+                    </div>
+                    <img src={`${IMG}/${r.img}.jpg`} alt={r.alt} loading="lazy" width={1200} height={670} />
+                  </div>
+                  <ol className="tk-days" onMouseOver={hover}>
+                    {r.days.map((d, i) => (
+                      <li key={i} className={d[4] ? 'hi' : ''} data-s={d[5] || ''}>
+                        <p className="d">{d[0]}<span>{d[1]}</span></p><h3>{d[2]}</h3><p>{d[3]}</p>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="tk-ext">
+                    <div><p className="tk-kick gold" style={{ margin: 0 }}>{r.tip[0]}</p><h3>{r.tip[1]}</h3><p>{r.tip[2]}</p></div>
+                    <a className="btn tk-ghost" href="#anfrage" onClick={() => askRoute(k)}>{t.askRoute}</a>
+                  </div>
                 </div>
-              </div>
-              <img src={`${IMG}/${r.img}.jpg`} alt={r.alt} loading="lazy" width={1200} height={670} />
-            </div>
-            <ol className="tk-days" onMouseOver={hover}>
-              {r.days.map((d, i) => (
-                <li key={`${cur}-${i}`} className={d[4] ? 'hi' : ''} data-s={d[5] || ''}>
-                  <p className="d">{d[0]}<span>{d[1]}</span></p><h3>{d[2]}</h3><p>{d[3]}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="tk-ext">
-              <div><p className="tk-kick gold" style={{ margin: 0 }}>{r.tip[0]}</p><h3>{r.tip[1]}</h3><p>{r.tip[2]}</p></div>
-              <a className="btn tk-ghost" href="#anfrage" onClick={() => askRoute(cur)}>{t.askRoute}</a>
-            </div>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -1038,6 +1045,7 @@ const CSS = `
 .tk-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tk-facts span{font-size:13px;font-weight:600;background:#fff;border:1px solid var(--g2);border-radius:3px;padding:4px 10px;color:var(--navy)}
 .tk-facts span.warn{background:#fff4dc;border-color:#e3b83a;color:#7a5400}
+.tk [hidden]{display:none!important}
 .tk-days{list-style:none;margin:0 0 0 14px;padding:0;border-left:3px solid #f5c330;max-width:820px}
 .tk-days li{position:relative;padding:0 0 26px 30px}
 .tk-days li::before{content:"";position:absolute;left:-10px;top:3px;width:12px;height:12px;border-radius:50%;background:#0b5ea8;border:3px solid #fff;box-shadow:0 0 0 1px #0b5ea8}

@@ -287,7 +287,6 @@ export default function KanarenPage() {
       ))}
     </div>
   )
-  const r = t.routes[cur]
   const air = ROUTE_AIR[cur]
   const airRank = (id: string) => (air[id] === 'fit' ? 0 : air[id] === 'alt' ? 1 : 2)
   const airOrder = ['tfs', 'lpa', 'tfn'].sort((a, b) => airRank(a) - airRank(b))
@@ -385,7 +384,7 @@ export default function KanarenPage() {
           <p className="kn-intro">{t.routesIntro}</p>
           <div className="kn-tabs" role="tablist" aria-label={t.tabsLabel} onKeyDown={onTabKey}>
             {ORDER.map(k => (
-              <button key={k} className="kn-tab" role="tab" type="button" id={`kn-t-${k}`} aria-selected={cur === k} aria-controls="kn-route" tabIndex={cur === k ? 0 : -1} onClick={() => showRoute(k)}>
+              <button key={k} className="kn-tab" role="tab" type="button" id={`kn-t-${k}`} aria-selected={cur === k} aria-controls={`kn-route-${k}`} tabIndex={cur === k ? 0 : -1} onClick={() => showRoute(k)}>
                 {t.routes[k].tab}<small>{t.routes[k].sub}</small>
               </button>
             ))}
@@ -400,28 +399,36 @@ export default function KanarenPage() {
             </div>
             <figcaption>{t.mapCap}</figcaption>
           </figure>
-          <div id="kn-route" role="tabpanel" aria-live="polite">
-            <div className="kn-rhead">
-              <div>
-                <p className="kn-kick">{r.tab} · {t.nights7} · {r.sm}</p>
-                <h3>{r.title}</h3><p>{r.intro}</p>
-                <div className="kn-facts">
-                  <span>{t.changeDay}</span><span>{r.sm}</span><span>{t.roundTrip}</span><span className="lvl">{r.lvl}</span>
+          {/* Alle Routen stehen immer im HTML (Snapshot, Suche ohne JavaScript); die nicht gewaehlten nur per hidden ausgeblendet */}
+          <div id="kn-route" aria-live="polite">
+            {ORDER.map(k => {
+              const r = t.routes[k]
+              return (
+                <div key={k} id={`kn-route-${k}`} role="tabpanel" aria-labelledby={`kn-t-${k}`} hidden={cur !== k}>
+                  <div className="kn-rhead">
+                    <div>
+                      <p className="kn-kick">{r.tab} · {t.nights7} · {r.sm}</p>
+                      <h3>{r.title}</h3><p>{r.intro}</p>
+                      <div className="kn-facts">
+                        <span>{t.changeDay}</span><span>{r.sm}</span><span>{t.roundTrip}</span><span className="lvl">{r.lvl}</span>
+                      </div>
+                    </div>
+                    <img src={`${IMG}/${r.img}.jpg`} alt={r.alt} loading="lazy" width={1500} height={1000} />
+                  </div>
+                  <ol className="kn-days" onMouseOver={hover}>
+                    {r.days.map((d, i) => (
+                      <li key={i} className={d[4] === 1 ? 'hi' : d[4] === 'port' ? 'port' : ''} data-s={d[5] || ''}>
+                        <p className="d">{d[0]}<span>{d[1]}</span></p><h3 data-tag={d[4] === 1 ? t.tagHi : d[4] === 'port' ? t.tagPort : undefined}>{d[2]}</h3><p>{d[3]}</p>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="kn-ext">
+                    <div><p className="kn-kick gold" style={{ margin: 0 }}>{r.tip[0]}</p><h3>{r.tip[1]}</h3><p>{r.tip[2]}</p></div>
+                    <a className="btn kn-ghost" href="#anfrage" onClick={() => askRoute(k)}>{t.askRoute}</a>
+                  </div>
                 </div>
-              </div>
-              <img src={`${IMG}/${r.img}.jpg`} alt={r.alt} loading="lazy" width={1500} height={1000} />
-            </div>
-            <ol className="kn-days" onMouseOver={hover}>
-              {r.days.map((d, i) => (
-                <li key={`${cur}-${i}`} className={d[4] === 1 ? 'hi' : d[4] === 'port' ? 'port' : ''} data-s={d[5] || ''}>
-                  <p className="d">{d[0]}<span>{d[1]}</span></p><h3 data-tag={d[4] === 1 ? t.tagHi : d[4] === 'port' ? t.tagPort : undefined}>{d[2]}</h3><p>{d[3]}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="kn-ext">
-              <div><p className="kn-kick gold" style={{ margin: 0 }}>{r.tip[0]}</p><h3>{r.tip[1]}</h3><p>{r.tip[2]}</p></div>
-              <a className="btn kn-ghost" href="#anfrage" onClick={() => askRoute(cur)}>{t.askRoute}</a>
-            </div>
+              )
+            })}
           </div>
         </div>
       </section>
