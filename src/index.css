@@ -1030,7 +1030,7 @@ body:has(.cookie-banner.is-in) :is([id^="trustbadge-container"], [id^="minimized
 .hero-bloecke.mit-figur :is(.pinsel-wort b, .pinsel-wort svg) { font-size: clamp(3rem, 4.5vw, 5rem); }
 @media (max-width: 767px) { .hero-bloecke.mit-figur .pinsel { top: 90px; } .hero-bloecke.mit-figur :is(.pinsel-wort b, .pinsel-wort svg) { font-size: clamp(2.4rem, 12vw, 3.2rem); } .seitenwahl { top: 84px; flex-direction: row; } }
 .ab-sektion h2 { margin-bottom: 1.6rem; }
-.tag-bild img[src*='tag-4'] { object-position: 30% 50%; }
+.tag-bild img[src*='tag-4'] { object-position: 90% 50%; }
 .pinsel-em { font-family: 'Protest Revolution', 'DM Sans', cursive; font-style: normal; font-weight: 400; font-size: 1.35em; line-height: 1.02; letter-spacing: 0; color: var(--gold); display: inline-block; transform: rotate(-3deg); transform-origin: 0 100%; }
 /* Pinselwort verdeckt nie Text (geprüft 320 bis 1920 px, DE und EN) */
 @media (min-width: 1201px) { .hero-bloecke:not(.mit-figur) :is(.pinsel-wort b, .pinsel-wort svg) { font-size: clamp(3.6rem, 6.4vw, 6.6rem); } }

@@ -66,7 +66,7 @@ const T = {
     yacht: 'Yacht', mono: 'Segelyacht', monoText: 'Einrumpfyacht mit Doppelkabinen', kat: 'Segel-Katamaran', katText: 'Mehr Platz und Stabilität',
     extras: 'Extras', zusatz: 'Zusätzlich an Bord', kabinen: 'Einzelkabinen', kabinenText: 'Kabine für eine Person allein, je Kabine',
     nichtVerfuegbar: 'für diesen Termin nicht buchbar', inkl: 'inklusive', pauschal: 'pauschal',
-    min4: 'Die Durchführung des Törns wird bestätigt, sobald mindestens 4 Personen gebucht haben.',
+    min4: 'Die Durchführung wird bestätigt, sobald mindestens 4 Personen gebucht haben.',
     min6: 'Beim Katamaran wird die Durchführung bestätigt, sobald mindestens 6 Personen gebucht haben.',
     vorname: 'Vorname', nachname: 'Nachname', email: 'E-Mail', adresse: 'Straße und Hausnummer', plz: 'PLZ', ort: 'Ort',
     land: 'Land', telefon: 'Telefon', vorwahl: 'Vorwahl', anmerkungen: 'Anmerkungen (optional)', gutschein: 'Gutscheincode (optional)',
@@ -612,6 +612,7 @@ function SchrittExtras({ lang, a, setA, preis, produkte }: {
           ))}
         </div>
         {a.yacht === 'kat' && a.personen < 6 && <p className="bs-klein">{t.min6}</p>}
+        {a.yacht === 'mono' && a.personen < 4 && <p className="bs-klein">{t.min4}</p>}
       </div>
 
       <div className="bs-feld">
