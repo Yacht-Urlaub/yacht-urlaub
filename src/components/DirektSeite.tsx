@@ -4,7 +4,7 @@ import { Link } from '../router'
 import { useLang } from '../i18n'
 import type { Package } from './Packages'
 
-// Bausteine der Package-Seite mit Direktbuchung (derzeit nur Dalmatien), Umsetzungs-Briefing PR 108 (22.12.2026):
+// Bausteine der Package-Seite mit Direktbuchung (DIREKTBUCHUNG in lib/direktbuchung.ts), Umsetzungs-Briefing PR 108 (22.12.2026):
 // Faktenzeile (Nr. 14), Belegung + Yachtwahl (13/18), Einsteiger (23), Nebenkosten fix/offen (30), Storno (21),
 // Reiseunterlagen-Hinweis (42) und die Unternavigation mit aktivem Abschnitt (26/32).
 // Nur belegte Angaben: Package-Daten, AGB (§ 3b) und das Briefing. Was fehlt, steht im Bericht an Manuel.
@@ -25,7 +25,7 @@ const T = {
   de: {
     dauer: 'Dauer', gruppe: 'Gruppe', start: 'Start', anz: 'Anzahlung', hafen: 'Ausgangshafen', boot: 'Boot', fuer: 'Passt für',
     dauerW: '7, 10 oder 14 Tage', gruppeW: 'ab 4 Personen, Yacht nur für euch', anzW: '25 %, Rest 4 Wochen vor Reisebeginn',
-    hafenW: 'Marina bei Split oder Trogir', bootW: 'Segelyacht oder Segel-Katamaran',
+    bootW: 'Segelyacht oder Segel-Katamaran',
     einTitel: 'Zum ersten Mal auf einer Yacht?',
     einSub: 'Segelkenntnisse brauchst du nicht. Der Skipper führt die Yacht, mithelfen darfst du, musst du aber nicht.',
     ein: [
@@ -72,7 +72,7 @@ const T = {
   en: {
     dauer: 'Duration', gruppe: 'Group', start: 'Start', anz: 'Deposit', hafen: 'Departure port', boot: 'Boat', fuer: 'Great for',
     dauerW: '7, 10 or 14 days', gruppeW: 'from 4 people, the yacht is just yours', anzW: '25 %, balance 4 weeks before departure',
-    hafenW: 'Marina near Split or Trogir', bootW: 'Sailing yacht or sailing catamaran',
+    bootW: 'Sailing yacht or sailing catamaran',
     einTitel: 'First time on a yacht?',
     einSub: 'You don’t need to know how to sail. The skipper runs the yacht; you can lend a hand if you like, but you never have to.',
     ein: [
@@ -118,12 +118,12 @@ const T = {
   },
 }
 
-export function FaktenZeile({ pkg, start }: { pkg: Package; start: string }) {
+export function FaktenZeile({ pkg, start, hafen }: { pkg: Package; start: string; hafen: string }) {
   const lang = useLang()
   const t = T[lang]
   const f: [string, string][] = [
     [t.dauer, t.dauerW], [t.gruppe, t.gruppeW], [t.start, start], [t.anz, t.anzW],
-    [t.hafen, t.hafenW], [t.boot, t.bootW], [t.fuer, pkg.tags.join(', ')],
+    [t.hafen, hafen], [t.boot, t.bootW], [t.fuer, pkg.tags.join(', ')],
   ]
   return (
     <dl className="pv-fakten dz-fakten">

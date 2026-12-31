@@ -12,6 +12,13 @@ export const PACKAGES = {
     routen: null,
     produkte: [25643, 25644, 27901],
   },
+  // Gleiches globales Planyo-Formular wie Dalmatien; planyo-kalender blendet Produkte aus, die Planyo hier nicht freigibt
+  kornaten: {
+    resourceId: 140041,
+    extras: ['Comfort_Package', 'Spritpauschale', 'Premium_Yacht_Upgrade', 'Bord_Service'],
+    routen: null,
+    produkte: [25643, 25644, 27901],
+  },
 }
 
 export const DAUERN = [7, 10, 14]

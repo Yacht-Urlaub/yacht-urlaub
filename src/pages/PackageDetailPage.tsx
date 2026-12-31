@@ -126,10 +126,14 @@ function PreisLeiste({ children }: { children: React.ReactNode }) {
 // Header-Video je Package (Envato-Footage, Schnittskript footage/schnitt/<pkg>_header.sh). Das Foto bleibt
 // LCP-Bild und Platzhalter; das Video kommt erst nach dem Seitenaufbau und nie bei reduzierter Bewegung,
 // Datensparmodus, 2G/3G oder im Snapshot. Desktop 1280×720, Handy 540×960 hochkant.
-const HEADER_VIDEO: Record<string, string> = { dalmatien: istB ? '/video/tales/dalmatien5' : '/video/packages/dalmatien2' }
+const HEADER_VIDEO: Record<string, string> = {
+  dalmatien: istB ? '/video/tales/dalmatien5' : '/video/packages/dalmatien2',
+  kornaten: istB ? '/video/tales/kornaten2' : '/video/packages/kornaten',
+}
 // Trailer-Schlagworte im Kopfbild (Pinselschrift), Reihenfolge = Route
 const HEADER_WORTE: Record<string, Record<'de' | 'en', string[]>> = {
   dalmatien: { de: ['Leinen los!', 'Brač.', 'Hvar.', 'Korčula.', 'Vis.', 'Šolta.'], en: ['Cast off!', 'Brač.', 'Hvar.', 'Korčula.', 'Vis.', 'Šolta.'] },
+  kornaten: { de: ['Leinen los!', 'Murter.', 'Kornaten.', 'Dugi Otok.', 'Žirje.', 'Krka.'], en: ['Cast off!', 'Murter.', 'Kornati.', 'Dugi Otok.', 'Žirje.', 'Krka.'] },
 }
 
 function HeaderVideo({ basis }: { basis: string }) {
@@ -154,7 +158,7 @@ function HeaderVideo({ basis }: { basis: string }) {
 
 // Realistische Spanne pro Person inkl. Nebenkosten (Briefing PR 108 Nr. 12): Aufschlag auf den aktuellen Grundpreis,
 // passend zur Vorgabe des Kostenrechners (6 Personen, Spritpauschale). 550 € (April) ergeben 790 bis 1.180 €, 620 € (Mai) Manuels 860 bis 1.250 €
-const REALISTISCH: Record<string, [number, number]> = { dalmatien: [240, 630] }
+const REALISTISCH: Record<string, [number, number]> = { dalmatien: [240, 630], kornaten: [230, 620] } // Kornaten: Endreinigung 40 statt 50 €
 const tsd = (n: number, lang: 'de' | 'en') => n.toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')
 
 const h2Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)', marginBottom: '1.25rem' } as const
@@ -387,7 +391,7 @@ export default function PackageDetailPage() {
       {/* Hero als Landingpage-Einstieg: Bild mit langsamem Zoom, Einstiegssatz, Preis, Buchung und Vertrauen */}
       <section className={`pl-hero${direkt ? ' pv-hero' : ''}${istB && direkt ? ' mit-crew' : ''}`}>
         <HeroImage
-          src={istB && direkt ? '/video/tales/dalmatien5-720.webp' : pkg.heroWebp ?? pkg.heroImg}
+          src={istB && direkt && HEADER_VIDEO[pkg.id] ? `${HEADER_VIDEO[pkg.id]}-720.webp` : pkg.heroWebp ?? pkg.heroImg}
           alt={pkg.title}
           width={1600}
           height={900}
@@ -458,7 +462,7 @@ export default function PackageDetailPage() {
           <span aria-hidden="true">›</span>
           <span>{pkg.title}</span>
         </nav>
-        {eck && <FaktenZeile pkg={pkg} start={eck.start[lang]} />}
+        {eck && <FaktenZeile pkg={pkg} start={eck.start[lang]} hafen={eck.hafen[lang]} />}
         <NaechsteTermine pkg={pkg.id} ohneErsatz />
 
         <section id="highlights" className="dz-abschnitt" aria-label={s.highTitel}>

@@ -43,6 +43,12 @@ Dauer 7/10/14 Tage (`rental_time_value` 168/240/336), Übernachtungs-
 Ressource, Anzahlung 25 %, Grundpreis 690 EUR p.P. (wird von Saisonregeln
 überschrieben).
 
+Kornaten (140041) ist seit 31.12.2026 in der eigenen Buchungsstrecke
+freigeschaltet (`netlify/lib/packages.mjs`). Noch zu prüfen, sobald der
+Dauer-Key in der Sandbox gilt (ab 1.1.2027): Grundpreise, Beträge der
+Extras gegen die Website (Comfort 50, Premium 250, Bord-Service 350,
+Einzelkabine 330), Katamaran, Diving-Package, Zusatzprodukte.
+
 ## Preis-Manager per API
 
 Eine Regel hat zwei Teile: die **Bedingung** (site-weit, z. B.

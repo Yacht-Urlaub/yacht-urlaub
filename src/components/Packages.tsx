@@ -96,9 +96,9 @@ const KATAMARAN_UNTERKUNFT: Accommodation = {
   link: { label: 'Mehr Details zu Katamaran-Yachten', to: '/yachten#katamaran' },
 }
 
-// Dalmatien (Briefing PR 108, Nr. 25/40/41): eigene Unterkunftstexte ohne Absprung auf /yachten, mit echten Yachtfotos.
-// Die übrigen Packages behalten SEGELYACHT_UNTERKUNFT / KATAMARAN_UNTERKUNFT unverändert (Übertrag erst nach Freigabe).
-const DALMATIEN_SEGELYACHT: Accommodation = {
+// Packages mit Direktbuchung (Briefing PR 108, Nr. 25/40/41): eigene Unterkunftstexte ohne Absprung auf /yachten, mit echten Yachtfotos.
+// Die übrigen Packages behalten SEGELYACHT_UNTERKUNFT / KATAMARAN_UNTERKUNFT, bis sie auf die Direktbuchung umgestellt sind.
+const DIREKT_SEGELYACHT: Accommodation = {
   title: 'Segelyacht',
   paragraphs: [
     'Innen: Salon mit vollwertiger Küche und großem Esstisch, Doppelkabinen, Bad mit Dusche und WC. Außen: Cockpit mit Esstisch, Liegefläche und Badeplattform mit Außendusche.',
@@ -110,7 +110,7 @@ const DALMATIEN_SEGELYACHT: Accommodation = {
     { src: '/images/yachten-original/monohull/Saloontisch.jpg', alt: 'Salon einer Segelyacht mit Esstisch und Sitzbank' },
   ],
 }
-const DALMATIEN_KATAMARAN: Accommodation = {
+const DIREKT_KATAMARAN: Accommodation = {
   title: 'Segel-Katamaran',
   paragraphs: [
     'Mehr Platz und weniger Schräglage: großer Salon mit Küche und Esstisch, helle Doppelkabinen, in jedem Rumpf eigene Bäder mit Dusche und WC. Außen: großes Cockpit, Liegeflächen vorn und Badeplattform mit Außendusche.',
@@ -187,7 +187,7 @@ export const packages: Package[] = [
         ],
       },
     ],
-    accommodations: [DALMATIEN_SEGELYACHT, DALMATIEN_KATAMARAN],
+    accommodations: [DIREKT_SEGELYACHT, DIREKT_KATAMARAN],
     // Nur die Kernfakten (Briefing Nr. 22); alles Weitere zur Anreise kommt nach der Buchung per E-Mail (Nr. 42)
     arrival: {
       heading: 'Anreise',
@@ -886,11 +886,16 @@ export const packages: Package[] = [
         ],
       },
     ],
-    accommodations: [SEGELYACHT_UNTERKUNFT_MONO_ONLY, KATAMARAN_UNTERKUNFT],
+    accommodations: [
+      { ...DIREKT_SEGELYACHT, fotos: [{ src: '/images/packages/Kornaten/gallery/Mono Kornaten.webp', alt: 'Segelyacht vor den Inseln der Kornaten' }, DIREKT_SEGELYACHT.fotos![1]] },
+      DIREKT_KATAMARAN,
+    ],
     arrival: {
       heading: 'Anreise',
       paragraphs: [
-        'Die Startmarina im Raum Zadar sind mit dem Auto durch die nahegelegene Autobahn A1 von Wien (6h) / München (8h), mit dem Bus oder per Flugzeug (Flghf. Zadar) bequem zu erreichen. Zadar hat ebenfalls einen Flughafen (ZAD). Wir helfen gerne bei der Planung!',
+        'Mit dem Flugzeug nach Zadar (ZAD), von dort weiter zur Marina.',
+        'Mit dem Auto über die nahe Autobahn A1: ab Wien rund 6, ab München rund 8 Stunden. Auch per Bus erreichbar.',
+        'Wir helfen gerne bei der Planung.',
       ],
     },
     hints: [
@@ -902,6 +907,7 @@ export const packages: Package[] = [
     ],
     priceBlocks: [
       {
+        label: 'für 7 Tage',
         base: '620',
         baseIncludes: ['Yacht', 'Skipper'],
         notes: [
@@ -912,7 +918,7 @@ export const packages: Package[] = [
         zusatz: [
           { name: 'Spritpauschale', price: '40', details: ['inkludiert den Spritverbrauch'] },
           { name: 'Comfort-Package', price: '50', details: ['Beibootmotor', 'WLAN an Bord', 'Bettleinen', 'Endreinigung'] },
-          { name: 'Diving-Package', price: '100', details: ['mobile Tauchbasis', 'beinhaltet 2 Tauchgänge mit Ausrüstung und Instruktor', '(buchbar im zweiten Buchungsschritt)'] },
+          { name: 'Diving-Package', price: '100', details: ['mobile Tauchbasis', 'beinhaltet 2 Tauchgänge mit Ausrüstung und Instruktor', '(auf Anfrage)'] },
         ],
         premium: [
           { name: 'Premium-Yacht-Upgrade', price: '250', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
@@ -922,12 +928,14 @@ export const packages: Package[] = [
       },
     ],
     gallery: [
+      { src: '/images/destinationen/kroatien/hr-kornati.jpg', alt: 'Segelyachten in einer Bucht der Kornaten' },
+      { src: '/images/destinationen/kroatien/hr-piskera.jpg', alt: 'Anleger zwischen den kargen Inseln der Kornaten' },
       { src: '/images/packages/Kornaten/gallery/Mono Kornaten.webp', alt: 'Segelyacht in den Kornaten' },
       { src: '/images/packages/Kornaten/gallery/Dugi Otok.webp', alt: 'Dugi Otok' },
       { src: '/images/packages/Kornaten/gallery/Dugi Otok Wrack.webp', alt: 'Wrack bei Dugi Otok' },
       { src: '/images/packages/Kornaten/gallery/image (99).jpg', alt: 'Frau liest entspannt an Deck, im Hintergrund eine weitere Segelyacht' },
       { src: '/images/packages/Kornaten/gallery/image (6)-krka.webp', alt: 'Die Wasserfälle im Nationalpark Krka' },
-      { src: '/images/packages/Kornaten/gallery/zadar-bei-yacht-urlaub.jpg', alt: 'Zadar' },
+      { src: '/images/destinationen/kroatien/hr-zadar.jpg', alt: 'Zadar' },
       { src: '/images/packages/Kornaten/gallery/image (6).webp', alt: 'Zwei Segelyachten bei Sonnenuntergang vor Anker' },
       { src: '/images/packages/Kornaten/gallery/image (93).jpg', alt: 'Crew schwimmt im offenen Meer neben der Yacht' },
       { src: '/images/packages/Kornaten/gallery/20180909_131842.webp', alt: 'Blick vom Bug der Yacht auf eine türkisblaue Bucht mit Sandstrand' },
