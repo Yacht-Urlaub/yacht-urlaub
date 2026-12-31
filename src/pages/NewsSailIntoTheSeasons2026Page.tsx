@@ -48,7 +48,7 @@ const angebote = [
     facts: ['Katamaran Bali 4.1 mit Skipper Manuel', 'ACI Marina Dubrovnik', 'Altstadt vom Wasser, Austern in Ston, Nationalpark Mljet'],
     old: '€ 1.980,–',
     price: eurDe(CABIN_OFFERS.dubrovnik.price),
-    href: '/kabinen#dubrovnik',
+    href: '/kabinen/dubrovnik',
   },
   {
     img: '/images/kabinen/karibik-bvi/gallery/g-baths-strand-yacht.webp',
@@ -61,7 +61,7 @@ const angebote = [
     facts: ['Katamaran Bali 4.2 mit Skipper Manuel', 'Start ab Tortola', 'The Baths, Anegada-Hummer, Painkiller an der White Bay'],
     old: '€ 2.910,–',
     price: eurDe(CABIN_OFFERS.bvi.price),
-    href: '/kabinen#bvi',
+    href: '/kabinen/karibik-bvi',
   },
 ]
 

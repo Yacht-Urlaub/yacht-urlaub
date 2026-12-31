@@ -304,14 +304,35 @@ img {
   transform: translateY(100%); opacity: 0;
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .25s ease;
   /* feste Mindesthoehe je Breite (kleinste Hoehe von DE/EN) + contain: Font-Swap darf Hoehe/Position nicht aendern */
-  contain: layout style; min-height: 331px;
+  contain: layout style; min-height: 138px;
 }
-@media (min-width: 360px) { .cookie-banner { min-height: 290px; } }
-@media (min-width: 420px) { .cookie-banner { min-height: 269px; } }
-@media (min-width: 520px) { .cookie-banner { min-height: 249px; } }
 @media (min-width: 700px) { .cookie-banner { min-height: 208px; } }
 @media (min-width: 900px) { .cookie-banner { min-height: 159px; } }
 @media (min-width: 1200px) { .cookie-banner { min-height: 138px; } }
+.cookie-banner-inner { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.cb-row { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.cb-text { flex: 1 1 400px; }
+.cb-text p, .cb-full { color: rgba(255,255,255,0.8); font-size: 0.8rem; line-height: 1.6; }
+.cb-text .cb-title { color: #fff; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.35rem; }
+.cb-link { background: none; border: 0; padding: 0; cursor: pointer; font-size: inherit; color: var(--blue-light); text-decoration: underline; text-underline-offset: 2px; }
+.cb-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.cb-btns button { min-height: 42px; padding: 8px 18px; border-radius: 3px; border: 1.5px solid #fff; background: #fff; color: var(--navy);
+  font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: background .2s; }
+.cb-btns button:hover { background: var(--blue-pale); }
+.cb-btns button:focus-visible, .cb-link:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 2px; }
+.cb-short { display: none; }
+/* Handy: hoechstens etwa ein Viertel des Bildschirms (Vorgabe des Betreibers); aufgeklappte Details scrollen im Banner */
+@media (max-width: 699px) {
+  .cookie-banner { min-height: 124px; max-height: 85vh; max-height: 85dvh; overflow-y: auto; }
+  .cookie-banner .cookie-banner-inner { padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .cb-long { display: none; }
+  .cb-short { display: block; }
+  .cb-row { display: block; }
+  .cb-text .cb-short { font-size: 0.8rem; line-height: 1.4; }
+  .cb-btns { gap: 0.6rem; margin-top: 8px; }
+  .cb-btns button { min-height: 42px; padding: 6px 8px; }
+  .cb-full { margin-top: 1rem; }
+}
 .cookie-banner.is-in { transform: none; opacity: 1; }
 .yu-consented .cookie-banner { display: none; }
 .cookie-details { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
@@ -970,16 +991,6 @@ html[lang="en"] .eu-karte blockquote::before { content: '“'; } html[lang="en"]
 @media (max-width: 480px) { .sprache-aktiv { display: none; } }
 /* Handy: Telefon, Mail und Planer stehen in Kopfzeile, Menü und Kontaktblock; schwebend bleibt nur WhatsApp */
 @media (max-width: 767px) { .side-contact .side-contact-item:not([aria-label="WhatsApp"]) { display: none !important; } }
-/* Cookie-Hinweis am Handy kompakt: gleicher Text, gleichwertige Knöpfe nebeneinander */
-@media (max-width: 699px) {
-  .cookie-banner { min-height: 0 !important; }
-  .cookie-banner-inner { padding: 0.8rem 16px !important; }
-  .cookie-banner-inner > div:first-child { gap: 0.7rem !important; }
-  .cookie-banner-inner > div:first-child > div:first-child { flex-basis: 100% !important; }
-  .cookie-banner-inner > div:first-child > div:first-child p { font-size: 0.74rem !important; line-height: 1.45 !important; }
-  .cookie-banner-inner > div:first-child > div:last-child { width: 100%; flex-wrap: nowrap !important; }
-  .cookie-banner-inner > div:first-child > div:last-child button { flex: 1; padding: 11px 6px !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 0.82rem !important; }
-}
 /* Niedrige Handy-Fenster (Browserleisten, Instagram-Browser): Hero etwas höher als der Bildschirm, damit das Wort über dem Text Platz hat */
 @media (max-width: 767px) and (max-height: 790px) {
   .hero-bloecke { height: 740px; }

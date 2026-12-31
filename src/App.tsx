@@ -40,6 +40,9 @@ const PackageDetailPage = lazy(() => import('./pages/PackageDetailPage'))
 const YachtModelleOverviewPage = lazy(() => import('./pages/yachtmodelle/Overview'))
 const YachtModellDetailPage = lazy(() => import('./pages/yachtmodelle/Detail'))
 const KabinenPage = lazy(() => import('./pages/KabinenPage'))
+const KabinenDubrovnikPage = lazy(() => import('./pages/KabinenDubrovnikPage'))
+const KabinenBviPage = lazy(() => import('./pages/KabinenBviPage'))
+const KabinenPhuketPage = lazy(() => import('./pages/KabinenPhuketPage'))
 const UrlaubsplanerPage = lazy(() => import('./pages/UrlaubsplanerPage'))
 const CrewPage = lazy(() => import('./pages/CrewPage'))
 const ReisebueroPage = lazy(() => import('./pages/ReisebueroPage'))
@@ -54,6 +57,7 @@ const SegelurlaubPage = lazy(() => import('./pages/SegelurlaubPage'))
 const TuerkeiPage = lazy(() => import('./pages/TuerkeiPage'))
 const KroatienPage = lazy(() => import('./pages/KroatienPage'))
 const KanarenPage = lazy(() => import('./pages/KanarenPage'))
+const GriechenlandPage = lazy(() => import('./pages/GriechenlandPage'))
 const BviPage = lazy(() => import('./pages/BviPage'))
 
 function LangProvider({ children }: { children: React.ReactNode }) {
@@ -167,6 +171,7 @@ function AnimatedRoutes() {
           <Route path="/destinationen/tuerkei" element={<TuerkeiPage />} />
           <Route path="/destinationen/kroatien" element={<KroatienPage />} />
           <Route path="/destinationen/kanaren" element={<KanarenPage />} />
+          <Route path="/destinationen/griechenland" element={<GriechenlandPage />} />
           <Route path="/destinationen/karibik-bvi" element={<BviPage />} />
           <Route path="/destinationen/:id" element={<DestinationPage />} />
           <Route path="/yachten" element={<YachtenPage />} />
@@ -185,6 +190,9 @@ function AnimatedRoutes() {
           <Route path="/toernberichte" element={<ToernberichtePage />} />
           <Route path="/toernberichte/:slug" element={<ToernberichtDetailPage />} />
           <Route path="/kabinen" element={<KabinenPage />} />
+          <Route path="/kabinen/dubrovnik" element={<KabinenDubrovnikPage />} />
+          <Route path="/kabinen/karibik-bvi" element={<KabinenBviPage />} />
+          <Route path="/kabinen/phuket" element={<KabinenPhuketPage />} />
           <Route path="/urlaubsplaner" element={<UrlaubsplanerPage />} />
           <Route path="/crew" element={<CrewPage />} />
           <Route path="/reisebuero" element={<ReisebueroPage />} />
@@ -206,6 +214,7 @@ function AnimatedRoutes() {
           <Route path={toHref("/en/destinations/turkey")} element={<TuerkeiPage />} />
           <Route path={toHref("/en/destinations/croatia")} element={<KroatienPage />} />
           <Route path={toHref("/en/destinations/canaries")} element={<KanarenPage />} />
+          <Route path={toHref("/en/destinations/greece")} element={<GriechenlandPage />} />
           <Route path={toHref("/en/destinations/caribbean-british-virgin-islands")} element={<BviPage />} />
           <Route path={toHref("/en/destinations/:id")} element={<DestinationPage />} />
           <Route path={toHref("/en/yachts")} element={<YachtenPage />} />
@@ -218,6 +227,9 @@ function AnimatedRoutes() {
           <Route path={toHref("/en/cruises/porto-heli")} element={<PortoHeliPage />} />
           <Route path={toHref("/en/cruises/:id")} element={<CruiseOrPackage />} />
           <Route path={toHref("/en/cabin-offers")} element={<KabinenPage />} />
+          <Route path={toHref("/en/cabin-offers/dubrovnik")} element={<KabinenDubrovnikPage />} />
+          <Route path={toHref("/en/cabin-offers/british-virgin-islands")} element={<KabinenBviPage />} />
+          <Route path={toHref("/en/cabin-offers/phuket")} element={<KabinenPhuketPage />} />
           <Route path={toHref("/en/holiday-planner")} element={<UrlaubsplanerPage />} />
           <Route path={toHref("/en/charter/yacht-charter")} element={<CharterPage />} />
           <Route path={toHref("/en/charter/crew-charter")} element={<SkipperServicePage />} />

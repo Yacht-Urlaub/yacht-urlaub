@@ -74,6 +74,12 @@ Entfernen eines Bildes die letzte Reihe prüfen und notfalls ein weiteres Bild e
 Gold-Buttons sind flach (`.btn-gold` in `src/index.css`: Goldfläche, dunkle Schrift, kein Verlauf, kein Leuchten, kein
 Anheben beim Darüberfahren). Gilt für die ganze Website und für neue Seiten; keine eigenen Gold-Buttons mit Schein bauen.
 
+# Cookie-Hinweis (verbindlich)
+
+`src/components/CookieBanner.tsx`: Am Handy (unter 700 px) verdeckt der Hinweis **höchstens etwa ein Viertel des Bildschirms**; dort steht nur der
+Kurztext mit Zweck und Anbietern, der volle Text unter „Details“. „Nur notwendige“ und „Alle akzeptieren“ sind **immer gleich groß und gleich
+gestaltet** (`.cb-btns`), nie eine der beiden hervorheben. Mindesthöhe je Breite in `src/index.css` nachmessen, wenn sich Texte ändern (kein Layout-Sprung).
+
 # SEO-Check bei neuen/geänderten Seiten
 
 Bei jeder neuen Seite und jeder inhaltlichen Änderung an einer bestehenden
@@ -258,7 +264,7 @@ Die Seite `/toerns/porto-heli` (EN `/cruises/porto-heli`,
 Manager: `PH_PRICES` (Freitag -> Yacht -> [Liste, nach Rabatt, Rabatt %];
 fehlt eine Yacht, ist die Woche belegt) und `PH_CONFIG.stand` (Preisstand)
 anpassen, danach den normalen Snapshot-Ablauf (siehe oben) laufen lassen und
-mit committen. Der Endpreis wird in `priceOf()` berechnet (Charter nach
+mit committen. Der Endpreis wird in `priceOf()` (`src/lib/portoHeliPrice.ts`) berechnet (Charter nach
 Rabatt + Nebenkosten + Skipper, dann "schoener" Preis: Ankerpreis X.490/X.990
 wenn hoechstens 100 EUR darunter oder 150 EUR darueber, sonst aufrunden auf
 ...50 oder ...90; Preis p. P. in `ppOf()`). Diese Rundungsregeln kommen aus
@@ -328,6 +334,19 @@ und `en.html` (Aufbau bewusst verschieden), interne Links dort als `href="@/pfad
 stammen 1:1 aus der Artefakt-Vorlage des Betreibers und werden nicht automatisch mit Planyo oder der Package-Seite
 abgeglichen. Das FAQ-Schema entsteht aus den `<details>` der HTML-Dateien. Kein Product-/Offer-Schema.
 
+## Griechenland-Seite (`/destinationen/griechenland`, EN `/destinations/greece`)
+
+Eigene Seite `src/pages/GriechenlandPage.tsx` (Aufbau wie Kroatien). Texte als Paare [DE, EN] in `src/data/griechenlandTexts.ts`,
+Karte in `src/data/griechenland-karte.ts` + `.svg`. **Package-Preise je Monat nur in `src/data/griechenlandPrices.ts`** (mit `stand`),
+Porto-Heli-Preise aus `src/lib/portoHeliPrice.ts` (gemeinsam mit der Porto-Heli-Seite, ändern sich also mit deren wöchentlichem
+Update; dann auch diese Seite neu prerendern). Die Wikimedia-Bildnachweise am Seitenende sind Lizenzpflicht. Kein Product-/Offer-Schema.
+
+## Revierkarten (Kroatien, Griechenland, Türkei, Kanaren)
+
+Inline-SVG über `dangerouslySetInnerHTML`: immer dasselbe Objekt übergeben (`mapHtml` per `useMemo`), sonst setzt React 19 das SVG bei
+jedem Rendern neu und Zoom/Auswahl gehen verloren (z. B. beim Tippen im Formular). Der `ResizeObserver` darf nur bei echter Größenänderung
+eingreifen, sonst bricht er den laufenden Zoom ab. Häfen sind klickbar (`HR_BASEROUTE`, `GR_BASEROUTE`).
+
 ## JCI-Landingpage (`/jci-sailing`, nur Englisch)
 
 `src/pages/JciSailingPage.tsx`: eigenstaendige Event-Landingpage "JCI Sail Retreat 2027" nur auf yacht-holiday.net (`/jci-sailing`, intern `/en/jci-sailing`),
@@ -336,6 +355,25 @@ Eigener Kopf und Fuss (Fuss: nur Terms, Imprint und "organized by" mit Yacht-Hol
 werden ueber `STANDALONE_PAGES` in `App.tsx` ausgeblendet (Cookie-Hinweis bleibt). Eigenes Design (Montserrat + Source Sans 3, selbst gehostet unter `public/fonts/`),
 Preise aus einer Quelle (`COST`; Hostess EUR 250/Tag x 7 Tage: bei Kabinenbuchung automatisch im Preis pro Person enthalten (Yacht + Hostess, durch 10), bei der ganzen Yacht optional per Checkbox), Formular `jci-sailing-anfrage` (`sendForm`, englische Eingangsbestaetigung in `netlify/functions/contact.mjs`), Event-Schema ohne Offer
 (Ausnahme in `EXCLUDE` von `check-schema.cjs`). Aenderungen an Text oder Preisen: nur EN, kein DE-Pendant anlegen.
+
+## Kabinen-Angebote und Törnseiten (`/kabinen`, `/kabinen/dubrovnik|karibik-bvi|phuket`, EN `/cabin-offers/dubrovnik|british-virgin-islands|phuket`)
+
+- **Die Anker `/kabinen/#dubrovnik` (Google Ads), `#bvi` und `#phuket` müssen immer funktionieren:** die Karten (`CabinTripCard`) bleiben auf
+  `/kabinen`, auch nach dem Termin. Keine automatische Weiterleitung des Ankers (Klick-Parameter `gclid`, `utm_*`).
+- **Eine Datenquelle:** Preis, Termin, Belegung (`seats`, `booked`), Mindestteilnehmer und `validFrom` (seit wann der Preis auf der Website steht)
+  **nur** in `src/data/cabinOffers.ts`. Bei neuer Buchung `booked` anpassen und Snapshots neu erzeugen.
+- **Törnseiten:** Aufbau `src/pages/CabinTripPage.tsx`, Texte je Törn in `src/data/cabinTrips/<slug>.ts`, gemeinsame FAQ in `faqCommon.ts`, Adresse ohne Datum.
+  **Termin vorbei oder ausgebucht** (`isOpen()`): Seite bleibt erreichbar, zeigt „Nächster Termin in Planung“ bzw. „Dieser Termin ist ausgebucht“ und das
+  Kurzformular, ohne Termin, Preis und Offer-Schema. Danach Snapshots neu erzeugen. Neuer Termin: Daten in `cabinOffers.ts` und Datumsangaben in der Törndatei anpassen.
+- **Übersicht:** `src/pages/KabinenPage.tsx`, Texte in `src/data/cabinTrips/overview.ts`. Törn-Tabelle, Description (Reviere), Formularauswahl und Schema entstehen aus
+  `cabinOffers.ts`: begonnene Törns fallen automatisch heraus, ausgebuchte stehen klein darunter. Überall groß der **Preis pro Person** (Phuket: Kabinenpreis
+  durch 2, Kabinenpreis klein darunter). Belegung nur über `seatsText()`.
+- **Dubrovnik:** überall „4 Doppelkabinen, davon 3 für Gäste“ (eine belegt der Skipper). BVI: 8 Gästeplätze, nicht ändern.
+- Mindestteilnehmer-Regel und Einzelnutzung stehen auf der Törnseite nur in der FAQ. **Bei Phuket keine Zahl nennen**, nur den allgemeinen Satz. FAQ-Antworten sind
+  Angaben des Betreibers (30.12.2026), inhaltlich nicht ändern. Nichts darüber schreiben, nach welchen Kriterien Kabinen geteilt werden (z. B. Geschlecht).
+- **Formulare:** `CabinRequestForm`, Name `kabinen-buchung` nicht ändern (`generate_lead`), voreingestellt unverbindliche Anfrage (nur Reise, Name, E-Mail Pflicht);
+  Adresse, Zahlungsart und AGB erst bei „Verbindlich buchen“. `CabinWishForm` („Kein passender Termin?“), Name `kabinen-wunschtermin`, ohne Namensfeld (siehe `composeMail()`).
+- Gästebewertungen kommen aus `src/data/reviews.ts` (auch Startseite), Wortlaut nie ändern; auf Törnseiten nur, wenn sie zu Revier oder Skipper passen (Phuket: derzeit keine).
 
 ## SEO-, AEO- und GEO-Standard (verbindlich, alle 14 Tage prüfen)
 
@@ -458,7 +496,7 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
   gekürzt; mehrere Routen als Auswahl), „So einfach geht's“, „Was kostet meine Woche wirklich?“ (Grundpreis + Endreinigung
   aus `ENDREINIGUNG` + Sprit/Gebühren-Pauschale aus den Zusatzpaketen, sonst FAQ-Richtwerte; nur Schätzung, keine
   Buchungspreise), Fragen & Antworten (Texte aus `src/data/faqDe.ts` / `faqEn.ts`, nicht doppelt pflegen) und
-  „Frage per WhatsApp“. Rezensionen liegen in `src/data/bewertungen.ts`.
+  „Frage per WhatsApp“. Rezensionen liegen in `src/data/reviews.ts`.
 - **Zielgruppe (seit 29.12.2026):** Die Startseite spricht den an, der so etwas zum ersten Mal für seine Gruppe organisiert
   (4–10 Freunde oder Familie, meist am Handy, DACH). Beleg sind die Google-Rezensionen; Abschnitt „Klingt das nach euch?“
   (`src/components/StartEuch.tsx`) zeigt wörtliche Auszüge, Kürzungen mit […], EN als Übersetzung gekennzeichnet.

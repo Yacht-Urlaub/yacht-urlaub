@@ -17,7 +17,7 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/Bewertungen/Google5star.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/news/porto-heli-monemvasia.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/events/sail-into-the-seasons-2026/rueckblick-titel-2.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/news/charter-modelle-2027-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/news/dubrovnik-lovrijenac-card.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/teaser/crew.png</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/teaser/destinationen.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/teaser/yachten.jpg</image:loc></image:image>
@@ -72,41 +72,20 @@
   <url>
     <loc>https://www.yacht-urlaub.net/kabinen/</loc>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/kornaten-bucht-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/koh-chang/island-spirit-410.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/hero.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/skipper-philip.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-pileh-lagune-luft.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-phra-nang-beach.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-longtail-pileh.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-sandbank-krabi.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-tonsai-loh-dalum.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/flybridge.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/vordeck.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/salon.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/doppelkabine.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/grundriss.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/phuket-phra-nang-beach-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/bvi-strand-the-baths-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/dubrovnik-festung-lovrijenac-800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand-1200x900.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand-1200x1200.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-longtail-pileh-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-dubrovnik-lovrijenac-1200x675.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.yacht-urlaub.net/kabinen/dubrovnik/</loc>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/dubrovnik-festung-lovrijenac-1400.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/skipper-manuel.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-baths-strand-yacht.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-white-bay.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-baths-grotte.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-anegada-hummer.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-loblolly-bay.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-cooper-manchioneel.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-anegada-reef-hotel.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-soggy-dollar.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-cow-wreck-beach.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-baths-3.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/flybridge.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/cockpit.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/salon.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/doppelkabine.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/grundriss.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/routenkarte.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-dubrovnik-lovrijenac.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-trampolin-altstadt.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-korcula-oben.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/kroatien/hr-korcula.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-mljet-klosterinsel.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-ston-festung.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/hero.webp</image:loc></image:image>
@@ -115,11 +94,56 @@
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/salon.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/doppelkabine.webp</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/grundriss.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand-1200x675.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand-1200x900.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand-1200x1200.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-longtail-pileh-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/kroatien/hr-korcula-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/kroatien/hr-korcula-1200x900.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/kroatien/hr-korcula-1200x1200.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/gallery/g-dubrovnik-lovrijenac-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/hero-1200x675.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.yacht-urlaub.net/kabinen/karibik-bvi/</loc>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/bvi-strand-the-baths-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/dubrovnik/skipper-manuel.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-white-bay.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-baths-grotte.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-anegada-hummer.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-loblolly-bay.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-cooper-manchioneel.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-soggy-dollar.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-cow-wreck-beach.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/routenkarte.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/flybridge.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/cockpit.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/salon.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/doppelkabine.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/grundriss.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-baths-strand-yacht-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-baths-strand-yacht-1200x900.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-baths-strand-yacht-1200x1200.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/hero-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/karibik-bvi/gallery/g-palmenstrand-1200x675.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.yacht-urlaub.net/kabinen/phuket/</loc>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/phuket-phra-nang-beach-1400.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/skipper-philip.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-pileh-lagune-luft.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-longtail-pileh.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-sandbank-krabi.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-tonsai-loh-dalum.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/flybridge.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/vordeck.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/salon.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/doppelkabine.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/grundriss.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-longtail-pileh-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-longtail-pileh-1200x900.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-longtail-pileh-1200x1200.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-phra-nang-beach-1200x675.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/kabinen/phuket/gallery/g-pileh-lagune-luft-1200x675.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.yacht-urlaub.net/news/charter-modelle-2027/</loc>
@@ -1025,17 +1049,44 @@
   </url>
   <url>
     <loc>https://www.yacht-urlaub.net/destinationen/griechenland/</loc>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/header-griechenland.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/packages/Griechenland/gallery/navajo-bucht-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/greece.png</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/Poros.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/Akropolis1.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/csm_navajo-bucht-bei-yacht-urlaub__2__e8990b4479.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/DJI_0970.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/Fisch-SteffiKorherr.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/geographische-lage-griechenlands.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/Navajo_Bucht_-_Griechenland.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/header_header_greece.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/skopelos-bucht-agios-ioannis.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/ionisches-meer-steilwand-segelyacht.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/skopelos-kapellenfelsen-luftbild.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/hydra-hafen-luftbild.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/nafplio-bourtzi.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/voidokilia-bucht.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/poliegos-ankerbucht-luftbild.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/symi-hafen.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/sonnenuntergang-katamaran-bug.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/katamaran-tuerkise-bucht.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/treppe-kapelle-agios-ioannis.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/skopelos-hafen-nacht-taverne.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/poros-altstadt-kai.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/gaeste-vorschiff-katamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/skopelos-kapelle-agios-ioannis-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/skopelos-nacht-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/zakynthos-shipwreck-bay-navagio-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/hydra-kleiner-hafen-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/sporaden-ankerbucht-felsen-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/sporaden-tuerkises-wasser-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/poros-stadt-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/sporaden-olivenbucht-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/antiparos-sandzunge-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/skopelos-abend-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/sporaden-bucht-inselchen-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/poliegos-strand-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/skiathos-kai-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/dokos-bucht-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/sporaden-ankern-tuerkis-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/skiathos-marina-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/kykladen-yachten-vor-anker-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/hydra-kueste-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/sporaden-gruene-bucht-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/antiparos-sandbank-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/skopelos-vor-agios-ioannis-s.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/skopelos-bucht-agios-ioannis.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/hydra-kleiner-hafen.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yacht-urlaub.net/images/destinationen/griechenland/zakynthos-shipwreck-bay-navagio.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.yacht-urlaub.net/destinationen/kanaren/</loc>

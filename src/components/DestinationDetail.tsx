@@ -21,10 +21,12 @@ function isSubheading(b: DestBlock, next?: DestBlock) {
 const dd = {
   de: { sailing: 'Segelurlaub – alle Reviere im Überblick', back: '← Alle Destinationen', dest: 'Destination', pkgs: 'Unsere Packages in', offer: '▶ ZUM ANGEBOT',
     travel: 'Reisedaten', season: 'Ideale Reisezeit', onreq: 'auf Anfrage', geo: 'Geografie',
-    info: 'Allgemeine Informationen', cta: (n: string) => `Törn nach ${n} anfragen →`, planer: '/urlaubsplaner' },
+    info: 'Allgemeine Informationen', cta: (n: string) => `Törn nach ${n} anfragen →`, planer: '/urlaubsplaner',
+    joinH: 'Mitsegeln in Thailand', joinP: 'Du reist allein oder zu zweit? Buch eine Kabine auf dem Katamaran mit Skipper und segle mit anderen Gästen durch die Phang-Nga-Bucht bis Koh Phi Phi.', joinLink: 'Mitsegeln ab Phuket' },
   en: { sailing: 'Sailing holiday – all destinations at a glance', back: '← All destinations', dest: 'Destination', pkgs: 'Our packages in', offer: '▶ TO THE OFFER',
     travel: 'Travel facts', season: 'Best travel time', onreq: 'on request', geo: 'Geography',
-    info: 'General information', cta: (n: string) => `Get a quote for ${n} →`, planer: '/en/holiday-planner' },
+    info: 'General information', cta: (n: string) => `Get a quote for ${n} →`, planer: '/en/holiday-planner',
+    joinH: 'Join a sailing trip in Thailand', joinP: 'Traveling alone or as a couple? Book a cabin on a skippered catamaran and sail with other guests through Phang Nga Bay to Koh Phi Phi.', joinLink: 'Cabin charter from Phuket' },
 }
 const enPkgPath: Record<string, string> = Object.fromEntries(Object.entries(enPkgSlugs).map(([slug, id]) => [id, slug]))
 
@@ -90,6 +92,18 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* Thailand: Hinweis auf den Toern zum Mitsegeln (BVI und Kroatien haben eigene Seiten mit eigenen Links) */}
+      {dest.id === 'thailand' && (
+        <section style={{ background: 'var(--gray-light)', padding: '2.25rem 0' }}>
+          <div className="container">
+            <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.3rem', marginBottom: '0.5rem' }}>{s.joinH}</h2>
+            <p style={{ color: '#444', lineHeight: 1.7, maxWidth: '760px' }}>
+              {s.joinP} <Link to={lang === 'en' ? '/en/cabin-offers/phuket' : '/kabinen/phuket'} style={{ color: 'var(--blue)', fontWeight: 600, textDecoration: 'underline' }}>{s.joinLink}</Link>
+            </p>
           </div>
         </section>
       )}

@@ -4,6 +4,9 @@ import { m } from 'framer-motion'
 import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 import { Link } from '../router'
+import { CABIN_OFFERS } from '../data/cabinOffers'
+import { USD_RATE } from '../data/exchangeRate'
+import { eurDe } from '../lib/productSchema'
 
 type Offer = {
   img: string
@@ -19,6 +22,9 @@ type Offer = {
   href?: string
 }
 
+// Ungefaehrer US-Dollar-Betrag (nur EN), auf 10 USD gerundet; verbindlich ist der Euro-Preis
+const usdApprox = (n: number) => `$${(Math.round(Math.round(n * USD_RATE.usd * 100) / 1000) * 10).toLocaleString('en-US')}`
+
 // Das Event "Sail into the Seasons – Vienna Edition"
 // richtet sich nur an den deutschsprachigen Markt (Event in Wien) — deshalb
 // nur in offersDe, kein Pendant in offersEn. Es fand am 14.11.2026 statt;
@@ -26,6 +32,8 @@ type Offer = {
 // Reihenfolge: Porto Heli ganz links (in beiden Sprachen), danach die uebrigen
 // Karten. Die Black-Friday-Karte (BlackFridayNewsCard, Aktion bis 27.11.2026) ist
 // aus der Top-News entfernt; die Komponente bleibt fuer eine spaetere Aktion erhalten.
+// Dubrovnik-Kojenangebot: Termin 05.–12.06.2027, Preis aus cabinOffers.ts; die Karte danach (oder wenn ausgebucht) ersetzen.
+// Der Link oeffnet auf der Kabinen-Seite direkt den aufgeklappten Reiter (#dubrovnik).
 const offersEn: Offer[] = [
   {
     img: '/images/news/porto-heli-monemvasia.webp',
@@ -38,13 +46,14 @@ const offersEn: Offer[] = [
     href: '/en/cruises/porto-heli',
   },
   {
-    img: '/images/news/charter-modelle-2027-card.webp',
+    img: '/images/news/dubrovnik-lovrijenac-card.webp',
+    alt: 'Fort Lovrijenac on its cliff with the old town of Dubrovnik, seen from the sea',
     w: 800, h: 500,
-    tag: 'New 2027',
-    title: 'Book a yacht: new start days for 2027',
-    text: 'Alongside the classic Saturday charter, now also Wednesday starts and extended 10-day cruises. More weekends at sea, less hustle in the marina.',
-    cta: 'Learn more',
-    href: '/en/news/charter-models-2027',
+    tag: 'Berth offer',
+    title: 'Dubrovnik, Korčula & Mljet: your berth on a catamaran',
+    text: `June 5 to 12, 2027: seven nights with a skipper from Dubrovnik to the Elaphiti Islands, Ston, Korčula and Mljet. Book just your own berth for €${CABIN_OFFERS.dubrovnik.price.toLocaleString('en-US')} per person (about ${usdApprox(CABIN_OFFERS.dubrovnik.price)}), flights not included.`,
+    cta: 'See the Dubrovnik offer',
+    href: '/en/cabin-offers/dubrovnik',
   },
   // Nur auf der englischen Startseite (Vorgabe des Betreibers)
   {
@@ -80,13 +89,14 @@ const offersDe: Offer[] = [
     href: '/news/sail-into-the-seasons-2026',
   },
   {
-    img: '/images/news/charter-modelle-2027-card.webp',
+    img: '/images/news/dubrovnik-lovrijenac-card.webp',
+    alt: 'Festung Lovrijenac auf ihrem Felsen und die Altstadt von Dubrovnik vom Meer aus',
     w: 800, h: 500,
-    tag: 'Neu 2027',
-    title: 'Yacht buchen: neue Starttage 2027',
-    text: 'Neben dem klassischen Samstags-Charter jetzt auch Start am Mittwoch und verlängerte Törns mit 10 Tagen. Mehr Wochenende auf See, weniger Trubel in der Marina.',
-    cta: 'Mehr erfahren',
-    href: '/news/charter-modelle-2027',
+    tag: 'Kojen-Angebot',
+    title: 'Dubrovnik, Korčula & Mljet: Koje auf dem Katamaran',
+    text: `5. bis 12. Juni 2027: sieben Nächte mit Skipper ab Dubrovnik zu den Elaphiten, nach Ston, Korčula und Mljet. Du buchst nur deine Koje, für ${eurDe(CABIN_OFFERS.dubrovnik.price).replace(' ', '\u00a0')} pro\u00a0Person.`,
+    cta: 'Zum Dubrovnik-Angebot',
+    href: '/kabinen/dubrovnik',
   },
 ]
 
@@ -114,7 +124,7 @@ export default function News() {
           </div>
         </m.div>
 
-        <div className={`news-grid${lang === 'en' && offers.length % 2 ? ' news-grid-wide-last' : ''}`} style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(offers.length, 3)}, 1fr)`, gap: '2rem' }}>
+        <div className={`news-grid${offers.length % 2 ? ' news-grid-wide-last' : ''}`} style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(offers.length, 3)}, 1fr)`, gap: '2rem' }}>
           {offers.map((o, i) => {
             const external = !!o.href && o.href.startsWith('http')
             return (

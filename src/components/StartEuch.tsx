@@ -4,7 +4,7 @@ import { useLang } from '../i18n'
 import Lotse from './Lotse'
 
 // Startseite (29.12.2026): „Klingt das nach euch?“ – die Zielgruppe erkennt sich in echten Gästen wieder.
-// Grundlage sind die Google-Rezensionen (src/data/bewertungen.ts): fast alle waren zum ersten Mal an Bord,
+// Grundlage sind die Google-Rezensionen (src/data/reviews.ts): fast alle waren zum ersten Mal an Bord,
 // einer hat für die Gruppe organisiert. Zitate sind wörtliche Auszüge, Kürzungen mit […] markiert.
 // Zahlen zu Manuel stammen von der Crew-Seite (30.000 Seemeilen, fast 200 begleitete Törns).
 

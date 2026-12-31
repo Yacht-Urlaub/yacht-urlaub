@@ -14,6 +14,11 @@ export const HR_GEO: Record<HrRouteKey, { base: string; stops: string[]; extra: 
 /** Ausgangshaefen (Anker-Symbole in der Karte) */
 export const HR_BASEIDS = ['punat', 'pula', 'zadar', 'biograd', 'split', 'trogir', 'dubrovnik']
 
+/** Hafen -> Route, die beim Klick auf den Anker geoeffnet wird */
+export const HR_BASEROUTE: Record<string, HrRouteKey> = {
+  punat: 'istrien', pula: 'istrien', zadar: 'kornaten', biograd: 'kornaten', split: 'dalmatien', trogir: 'dalmatien', dubrovnik: 'dubrovnik',
+}
+
 /** Flughaefen: id -> [Name DE, Name EN, IATA] (Beschriftung in der Karte) */
 export const HR_AIRPORTS: Record<string, [string, string, string]> = {
   spu: ['Split', 'Split', 'SPU'], zad: ['Zadar', 'Zadar', 'ZAD'], puy: ['Pula', 'Pula', 'PUY'],

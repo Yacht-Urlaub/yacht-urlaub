@@ -41,6 +41,37 @@ const JOBS = [
   { src: 'kabinen/kornaten-bucht-hd.jpg', out: [
     { name: 'kabinen/kornaten-bucht-1600.webp', w: 1600, q: 72, maxKB: 150, minQ: 60 },
     { name: 'kabinen/kornaten-bucht-800.webp', w: 800, q: 70, maxKB: 60, minQ: 54 } ] },
+  // Toernseite Dubrovnik (/kabinen/dubrovnik): Hero in 1400/800, Galerie- und Yachtfotos als 640er-Vorschau
+  { src: 'kabinen/dubrovnik/gallery/g-dubrovnik-lovrijenac.webp', out: [
+    { name: 'kabinen/dubrovnik/gallery/dubrovnik-festung-lovrijenac-1400.webp', w: 1400, q: 72, maxKB: 150, minQ: 60 },
+    { name: 'kabinen/dubrovnik/gallery/dubrovnik-festung-lovrijenac-800.webp', w: 800, q: 68, maxKB: 60, minQ: 50 } ] },
+  { src: 'kabinen/dubrovnik/gallery/g-mljet-klosterinsel.webp', out: [ { name: 'kabinen/dubrovnik/gallery/g-mljet-klosterinsel-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/dubrovnik/gallery/g-ston-festung.webp', out: [ { name: 'kabinen/dubrovnik/gallery/g-ston-festung-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'destinationen/kroatien/hr-korcula.jpg', out: [ { name: 'kabinen/dubrovnik/gallery/korcula-altstadt-576.webp', w: 576, q: 70, maxKB: 80, minQ: 50 } ] },
+  { src: 'kabinen/dubrovnik/hero.webp', out: [ { name: 'kabinen/dubrovnik/hero-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/dubrovnik/flybridge.webp', out: [ { name: 'kabinen/dubrovnik/flybridge-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/dubrovnik/cockpit.webp', out: [ { name: 'kabinen/dubrovnik/cockpit-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/dubrovnik/salon.webp', out: [ { name: 'kabinen/dubrovnik/salon-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/dubrovnik/doppelkabine.webp', out: [ { name: 'kabinen/dubrovnik/doppelkabine-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  // Toernseiten BVI und Phuket: Hero in zwei Groessen, Fotos als 640er-Vorschau
+  { src: 'kabinen/karibik-bvi/gallery/g-baths-strand-yacht.webp', out: [
+    { name: 'kabinen/karibik-bvi/gallery/bvi-strand-the-baths-1600.webp', w: 1600, q: 72, maxKB: 150, minQ: 60 },
+    { name: 'kabinen/karibik-bvi/gallery/bvi-strand-the-baths-800.webp', w: 800, q: 68, maxKB: 60, minQ: 50 } ] },
+  { src: 'kabinen/phuket/gallery/g-phra-nang-beach.webp', out: [
+    { name: 'kabinen/phuket/gallery/phuket-phra-nang-beach-1400.webp', w: 1400, q: 72, maxKB: 150, minQ: 60 },
+    { name: 'kabinen/phuket/gallery/phuket-phra-nang-beach-800.webp', w: 800, q: 68, maxKB: 60, minQ: 50 } ] },
+  { src: 'kabinen/karibik-bvi/gallery/g-soggy-dollar.webp', out: [ { name: 'kabinen/karibik-bvi/gallery/g-soggy-dollar-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/karibik-bvi/gallery/g-palmenstrand.webp', out: [ { name: 'kabinen/karibik-bvi/gallery/g-palmenstrand-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/karibik-bvi/hero.webp', out: [ { name: 'kabinen/karibik-bvi/hero-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/karibik-bvi/flybridge.webp', out: [ { name: 'kabinen/karibik-bvi/flybridge-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/karibik-bvi/cockpit.webp', out: [ { name: 'kabinen/karibik-bvi/cockpit-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/karibik-bvi/salon.webp', out: [ { name: 'kabinen/karibik-bvi/salon-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/karibik-bvi/doppelkabine.webp', out: [ { name: 'kabinen/karibik-bvi/doppelkabine-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/phuket/gallery/g-pileh-lagune-luft.webp', out: [ { name: 'kabinen/phuket/gallery/g-pileh-lagune-luft-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/phuket/gallery/g-longtail-pileh.webp', out: [ { name: 'kabinen/phuket/gallery/g-longtail-pileh-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/phuket/gallery/g-sandbank-krabi.webp', out: [ { name: 'kabinen/phuket/gallery/g-sandbank-krabi-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/phuket/gallery/g-tonsai-loh-dalum.webp', out: [ { name: 'kabinen/phuket/gallery/g-tonsai-loh-dalum-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
+  { src: 'kabinen/phuket/flybridge.webp', out: [ { name: 'kabinen/phuket/flybridge-640.webp', w: 640, q: 72, maxKB: 60, minQ: 54 } ] },
   { src: 'Zielgruppen/beach-blue-sky-cheerful.jpg', out: [
     { name: 'Zielgruppen/beach-blue-sky-1140.webp', w: 1140, q: 72, maxKB: 90, minQ: 60 },
     { name: 'Zielgruppen/beach-blue-sky-800.webp', w: 800, q: 70, maxKB: 60, minQ: 54 } ] },
@@ -135,6 +166,10 @@ async function main() {
 const slugify = t => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 const CROP_RE = /\/images\/[^"'\\<>\s]+?-1200x(675|900|1200)\.jpg/g
 const MAX_UPSCALE = 1.25
+// Ausnahmen mit Begruendung: es gibt (noch) kein groesseres Foto vom Toern. Bei neuem Foto hier streichen.
+const UPSCALE_OK = {
+  'kabinen/phuket/gallery/g-longtail-pileh': 1.45, // 1400x840, alle Phuket-Fotos sind unter 850 px hoch (nur 1:1 betroffen)
+}
 
 function walk(dir, acc = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -164,7 +199,7 @@ async function schemaCrops() {
     const srcFile = path.join(absDir, best.n)
     if (!FORCE && fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(srcFile).mtimeMs) { skipped++; continue }
     const scale = Math.max(1200 / best.w, h / best.h)
-    if (scale > MAX_UPSCALE) { console.error(`ZU KLEIN: ${dir}/${best.n} (${best.w}x${best.h}) muesste ${scale.toFixed(2)}-fach auf 1200x${h} hochskaliert werden`); bad++ }
+    if (scale > (UPSCALE_OK[`${dir}/${slug}`] || MAX_UPSCALE)) { console.error(`ZU KLEIN: ${dir}/${best.n} (${best.w}x${best.h}) muesste ${scale.toFixed(2)}-fach auf 1200x${h} hochskaliert werden`); bad++ }
     await sharp(srcFile).resize({ width: 1200, height: h, fit: 'cover', position: 'centre' }).jpeg({ quality: 82, mozjpeg: true }).toFile(out)
     console.log(`${rel}  <-  ${best.n} (${best.w}x${best.h})`)
     made++

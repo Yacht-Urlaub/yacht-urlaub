@@ -20,7 +20,7 @@ export type HrTexts = {
   sideH: string; sideBtn: string; side: [string, string][]
   basesKick: string; basesH2: string; basesIntro: string; baseLabels: string[]; baseBtn: string; bases: HrBase[]
   routesKick: string; routesH2: string; routesIntro: string; tabsLabel: string; tabAll: [string, string]; zoomOut: string; mapTitle: string
-  legend: string[]; mapCap: string; mapWords: { autobahn: string; delfine: string; wrack: string; wrackTitle: string; arena: string; airport: string }
+  legend: string[]; mapCap: string; mapWords: { autobahn: string; delfine: string; wrack: string; wrackTitle: string; arena: string; airport: string; open: string }
   nights7: string; changeDay: string; loop: string; pkgFrom: string; alsoCabin: string; routeNote: string; askRoute: string
   routes: Record<HrRouteKey, HrRoute>
   expKick: string; expH2: string; expIntro: string; tiles: [string, string, string, string][]
@@ -38,7 +38,7 @@ export type HrTexts = {
   travKick: string; travH2: string; travIntro: string; changeRoute: string; airFit: string; airNotes: Record<string, string>; trav: [string, string, string, string][]
   faqH: string; faq: [string, string][]; faqCabinWord: string
   ctaKick: string; ctaH2: string; ctaText: string; ctaBtn: string; ctaWa: string; ctaPhone: string; credits: string; dateLoc: string
-  tdSchemaName: string; tdSchemaDesc: string; tdTourist: string[]; attractions: string[]; breadAll: string; cabinPath: string
+  tdSchemaName: string; tdSchemaDesc: string; tdTourist: string[]; attractions: string[]; breadAll: string; cabinPath: string; dubrovnikPath: string
 }
 
 export const DE: HrTexts = {
@@ -134,17 +134,17 @@ export const DE: HrTexts = {
       hi: "Elaphiten, Ston, Korčula, Mljet",
       price: "Kojen: aktuelle Termine online",
       text: "Ab der ACI Marina Dubrovnik zu den autofreien Elaphiten, den Austern von Ston und in den Nationalpark Mljet. Auch als Kojenreise buchbar.",
-      lk: "Zu den Kabinenangeboten →",
+      lk: "Ab Dubrovnik mitsegeln →",
     },
   ],
   routesKick: "Routenvorschläge · je 7 Nächte",
   routesH2: "Segeltörn Kroatien: vier Routen von Istrien bis Dubrovnik",
-  routesIntro: "Wähle eine Route, die Karte zoomt in das Revier. Die Routen sind ein Rahmen, kein Fahrplan: Dein Skipper passt die Etappen an Wind, Wetter und deine Wünsche an.",
+  routesIntro: "Wähle eine Route oder klicke auf einen Anker, die Karte zoomt in das Revier. Die Routen sind ein Rahmen, kein Fahrplan: Dein Skipper passt die Etappen an Wind, Wetter und deine Wünsche an.",
   tabsLabel: "Route wählen",
   tabAll: ["Übersicht","Alle vier Reviere"],
   zoomOut: "Gesamte Küste",
   mapTitle: "Revierkarte Kroatien mit den Routen ab Split, Krk, Zadar und Dubrovnik",
-  legend: ["Ausgangshafen","Zwischenstopp","Gewählte Route","Variante / Verlängerung","Autobahn","Flughafen"],
+  legend: ["Ausgangshafen (anklicken zum Zoomen)","Zwischenstopp","Gewählte Route","Variante / Verlängerung","Autobahn","Flughafen"],
   mapCap: "Schematische Revierkarte, nicht zur Navigation. Küstenlinie © OpenStreetMap-Mitwirkende. Grau: Nachbarländer, z. B. (BA) Bosnien und Herzegowina.",
   mapWords: {
     autobahn: "Autobahn",
@@ -153,6 +153,7 @@ export const DE: HrTexts = {
     wrackTitle: "Schiffswrack zum Schnorcheln",
     arena: "Amphitheater von Pula",
     airport: "Flughafen",
+    open: "Route anzeigen:",
   },
   nights7: "7 Nächte",
   changeDay: "Wechseltag Samstag",
@@ -237,7 +238,7 @@ export const DE: HrTexts = {
       alt: "Altstadt von Korčula von oben",
       intro: "Ab der ACI Marina Dubrovnik durch die süddalmatinische Inselwelt: die Altstadt vom Wasser aus, die Elaphiten mit Blue Cave und Sandstrand, die Austern von Ston, das mittelalterliche Korčula und der Nationalpark Mljet. Meist 2 bis 4 Stunden pro Tag unterwegs.",
       kabine: true,
-      linkLabel: "Kabinenangebote",
+      linkLabel: "Ab Dubrovnik mitsegeln",
       days: [
         ["Samstag","Anreise","ACI Marina Dubrovnik","Check-in ab 17:00 in Komolac, ganz hinten in der geschützten Rijeka dubrovačka. Einweisung, Einkauf und erstes Abendessen in der Marina.",0,"dubrovnik"],
         ["Sonntag","ca. 11 sm","Koločep & Lopud","An den Stadtmauern der Altstadt vorbei, Badestopp an der Blue Cave von Koločep, hinein geht es schwimmend. Nachmittags zu Fuß über Lopud zur Sandbucht Šunj.",1,"lopud"],
@@ -248,7 +249,7 @@ export const DE: HrTexts = {
         ["Freitag","ca. 16 sm","Gruž & Dubrovnik","Zurück Richtung Dubrovnik, Stopp im Hafen Gruž mit seinem Markt. Rundgang auf der Stadtmauer und durch den Stradun, abends Abschiedsessen.",0,"dubrovnik"],
         ["Samstag","Abreise","ACI Marina Dubrovnik","Check-out bis 09:00, rund 30 Minuten zum Flughafen.",0,""],
       ],
-      tip: ["Kojenreise","Allein oder zu zweit mitsegeln","Diese Route gibt es immer wieder auch als Kojenreise: Du buchst einzelne Plätze in einer Kabine und segelst mit anderen Gästen. Ideal für Alleinreisende und Paare. Aktuelle Termine und Preise findest du bei unseren Kabinenangeboten. Bei ruhigem Wetter optional über Lastovo (gestrichelt)."],
+      tip: ["Kojenreise","Allein oder zu zweit mitsegeln","Diese Route gibt es immer wieder auch als Kojenreise: Du buchst einzelne Plätze in einer Kabine und segelst mit anderen Gästen. Ideal für Alleinreisende und Paare. Aktuelle Termine und Preise findest du auf der Seite „Ab Dubrovnik mitsegeln“. Bei ruhigem Wetter optional über Lastovo (gestrichelt)."],
     },
   },
   expKick: "Erlebnisse an Bord und an Land",
@@ -392,6 +393,7 @@ export const DE: HrTexts = {
   attractions: ["Hvar","Korčula","Blaue Grotte auf Biševo","Nationalpark Kornati","Naturpark Telašćica","Nationalpark Krka","Nationalpark Mljet","Altstadt von Dubrovnik","Amphitheater Pula"],
   breadAll: "Destinationen",
   cabinPath: "/kabinen",
+  dubrovnikPath: "/kabinen/dubrovnik",
 }
 
 export const EN: HrTexts = {
@@ -487,17 +489,17 @@ export const EN: HrTexts = {
       hi: "Elaphiti, Ston, Korčula, Mljet",
       price: "Berths: current dates online",
       text: "From ACI Marina Dubrovnik to the car-free Elaphiti Islands, the oysters of Ston and Mljet National Park. Also bookable as a cabin (berth) cruise.",
-      lk: "To the cabin offers →",
+      lk: "Join a trip from Dubrovnik →",
     },
   ],
   routesKick: "Route suggestions · 7 nights each",
   routesH2: "Sailing cruise Croatia: four routes from Istria to Dubrovnik",
-  routesIntro: "Choose a route and the map zooms into the sailing area. The routes are a framework, not a timetable: your skipper adapts the legs to wind, weather and your wishes.",
+  routesIntro: "Choose a route or click an anchor and the map zooms into the sailing area. The routes are a framework, not a timetable: your skipper adapts the legs to wind, weather and your wishes.",
   tabsLabel: "Choose a route",
   tabAll: ["Overview","All four areas"],
   zoomOut: "Whole coast",
   mapTitle: "Map of Croatia’s sailing areas with the routes from Split, Krk, Zadar and Dubrovnik",
-  legend: ["Departure port","Stopover","Selected route","Variation / extension","Motorway","Airport"],
+  legend: ["Departure port (click to zoom)","Stopover","Selected route","Variation / extension","Motorway","Airport"],
   mapCap: "Schematic map, not for navigation. Coastline © OpenStreetMap contributors. Grey: neighbouring countries, e.g. (BA) Bosnia and Herzegovina.",
   mapWords: {
     autobahn: "Motorway",
@@ -506,6 +508,7 @@ export const EN: HrTexts = {
     wrackTitle: "Shipwreck for snorkelling",
     arena: "Amphitheatre of Pula",
     airport: "Airport",
+    open: "Show route:",
   },
   nights7: "7 nights",
   changeDay: "Changeover Saturday",
@@ -590,7 +593,7 @@ export const EN: HrTexts = {
       alt: "The old town of Korčula from above",
       intro: "From ACI Marina Dubrovnik through the island world of South Dalmatia: the old town seen from the water, the Elaphiti with Blue Cave and sandy beach, the oysters of Ston, medieval Korčula and Mljet National Park. Usually 2 to 4 hours under way per day.",
       kabine: true,
-      linkLabel: "Cabin offers",
+      linkLabel: "Join a trip from Dubrovnik",
       days: [
         ["Saturday","Arrival","ACI Marina Dubrovnik","Check-in from 5 pm in Komolac, at the far end of the sheltered Rijeka Dubrovačka. Briefing, shopping and a first dinner at the marina.",0,"dubrovnik"],
         ["Sunday","approx. 11 nm","Koločep & Lopud","Past the city walls of the old town, a swim stop at the Blue Cave of Koločep, which you swim into. In the afternoon on foot across Lopud to the sandy bay of Šunj.",1,"lopud"],
@@ -601,7 +604,7 @@ export const EN: HrTexts = {
         ["Friday","approx. 16 nm","Gruž & Dubrovnik","Back towards Dubrovnik, with a stop in the harbour of Gruž and its market. A walk along the city walls and down the Stradun, farewell dinner in the evening.",0,"dubrovnik"],
         ["Saturday","Departure","ACI Marina Dubrovnik","Check-out by 9 am, about 30 minutes to the airport.",0,""],
       ],
-      tip: ["Cabin cruise","Sail on your own or as a couple","This route is also offered again and again as a cabin (berth) cruise: you book individual berths in a cabin and sail with other guests. Ideal for solo travellers and couples. Current dates and prices are in our cabin offers. In calm weather optionally via Lastovo (dashed)."],
+      tip: ["Cabin cruise","Sail on your own or as a couple","This route is also offered again and again as a cabin (berth) cruise: you book individual berths in a cabin and sail with other guests. Ideal for solo travellers and couples. Current dates and prices are on the trip page. In calm weather optionally via Lastovo (dashed)."],
     },
   },
   expKick: "Experiences on board and ashore",
@@ -745,4 +748,5 @@ export const EN: HrTexts = {
   attractions: ["Hvar","Korčula","Blue Cave on Biševo","Kornati National Park","Telašćica Nature Park","Krka National Park","Mljet National Park","Old town of Dubrovnik","Pula Amphitheatre"],
   breadAll: "Destinations",
   cabinPath: "/en/cabin-offers",
+  dubrovnikPath: "/en/cabin-offers/dubrovnik",
 }

@@ -41,7 +41,6 @@ const excluded = p => EXCLUDE.find(([re]) => re.test(p))?.[1]
 // nie geraten). Begruendung ist Pflicht. Neue Seite mit Preis: validFrom aus den Daten setzen (z. B. Preisstand) oder
 // hier mit Begruendung eintragen. Sobald die Daten ein Datum bekommen, die Seite hier streichen und validFrom setzen.
 const NO_VALID_FROM = [
-  [/^\/(kabinen|cabin-offers)$/, 'Kabinen-Angebote (cabinOffers.ts): Daten nennen nur Abreise- und Rueckreisetag je Angebot, keinen Beginn der Preisgueltigkeit'],
   [/^\/sailaway$/, 'sail away: Preis pro Person, Termine auf Anfrage, kein Datum in den Daten'],
   [/^\/yoga$/, 'Yoga-Retreat (YOGA_PRICES): feste Preise ohne Datum/Saison in den Daten'],
   [/^\/(toerns|cruises)\/luxury$/, 'Luxus-Yacht (luxuryPrices.ts): Wochenpreise ohne Jahr/Saison in den Daten'],

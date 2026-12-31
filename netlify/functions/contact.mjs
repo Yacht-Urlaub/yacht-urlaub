@@ -15,6 +15,7 @@ const FORM_LABELS = {
   anfrage: 'Anfrage-Formular (Seitenende)',
   urlaubsplaner: 'Urlaubsplaner',
   'kabinen-buchung': 'Kabinen-Buchung',
+  'kabinen-wunschtermin': 'Mitsegeln: Wunschtermin',
   'sailaway-anfrage': 'Sail-Away-Anmeldung',
   'partner-anfrage': 'Reisebüro / Affiliate',
   'skipper-anfrage': 'Skipper- und Bord-Service',
@@ -24,6 +25,7 @@ const FORM_LABELS = {
   'tuerkei-anfrage': 'Anfrage Segelreise Türkei',
   'kroatien-anfrage': 'Anfrage Segelurlaub Kroatien',
   'kanaren-anfrage': 'Anfrage Segelurlaub Kanaren',
+  'griechenland-anfrage': 'Anfrage Segelurlaub Griechenland',
   'jci-sailing-anfrage': 'JCI Sail Retreat 2027 (Landingpage, EN)',
   'yachtmodell-anfrage': 'Yachtmodell-Anfrage',
 }
@@ -136,9 +138,11 @@ const fmt = (v) => {
 // Absenderangaben und Mailtext aus den Formulardaten zusammenbauen
 function composeMail(formKey, data) {
   const formLabel = FORM_LABELS[formKey] || formKey
-  const name = pick(data, ['name']) ||
-    [pick(data, ['vorname']), pick(data, ['nachname'])].filter(Boolean).join(' ')
   const email = pick(data, ['email'])
+  // Das Kurzformular "Kein passender Termin?" (/kabinen) fragt keinen Namen ab: dort steht die E-Mail-Adresse an seiner Stelle
+  const name = pick(data, ['name']) ||
+    [pick(data, ['vorname']), pick(data, ['nachname'])].filter(Boolean).join(' ') ||
+    (formKey === 'kabinen-wunschtermin' ? email : '')
   const phone = pick(data, PHONE_KEYS)
   const message = pick(data, MESSAGE_KEYS)
 
@@ -448,6 +452,64 @@ function kanarenMail(data) {
   }
 }
 
+// Eingangsbestaetigung fuer die Griechenland-Anfrage (unverbindliche Anfrage, kein Preis)
+function griechenlandMail(data) {
+  const lang = data.sprache === 'en' ? 'en' : 'de'
+  const vorname = String(pick(data, ['name'])).split(/\s+/)[0] || ''
+  const wann = data.anreise ? datum(data.anreise, lang) : (lang === 'en' ? 'still open' : 'noch offen')
+  const gaeste = `${data.erwachsene || '?'}${data.kinder && data.kinder !== '0' ? ` + ${data.kinder}` : ''}`
+  const dauerEn = { '7 Tage': '7 days', '10 Tage': '10 days', '14 Tage': '14 days', Flexibel: 'flexible' }
+  const typEn = { Katamaran: 'catamaran', Segelyacht: 'sailing yacht', Motoryacht: 'motor yacht', Offen: 'open' }
+  const crewEn = { 'Mit Skipper': 'with skipper', 'Skipper + Hostess': 'skipper + hostess', 'Ohne Skipper (mit Schein)': 'bareboat (licence required)' }
+  const revierEn = {
+    'Korfu & Paxos': 'Corfu & Paxos', 'Lefkas & Kefalonia': 'Lefkada & Kefalonia', 'Kefalonia & Zakynthos': 'Kefalonia & Zakynthos',
+    'Sporaden · Mamma Mia': 'Sporades · Mamma Mia', 'Athen · Saronisch': 'Athens · Saronic', 'Porto Heli · Peloponnes': 'Porto Heli · Peloponnese',
+    'Kalamata · Messenien': 'Kalamata · Messinia', Kykladen: 'Cyclades', Dodekanes: 'Dodecanese', 'Bitte beraten': 'please advise me',
+  }
+  if (lang === 'en') {
+    return {
+      subject: 'Your request for a sailing vacation in Greece – we have received it',
+      text: [
+        `Hello ${vorname},`,
+        '',
+        'thank you for your request. This is what we received:',
+        '',
+        `Sailing area: ${revierEn[data.revier] || data.revier}`,
+        `Yacht: ${typEn[data.yachtTyp] || data.yachtTyp}, ${crewEn[data.crew] || data.crew}`,
+        `Start date: ${wann} (${dauerEn[data.reisedauer] || data.reisedauer})`,
+        `Guests: ${gaeste}`,
+        '',
+        'What happens next: we will send you suitable yachts with a final price within 24 hours. Your request is free and non-binding; a contract only comes into being once you confirm an offer.',
+        '',
+        'Questions? Simply reply to this email or call us on +43 1 997 15 82.',
+        '',
+        'Kind regards',
+        'Your Yacht-Holiday team',
+      ].join('\n'),
+    }
+  }
+  return {
+    subject: 'Deine Anfrage für einen Segelurlaub in Griechenland – wir haben sie erhalten',
+    text: [
+      `Hallo ${vorname},`,
+      '',
+      'vielen Dank für deine Anfrage. Das haben wir erhalten:',
+      '',
+      `Revier: ${data.revier}`,
+      `Yacht: ${data.yachtTyp}, ${data.crew}`,
+      `Anreise ab: ${wann} (${data.reisedauer})`,
+      `Gäste: ${gaeste}`,
+      '',
+      'So geht es weiter: Wir schicken dir innerhalb von 24 Stunden passende Yachten mit Endpreis. Deine Anfrage ist kostenlos und unverbindlich; ein Vertrag kommt erst zustande, wenn du ein Angebot bestätigst.',
+      '',
+      'Fragen? Antworte einfach auf diese E-Mail oder ruf uns an: +43 1 997 15 82.',
+      '',
+      'Herzliche Grüße',
+      'Dein Yacht-Urlaub-Team',
+    ].join('\n'),
+  }
+}
+
 // Eingangsbestaetigung fuer die JCI-Sail-Retreat-Anfrage (nur Englisch, unverbindliche Anfrage; Zahlung erst nach Bestaetigung)
 function jciMail(data) {
   const vorname = String(pick(data, ['vorname', 'name'])).split(/\s+/)[0] || ''
@@ -483,11 +545,11 @@ function kundenAbsender(lang) {
 }
 
 async function sendeKundenbestaetigung(formKey, data, email) {
-  if (!['porto-heli-buchung', 'tuerkei-anfrage', 'kroatien-anfrage', 'kanaren-anfrage', 'jci-sailing-anfrage'].includes(formKey)) return
+  if (!['porto-heli-buchung', 'tuerkei-anfrage', 'kroatien-anfrage', 'kanaren-anfrage', 'griechenland-anfrage', 'jci-sailing-anfrage'].includes(formKey)) return
   try {
     const apiKey = process.env.RESEND_API_KEY
     if (!apiKey) return
-    const { subject, text } = formKey === 'tuerkei-anfrage' ? tuerkeiMail(data) : formKey === 'kroatien-anfrage' ? kroatienMail(data) : formKey === 'kanaren-anfrage' ? kanarenMail(data) : formKey === 'jci-sailing-anfrage' ? jciMail(data) : kundenMail(data)
+    const { subject, text } = formKey === 'tuerkei-anfrage' ? tuerkeiMail(data) : formKey === 'kroatien-anfrage' ? kroatienMail(data) : formKey === 'kanaren-anfrage' ? kanarenMail(data) : formKey === 'griechenland-anfrage' ? griechenlandMail(data) : formKey === 'jci-sailing-anfrage' ? jciMail(data) : kundenMail(data)
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },

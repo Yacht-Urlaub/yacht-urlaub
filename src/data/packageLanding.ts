@@ -106,7 +106,7 @@ export const ENDREINIGUNG: Record<string, Reinigung> = {
   'karibik-grenadinen': { art: 'person', von: 20, bis: 40 },
 }
 
-// Eine passende echte Google-Rezension je Package (Index in src/data/bewertungen.ts), steht unter den drei Gründen.
+// Eine passende echte Google-Rezension je Package (Index in src/data/reviews.ts), steht unter den drei Gründen.
 // Kroatien: Rezensionen, die das Revier nennen; Griechenland und Karibik: Gloria (Organisation, ohne Reviernennung).
 export const PACKAGE_BEWERTUNG: Record<string, number> = {
   dalmatien: 1,

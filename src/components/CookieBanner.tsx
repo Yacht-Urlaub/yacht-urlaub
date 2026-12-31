@@ -8,6 +8,7 @@ const cb = {
   de: {
     titel: '🍪 Wir verwenden Cookies',
     text: 'Wir setzen Cookies ein, um dir die beste Erfahrung auf unserer Website zu bieten, die Nutzung zu analysieren (Google Analytics) und unsere Werbung zu messen und zu verbessern (Google Ads, Meta (Facebook/Instagram), Remarketing). Deine Wahl kannst du jederzeit über „Cookie-Einstellungen“ im Footer ändern oder widerrufen.',
+    kurz: 'Wir nutzen Cookies für Analyse (Google Analytics) und Werbung (Google Ads, Meta, Remarketing). Deine Wahl kannst du jederzeit im Footer ändern.', detailsKurz: 'Details',
     detailsAn: 'Details anzeigen', detailsAus: 'Details verbergen',
     weiter: 'Weitere Informationen findest du in unserer', datenschutz: 'Datenschutzerklärung',
     nurNotwendig: 'Nur notwendige', alleAkzeptieren: 'Alle akzeptieren',
@@ -25,6 +26,7 @@ const cb = {
   en: {
     titel: '🍪 We use cookies',
     text: 'We use cookies to give you the best experience on our website, to analyse how it is used (Google Analytics) and to measure and improve our advertising (Google Ads, Meta (Facebook/Instagram), remarketing). You can change or withdraw your choice at any time via “Cookie settings” in the footer.',
+    kurz: 'We use cookies for analytics (Google Analytics) and advertising (Google Ads, Meta, remarketing). You can change your choice anytime in the footer.', detailsKurz: 'Details',
     detailsAn: 'Show details', detailsAus: 'Hide details',
     weiter: 'You will find further information in our', datenschutz: 'privacy policy',
     nurNotwendig: 'Essential only', alleAkzeptieren: 'Accept all',
@@ -86,73 +88,41 @@ export default function CookieBanner() {
     disableAnalytics()
   }
 
+  const toggle = () => setShowDetails(v => !v)
+
   if (!mounted) return null
 
   return (
         <div className={`cookie-banner${shown ? ' is-in' : ''}`} role="dialog" aria-label={c.titel}>
-          <div className="container cookie-banner-inner" style={{ padding: '1.5rem 24px' }}>
-            {/* Main row */}
-            <div style={{
-              display: 'flex', alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '2rem', flexWrap: 'wrap',
-            }}>
-              {/* Text */}
-              <div style={{ flex: '1 1 400px' }}>
-                <p style={{ color: '#fff', fontWeight: 700, fontSize: '0.9rem', marginBottom: '0.35rem', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}>
-                  {c.titel}
-                </p>
-                <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem', lineHeight: 1.6 }}>
+          <div className="container cookie-banner-inner">
+            {/* Am Handy (unter 700 px) nur der Kurztext (.cb-short), der volle Text steht dort unter "Details" */}
+            <div className="cb-row">
+              <div className="cb-text">
+                <p className="cb-title cb-long">{c.titel}</p>
+                <p className="cb-long">
                   {c.text}{' '}
-                  <button
-                    onClick={() => setShowDetails(v => !v)}
-                    style={{ background: 'none', border: 'none', color: 'var(--blue-light)', cursor: 'pointer', fontSize: '0.8rem', padding: 0, textDecoration: 'underline' }}
-                  >
-                    {showDetails ? c.detailsAus : c.detailsAn}
-                  </button>
+                  <button type="button" className="cb-link" aria-expanded={showDetails} onClick={toggle}>{showDetails ? c.detailsAus : c.detailsAn}</button>
                   {' '}{c.weiter}{' '}
-                  <Link to={c.datenschutzPfad} style={{ color: 'var(--blue-light)', textDecoration: 'underline' }}>
-                    {c.datenschutz}
-                  </Link>.
+                  <Link to={c.datenschutzPfad} className="cb-link">{c.datenschutz}</Link>.
+                </p>
+                <p className="cb-short">
+                  {c.kurz}{' '}
+                  <button type="button" className="cb-link" aria-expanded={showDetails} onClick={toggle}>{showDetails ? c.detailsAus : c.detailsKurz}</button>
+                  {' · '}
+                  <Link to={c.datenschutzPfad} className="cb-link">{c.datenschutz[0].toUpperCase() + c.datenschutz.slice(1)}</Link>
                 </p>
               </div>
-
-              {/* Buttons */}
-              <div style={{ display: 'flex', gap: '0.75rem', flexShrink: 0, flexWrap: 'wrap' }}>
-                <button
-                  onClick={reject}
-                  style={{
-                    padding: '10px 22px', borderRadius: '2px',
-                    background: 'transparent', border: '1.5px solid rgba(255,255,255,0.25)',
-                    color: 'rgba(255,255,255,0.7)', fontSize: '0.78rem', fontWeight: 600,
-                    cursor: 'pointer',
-                    fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', transition: 'all 0.2s',
-                  }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.6)'; e.currentTarget.style.color = '#fff' }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.25)'; e.currentTarget.style.color = 'rgba(255,255,255,0.7)' }}
-                >
-                  {c.nurNotwendig}
-                </button>
-                <button
-                  onClick={accept}
-                  style={{
-                    padding: '10px 22px', borderRadius: '2px',
-                    background: 'var(--blue)', border: '1.5px solid var(--blue)',
-                    color: '#fff', fontSize: '0.78rem', fontWeight: 700,
-                    cursor: 'pointer',
-                    fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', transition: 'all 0.2s',
-                  }}
-                  onMouseEnter={e => { e.currentTarget.style.background = 'var(--navy)'; e.currentTarget.style.borderColor = 'var(--navy)' }}
-                  onMouseLeave={e => { e.currentTarget.style.background = 'var(--blue)'; e.currentTarget.style.borderColor = 'var(--blue)' }}
-                >
-                  {c.alleAkzeptieren}
-                </button>
+              {/* Ablehnen und Zustimmen: immer gleich gross und gleich gestaltet */}
+              <div className="cb-btns">
+                <button type="button" onClick={reject}>{c.nurNotwendig}</button>
+                <button type="button" onClick={accept}>{c.alleAkzeptieren}</button>
               </div>
             </div>
 
             {/* Details panel */}
             <div className={`cookie-details${showDetails ? ' open' : ''}`} aria-hidden={!showDetails}>
               <div>
+                  <p className="cb-short cb-full">{c.text}</p>
                   <div style={{
                     marginTop: '1.25rem',
                     borderTop: '1px solid rgba(255,255,255,0.08)',
@@ -171,13 +141,13 @@ export default function CookieBanner() {
                           <span style={{
                             fontSize: '0.65rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px',
                             background: cat.required ? 'rgba(27,122,158,0.3)' : 'rgba(255,255,255,0.1)',
-                            color: cat.required ? 'var(--blue-light)' : 'rgba(255,255,255,0.5)',
+                            color: cat.required ? 'var(--blue-light)' : 'rgba(255,255,255,0.75)',
                             letterSpacing: '0.05em',
                           }}>
                             {cat.required ? c.erforderlich : c.optional}
                           </span>
                         </div>
-                        <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem', lineHeight: 1.6 }}>{cat.desc}</p>
+                        <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.78rem', lineHeight: 1.6 }}>{cat.desc}</p>
                       </div>
                     ))}
                   </div>

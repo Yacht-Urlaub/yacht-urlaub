@@ -7,10 +7,14 @@ import { useLang } from '../i18n'
 
 // FAQ 1:1 von yacht-urlaub.net/faq übernommen
 
+const isBordkassa = (f: { q: string }) => /^(Was ist|What exactly is).*Bordkassa/.test(f.q)
+
 export default function FaqPage() {
-  const [open, setOpen] = useState<number | null>(0)
   const lang = useLang()
   const list = lang === 'en' ? faqsEn : faqs
+  // /faq#bordkassa (verlinkt von den Toernseiten unter /kabinen): diese Frage ist dann gleich aufgeklappt
+  const [open, setOpen] = useState<number | null>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#bordkassa' ? list.findIndex(isBordkassa) : 0)
 
   const schema = {
     '@context': 'https://schema.org',
@@ -50,7 +54,7 @@ export default function FaqPage() {
         <div className="container" style={{ maxWidth: '820px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {list.map((f, i) => (
-              <div key={f.q} style={{ background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 1px 8px rgba(0,0,0,0.06)' }}>
+              <div key={f.q} id={isBordkassa(f) ? 'bordkassa' : undefined} style={{ scrollMarginTop: '96px', background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 1px 8px rgba(0,0,0,0.06)' }}>
                 <button
                   onClick={() => setOpen(open === i ? null : i)}
                   style={{

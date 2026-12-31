@@ -1,6 +1,11 @@
-// Google-Rezensionen (DE wortgenau, EN = Übersetzung, auf der EN-Seite so gekennzeichnet)
-export interface Rezension { name: string; nameEn?: string; color: string; text: string; textEn: string }
-export const reviews: Rezension[] = [
+// Einzige Quelle der Gaestebewertungen (Startseite: components/Bewertungen.tsx, Toernseiten: pages/CabinTripPage.tsx).
+// Google-Rezensionen — die deutschen Texte sind wortgenau von den Original-
+// Screenshots übernommen; die englische Fassung (textEn) ist eine Übersetzung
+// derselben Rezensionen und wird auf der englischen Seite ausdrücklich als
+// solche gekennzeichnet.
+export type Review = { name: string; nameEn?: string; color: string; text: string; textEn: string }
+
+export const reviews: Review[] = [
   {
     name: 'Gloria',
     color: '#d6336c',

@@ -2,12 +2,7 @@ import PinselTitel from './PinselTitel'
 import { useState, useEffect, useRef } from 'react'
 import { m, AnimatePresence, useInView } from 'framer-motion'
 import { useLang } from '../i18n'
-import { reviews } from '../data/bewertungen'
-
-// Google-Rezensionen — die deutschen Texte sind wortgenau von den Original-
-// Screenshots übernommen; die englische Fassung (textEn) ist eine Übersetzung
-// derselben Rezensionen und wird auf der englischen Seite ausdrücklich als
-// solche gekennzeichnet.
+import { reviews } from '../data/reviews'
 
 const Stars = () => {
   const lang = useLang()
