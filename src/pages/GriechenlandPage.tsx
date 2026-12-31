@@ -15,6 +15,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent as KeyEvt, MouseEvent as MouseEvt, ReactNode } from 'react'
+import RevierVideo from '../components/RevierVideo'
 import SEO from '../components/SEO'
 import RecaptchaHinweis from '../components/RecaptchaHinweis'
 import { trackEvent } from '../analytics'
@@ -429,6 +430,7 @@ export default function GriechenlandPage() {
       {/* Hero */}
       <section className="gr-hero" id="top">
         <img className="gr-scene" src={`${HERO}.webp`} srcSet={`${HERO}-960.webp 960w, ${HERO}.webp 1920w`} sizes="100vw" alt={s('heroAlt')} fetchPriority="high" width={1920} height={1079} />
+        <RevierVideo id="griechenland" />
         <div className="container gr-hero-in">
           <p className="gr-crumbs"><Link to={s('destPath')}>{s('crumbDest')}</Link> › {s('crumbHere')}</p>
           <div className="gr-badges"><span className="gr-badge">{s('badge')}</span></div>

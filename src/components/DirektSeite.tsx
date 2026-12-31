@@ -135,11 +135,11 @@ const T = {
   },
 }
 
-export function FaktenZeile({ pkg, start, hafen }: { pkg: Package; start: string; hafen: string }) {
+export function FaktenZeile({ pkg, start, hafen, dauer }: { pkg: Package; start: string; hafen: string; dauer?: string }) {
   const lang = useLang()
   const t = T[lang]
   const f: [string, string][] = [
-    [t.dauer, t.dauerW], [t.gruppe, t.gruppeW], [t.start, start], [t.anz, t.anzW],
+    [t.dauer, dauer ?? t.dauerW], [t.gruppe, t.gruppeW], [t.start, start], [t.anz, t.anzW],
     [t.hafen, hafen], [t.boot, NUR_SEGELYACHT.has(pkg.id) ? t.bootMono : t.bootW], [t.fuer, pkg.tags.join(', ')],
   ]
   return (
@@ -182,7 +182,7 @@ export function Belegung({ pkgDe }: { pkgDe: Package }) {
   )
 }
 
-export function Nebenkosten({ pkgDe, reinigung, proYacht = false }: { pkgDe: Package; reinigung: number; proYacht?: boolean }) {
+export function Nebenkosten({ pkgDe, reinigung, proYacht = false, abgaben }: { pkgDe: Package; reinigung: number; proYacht?: boolean; abgaben?: string }) {
   const lang = useLang()
   const t = T[lang]
   const z = (name: string) => pkgDe.priceBlocks[0]?.zusatz.find(a => a.name === name)?.price ?? null
@@ -192,7 +192,7 @@ export function Nebenkosten({ pkgDe, reinigung, proYacht = false }: { pkgDe: Pac
       <div className="dz-nk-spalten">
         <div>
           <h4>{t.nkFix}</h4>
-          <ul>{t.fix(reinigung, proYacht, z('Spritpauschale'), z('Comfort-Package'), z('Gebühren-Package')).map(x => <li key={x}>{x}</li>)}</ul>
+          <ul>{t.fix(reinigung, proYacht, z('Spritpauschale'), z('Comfort-Package'), z('Gebühren-Package')).concat(abgaben ?? []).map(x => <li key={x}>{x}</li>)}</ul>
         </div>
         <div>
           <h4>{t.nkOffen}</h4>

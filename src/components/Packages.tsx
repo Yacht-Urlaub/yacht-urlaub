@@ -49,6 +49,8 @@ export type Package = {
   detailSections: DetailSection[]
   accommodations: Accommodation[]
   arrival: { heading: string; paragraphs: string[] }
+  /** Einreise und Zahlungsmittel (Fernreisen), auf der Seite unter „Ablauf“ */
+  einreise?: string[]
   hints: string[]
   priceBlocks: PriceBlock[]
   gallery: GalleryImage[]
@@ -241,7 +243,7 @@ export const packages: Package[] = [
       {
         heading: 'Segelabenteuer in den Britischen Jungferninseln – Karibik von ihrer schönsten Seite',
         intro:
-          'Weiße Sandstrände, türkisblaues Wasser, eine faszinierende Unterwasserwelt, frisch gegrillter Hummer und ein legendärer Painkiller-Cocktail – die perfekten Zutaten für einen Traumurlaub in einer der schönsten Segelregionen der Welt. Die Britischen Jungferninseln gehören zu den begehrtesten Segelrevieren weltweit und bieten eine hervorragende Infrastruktur für Segelurlauber. Gastfreundlichkeit, exzellente Kulinarik und die entspannte karibische Lebensart machen dieses Segelrevier einzigartig.\nVerbring 14 Tage auf einer modernen Segelyacht mit abwechslungsreichem Inselhopping. Jeden Morgen wartet ein neues Paradies auf dich: mit unberührten Stränden, geschützten Buchten und lebhaften Beach-Bars.',
+          'Weiße Sandstrände, türkisblaues Wasser, eine faszinierende Unterwasserwelt, frisch gegrillter Hummer und ein legendärer Painkiller-Cocktail – die perfekten Zutaten für einen Traumurlaub in einer der schönsten Segelregionen der Welt. Die Britischen Jungferninseln gehören zu den begehrtesten Segelrevieren weltweit und bieten eine hervorragende Infrastruktur für Segelurlauber. Gastfreundlichkeit, exzellente Kulinarik und die entspannte karibische Lebensart machen dieses Segelrevier einzigartig.\nVerbring eine, zwei oder drei Wochen auf einer modernen Segelyacht mit abwechslungsreichem Inselhopping. Jeden Morgen wartet ein neues Paradies auf dich: mit unberührten Stränden, geschützten Buchten und lebhaften Beach-Bars.',
         stops: [
           {
             name: 'Road Town – Der Startpunkt deines Karibik-Abenteuers',
@@ -291,21 +293,21 @@ export const packages: Package[] = [
       },
     ],
     accommodations: [
-      {
-        title: 'Deine Yacht als Unterkunft',
-        paragraphs: [
-          'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigem Esstisch, großzügigen Doppelbettkabinen sowie Innennassräumen mit Dusche und WC. Das Außencockpit besticht mit Esstisch, Relaxbereich sowie Badeplattform mit Außendusche. Und wie immer gilt bei Yacht-Urlaub: Der Salon bleibt frei zur Verfügung für alle!',
-        ],
-        layouts: [],
-        link: { label: 'Mehr Details zu Yachten', to: '/yachten' },
-      },
+      DIREKT_SEGELYACHT,
+      { ...DIREKT_KATAMARAN, fotos: [{ src: '/images/destinationen/karibik-bvi/own-kat-vor-anker.webp', alt: 'Katamaran vor Anker bei Sandy Spit' }, DIREKT_KATAMARAN.fotos![1]] },
     ],
     arrival: {
       heading: 'Anreise',
       paragraphs: [
-        'Road Town auf der Insel Tortola wird bequem per Flugzeug (EIS - Beef Island) angeflogen. Du kannst auch auf St. Thomas (STT) auf den amerikansichen Jungferninseln landen und dann mit der Fähre nach Tortola übersetzen. Frag uns einfach nach den Details. Wir helfen gerne bei der Planung!',
+        'Road Town auf der Insel Tortola wird bequem per Flugzeug (EIS - Beef Island) angeflogen. Du kannst auch auf St. Thomas (STT) auf den Amerikanischen Jungferninseln landen und dann mit der Fähre nach Tortola übersetzen. Frag uns einfach nach den Details. Wir helfen gerne bei der Planung!',
       ],
     },
+    einreise: [
+      'Dein Reisepass muss noch mindestens 6 Monate über das Ende der Reise hinaus gültig sein.',
+      'Ab 72 Stunden vor der Einreise füllst du online das Einreiseformular aus, kostenlos und nur über das offizielle Portal bviedcard.gov.vg. Die Bestätigung bitte ausgedruckt mitnehmen.',
+      'Bei der Einreise zahlst du einmalig 10 $ Umweltabgabe pro Person, bar im Ankunftsbereich. Nimm dafür ein paar US-Dollar in kleinen Scheinen mit.',
+      'Bezahlt wird auf den BVI in US-Dollar. Geldautomaten gibt es vor Ort genug.',
+    ],
     hints: [
       'Die Währung in den britischen Jungferninseln ist US-Dollar: €1 ~ $1,1. Für laufende Ausgaben hebst du das Geld am besten vor Ort ab (ausreichend Geldautomaten vorhanden) – bring aber schon ein paar US-Dollar in kleinen Scheinen von zu Hause mit, da die Umweltabgabe bei der Einreise (siehe unten) direkt im Ankunftsbereich bar zu bezahlen ist.',
       'Bei der Einreise ist eine einmalige Umweltabgabe („Environmental Tax“) von $10 pro Person in bar direkt im Ankunftsbereich zu bezahlen – das Geld kommt dem Naturschutz vor Ort zugute.',
@@ -327,8 +329,8 @@ export const packages: Package[] = [
           '***Sprit nach Verbrauch und Endreinigung (€200,- pro Yacht) sind alternativ von der Bordkassa zu zahlen.',
         ],
         zusatz: [
-          { name: 'Spritpauschale', price: '50', details: ['inkludiert den Spritverbrauch***'] },
-          { name: 'Comfort-Package', price: '80', details: ['Dinghymotor***', 'WLAN an Bord', 'Bettleinen', 'Endreinigung***'] },
+          { name: 'Spritpauschale', price: '50', details: ['inkludiert den Spritverbrauch'] },
+          { name: 'Comfort-Package', price: '80', details: ['Beibootmotor', 'WLAN an Bord', 'Bettwäsche', 'Endreinigung'] },
         ],
         premium: [
           { name: 'Premium-Yacht-Upgrade', price: '299', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
@@ -347,8 +349,8 @@ export const packages: Package[] = [
           '***Sprit nach Verbrauch und Endreinigung (€200,- pro Yacht) sind alternativ von der Bordkassa zu zahlen.',
         ],
         zusatz: [
-          { name: 'Spritpauschale', price: '60', details: ['inkludiert den Spritverbrauch***'] },
-          { name: 'Comfort-Package', price: '80', details: ['Außenbootmotor', 'WLAN an Bord', 'Bettleinen', 'Endreinigung***'] },
+          { name: 'Spritpauschale', price: '60', details: ['inkludiert den Spritverbrauch'] },
+          { name: 'Comfort-Package', price: '80', details: ['Beibootmotor', 'WLAN an Bord', 'Bettwäsche', 'Endreinigung'] },
         ],
         premium: [
           { name: 'Premium-Yacht-Upgrade', price: '399', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
@@ -359,21 +361,17 @@ export const packages: Package[] = [
       },
     ],
     gallery: [
-      { src: '/images/packages/Karibik-BVI/gallery/relaxing-auf-sandy-cay-bei-yacht-urlaub (2).jpg', alt: 'Relaxing auf Sandy Cay' },
-      { src: '/images/packages/Karibik-BVI/gallery/1495014128.webp', alt: 'Schnorchlerin unter Wasser vor einer Felsküste in der Karibik' },
-      { src: '/images/packages/Karibik-BVI/gallery/Indians.jpg', alt: 'The Indians' },
-      { src: '/images/packages/Karibik-BVI/gallery/DSC_1149_279.webp', alt: 'Piratenmusiker unterhält Gäste in der Willy T’s Bar' },
-      { src: '/images/packages/Karibik-BVI/gallery/DSC_1180_309.webp', alt: 'Gast hebt Muschel und Rum-Flasche in die Höhe in der Willy T’s Bar' },
-      { src: '/images/packages/Karibik-BVI/gallery/Sandy Cay.jpg', alt: 'Sandy Cay' },
-      { src: '/images/packages/Karibik-BVI/gallery/14950141218.jpg', alt: 'Ankernde Segelyachten in einer türkisblauen Bucht mit weißem Sandstrand' },
-      { src: '/images/packages/Karibik-BVI/gallery/Willie Ts.webp', alt: 'Willy T’s' },
-      { src: '/images/packages/Karibik-BVI/gallery/Willy_T_T-Shirt.jpg', alt: 'Willy T T-Shirt' },
-      { src: '/images/packages/Karibik-BVI/gallery/DSC_0353_695.webp', alt: 'Mann klettert auf eine über den Strand geneigte Palme' },
-      { src: '/images/packages/Karibik-BVI/gallery/DSC_0436_774.webp', alt: 'Besucher am Steg vor dem Schild des Anegada Reef Hotel' },
-      { src: '/images/packages/Karibik-BVI/gallery/DSC_0889_150.webp', alt: 'Piratenflaggen-Handtuch „The Baths, Virgin Gorda“ hängt zwischen Bäumen' },
-      { src: '/images/packages/Karibik-BVI/gallery/DSC_0905_1234.webp', alt: 'Weiße Sandbucht zwischen den Granitfelsen von The Baths' },
-      { src: '/images/packages/Karibik-BVI/gallery/DSC_0927_1256.webp', alt: 'Besucher zwischen den Granitfelsen von The Baths, im Hintergrund Palmen' },
-      { src: '/images/packages/Karibik-BVI/gallery/DSC_1014_144.webp', alt: 'Mann balanciert auf einem Felsen bei The Baths auf Virgin Gorda' },
+      { src: '/images/packages/Karibik-BVI/gallery/Sandy Cay.jpg', alt: 'Katamaran vor der Palmeninsel Sandy Cay' },
+      { src: '/images/destinationen/karibik-bvi/Indians.jpg', alt: 'Katamaran vor den Felsnadeln The Indians' },
+      { src: '/images/packages/Karibik-BVI/gallery/DSC_0927_1256.webp', alt: 'Granitfelsen am Strand von The Baths auf Virgin Gorda' },
+      { src: '/images/packages/Karibik-BVI/gallery/1495014128.webp', alt: 'Schnorcheln im klaren Wasser vor einer Felsküste' },
+      { src: '/images/packages/Karibik-BVI/gallery/Sandy Spit2.webp', alt: 'Die Sandbank Sandy Spit mit Yachten vor Anker' },
+      { src: '/images/destinationen/karibik-bvi/bvi-baths-grotte.webp', alt: 'Grotte zwischen den Felsen von The Baths' },
+      { src: '/images/destinationen/karibik-bvi/bvi-anegada-hummer.webp', alt: 'Hummer vom Grill auf Anegada' },
+      { src: '/images/packages/Karibik-BVI/gallery/relaxing-auf-sandy-cay-bei-yacht-urlaub (2).jpg', alt: 'Beiboot und Palme am Strand von Sandy Cay' },
+      { src: '/images/packages/Karibik-BVI/gallery/Willie Ts.webp', alt: 'Das schwimmende Restaurant Willy T’s vor Norman Island' },
+      { src: '/images/packages/Karibik-BVI/gallery/DSC_1149_279.webp', alt: 'Livemusik in der Willy T’s Bar' },
+      { src: '/images/destinationen/karibik-bvi/own-peter-sunset-s.webp', alt: 'Abendstimmung in einer Bucht von Peter Island' },
     ],
   },
 
@@ -535,7 +533,7 @@ export const packages: Package[] = [
       {
         heading: 'Details zur Route C ab Corfu od. Lefkas',
         intro:
-          'Während die Routen A und B in der Ägäis eher für schon erfahrene Gäste geeignet sind, findet man im ionischen Meer gemäßigte Bedingungen vor. Perfekt für einen ruhigeren Bade- und Erholungsurlaub.',
+          'Während die Routen A1 und B in der Ägäis eher nicht der erste Törn sein sollten, findet man im ionischen Meer gemäßigte Bedingungen vor. Wie Route A2 eignet sich Route C gut für Einsteiger und für einen ruhigeren Bade- und Erholungsurlaub.',
         stops: [
           {
             name: 'Korfu',
@@ -584,7 +582,7 @@ export const packages: Package[] = [
     },
     hints: [
       'In Griechenland gilt der €uro als Währung.',
-      'Nicht im Basispreis inkludiert sind Endreinigung (ca. €120,- pro Yacht), Spritverbrauch, fakultative Ausflüge, Anlegegebühren, persönliche Ausgaben und Reiseversicherungen sowie Trinkgelder jeglicher Art.',
+      'Nicht im Basispreis inkludiert sind Endreinigung (ca. €200,- pro Yacht), Spritverbrauch, fakultative Ausflüge, Anlegegebühren, persönliche Ausgaben und Reiseversicherungen sowie Trinkgelder jeglicher Art.',
       'Skipper wird von der Bordkassa mitverpflegt.',
       'Du brauchst einen gültigen Reisepass für Einreise und Crewliste.',
       'Änderungen vorbehalten',
@@ -595,15 +593,15 @@ export const packages: Package[] = [
         baseIncludes: ['Segelyacht', 'Skipper'],
         notes: [
           '*Mindestteilnehmer zur Durchführung: 4 Personen (6 für Katamarane). Für Einzelreisende oder 2 Personen: Mitsegler in der Yacht-Urlaub Törnbörse finden oder Kabinenangebote ansehen.',
-          'Ohne gebuchte ZUSATZpakete sind Endreinigung (ca. €120,- pro Yacht) und Sprit nach Verbrauch von der Bordkassa vor Ort zu zahlen. Die Crew wird von Bordkassa mitverpflegt.',
+          'Ohne gebuchte ZUSATZpakete sind Endreinigung (ca. €200,- pro Yacht) und Sprit nach Verbrauch von der Bordkassa vor Ort zu zahlen. Die Crew wird von Bordkassa mitverpflegt.',
         ],
         zusatz: [
           { name: 'Spritpauschale', price: '50', details: ['inkludiert den Spritverbrauch'] },
-          { name: 'Comfort-Package', price: '50', details: ['Beibootmotor', 'WLAN an Bord', 'Bettleinen', 'Endreinigung'] },
+          { name: 'Comfort-Package', price: '60', details: ['Beibootmotor', 'WLAN an Bord', 'Bettleinen', 'Endreinigung'] },
           { name: 'Gebühren-Package', price: '100', details: ['inkludiert alle Anlegegebühren'] },
         ],
         premium: [
-          { name: 'Premium-Yacht-Upgrade', price: '250', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
+          { name: 'Premium-Yacht-Upgrade', price: '350', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
           { name: 'Bord-Service', price: '399', details: ['2 Mahlzeiten am Tag (inkludiert Frühstück und Mittagssnack)', '+ Sauberkeit in der Küche / Entsorgung des Mülls'] },
           { name: 'Einzelkabine', price: '550', details: ['Einzelbelegung (buchbar im zweiten Buchungsschritt)'] },
         ],
@@ -668,7 +666,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Tyrrel Bay (Carriacou)',
-            text: 'Auf der Insel Carriacou ist auf der Westseite die vom Passatwind gut geschützte Tyrrel Bay, wo wir erstmals ausklarieren (abmelden von Hoheitsgebiet Grenada). Die Bucht bietet den typischen karibischen Scharm mit kleinen Bars und netten Restaurants.',
+            text: 'Auf der Insel Carriacou ist auf der Westseite die vom Passatwind gut geschützte Tyrrel Bay, wo wir erstmals ausklarieren (abmelden von Hoheitsgebiet Grenada). Die Bucht bietet den typischen karibischen Charme mit kleinen Bars und netten Restaurants.',
           },
           {
             name: 'Sandy Island',
@@ -696,7 +694,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Petite Tabac',
-            text: 'Why is the rum gone? Auf Petite Tabac wurden Elisabeth und Capain Jack Sparrow ☠️ im Film Fluch der Karibik ausgesetzt. Alleine deswegen muss man einmal auf Petite Tabac gewesen sein.',
+            text: 'Why is the rum gone? Auf Petite Tabac wurden Elizabeth und Captain Jack Sparrow ☠️ im Film Fluch der Karibik ausgesetzt. Alleine deswegen muss man einmal auf Petite Tabac gewesen sein.',
           },
           {
             name: 'Tobago Cays',
@@ -712,20 +710,14 @@ export const packages: Package[] = [
           },
           {
             name: "St. George's (Grenada)",
-            text: 'Und wieder zurück nach Grenada. Vielleicht hat man bei der Heimfahrt noch Glück und erwischt einen Schwarm Barakudas. Unser Rekord liegt bei 7 gefangenen Fischen: 5 Barakudas, 1 Maimei und 1 Tuna.',
+            text: 'Und wieder zurück nach Grenada. Vielleicht hat man bei der Heimfahrt noch Glück und erwischt einen Schwarm Barakudas. Unser Rekord liegt bei 7 gefangenen Fischen: 5 Barakudas, 1 Mahi-Mahi und 1 Thunfisch.',
           },
         ],
       },
     ],
     accommodations: [
-      {
-        title: 'Unsere Yachten',
-        paragraphs: [
-          'Unsere Yachten bestehen aus einem komfortablen Innenraum mit vollwertiger Küche, geräumigen Esstisch, großzügige Doppelbettkabinen, Innennassräume mit Dusche und WC, außen Cockpit mit Esstisch, Relaxbereich und Badeplattform mit Außendusche.',
-        ],
-        layouts: [],
-        link: { label: 'Mehr Details zu Yachten', to: '/yachten' },
-      },
+      DIREKT_SEGELYACHT,
+      { ...DIREKT_KATAMARAN, fotos: [{ src: '/images/packages/Karibik-Grenadinen/gallery/Kat_overfly.webp', alt: 'Katamaran vor Anker in den Tobago Cays' }, DIREKT_KATAMARAN.fotos![1]] },
     ],
     arrival: {
       heading: 'Anreise',
@@ -733,9 +725,13 @@ export const packages: Package[] = [
         'Grenada (GND) oder St. Vincent (SVD) können bequem per Flugzeug von verschiedenen Destinationen Europas angeflogen werden.',
       ],
     },
+    einreise: [
+      'Du brauchst einen gültigen Reisepass.',
+      'Bezahlt wird in Grenada und auf St. Vincent mit dem Ostkaribischen Dollar (1 EC$ entspricht etwa 0,33 €).',
+    ],
     hints: [
       'Die Währung in Grenada bzw. in St. Vincent und den Grenadinen ist der ostkaribische Dollar (1 EC$ ~ € 0,33)',
-      'Nicht im Basispreis inkludiert sind Endreinigung, Spritverbrauch, fakultative Ausflüge, Anlegegebühren, persönliche Ausgaben sowie Trinkgelder jeglicher Art. Dies kann tlw. durch Buchung div. Pauschalen (Comfort-Package, Spritpauschale,...) abgedeckt werden.',
+      'Nicht im Basispreis inkludiert sind Endreinigung (ca. €150,- pro Yacht), Spritverbrauch, fakultative Ausflüge, Anlegegebühren, persönliche Ausgaben sowie Trinkgelder jeglicher Art. Dies kann tlw. durch Buchung div. Pauschalen (Comfort-Package, Spritpauschale,...) abgedeckt werden.',
       'Der Yacht-Urlaub Skipper wird von der Bordkassa mitverpflegt.',
       'Du brauchst einen gültigen Reisepass für die Einreise.',
       'Wir empfehlen den Abschluss einer Reiseversicherung und beraten dich gerne.',
@@ -752,7 +748,7 @@ export const packages: Package[] = [
         ],
         zusatz: [
           { name: 'Spritpauschale', price: '60', details: ['inkludiert den Spritverbrauch'] },
-          { name: 'Comfort-Package', price: '50', details: ['Dinghymotor', 'WLAN an Bord', 'Bettleinen', 'Endreinigung'] },
+          { name: 'Comfort-Package', price: '50', details: ['Beibootmotor', 'WLAN an Bord', 'Bettwäsche', 'Endreinigung'] },
         ],
         premium: [
           { name: 'Premium-Yacht-Upgrade', price: '299', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
@@ -780,14 +776,17 @@ export const packages: Package[] = [
       },
     ],
     gallery: [
-      { src: '/images/packages/Karibik-Grenadinen/gallery/Tobago.webp', alt: 'Tobago Cays' },
-      { src: '/images/packages/Karibik-Grenadinen/gallery/Kat_overfly.webp', alt: 'Katamaran von oben' },
-      { src: '/images/packages/Karibik-Grenadinen/gallery/IMG_6907B.webp', alt: 'Reihe von Cocktails bei Sonnenuntergang an Deck der Yacht' },
-      { src: '/images/packages/Karibik-Grenadinen/gallery/sundowner.webp', alt: 'Sundowner' },
-      { src: '/images/packages/Karibik-Grenadinen/gallery/Lobster_tobago.jpg', alt: 'Lobster Dinner' },
-      { src: '/images/packages/Karibik-Grenadinen/gallery/SandyIsland.jpg', alt: 'Sandy Island' },
-      { src: '/images/packages/Karibik-Grenadinen/gallery/Wallilabou2.webp', alt: 'Piratenstatuen und Schild am Eingang zur Wallilabou Bay' },
-      { src: '/images/packages/Karibik-Grenadinen/gallery/Wallilabou1.webp', alt: 'Filmkulisse von Fluch der Karibik in der Wallilabou Bay' },
+      { src: '/images/packages/Karibik-Grenadinen/gallery/Tobago.webp', alt: 'Strand der Tobago Cays mit Yachten vor Anker' },
+      { src: '/images/packages/Karibik-Grenadinen/gallery/Kat_overfly.webp', alt: 'Katamaran vor Anker in den Tobago Cays' },
+      { src: '/images/packages/Karibik-Grenadinen/gallery/SandyIsland.jpg', alt: 'Sandy Island vor Carriacou' },
+      { src: '/images/packages/Karibik-Grenadinen/gallery/Lobster_tobago.jpg', alt: 'Hummeressen am Strand der Tobago Cays' },
+      { src: '/images/packages/Karibik-Grenadinen/gallery/Hammock-22_RMT8726.jpg', alt: 'Hängematte unter Palmen, davor ein Katamaran vor Anker' },
+      { src: '/images/packages/Karibik-Grenadinen/gallery/image (122).jpg', alt: 'Palmen auf einem schmalen Sandstrand, dahinter eine Segelyacht' },
+      { src: '/images/packages/Karibik-Grenadinen/gallery/IMG_6907B.webp', alt: 'Cocktails bei Sonnenuntergang an Deck' },
+      { src: '/images/packages/Karibik-Grenadinen/gallery/sundowner.webp', alt: 'Yachten vor Anker bei Sonnenuntergang' },
+      { src: '/images/packages/Karibik-Grenadinen/gallery/Galgenfelsen.webp', alt: 'Felstor an der Küste von St. Vincent' },
+      { src: '/images/packages/Karibik-Grenadinen/gallery/Wallilabou2.webp', alt: 'Eingang zur Wallilabou Bay, Drehort von „Fluch der Karibik“' },
+      { src: '/images/packages/Karibik-Grenadinen/gallery/Wallilabou1.webp', alt: 'Filmkulisse von „Fluch der Karibik“ in der Wallilabou Bay' },
     ],
   },
 

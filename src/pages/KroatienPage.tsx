@@ -16,6 +16,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent as KeyEvt, MouseEvent as MouseEvt, ReactNode } from 'react'
+import RevierVideo from '../components/RevierVideo'
 import SEO from '../components/SEO'
 import RecaptchaHinweis from '../components/RecaptchaHinweis'
 import { packages } from '../components/Packages'
@@ -437,6 +438,7 @@ export default function KroatienPage() {
       {/* Hero */}
       <section className="kr-hero" id="top">
         <img className="kr-scene" src={`${IMG}/hr-hero.jpg`} alt={t.heroAlt} fetchPriority="high" width={1600} height={899} />
+        <RevierVideo id="kroatien" />
         <div className="container kr-hero-in">
           <p className="kr-crumbs"><Link to={t.destPath}>{t.crumbDest}</Link> › {t.crumbHere}</p>
           <div className="kr-badges"><span className="kr-badge">{t.badge}</span></div>

@@ -16,6 +16,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent as KeyEvt, MouseEvent as MouseEvt, ReactNode } from 'react'
+import RevierVideo from '../components/RevierVideo'
 import SEO from '../components/SEO'
 import RecaptchaHinweis from '../components/RecaptchaHinweis'
 import { Link } from '../router'
@@ -300,6 +301,7 @@ export default function KanarenPage() {
       {/* Hero */}
       <section className="kn-hero" id="top">
         <img className="kn-scene" src={`${IMG}/kn-gigantes.jpg`} alt={t.heroAlt} fetchPriority="high" width={1500} height={831} />
+        <RevierVideo id="kanaren" />
         <div className="container kn-hero-in">
           <p className="kn-crumbs"><Link to={t.destPath}>{t.crumbDest}</Link> › {t.crumbHere}</p>
           <div className="kn-badges"><span className="kn-badge">{t.badge}</span></div>

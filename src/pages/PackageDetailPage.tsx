@@ -8,6 +8,7 @@ import { m, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
 import HeroImage from '../components/HeroImage'
 import PinselWorte from '../components/PinselWorte'
+import HeaderVideo from '../components/HeaderVideo'
 import Lotse from '../components/Lotse'
 import { istB } from '../lib/seite'
 import Bildband from '../components/Bildband'
@@ -20,13 +21,13 @@ import Buchungsstrecke from '../components/Buchungsstrecke'
 import Bewertungen from '../components/Bewertungen'
 import { BuchungsKarte, BuchungsLeiste, NaechsteTermine, Vertrauen } from '../components/PackageBuchungsbox'
 import { ladeKalender, abPreis as berechneAbPreis } from '../lib/planyo'
-import { DIREKTBUCHUNG, DIREKT_ANKER, DIREKT_ECKDATEN, zurStrecke } from '../lib/direktbuchung'
+import { DIREKTBUCHUNG, DIREKT_ANKER, DIREKT_ECKDATEN, NEUER_AUFBAU, zurStrecke } from '../lib/direktbuchung'
 import { PACKAGE_SCHEMA_IMAGES } from '../data/packageSchemaImages'
 import { PACKAGE_LANDING } from '../data/packageLanding'
 import { PackageBewertung, Reiseverlauf, KostenRechner, SoEinfach, PackageFaq, WaKurz } from '../components/PackageLandingTeile'
 import type { ProductInput } from '../lib/productSchema'
 import { FaktenZeile, Einsteiger, Belegung, Nebenkosten, Storno, UnterlagenHinweis, DirektSubnav } from '../components/DirektSeite'
-import { ENDREINIGUNG } from '../data/packageLanding'
+import { ABGABEN, ENDREINIGUNG } from '../data/packageLanding'
 
 // Planyo-Blanko-Buchungslinks pro Package (wie Originalseite yacht-urlaub.net)
 const PLANYO_CAL = '46954'
@@ -131,50 +132,44 @@ const HEADER_VIDEO: Record<string, string> = {
   kornaten: istB ? '/video/tales/kornaten2' : '/video/packages/kornaten',
   istrien: istB ? '/video/tales/istrien1' : '/video/packages/istrien',
   griechenland: istB ? '/video/tales/griechenland1' : '/video/packages/griechenland',
+  'karibik-bvi': istB ? '/video/tales/karibik-bvi1' : '/video/packages/karibik-bvi',
+  'karibik-grenadinen': istB ? '/video/tales/karibik-grenadinen1' : '/video/packages/karibik-grenadinen',
 }
 // Trailer-Schlagworte im Kopfbild (Pinselschrift), Reihenfolge = Route
 const HEADER_WORTE: Record<string, Record<'de' | 'en', string[]>> = {
-  dalmatien: { de: ['Leinen los!', 'Brač.', 'Hvar.', 'Korčula.', 'Vis.', 'Šolta.'], en: ['Cast off!', 'Brač.', 'Hvar.', 'Korčula.', 'Vis.', 'Šolta.'] },
+  dalmatien: istB
+    ? { de: ['Leinen los!', 'Fahrtwind.', 'Baden.', 'Brač.', 'Altstadt.', 'Korčula.'], en: ['Cast off!', 'Sea breeze.', 'Swim.', 'Brač.', 'Old town.', 'Korčula.'] }
+    : { de: ['Leinen los!', 'Fahrtwind.', 'Split.', 'Weitblick.', 'Hvar.', 'Auf uns!', 'Sundowner.'], en: ['Cast off!', 'Sea breeze.', 'Split.', 'Open sea.', 'Hvar.', 'Cheers!', 'Sundowner.'] },
   kornaten: istB
     ? { de: ['Leinen los!', 'Kornaten.', 'Ankern.', 'Baden.', 'Skradin.', 'Krka-Fälle.'], en: ['Cast off!', 'Kornati.', 'Drop anchor.', 'Swim.', 'Skradin.', 'Krka falls.'] }
     : { de: ['Leinen los!', 'Fahrtwind.', 'Kornaten.', 'Dugi Otok.', 'Zadar.', 'Krka-Fälle.', 'Ankern.'], en: ['Cast off!', 'Sea breeze.', 'Kornati.', 'Dugi Otok.', 'Zadar.', 'Krka falls.', 'Drop anchor.'] },
   istrien: istB
     ? { de: ['Leinen los!', 'Pula.', 'Rab.', 'An Land.', 'Lošinj.', 'Fisch essen.'], en: ['Cast off!', 'Pula.', 'Rab.', 'Ashore.', 'Lošinj.', 'Fresh fish.'] }
     : { de: ['Leinen los!', 'Pula.', 'Fahrtwind.', 'Krk.', 'Cres.', 'Lošinj.', 'Veli Lošinj.'], en: ['Cast off!', 'Pula.', 'Sea breeze.', 'Krk.', 'Cres.', 'Lošinj.', 'Veli Lošinj.'] },
+  'karibik-bvi': istB
+    ? { de: ['Leinen los!', 'Indians.', 'The Baths.', 'Barfuß.', 'Sandy Cay.', 'Karibik.'], en: ['Cast off!', 'The Indians.', 'The Baths.', 'Barefoot.', 'Sandy Cay.', 'Island time.'] }
+    : { de: ['Leinen los!', 'Indians.', 'Sandy Cay.', 'Ankern.', 'Anegada.'], en: ['Cast off!', 'The Indians.', 'Sandy Cay.', 'Drop anchor.', 'Anegada.'] },
   griechenland: istB
     ? { de: ['Leinen los!', 'Symi.', 'Mykonos.', 'Auf uns!', 'Ithaka.', 'Barfuß.'], en: ['Cast off!', 'Symi.', 'Mykonos.', 'Cheers!', 'Ithaca.', 'Barefoot.'] }
     : { de: ['Leinen los!', 'Hydra.', 'Mykonos.', 'Jamas!', 'Symi.', 'Navagio.'], en: ['Cast off!', 'Hydra.', 'Mykonos.', 'Yamas!', 'Symi.', 'Navagio.'] },
+  'karibik-grenadinen': istB
+    ? { de: ['Leinen los!', 'Tobago Cays.', 'Mayreau.', 'Barfuß.', 'Bequia.', 'Sundowner.'], en: ['Cast off!', 'Tobago Cays.', 'Mayreau.', 'Barefoot.', 'Bequia.', 'Sundowner.'] }
+    : { de: ['Leinen los!', 'Tobago Cays.', 'Abtauchen.', 'Bequia.'], en: ['Cast off!', 'Tobago Cays.', 'Dive in.', 'Bequia.'] },
 }
 // Startsekunden der Worte im Header-Video (Schnittskripte footage/schnitt), letzter Wert = Länge des Videos
 const HEADER_ZEITEN: Record<string, number[]> = {
+  dalmatien: istB ? [0, 3.1, 6.3, 9.1, 11.9, 15.6, 19.33] : [0, 3.5, 6.2, 9.7, 12.6, 16.1, 18.8, 22.4],
   kornaten: istB ? [0, 2.4, 4.8, 7.1, 9.5, 12.8, 16.2] : [0, 3.95, 7.05, 10.35, 13.45, 16.75, 20.05, 24],
   istrien: istB ? [0, 2.4, 4.7, 6.9, 9.1, 11.4, 13.8] : [0, 3.95, 7.05, 10.15, 13.45, 16.75, 20.05, 24],
   griechenland: istB ? [0, 2.4, 4.7, 6.9, 9.1, 11.4, 13.8] : [0, 3.95, 7.25, 10.55, 13.65, 16.95, 21.1],
+  'karibik-bvi': istB ? [0, 2.4, 4.7, 6.9, 9.1, 11.4, 13.8] : [0, 3.9, 7.6, 11.3, 15, 19.4],
+  'karibik-grenadinen': istB ? [0, 2.4, 4.7, 6.9, 9.1, 11.4, 13.8] : [0, 3.9, 7.8, 11.7, 16.1],
 }
 
-function HeaderVideo({ basis }: { basis: string }) {
-  const [src, setSrc] = useState<string | null>(null)
-  const [laeuft, setLaeuft] = useState(false)
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
-    if (reduce || conn?.saveData || /2g|3g/.test(conn?.effectiveType ?? '') || window.__PRERENDER__) return
-    const datei = `${basis}-${window.matchMedia('(max-width: 767px)').matches ? 'mobil' : '720'}.mp4`
-    const start = () => setSrc(datei)
-    if (document.readyState === 'complete') { const t = window.setTimeout(start, 0); return () => window.clearTimeout(t) }
-    window.addEventListener('load', start, { once: true })
-    return () => window.removeEventListener('load', start)
-  }, [basis])
-  if (!src) return null
-  return (
-    <video className={`pl-hero-video${laeuft ? ' an' : ''}`} src={src} autoPlay muted loop playsInline preload="auto"
-      aria-hidden="true" onPlaying={() => setLaeuft(true)} />
-  )
-}
-
-// Realistische Spanne pro Person inkl. Nebenkosten (Briefing PR 108 Nr. 12): Aufschlag auf den aktuellen Grundpreis,
+// Richtwert pro Person inkl. Nebenkosten (Briefing PR 108 Nr. 12): Aufschlag auf den aktuellen Grundpreis, erster Wert sparsam, zweiter bei hohem Verbrauch.
+// Anzeige seit 31.12.2026: ein großer Wert, der hohe Verbrauch klein dahinter (Wunsch Manuel: „eine Range verwirrt“);
 // passend zur Vorgabe des Kostenrechners (6 Personen, Spritpauschale). 550 € (April) ergeben 790 bis 1.180 €, 620 € (Mai) Manuels 860 bis 1.250 €
-const REALISTISCH: Record<string, [number, number]> = { dalmatien: [240, 630], kornaten: [230, 620], istrien: [220, 640], griechenland: [220, 610] } // Endreinigung 40 statt 50 €, Istrien ohne Spritpauschale (30 bis 60 €)
+const REALISTISCH: Record<string, [number, number]> = { dalmatien: [240, 630], kornaten: [230, 620], istrien: [220, 640], griechenland: [230, 620], 'karibik-bvi': [280, 700], 'karibik-grenadinen': [240, 630] } // Endreinigung 40 statt 50 €, Istrien ohne Spritpauschale (30 bis 60 €)
 const tsd = (n: number, lang: 'de' | 'en') => n.toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')
 
 const h2Style = { fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)', marginBottom: '1.25rem' } as const
@@ -290,11 +285,12 @@ const L = {
     vertrauen: ['★ 5,0 bei Google', 'Trusted Shops 5,00', 'Skipper inklusive', 'Persönliche Beratung'],
     // Briefing Nr. 37; die kostenfreie Storno-Frist fehlt bewusst: laut AGB § 3b gibt es keine (Rückfrage an Manuel)
     vertrauenD: ['Seit 2013', 'Über 4.000 zufriedene Gäste', '★ 5,0 bei Google', 'Trusted Shops 5,00'],
-    realistisch: (v: string, b: string) => `realistisch ca. ${v}–${b} € p. P. inkl. Nebenkosten`, soRechnen: 'So rechnen wir',
+    realistisch: (v: string) => `realistisch ca. ${v} € p. P. inkl. Nebenkosten`, verbrauch: (b: string) => `mit viel Restaurant und Marina bis ${b} €`, soRechnen: 'So rechnen wir',
     zusatzD: 'Zusatzpakete, optional bei der Buchung', premiumD: 'Premiumpakete, optional bei der Buchung',
     preiseTitel: 'Preise & Leistungen', yachtTitel: 'Deine Yacht', routeTitel: 'Die Route', ablaufTitel: 'So läuft deine Reise ab',
     bewTitel: 'Das sagen unsere Gäste', highTitel: 'Die Highlights deiner Woche',
     fragenTitel: 'Noch Fragen oder eigene Wünsche?', fragenSub: 'Schau dir freie Termine an oder schreib uns, wir beraten dich gern.',
+    kalTitel: 'Freie Termine und Preise', kalText: 'Die Anreise ist an jedem Tag möglich. Im Buchungskalender wählst du Start, Ende und Personenzahl und buchst direkt online.', einreise: 'Einreise und Geld',
     anfragen: 'Unverbindlich anfragen', fotoAussen: 'Außen', fotoSalon: 'Salon',
     bandTitel: (land: string) => `Eine Woche ${land.startsWith('Karibik') ? 'in der Karibik' : `in ${land}`}` },
   en: { included: 'included:', facts: 'Facts:', route: 'The route', detail: 'Your journey details',
@@ -313,11 +309,12 @@ const L = {
     verlaufTitel: 'Your week, stop by stop',
     vertrauen: ['★ 5.0 on Google', 'Trusted Shops 5.00', 'Skipper included', 'Personal advice'],
     vertrauenD: ['Since 2013', 'Over 4,000 happy guests', '★ 5.0 on Google', 'Trusted Shops 5.00'],
-    realistisch: (v: string, b: string) => `realistically approx. €${v}–${b} pp incl. extras`, soRechnen: 'How we calculate',
+    realistisch: (v: string) => `realistically approx. €${v} pp incl. extras`, verbrauch: (b: string) => `up to €${b} with lots of restaurants and marinas`, soRechnen: 'How we calculate',
     zusatzD: 'Additional packages, optional when booking', premiumD: 'Premium packages, optional when booking',
     preiseTitel: 'Prices & inclusions', yachtTitel: 'Your yacht', routeTitel: 'The route', ablaufTitel: 'How your trip works',
     bewTitel: 'What our guests say', highTitel: 'Highlights of your week',
     fragenTitel: 'Questions or special wishes?', fragenSub: 'Check the available dates or drop us a line, we’re happy to help.',
+    kalTitel: 'Available dates and prices', kalText: 'You can start on any day. In the booking calendar you choose your start, end and number of guests and book directly online.', einreise: 'Entry and money',
     anfragen: 'Ask us – no obligation', fotoAussen: 'Outside', fotoSalon: 'Saloon',
     bandTitel: (land: string) => `A week ${land.startsWith('Caribbean') ? 'in the Caribbean' : `in ${land}`}` },
 }
@@ -361,6 +358,8 @@ export default function PackageDetailPage() {
   if (!pkg) return <NotFoundPage />
 
   const direkt = DIREKTBUCHUNG.has(pkg.id)
+  // neuer Seitenaufbau; ohne eigene Buchungsstrecke öffnen die Knöpfe weiter das Planyo-Formular
+  const neu = direkt || NEUER_AUFBAU.has(pkg.id)
   const landing = PACKAGE_LANDING[pkg.id]
   // Zahlen für Kostenblock und FAQ (Zusatzpakete, Einzelkabine) aus den deutschen Package-Daten, sprachunabhängig
   const pkgDe = packages.find(p => p.id === pkg.id) ?? pkg
@@ -375,6 +374,9 @@ export default function PackageDetailPage() {
     value: Number(pkg.price) || undefined,
     currency: 'EUR',
   }
+
+  const buchen = (className: string, style?: React.CSSProperties) =>
+    <BookNowButton track={bookingTrack} bookingUrl={bookingUrl} fallbackTo={s.buchen} className={className} style={style} label={s.termine} />
 
   const base = isEnHost() ? BASE_EN : BASE_DE
   const pkgPath = lang === 'en' ? `/cruises/${enPkgPath[pkg.id] ?? pkg.id}` : `/packages/${pkg.id}`
@@ -396,7 +398,7 @@ export default function PackageDetailPage() {
   }
 
   return (
-    <main className={direkt ? 'seite-klar' : undefined}>
+    <main className={neu ? 'seite-klar' : undefined}>
       <SEO
         title={`${pkg.title} | ${lang === 'en' ? 'Yacht-Holiday' : 'Yacht-Urlaub'}`}
         description={pkg.subtitle}
@@ -405,9 +407,9 @@ export default function PackageDetailPage() {
       />
 
       {/* Hero als Landingpage-Einstieg: Bild mit langsamem Zoom, Einstiegssatz, Preis, Buchung und Vertrauen */}
-      <section className={`pl-hero${direkt ? ' pv-hero' : ''}${istB && direkt ? ' mit-crew' : ''}`}>
+      <section className={`pl-hero${neu ? ' pv-hero' : ''}${istB && neu ? ' mit-crew' : ''}`}>
         <HeroImage
-          src={istB && direkt && HEADER_VIDEO[pkg.id] ? `${HEADER_VIDEO[pkg.id]}-720.webp` : pkg.heroWebp ?? pkg.heroImg}
+          src={istB && neu && HEADER_VIDEO[pkg.id] ? `${HEADER_VIDEO[pkg.id]}-720.webp` : pkg.heroWebp ?? pkg.heroImg}
           alt={pkg.title}
           width={1600}
           height={900}
@@ -424,35 +426,33 @@ export default function PackageDetailPage() {
           </div>
           <h1 className="pl-titel"><PinselTitel text={pkg.title} /></h1>
           {landing && <p className="pl-claim">{landing.claim[lang]}</p>}
-          {direkt ? (
+          {neu ? (
           <div className="pv-hero-zeile">
             <div>
               <p className="pv-hero-preis"><small>{s.from}</small> € {abAnzeige},- <small>{s.pp} · 7 {s.tage}</small></p>
               {REALISTISCH[pkg.id] && (
-                <p className="dz-realistisch">{s.realistisch(tsd(abZahl + REALISTISCH[pkg.id][0], lang), tsd(abZahl + REALISTISCH[pkg.id][1], lang))} · <a href="#kosten">{s.soRechnen}</a></p>
+                <p className="dz-realistisch"><strong>{s.realistisch(tsd(abZahl + REALISTISCH[pkg.id][0], lang))}</strong> <small>{s.verbrauch(tsd(abZahl + REALISTISCH[pkg.id][1], lang))}</small> · <a href="#kosten">{s.soRechnen}</a></p>
               )}
             </div>
-            <a href={DIREKT_ANKER} className="btn btn-gold" data-track-visible="book_button" onClick={(e) => { e.preventDefault(); zurStrecke() }}>{s.termine}</a>
+            {buchen('btn btn-gold')}
           </div>
           ) : (
           <div className="pv-hero-zeile">
             <p className="pv-hero-preis"><small>{s.from}</small> € {abAnzeige},- <small>{s.pp} · 7 {s.tage}</small></p>
-            {direkt
-              ? <a href={DIREKT_ANKER} className="btn btn-gold" data-track-visible="book_button" onClick={(e) => { e.preventDefault(); zurStrecke() }}>▶ {s.termine}</a>
-              : <BookNowButton track={bookingTrack} bookingUrl={bookingUrl} fallbackTo={s.buchen} className="btn btn-gold" label={`▶ ${s.termine}`} />}
+            <BookNowButton track={bookingTrack} bookingUrl={bookingUrl} fallbackTo={s.buchen} className="btn btn-gold" label={`▶ ${s.termine}`} />
             <a href="#route" className="pl-link">{s.routeAnsehen} ↓</a>
             <WaKurz titel={pkg.title} className="pl-link" />
           </div>
           )}
           <ul className="pl-vertrauen">
-            {(direkt ? s.vertrauenD : s.vertrauen).map((v: string) => <li key={v}>{v}</li>)}
+            {(neu ? s.vertrauenD : s.vertrauen).map((v: string) => <li key={v}>{v}</li>)}
           </ul>
         </div>
       </section>
 
       {/* Klebende Unternavigation: Seite als Landingpage gliedern, Buchung immer einen Klick entfernt */}
-      {direkt ? (
-        <DirektSubnav ab={abAnzeige} cta={<a href={DIREKT_ANKER} className="btn btn-gold pl-subnav-cta" onClick={(e) => { e.preventDefault(); zurStrecke() }}>{s.termine}</a>} />
+      {neu ? (
+        <DirektSubnav ab={abAnzeige} cta={buchen('btn btn-gold pl-subnav-cta')} />
       ) : (
       <nav className="pl-subnav" aria-label={s.subnavLabel}>
         <div className="container pl-subnav-innen">
@@ -463,23 +463,21 @@ export default function PackageDetailPage() {
           <a href="#preise">{s.nav.preise}</a>
           <a href="#fragen">{s.nav.fragen}</a>
           <span className="pl-subnav-preis">{s.from} € {abAnzeige},-</span>
-          {direkt
-            ? <a href={DIREKT_ANKER} className="btn btn-gold pl-subnav-cta" onClick={(e) => { e.preventDefault(); zurStrecke() }}>{s.termine}</a>
-            : <BookNowButton track={bookingTrack} bookingUrl={bookingUrl} fallbackTo={s.buchen} className="btn btn-gold pl-subnav-cta" label={s.termine} />}
+          {buchen('btn btn-gold pl-subnav-cta')}
         </div>
       </nav>
       )}
 
       {/* Direktbuchung: eigene Reihenfolge laut Briefing PR 108 Nr. 24 */}
-      {direkt ? (
+      {neu ? (
       <div className="container dz-seite" style={{ padding: '3rem 20px 4rem' }}>
         <nav aria-label="Breadcrumb" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', fontSize: '0.8rem', color: '#777', marginBottom: '1.25rem' }}>
           <Link to={lang === 'en' ? '/en/sailing-holiday' : '/segelurlaub'} style={{ color: 'var(--blue)', fontWeight: 600 }}>{s.sailing}</Link>
           <span aria-hidden="true">›</span>
           <span>{pkg.title}</span>
         </nav>
-        {eck && <FaktenZeile pkg={pkg} start={eck.start[lang]} hafen={eck.hafen[lang]} />}
-        <NaechsteTermine pkg={pkg.id} ohneErsatz />
+        {eck && <FaktenZeile pkg={pkg} start={eck.start[lang]} hafen={eck.hafen[lang]} dauer={eck.dauer?.[lang]} />}
+        {direkt && <NaechsteTermine pkg={pkg.id} ohneErsatz />}
 
         <section id="highlights" className="dz-abschnitt" aria-label={s.highTitel}>
           <h2 style={h2Style}><PinselTitel text={s.highTitel} /></h2>
@@ -557,20 +555,35 @@ export default function PackageDetailPage() {
           {pkg.priceBlocks.map((block, i) => (
             <PriceBlockSection key={i} direkt block={planyoAb !== null && block.base === pkg.price ? { ...block, base: abAnzeige } : block} bookingUrl={bookingUrl} track={bookingTrack} />
           ))}
-          <Nebenkosten pkgDe={pkgDe} reinigung={ENDREINIGUNG[pkg.id]?.von ?? 0} proYacht={ENDREINIGUNG[pkg.id]?.art === 'yacht'} />
-          <div id="kosten" style={{ scrollMarginTop: '140px' }}><KostenRechner key={pkg.id} pkgDe={pkgDe} ab={abAnzeige} direkt /></div>
+          <Nebenkosten pkgDe={pkgDe} reinigung={ENDREINIGUNG[pkg.id]?.von ?? 0} proYacht={ENDREINIGUNG[pkg.id]?.art === 'yacht'} abgaben={ABGABEN[pkg.id]?.text[lang]} />
+          <div id="kosten" style={{ scrollMarginTop: '140px' }}><KostenRechner key={pkg.id} pkgDe={pkgDe} ab={abAnzeige} direkt verbunden={direkt} /></div>
           <Storno pkgId={pkg.id} />
           <Vertrauen />
-          <Buchungsstrecke key={pkg.id} pkg={pkg.id} titel={pkg.title} />
+          {direkt ? <Buchungsstrecke key={pkg.id} pkg={pkg.id} titel={pkg.title} /> : (
+            <div id="buchen" className="dz-buchen" data-track-visible="dates">
+              <h3 className="dz-h3">{s.kalTitel}</h3>
+              <p>{s.kalText}</p>
+              {buchen('btn btn-gold')}
+              <WaKurz titel={pkg.title} />
+            </div>
+          )}
         </section>
 
         <section id="ablauf" className="dz-abschnitt" aria-label={s.ablaufTitel}>
-          <SoEinfach direkt />
+          <SoEinfach direkt={direkt} />
           <div style={{ maxWidth: '860px' }}>
             <h3 className="dz-h3">{pkg.arrival.heading}</h3>
             <ul className="dz-inkl">
               {pkg.arrival.paragraphs.map(p => <li key={p}>{p}</li>)}
             </ul>
+            {pkg.einreise && (
+              <>
+                <h3 className="dz-h3">{s.einreise}</h3>
+                <ul className="dz-inkl">
+                  {pkg.einreise.map(p => <li key={p}>{p}</li>)}
+                </ul>
+              </>
+            )}
             <UnterlagenHinweis />
           </div>
         </section>
@@ -587,7 +600,7 @@ export default function PackageDetailPage() {
           <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '0.75rem' }}><PinselTitel text={s.fragenTitel} /></h2>
           <p style={{ color: 'var(--gray)', marginBottom: '1.5rem', fontSize: '0.95rem' }}>{s.fragenSub}</p>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href={DIREKT_ANKER} className="btn btn-gold" style={{ fontSize: '0.9rem', padding: '14px 32px' }} onClick={(e) => { e.preventDefault(); zurStrecke() }}>{s.termine}</a>
+            {buchen('btn btn-gold', { fontSize: '0.9rem', padding: '14px 32px' })}
             <Link to={s.planer} className="btn btn-ghost" style={{ fontSize: '0.9rem', padding: '14px 32px' }}>{s.anfragen}</Link>
           </div>
           <WaKurz titel={pkg.title} className="pl-wa-unten" />

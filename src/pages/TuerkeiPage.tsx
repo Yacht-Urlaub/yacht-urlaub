@@ -15,6 +15,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent as KeyEvt, MouseEvent as MouseEvt, ReactNode } from 'react'
+import RevierVideo from '../components/RevierVideo'
 import SEO from '../components/SEO'
 import RecaptchaHinweis from '../components/RecaptchaHinweis'
 import { Link } from '../router'
@@ -675,6 +676,7 @@ export default function TuerkeiPage() {
       {/* Hero */}
       <section className="tk-hero" id="top">
         <img className="tk-scene" src={`${IMG}/bucht-steg.jpg`} alt={t.heroAlt} fetchPriority="high" width={1600} height={888} />
+        <RevierVideo id="tuerkei" />
         <div className="container tk-hero-in">
           <p className="tk-crumbs"><Link to={t.destPath}>{t.crumbDest}</Link> › {t.crumbHere}</p>
           <div className="tk-badges"><span className="tk-badge">{t.badge}</span></div>

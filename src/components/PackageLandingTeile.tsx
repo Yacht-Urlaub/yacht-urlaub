@@ -7,7 +7,7 @@ import { faqsDe } from '../data/faqDe'
 import { faqsEn } from '../data/faqEn'
 import { reviews } from '../data/reviews'
 import { RECHNER_EVENT, STAND_EVENT, type BuchungsStand, type RechnerWahl } from '../lib/direktbuchung'
-import { ENDREINIGUNG, PACKAGE_BEWERTUNG } from '../data/packageLanding'
+import { ABGABEN, ENDREINIGUNG, PACKAGE_BEWERTUNG } from '../data/packageLanding'
 import { WhatsAppIcon } from './Icons'
 
 // Bausteine der Package-Landingpages (Conversion-Runde 14.12.2026, „Paket A“):
@@ -36,8 +36,9 @@ const T = {
     personen: 'Personen an Bord', grund: 'Grundpreis (Yacht + Skipper)', reinigung: 'Endreinigung',
     sprit: 'Sprit', spritPausch: 'Spritpauschale, vorab buchbar', spritFaq: 'Richtwert bei Segelyachten',
     liege: 'Liegegebühren', liegePausch: 'Gebühren-Package, vorab buchbar', liegeFaq: 'Marina, Hafen oder Bucht: ca. 0–120 € pro Nacht und Yacht, geteilt',
-    proviant: 'Proviant & Essen', proviantFaq: 'je nach Crew, Richtwert',
+    proviant: 'Proviant & Essen', proviantFaq: 'je nach Crew, Richtwert', abgaben: 'Abgaben vor Ort',
     proYacht: (b: string) => `${b} pro Yacht, geteilt`, proPerson: 'pro Person',
+    bis: (b: string) => `bis ${b}`, verbrauch: (b: string) => `mit viel Restaurant und Marina bis ${b}`,
     summe: 'Deine Woche, realistisch', pp: 'pro Person', bei: (n: number) => `bei ${n} Personen an Bord`,
     hinweis: 'Richtwerte aus den Hinweisen dieses Packages und unseren FAQ. Verbindlich ist der Preis bei der Buchung. Sprit, Liegegebühren und Proviant zahlt ihr gemeinsam über die Bordkassa, außer ihr bucht die Pauschalen. Nicht enthalten: Anreise, Ausflüge, lokale Abgaben und Trinkgeld.',
     kat: 'Aufpreis Katamaran', ab: (d: string) => `ab ${tagText(d, 'de')}`, verbunden: 'Deine Auswahl gilt gleich für die Buchung weiter unten.',
@@ -65,8 +66,9 @@ const T = {
     personen: 'People on board', grund: 'Base price (yacht + skipper)', reinigung: 'Final cleaning',
     sprit: 'Fuel', spritPausch: 'fuel flat rate, bookable in advance', spritFaq: 'guide value for sailing yachts',
     liege: 'Mooring fees', liegePausch: 'fees package, bookable in advance', liegeFaq: 'marina, harbour or bay: approx. €0–120 per night and yacht, shared',
-    proviant: 'Provisions & food', proviantFaq: 'depends on the crew, guide value',
+    proviant: 'Provisions & food', proviantFaq: 'depends on the crew, guide value', abgaben: 'Local fees',
     proYacht: (b: string) => `${b} per yacht, shared`, proPerson: 'per person',
+    bis: (b: string) => `up to ${b}`, verbrauch: (b: string) => `up to ${b} with lots of restaurants and marinas`,
     summe: 'Your week, realistically', pp: 'per person', bei: (n: number) => `with ${n} people on board`,
     hinweis: 'Guide values from this package’s notes and our FAQ. The price at booking is binding. Fuel, mooring fees and provisions are paid together from the onboard kitty unless you book the flat rates. Not included: travel, excursions, local taxes and tips.',
     kat: 'Catamaran surcharge', ab: (d: string) => `from ${tagText(d, 'en')}`, verbunden: 'Your choices carry over to the booking below.',
@@ -179,10 +181,9 @@ export function Reiseverlauf({ sections, karten }: { sections: DetailSection[]; 
 // ---------- Was kostet meine Woche wirklich? ----------
 const rund = (n: number) => Math.round(n / 10) * 10
 const eur = (n: number, lang: 'de' | 'en') => `€ ${rund(n).toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')}`
-const spanne = (v: number, b: number, lang: 'de' | 'en') => (rund(v) === rund(b) ? eur(v, lang) : `${eur(v, lang)} – ${rund(b).toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')}`)
 
 // direkt (Dalmatien): Zusatzpakete per Häkchen, die Summe rechnet mit (Briefing Nr. 31), und kein Absprung auf die FAQ-Seite (Nr. 41)
-export function KostenRechner({ pkgDe, ab, direkt = false }: { pkgDe: Package; ab: string; direkt?: boolean }) {
+export function KostenRechner({ pkgDe, ab, direkt = false, verbunden = direkt }: { pkgDe: Package; ab: string; direkt?: boolean; verbunden?: boolean }) {
   const lang = useLang()
   const t = T[lang]
   const [n, setN] = useState(6)
@@ -225,6 +226,7 @@ export function KostenRechner({ pkgDe, ab, direkt = false }: { pkgDe: Package; a
   const comfort = an('Comfort-Package')
   // Istrien: Comfort-Package enthält den Sprit, eine eigene Spritpauschale gibt es dort nicht
   const spritInkl = comfort && !spritP
+  const abgaben = ABGABEN[pkgDe.id]
   const rein = ENDREINIGUNG[pkgDe.id] ?? { art: 'person', von: 20, bis: 40 }
   const zeilen: { label: string; info: string; von: number; bis: number }[] = [
     { label: t.grund, info: `${t.pp} · ${dauer} ${lang === 'en' ? 'days' : 'Tage'}${termin ? ` ${t.ab(termin.start!)}` : ''}`, von: basis, bis: basis },
@@ -234,6 +236,7 @@ export function KostenRechner({ pkgDe, ab, direkt = false }: { pkgDe: Package; a
       : { label: t.reinigung, info: t.proYacht(`${rein.ab ? (lang === 'en' ? 'from ' : 'ab ') : ''}€ ${rein.von}`), von: rein.von / n, bis: rein.bis / n }]),
     ...(spritInkl ? [] : [spritFix ? { label: t.sprit, info: t.spritPausch, von: spritFix * f, bis: spritFix * f } : { label: t.sprit, info: direkt ? t.rest : t.spritFaq, von: 30 * f, bis: 60 * f }]),
     gebuehrFix ? { label: t.liege, info: t.liegePausch, von: gebuehrFix * f, bis: gebuehrFix * f } : { label: t.liege, info: t.liegeFaq, von: 0, bis: (120 * dauer) / n },
+    ...(abgaben ? [{ label: t.abgaben, info: abgaben.kurz[lang], von: abgaben.von * f, bis: abgaben.bis * f }] : []),
     { label: t.proviant, info: t.proviantFaq, von: 150 * f, bis: 400 * f },
     ...optionen.filter(a => a.name !== 'Spritpauschale' && a.name !== 'Gebühren-Package' && opt.includes(a.name)).map(a => ({ label: t.opt[a.name], info: t.zugebucht, von: Number(a.price) * f, bis: Number(a.price) * f })),
   ]
@@ -256,22 +259,22 @@ export function KostenRechner({ pkgDe, ab, direkt = false }: { pkgDe: Package; a
               <span>{t.opt[a.name]}</span><strong>+ {eurTsd(Number(a.price) * f, lang)}</strong>
             </label>
           ))}
-          {direkt && <p className="pl-kosten-verbunden">{t.verbunden}</p>}
+          {verbunden && <p className="pl-kosten-verbunden">{t.verbunden}</p>}
         </fieldset>
       )}
       <dl className="pl-kosten-liste">
         {zeilen.map(z => (
           <div key={z.label}>
             <dt>{z.label}<small>{z.info}</small></dt>
-            <dd>{spanne(z.von, z.bis, lang)}</dd>
+            <dd>{eur(z.von, lang)}{rund(z.von) !== rund(z.bis) && <small>{t.bis(eur(z.bis, lang))}</small>}</dd>
           </div>
         ))}
         <div className="summe">
           <dt>{t.summe}<small>{t.pp} · {t.bei(n)}</small></dt>
-          <dd aria-live="polite">{lang === 'en' ? 'approx. ' : 'ca. '}{spanne(von, bis, lang)}</dd>
+          <dd aria-live="polite">{lang === 'en' ? 'approx. ' : 'ca. '}{eur(von, lang)}{rund(von) !== rund(bis) && <small>{t.verbrauch(eur(bis, lang))}</small>}</dd>
         </div>
       </dl>
-      <p className="pl-kosten-hinweis">{t.hinweis}{!direkt && <> <Link to={t.faqPfad}>{t.alleFaq} »</Link></>}</p>
+      <p className="pl-kosten-hinweis">{abgaben ? t.hinweis.replace(', lokale Abgaben', '').replace(', local taxes', '') : t.hinweis}{!direkt && <> <Link to={t.faqPfad}>{t.alleFaq} »</Link></>}</p>
     </section>
   )
 }
@@ -306,7 +309,7 @@ const FAQ_AUSWAHL = [
 // Kleingruppen-Regel je Package, aus den Preis-Hinweisen (Packages.tsx, priceBlocks[0].notes)
 const KLEIN: Record<string, { art: 'dazu' | 'kabinen'; kat?: boolean }> = {
   dalmatien: { art: 'dazu' }, kornaten: { art: 'dazu' }, istrien: { art: 'dazu' },
-  griechenland: { art: 'kabinen', kat: true }, 'karibik-bvi': { art: 'kabinen', kat: true }, 'karibik-grenadinen': { art: 'kabinen' },
+  griechenland: { art: 'kabinen', kat: true }, 'karibik-bvi': { art: 'kabinen', kat: true }, 'karibik-grenadinen': { art: 'kabinen', kat: true },
 }
 
 export function PackageFaq({ pkgDe, titel }: { pkgDe: Package; titel: string }) {

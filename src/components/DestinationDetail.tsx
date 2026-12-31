@@ -9,6 +9,7 @@ import { useLang, enPkgSlugs } from '../i18n'
 import { CalendarIcon } from './Icons'
 import { selectItemAttrs, pkgCategory } from '../engagement'
 import YouTubeFacade from './YouTubeFacade'
+import RevierVideo from './RevierVideo'
 
 export { destinations }
 export type { Destination }
@@ -51,6 +52,7 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
       {/* Hero */}
       <div style={{ position: 'relative', height: '440px', overflow: 'hidden', background: 'var(--navy)' }}>
         <img src={dest.headerWebp ?? dest.headerImg} alt={dest.name} fetchPriority="high" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => { (e.target as HTMLImageElement).style.opacity = '0.3' }} />
+        <RevierVideo id={dest.id} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(18,43,64,0.4) 0%, rgba(18,43,64,0.72) 100%)' }} />
         <div className="container" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', paddingBottom: '3rem' }}>
           <button onClick={onBack} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.7)', fontSize: '0.82rem', cursor: 'pointer', padding: 0, marginBottom: '1rem', textAlign: 'left', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}>

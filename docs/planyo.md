@@ -58,9 +58,11 @@ Personenzahl je Yacht.
 Griechenland (140650), ebenfalls 31.12.2026: Pflichtfeld `Route`
 (`ROUTEN` in `src/lib/direktbuchung.ts`, Werte wörtlich aus dem
 Formular, gleiche Liste als `routen` in `netlify/lib/packages.mjs`),
-ohne Route kein Preisaufruf. Zusätzlich `Geb__hren_Package`. Noch zu
-prüfen: Website gegen Planyo bei Comfort (50/60) und Premium (250/350),
-Endreinigung je Yacht.
+ohne Route kein Preisaufruf. Zusätzlich `Geb__hren_Package`.
+
+Karibik BVI und Grenadinen haben seit 31.12.2026 den neuen Seitenaufbau (`NEUER_AUFBAU` in
+`src/lib/direktbuchung.ts`), gebucht wird dort weiter über das Planyo-Formular. Die eigene
+Buchungsstrecke folgt, wenn tägliche Anreise und freie Dauer mit dem API-Key geprüft sind.
 
 ## Preis-Manager per API
 
@@ -142,7 +144,9 @@ Athen/Lavrion in die Kykladen)“, „A2 (ab Athen Richtung Peleponnes)“,
 Meer)“) und `rental_prop_Geb__hren_Package` (Gebühren-Package, +100
 p.P./Woche; der Umlaut wird im Parameternamen zu `__`). Bord-Service 399,
 Sprit 50. BBQ-Grill ist für Griechenland nicht buchbar.
-Abweichungen Website zu Planyo: Comfort 50 zu 60, Premium 250 zu 350.
+Abweichungen geklärt (Manuel, 31.12.2026): Es gilt immer der Planyo-Preis, die Website steht jetzt
+auf Comfort 60 und Premium 350. Endreinigung 200 € pro Yacht. Routen A2 und C sind für Einsteiger,
+A1 und B eher nicht als erster Törn.
 
 ## Grundsatz: keine eigenen Preisregeln
 

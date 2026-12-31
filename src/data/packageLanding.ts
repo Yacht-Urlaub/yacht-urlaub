@@ -94,16 +94,30 @@ export const PACKAGE_LANDING: Record<string, PackageLanding> = {
   },
 }
 
-// Endreinigung je Package, wörtlich aus den „Generellen Hinweisen“ (Packages.tsx, hints); Dalmatien 50 € p. P. laut Briefing PR 108 Nr. 25. Grenadinen nennt keinen Betrag:
-// dort greift die allgemeine FAQ-Spanne (ca. 20–40 € pro Person). Grundlage für „Was kostet meine Woche wirklich?“.
+// Endreinigung je Package, wörtlich aus den „Generellen Hinweisen“ (Packages.tsx, hints); Dalmatien 50 € p. P. laut Briefing PR 108 Nr. 25. Grenadinen: ~150 € pro Yacht aus den Preis-Hinweisen.
+// Grundlage für „Was kostet meine Woche wirklich?“.
 export type Reinigung = { art: 'person' | 'yacht'; von: number; bis: number; ab?: boolean }
 export const ENDREINIGUNG: Record<string, Reinigung> = {
   dalmatien: { art: 'person', von: 50, bis: 50 },
   kornaten: { art: 'person', von: 40, bis: 40 },
   istrien: { art: 'person', von: 40, bis: 40 },
-  griechenland: { art: 'yacht', von: 120, bis: 120 },
+  griechenland: { art: 'yacht', von: 200, bis: 200 },
   'karibik-bvi': { art: 'yacht', von: 200, bis: 200, ab: true },
-  'karibik-grenadinen': { art: 'person', von: 20, bis: 40 },
+  'karibik-grenadinen': { art: 'yacht', von: 150, bis: 150 },
+}
+
+// Pflichtabgaben vor Ort (Preis-Hinweise und Generelle Hinweise des BVI-Packages): Cruising Tax 6 $ pro Person und Tag,
+// Nationalpark 25 bis 35 $ pro Woche (Bezug im Hinweis offen: Spanne reicht von „pro Yacht geteilt“ bis „pro Person“), VISAR 2 $, Umweltabgabe 10 $.
+// Richtwert pro Person und Woche in Euro, Kurs 1,10 wie in den Hinweisen.
+export const ABGABEN: Record<string, { von: number; bis: number; kurz: Text; text: Text }> = {
+  'karibik-bvi': {
+    von: 50, bis: 80,
+    kurz: { de: 'Cruising Tax, Nationalpark, VISAR, Umweltabgabe', en: 'cruising tax, national parks, VISAR, environmental tax' },
+    text: {
+      de: 'Abgaben der BVI: Cruising Tax 6 $ pro Person und Tag, Nationalparks 25–35 $ pro Woche, VISAR 2 $ und Umweltabgabe 10 $ pro Person',
+      en: 'BVI fees: cruising tax $6 per person and day, national parks $25–35 per week, VISAR $2 and environmental tax $10 per person',
+    },
+  },
 }
 
 // Eine passende echte Google-Rezension je Package (Index in src/data/reviews.ts), steht unter den drei Gründen.

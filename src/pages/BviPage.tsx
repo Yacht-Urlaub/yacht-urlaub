@@ -10,6 +10,7 @@
  */
 import { useEffect, useMemo, useRef } from 'react'
 import type { MouseEvent as MouseEvt } from 'react'
+import { istB } from '../lib/seite'
 import SEO from '../components/SEO'
 import { useLang, isEnHost, BASE_DE, BASE_EN, linkHref, withSlash } from '../i18n'
 import { useNavigate } from '../navigate'
@@ -59,7 +60,12 @@ export default function BviPage() {
   const navigate = useNavigate()
   const root = useRef<HTMLDivElement>(null)
   const html = useMemo(() => fill(lang === 'en' ? htmlEn : htmlDe, lang), [lang])
-  const inner = useMemo(() => ({ __html: html }), [html])
+  const inner = useMemo(() => {
+    if (!istB) return { __html: html }
+    // Seite B: gezeichnete Szene statt Drohnenvideo im Kopf, auch auf dem Handy
+    const b = '/video/tales/karibik-bvi1-720'
+    return { __html: html.replace('<section class="hero">', '<section class="hero szene-hero">').replace(/<img class="scene" src="[^"]+"/, `<img class="scene" src="${b}.webp"`).replace('data-src="/videos/bvi/hero-sandy-spit.mp4"', `data-src="${b}.mp4"`) }
+  }, [html])
 
   const base = isEnHost() ? BASE_EN : BASE_DE
   const destPath = lang === 'en' ? '/destinations' : '/destinationen'
@@ -117,7 +123,7 @@ export default function BviPage() {
       } else if (v.src) v.pause()
     }), { rootMargin: '200px' })
     el.querySelectorAll<HTMLVideoElement>('video[data-src]').forEach(v => {
-      if (!v.closest('.hero') || matchMedia('(min-width: 768px)').matches) io.observe(v)
+      if (istB || !v.closest('.hero') || matchMedia('(min-width: 768px)').matches) io.observe(v)
     })
     return () => io.disconnect()
   }, [html])

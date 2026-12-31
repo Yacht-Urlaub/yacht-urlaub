@@ -734,6 +734,11 @@ img {
 .pl-kosten-liste .summe dt, .pl-kosten-liste .summe dd { color: #fff; }
 .pl-kosten-liste .summe dt small { color: rgba(255,255,255,0.75); }
 .pl-kosten-liste .summe dd { font-size: 1.25rem; }
+/* Ein Richtwert groß, hoher Verbrauch klein darunter (Wunsch Manuel, 31.12.2026) */
+.pl-kosten-liste dd { text-align: right; }
+.pl-kosten-liste dd small { display: block; color: var(--gray); font-weight: 400; font-size: 0.76rem; margin-top: 2px; }
+.pl-kosten-liste .summe { align-items: flex-start; }
+.pl-kosten-liste .summe dd small { color: rgba(255,255,255,0.75); white-space: normal; max-width: 15rem; margin-left: auto; }
 .pl-kosten-hinweis { color: var(--gray); font-size: 0.78rem; line-height: 1.6; margin: 1rem 0 0; }
 .pl-kosten-hinweis a { color: var(--blue); font-weight: 600; }
 .pl-schritte { margin: 0 0 4rem; }
@@ -798,6 +803,8 @@ img {
 .seite-klar .pl-hero-verlauf { background: linear-gradient(to right, rgba(7,27,47,0.88) 0%, rgba(7,27,47,0.6) 55%, rgba(7,27,47,0.35) 100%),
   linear-gradient(to bottom, rgba(7,27,47,0.35) 0%, transparent 35%, rgba(7,27,47,0.6) 100%); }
 .dz-realistisch { color: #fff; opacity: 0.9; font-size: 0.85rem; margin: 0.35rem 0 0; }
+.dz-realistisch strong { font-weight: 700; }
+.dz-realistisch small { font-size: 0.78rem; opacity: 0.85; }
 .dz-realistisch a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 /* Nr. 26/32: Unternavigation erst nach dem Einstieg, aktiver Abschnitt markiert */
 .dz-subnav { position: fixed; left: 0; right: 0; top: 80px; z-index: 900; background: #fff; border-bottom: 1px solid var(--gray-mid); box-shadow: 0 4px 14px rgba(7,27,47,0.08);
@@ -1056,3 +1063,25 @@ body:has(.cookie-banner.is-in) :is([id^="trustbadge-container"], [id^="minimized
 @media (min-width: 768px) and (max-width: 1200px) { .seitenwahl { top: 84px; flex-direction: row; transform: none; } }
 @media (min-width: 1800px) { .hero-bloecke .pinsel, .hero-bloecke.mit-figur .pinsel { margin-top: -6px; } }
 @media (min-width: 1600px) { .hero-bloecke.mit-figur .pinsel { right: max(84px, calc(50vw - 800px)); } }
+
+/* Package-Seiten im neuen Aufbau, die noch über das Planyo-Formular gebucht werden (Karibik) */
+.dz-buchen { max-width: 860px; margin: 2rem 0 0; padding: 1.8rem; border-radius: 14px; background: var(--gray-light); scroll-margin-top: 140px; }
+.dz-buchen .dz-h3 { margin-top: 0; }
+.dz-buchen p { color: #444; font-size: 0.95rem; line-height: 1.65; margin: 0 0 1.1rem; max-width: 62ch; }
+.dz-buchen > a { display: inline-block; margin-left: 1.1rem; color: var(--blue); font-weight: 600; font-size: 0.9rem; }
+@media (max-width: 600px) { .dz-buchen { padding: 1.3rem 1.1rem; } .dz-buchen > a { display: block; margin: 0.9rem 0 0; } }
+
+/* Destinationsseiten, Seite B (31.12.2026): Auf dem Handy steht die gezeichnete Szene komplett oben, der Text darunter, damit kein Gesicht verdeckt wird */
+@media (max-width: 767px) {
+  .pl-hero-video.szene-oben, .bv .hero.szene-hero .scene { height: 56.25vw; bottom: auto; object-position: 50% 0; }
+  section:has(> .szene-oben) > img:first-child, div:has(> .szene-oben) > img:first-child { visibility: hidden; }
+  section:has(> .szene-oben) > .container { padding-top: calc(56.25vw - 14px); }
+  .bv .hero.szene-hero .wrap { padding-top: calc(56.25vw - 14px); }
+  section:has(> .szene-oben)::after, .bv .hero.szene-hero::after { background: linear-gradient(180deg, rgba(7,27,47,0) 0, rgba(7,27,47,0) 40vw, var(--navy) 56vw); }
+}
+/* Am Rechner bleibt der Text im linken Drittel, die Gesichter der Szene daneben frei */
+@media (min-width: 768px) {
+  section:has(> .szene-oben) h1, .bv .hero.szene-hero h1 { font-size: clamp(32px, 3.5vw, 50px); }
+  section:has(> .szene-oben) :is(h1, .container > p), .bv .hero.szene-hero :is(h1, .wrap > p) { max-width: min(34vw, 560px); }
+}
+@media (min-width: 1201px) and (max-width: 1440px) { .pl-hero:not(.mit-crew) :is(.pinsel-wort b, .pinsel-wort svg) { font-size: 5.3vw; } }
