@@ -459,7 +459,7 @@ img {
   .bs-segment button { padding: 0.55rem 0.75rem; }
 }
 @media (max-width: 900px) {
-  body.bs-aktiv .side-contact, body.bs-aktiv [id^="trustbadge-container"], body.bs-aktiv trstd-login, body.bs-aktiv .whatsapp-fab { display: none !important; }
+  body.bs-aktiv .side-contact, body.bs-aktiv [id^="trustbadge-container"], body.bs-aktiv trstd-login, body.bs-aktiv #MyCustomTrustbadge, body.bs-aktiv .whatsapp-fab { display: none !important; }
 }
 
 /* Package-Vorlage mit Direktbuchung (Konzept Block 1, Pos. 2.1) */
@@ -512,7 +512,7 @@ img {
   .pv-leiste strong { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-size: 1.25rem; }
   .pv-leiste strong small { display: inline; }
   .pv-leiste .btn { padding: 0.65rem 1rem; font-size: 0.85rem; white-space: nowrap; }
-  body.pv-leiste-an .side-contact, body.pv-leiste-an [id^="trustbadge-container"], body.pv-leiste-an trstd-login, body.pv-leiste-an .whatsapp-fab { display: none !important; }
+  body.pv-leiste-an .side-contact, body.pv-leiste-an [id^="trustbadge-container"], body.pv-leiste-an trstd-login, body.pv-leiste-an #MyCustomTrustbadge, body.pv-leiste-an .whatsapp-fab { display: none !important; }
 }
 @media (max-width: 560px) {
   .pv-vertrauen.leiste { grid-template-columns: 1fr 1fr; gap: 0.6rem 0.75rem; margin-bottom: 1.5rem; }
@@ -711,6 +711,7 @@ img {
 .pl-verlauf-intro { color: #444; font-size: 0.93rem; line-height: 1.75; white-space: pre-line; margin: 0 0 1.5rem; }
 .pl-routen-wahl { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; }
 .pl-routen-wahl button { border: 1px solid var(--gray-mid); background: #fff; color: var(--navy); font-weight: 600; font-size: 0.82rem; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.pl-routen-wahl button small { display: block; font-size: 0.72rem; font-weight: 500; opacity: 0.85; }
 .pl-routen-wahl button.an { background: var(--navy); border-color: var(--navy); color: #fff; }
 .pl-ablauf { list-style: none; margin: 0 0 2rem; padding: 0; position: relative; }
 .pl-ablauf::before { content: ''; position: absolute; left: 17px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--blue), #7fc4ff); opacity: 0.35; }
@@ -739,6 +740,7 @@ img {
 .pl-kosten-liste dd small { display: block; color: var(--gray); font-weight: 400; font-size: 0.76rem; margin-top: 2px; }
 .pl-kosten-liste .summe { align-items: flex-start; }
 .pl-kosten-liste .summe dd small { color: rgba(255,255,255,0.75); white-space: normal; max-width: 15rem; margin-left: auto; }
+.pl-kosten-kat { background: #eaf4fc; border-radius: 8px; padding: 0.7rem 1rem; margin: 0 0 1rem; color: var(--navy); font-size: 0.88rem; line-height: 1.5; }
 .pl-kosten-hinweis { color: var(--gray); font-size: 0.78rem; line-height: 1.6; margin: 1rem 0 0; }
 .pl-kosten-hinweis a { color: var(--blue); font-weight: 600; }
 .pl-schritte { margin: 0 0 4rem; }
@@ -1084,4 +1086,46 @@ body:has(.cookie-banner.is-in) :is([id^="trustbadge-container"], [id^="minimized
   section:has(> .szene-oben) h1, .bv .hero.szene-hero h1 { font-size: clamp(32px, 3.5vw, 50px); }
   section:has(> .szene-oben) :is(h1, .container > p), .bv .hero.szene-hero :is(h1, .wrap > p) { max-width: min(34vw, 560px); }
 }
+@media (min-width: 768px) and (max-width: 1200px) { .pl-hero :is(.pinsel-wort b, .pinsel-wort svg) { font-size: 3rem; } }
+@media (max-width: 380px) { .pl-hero :is(.pinsel-wort b, .pinsel-wort svg) { font-size: 2.3rem; } }
+/* Planyo-Fenster offen: Siegel und Kontakt-Knöpfe lägen sonst über dem Formular */
+body.buchung-offen :is(.side-contact, #MyCustomTrustbadge, [id^="trustbadge-container"], trstd-login, .whatsapp-fab) { display: none !important; }
 @media (min-width: 1201px) and (max-width: 1440px) { .pl-hero:not(.mit-crew) :is(.pinsel-wort b, .pinsel-wort svg) { font-size: 5.3vw; } }
+
+/* ---- Sichtprüfung 31.12.2026 ---- */
+/* Kopfbereiche wachsen mit ihrem Inhalt: nichts rutscht unter die Menüleiste, auch nicht auf flachen Notebooks */
+.hero-bloecke { height: auto; min-height: max(100svh, 620px); display: flex; flex-direction: column; }
+.hero-bloecke > .hb-inhalt { flex: 1; height: auto; width: 100%; padding-top: 104px; }
+.pl-hero { height: auto; max-height: none; min-height: clamp(620px, 82svh, 860px); display: flex; flex-direction: column; }
+.pl-hero > .pl-hero-inhalt { flex: 1; height: auto; width: 100%; padding-top: 112px; }
+@media (min-width: 768px) and (max-height: 800px) {
+  .hb-inhalt { padding-bottom: 7vh; } .hb-titel { font-size: clamp(2.3rem, 4.6vw, 3.6rem); } .hb-sub { margin-bottom: 1.2rem; line-height: 1.6; } .hb-kapitel { margin-top: 1.6rem; }
+  .pl-hero-inhalt { padding-bottom: 9vh; }
+}
+@media (max-width: 767px) {
+  .hero-bloecke:not(.szene) > .hb-inhalt { padding-top: 178px; }
+  .hero-bloecke:not(.szene) .pinsel { top: 92px; }
+  .pl-hero:not(.mit-crew):has(.pinsel) > .pl-hero-inhalt { padding-top: 144px; }
+}
+/* WhatsApp-Knopf liegt unten rechts: der Pause-Knopf weicht aus */
+@media (min-width: 768px) and (max-width: 1360px) { .hb-pause { margin-right: 60px; } }
+/* Trusted-Shops-Siegel erst nach dem Kopfbereich, sonst liegt es auf dem ersten Knopf */
+body.ganz-oben :is(#MyCustomTrustbadge, [id^="trustbadge-container"], trstd-login) { display: none !important; }
+/* Lange Knöpfe dürfen umbrechen (Destination „Karibik - Windward Islands“) */
+.dest-detail-grid > div { min-width: 0; }
+.dest-detail-grid .btn { white-space: normal; text-align: center; }
+@media (min-width: 768px) { div:has(> .szene-oben) > .container h1 { max-width: min(34vw, 560px); } }
+/* Seite B am Rechner: Pinselwort zwischen Überschrift und Gesichtern */
+@media (min-width: 901px) { .pl-hero.mit-crew .pinsel { top: 88px; right: 25%; } .pl-hero.crew-karibik-grenadinen .pinsel { right: 33%; } }
+/* Seite B auf Handy und Tablet: gezeichnete Szene komplett oben, Text darunter, kein Gesicht verdeckt */
+@media (max-width: 900px) {
+  .hero-bloecke.szene .hb-medium, .pl-hero.mit-crew > :is(img, .pl-hero-video) { top: 78px !important; bottom: auto !important; height: 56.25vw !important; transform: none; animation: none; }
+  .hero-bloecke.szene .hb-medium :is(img, video) { object-position: 50% 0; animation: none; }
+  .hero-bloecke.szene .hb-verlauf, .seite-klar .hero-bloecke.szene .hb-verlauf, .pl-hero.mit-crew .pl-hero-verlauf { background: linear-gradient(180deg, rgba(7,27,47,0) 0, rgba(7,27,47,0) calc(78px + 42vw), #071b2f calc(78px + 56vw)); }
+  .hero-bloecke.szene > .hb-inhalt, .pl-hero.mit-crew > .pl-hero-inhalt { min-height: 0; justify-content: flex-start; padding-top: calc(78px + 56.25vw - 6px); }
+  .hero-bloecke.szene .pinsel, .pl-hero.mit-crew .pinsel { display: none; }
+  .pl-hero.mit-crew .pl-tags { visibility: visible !important; }
+}
+/* gleiche Texthöhe je Block, sonst springt die Seite beim Wechsel */
+@media (max-width: 389px) { .hb-text { min-height: 404px; } }
+@media (min-width: 768px) and (max-width: 900px) { .hero-bloecke.szene .hb-text { min-height: 306px; } }

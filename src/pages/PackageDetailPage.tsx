@@ -4,10 +4,12 @@ import { trackEvent } from '../analytics'
 import NotFoundPage from './NotFoundPage'
 import { Link } from '../router'
 import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { m, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
 import HeroImage from '../components/HeroImage'
 import PinselWorte from '../components/PinselWorte'
+import { preisText } from '../lib/preis'
 import HeaderVideo from '../components/HeaderVideo'
 import Lotse from '../components/Lotse'
 import { istB } from '../lib/seite'
@@ -57,9 +59,12 @@ function BookingModal({ url, onClose }: { url: string | null; onClose: () => voi
     document.addEventListener('keydown', onKey)
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
+    document.body.classList.add('buchung-offen')
+    return () => { document.body.classList.remove('buchung-offen'); document.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
   }, [url, onClose])
-  return (
+  // Direkt am body: im Kopfbild (Animation, clip-path), in der Unternavigation und in der Preisleiste säße das Fenster sonst fest
+  if (typeof document === 'undefined') return null
+  return createPortal(
     <AnimatePresence>
       {url && (
         <m.div
@@ -84,7 +89,8 @@ function BookingModal({ url, onClose }: { url: string | null; onClose: () => voi
           </m.div>
         </m.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   )
 }
 
@@ -128,12 +134,12 @@ function PreisLeiste({ children }: { children: React.ReactNode }) {
 // LCP-Bild und Platzhalter; das Video kommt erst nach dem Seitenaufbau und nie bei reduzierter Bewegung,
 // Datensparmodus, 2G/3G oder im Snapshot. Desktop 1280×720, Handy 540×960 hochkant.
 const HEADER_VIDEO: Record<string, string> = {
-  dalmatien: istB ? '/video/tales/dalmatien5' : '/video/packages/dalmatien2',
-  kornaten: istB ? '/video/tales/kornaten2' : '/video/packages/kornaten',
-  istrien: istB ? '/video/tales/istrien1' : '/video/packages/istrien',
-  griechenland: istB ? '/video/tales/griechenland1' : '/video/packages/griechenland',
-  'karibik-bvi': istB ? '/video/tales/karibik-bvi1' : '/video/packages/karibik-bvi',
-  'karibik-grenadinen': istB ? '/video/tales/karibik-grenadinen1' : '/video/packages/karibik-grenadinen',
+  dalmatien: istB ? '/video/tales/dalmatien5' : '/video/packages/dalmatien3',
+  kornaten: istB ? '/video/tales/kornaten2' : '/video/packages/kornaten3',
+  istrien: istB ? '/video/tales/istrien1' : '/video/packages/istrien2',
+  griechenland: istB ? '/video/tales/griechenland1' : '/video/packages/griechenland2',
+  'karibik-bvi': istB ? '/video/tales/karibik-bvi1' : '/video/packages/karibik-bvi2',
+  'karibik-grenadinen': istB ? '/video/tales/karibik-grenadinen1' : '/video/packages/karibik-grenadinen2',
 }
 // Trailer-Schlagworte im Kopfbild (Pinselschrift), Reihenfolge = Route
 const HEADER_WORTE: Record<string, Record<'de' | 'en', string[]>> = {
@@ -147,8 +153,8 @@ const HEADER_WORTE: Record<string, Record<'de' | 'en', string[]>> = {
     ? { de: ['Leinen los!', 'Pula.', 'Rab.', 'An Land.', 'Lošinj.', 'Fisch essen.'], en: ['Cast off!', 'Pula.', 'Rab.', 'Ashore.', 'Lošinj.', 'Fresh fish.'] }
     : { de: ['Leinen los!', 'Pula.', 'Fahrtwind.', 'Krk.', 'Cres.', 'Lošinj.', 'Veli Lošinj.'], en: ['Cast off!', 'Pula.', 'Sea breeze.', 'Krk.', 'Cres.', 'Lošinj.', 'Veli Lošinj.'] },
   'karibik-bvi': istB
-    ? { de: ['Leinen los!', 'Indians.', 'The Baths.', 'Barfuß.', 'Sandy Cay.', 'Karibik.'], en: ['Cast off!', 'The Indians.', 'The Baths.', 'Barefoot.', 'Sandy Cay.', 'Island time.'] }
-    : { de: ['Leinen los!', 'Indians.', 'Sandy Cay.', 'Ankern.', 'Anegada.'], en: ['Cast off!', 'The Indians.', 'Sandy Cay.', 'Drop anchor.', 'Anegada.'] },
+    ? { de: ['Leinen los!', 'The Indians.', 'The Baths.', 'Barfuß.', 'Sandy Cay.', 'Karibik.'], en: ['Cast off!', 'The Indians.', 'The Baths.', 'Barefoot.', 'Sandy Cay.', 'Island time.'] }
+    : { de: ['Leinen los!', 'The Indians.', 'Sandy Cay.', 'Ankern.', 'Anegada.'], en: ['Cast off!', 'The Indians.', 'Sandy Cay.', 'Drop anchor.', 'Anegada.'] },
   griechenland: istB
     ? { de: ['Leinen los!', 'Symi.', 'Mykonos.', 'Auf uns!', 'Ithaka.', 'Barfuß.'], en: ['Cast off!', 'Symi.', 'Mykonos.', 'Cheers!', 'Ithaca.', 'Barefoot.'] }
     : { de: ['Leinen los!', 'Hydra.', 'Mykonos.', 'Jamas!', 'Symi.', 'Navagio.'], en: ['Cast off!', 'Hydra.', 'Mykonos.', 'Yamas!', 'Symi.', 'Navagio.'] },
@@ -200,7 +206,7 @@ function AddonCard({ addon }: { addon: Addon }) {
   return (
     <div style={{ background: '#fff', borderRadius: '6px', padding: '1.5rem', textAlign: 'center', boxShadow: '0 2px 10px rgba(0,0,0,0.07)', display: 'flex', flexDirection: 'column' }}>
       <h4 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.4rem' }}>{addon.name}</h4>
-      <p style={{ color: 'var(--blue)', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.45rem', fontWeight: 700, marginBottom: '0.15rem' }}>{s.plus} € {addon.price},-</p>
+      <p style={{ color: 'var(--blue)', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.45rem', fontWeight: 700, marginBottom: '0.15rem' }}>{s.plus} {preisText(addon.price, lang)}</p>
       <p style={{ color: 'var(--gray)', fontSize: '0.75rem', marginBottom: '0.85rem' }}>{s.pp}</p>
       <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.3rem', marginTop: 'auto' }}>
         {addon.details.map(d => (
@@ -223,7 +229,7 @@ function PriceBlockSection({ block, bookingUrl, track, direkt = false }: { block
       <div style={{ background: 'var(--navy)', color: '#fff', borderRadius: '6px', padding: '2rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2rem', marginTop: '1rem', marginBottom: '1rem' }}>
         <div>
           <p style={direkt ? { fontSize: '0.9rem', opacity: 0.85, marginBottom: '0.2rem' } : { fontSize: '0.8rem', letterSpacing: '0.12em', textTransform: 'uppercase', opacity: 0.8, marginBottom: '0.2rem' }}>{s.base}</p>
-          <p style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.6rem', fontWeight: 700, lineHeight: 1 }}>{s.from} € {block.base},-</p>
+          <p style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '2.6rem', fontWeight: 700, lineHeight: 1 }}>{s.from} {preisText(block.base, lang)}</p>
           <p style={{ fontSize: '0.85rem', opacity: 0.85, marginTop: '0.3rem' }}>{s.pp}{direkt ? '' : '*'}</p>
         </div>
         <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
@@ -285,7 +291,7 @@ const L = {
     vertrauen: ['★ 5,0 bei Google', 'Trusted Shops 5,00', 'Skipper inklusive', 'Persönliche Beratung'],
     // Briefing Nr. 37; die kostenfreie Storno-Frist fehlt bewusst: laut AGB § 3b gibt es keine (Rückfrage an Manuel)
     vertrauenD: ['Seit 2013', 'Über 4.000 zufriedene Gäste', '★ 5,0 bei Google', 'Trusted Shops 5,00'],
-    realistisch: (v: string) => `realistisch ca. ${v} € p. P. inkl. Nebenkosten`, verbrauch: (b: string) => `mit viel Restaurant und Marina bis ${b} €`, soRechnen: 'So rechnen wir',
+    realistisch: (v: string) => `realistisch ca. ${v} € p. P. inkl. Nebenkosten`, basis: 'bei 6 Personen, ohne Anreise,', verbrauch: (b: string) => `mit viel Restaurant und Marina bis ${b} €`, soRechnen: 'So rechnen wir',
     zusatzD: 'Zusatzpakete, optional bei der Buchung', premiumD: 'Premiumpakete, optional bei der Buchung',
     preiseTitel: 'Preise & Leistungen', yachtTitel: 'Deine Yacht', routeTitel: 'Die Route', ablaufTitel: 'So läuft deine Reise ab',
     bewTitel: 'Das sagen unsere Gäste', highTitel: 'Die Highlights deiner Woche',
@@ -309,7 +315,7 @@ const L = {
     verlaufTitel: 'Your week, stop by stop',
     vertrauen: ['★ 5.0 on Google', 'Trusted Shops 5.00', 'Skipper included', 'Personal advice'],
     vertrauenD: ['Since 2013', 'Over 4,000 happy guests', '★ 5.0 on Google', 'Trusted Shops 5.00'],
-    realistisch: (v: string) => `realistically approx. €${v} pp incl. extras`, verbrauch: (b: string) => `up to €${b} with lots of restaurants and marinas`, soRechnen: 'How we calculate',
+    realistisch: (v: string) => `realistically approx. €${v} pp incl. extras`, basis: 'for 6 people, travel not included,', verbrauch: (b: string) => `up to €${b} with lots of restaurants and marinas`, soRechnen: 'How we calculate',
     zusatzD: 'Additional packages, optional when booking', premiumD: 'Premium packages, optional when booking',
     preiseTitel: 'Prices & inclusions', yachtTitel: 'Your yacht', routeTitel: 'The route', ablaufTitel: 'How your trip works',
     bewTitel: 'What our guests say', highTitel: 'Highlights of your week',
@@ -388,7 +394,7 @@ export default function PackageDetailPage() {
     .map(v => Number(String(v).replace(/[^\d]/g, '')))
     .filter(n => n > 0)
   // Hat das Paket nur EINEN Preisblock, ist der niedrigste sichtbare Preis der "ab"-Preis (Offer); mehrere Preisbloecke -> AggregateOffer
-  const schemaPrices = pkg.priceBlocks.length <= 1 ? [Math.min(...visiblePrices)] : visiblePrices
+  const schemaPrices = pkg.priceBlocks.length <= 1 ? [Math.min(...visiblePrices)] : [...new Set(visiblePrices)]
   const product: ProductInput = {
     name: pkg.title,
     description: pkg.subtitle,
@@ -407,7 +413,7 @@ export default function PackageDetailPage() {
       />
 
       {/* Hero als Landingpage-Einstieg: Bild mit langsamem Zoom, Einstiegssatz, Preis, Buchung und Vertrauen */}
-      <section className={`pl-hero${neu ? ' pv-hero' : ''}${istB && neu ? ' mit-crew' : ''}`}>
+      <section className={`pl-hero${neu ? ' pv-hero' : ''}${istB && neu ? ` mit-crew crew-${pkg.id}` : ''}`}>
         <HeroImage
           src={istB && neu && HEADER_VIDEO[pkg.id] ? `${HEADER_VIDEO[pkg.id]}-720.webp` : pkg.heroWebp ?? pkg.heroImg}
           alt={pkg.title}
@@ -416,7 +422,7 @@ export default function PackageDetailPage() {
           style={{ position: 'absolute', inset: 0 }}
           onError={e => { (e.target as HTMLImageElement).style.opacity = '0' }}
         />
-        {HEADER_VIDEO[pkg.id] && <HeaderVideo basis={HEADER_VIDEO[pkg.id]} />}
+        {HEADER_VIDEO[pkg.id] && <HeaderVideo basis={HEADER_VIDEO[pkg.id]} quer={istB && neu} oben={false} />}
         <div className="pl-hero-verlauf" />
         {HEADER_WORTE[pkg.id] && <PinselWorte worte={HEADER_WORTE[pkg.id][lang]} takt={2400} zeiten={HEADER_ZEITEN[pkg.id]?.slice(0, -1)} dauer={HEADER_ZEITEN[pkg.id]?.at(-1)} />}
         <div className="container pl-hero-inhalt">
@@ -429,16 +435,16 @@ export default function PackageDetailPage() {
           {neu ? (
           <div className="pv-hero-zeile">
             <div>
-              <p className="pv-hero-preis"><small>{s.from}</small> € {abAnzeige},- <small>{s.pp} · 7 {s.tage}</small></p>
+              <p className="pv-hero-preis"><small>{s.from}</small> {preisText(abAnzeige, lang)} <small>{s.pp} · 7 {s.tage}{!direkt && (lang === 'en' ? ' · from 4 people' : ' · ab 4 Personen')}</small></p>
               {REALISTISCH[pkg.id] && (
-                <p className="dz-realistisch"><strong>{s.realistisch(tsd(abZahl + REALISTISCH[pkg.id][0], lang))}</strong> <small>{s.verbrauch(tsd(abZahl + REALISTISCH[pkg.id][1], lang))}</small> · <a href="#kosten">{s.soRechnen}</a></p>
+                <p className="dz-realistisch"><strong>{s.realistisch(tsd(abZahl + REALISTISCH[pkg.id][0], lang))}</strong> <small>{s.basis} {s.verbrauch(tsd(abZahl + REALISTISCH[pkg.id][1], lang))}</small> · <a href="#kosten">{s.soRechnen}</a></p>
               )}
             </div>
             {buchen('btn btn-gold')}
           </div>
           ) : (
           <div className="pv-hero-zeile">
-            <p className="pv-hero-preis"><small>{s.from}</small> € {abAnzeige},- <small>{s.pp} · 7 {s.tage}</small></p>
+            <p className="pv-hero-preis"><small>{s.from}</small> {preisText(abAnzeige, lang)} <small>{s.pp} · 7 {s.tage}</small></p>
             <BookNowButton track={bookingTrack} bookingUrl={bookingUrl} fallbackTo={s.buchen} className="btn btn-gold" label={`▶ ${s.termine}`} />
             <a href="#route" className="pl-link">{s.routeAnsehen} ↓</a>
             <WaKurz titel={pkg.title} className="pl-link" />
@@ -462,7 +468,7 @@ export default function PackageDetailPage() {
           <a href="#reiseverlauf">{s.nav.verlauf}</a>
           <a href="#preise">{s.nav.preise}</a>
           <a href="#fragen">{s.nav.fragen}</a>
-          <span className="pl-subnav-preis">{s.from} € {abAnzeige},-</span>
+          <span className="pl-subnav-preis">{s.from} {preisText(abAnzeige, lang)}</span>
           {buchen('btn btn-gold pl-subnav-cta')}
         </div>
       </nav>
@@ -710,7 +716,7 @@ export default function PackageDetailPage() {
                         boxShadow: '0 6px 20px rgba(2,132,199,0.4)', textAlign: 'center', lineHeight: 1.15,
                       }}>
                         <span style={{ fontSize: '0.72rem', opacity: 0.9 }}>{s.from}</span>
-                        <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.55rem', fontWeight: 700 }}>€ {abAnzeige},-</span>
+                        <span style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '1.55rem', fontWeight: 700 }}>{preisText(abAnzeige, lang)}</span>
                         <span style={{ fontSize: '0.7rem', opacity: 0.9 }}>{s.pp}</span>
                       </div>
                     </div>
@@ -735,7 +741,7 @@ export default function PackageDetailPage() {
                 }}>
                   <p style={{ fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.3rem', opacity: 0.85 }}>{s.from}</p>
                   <p style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', fontSize: '3rem', fontWeight: 700, lineHeight: 1, marginBottom: '0.3rem' }}>
-                    € {abAnzeige},-
+                    {preisText(abAnzeige, lang)}
                   </p>
                   <p style={{ fontSize: '0.85rem', opacity: 0.85 }}>{s.pp}{pkg.priceNote ? ` (${pkg.priceNote})` : ''}</p>
                 </div>
@@ -958,7 +964,7 @@ export default function PackageDetailPage() {
         ? <BuchungsLeiste pkg={pkg.id} ab={abAnzeige} />
         : (
           <PreisLeiste>
-            <p><small>{s.from}</small> € {abAnzeige},- <small>{s.pp}</small></p>
+            <p><small>{s.from}</small> {preisText(abAnzeige, lang)} <small>{s.pp}</small></p>
             <BookNowButton track={bookingTrack} bookingUrl={bookingUrl} fallbackTo={s.buchen} className="btn btn-gold" label={s.termine} />
           </PreisLeiste>
         )}

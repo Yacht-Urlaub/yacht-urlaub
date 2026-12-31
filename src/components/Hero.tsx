@@ -155,12 +155,12 @@ export default function Hero() {
 
   const gehe = useCallback((i: number) => { setAktiv(i) }, [])
   const b = liste[aktiv]
-  const suffix = mobil ? 'mobil' : '720'
+  const suffix = mobil && !istB ? 'mobil' : '720'
 
   return (
     <section
       id="home"
-      className={`hero-bloecke${istB && /skipper/.test(datei(b.key)) ? ' mit-figur' : ''}`}
+      className={`hero-bloecke${istB ? ' szene' : ''}${istB && /skipper/.test(datei(b.key)) ? ' mit-figur' : ''}`}
       aria-roledescription="carousel"
       aria-label={en ? 'Sailing holidays with Yacht-Holiday' : 'Segelurlaub mit Yacht-Urlaub'}
     >
@@ -169,7 +169,7 @@ export default function Hero() {
         {liste.map((x, i) => (
           <div key={x.key} className={`hb-medium${i === aktiv ? ' an' : ''}${/skipper-/.test(datei(x.key)) ? ' figur' : ''}`}>
             <picture>
-              <source media="(max-width: 767px)" srcSet={`${datei(x.key)}-mobil.webp`} />
+              <source media="(max-width: 767px)" srcSet={`${datei(x.key)}-${istB ? '720' : 'mobil'}.webp`} />
               <img
                 src={`${datei(x.key)}-720.webp`}
                 alt=""

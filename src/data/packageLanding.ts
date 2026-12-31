@@ -102,7 +102,7 @@ export const ENDREINIGUNG: Record<string, Reinigung> = {
   kornaten: { art: 'person', von: 40, bis: 40 },
   istrien: { art: 'person', von: 40, bis: 40 },
   griechenland: { art: 'yacht', von: 200, bis: 200 },
-  'karibik-bvi': { art: 'yacht', von: 200, bis: 200, ab: true },
+  'karibik-bvi': { art: 'yacht', von: 200, bis: 200 },
   'karibik-grenadinen': { art: 'yacht', von: 150, bis: 150 },
 }
 

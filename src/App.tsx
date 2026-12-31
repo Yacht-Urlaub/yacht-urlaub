@@ -76,6 +76,17 @@ function CruiseOrPackage() {
   return id && id in enPkgSlugs ? <PackageDetailPage /> : <ToernDetailPage />
 }
 
+// Solange der Kopfbereich zu sehen ist, bleibt das Trusted-Shops-Siegel ausgeblendet (Regel body.ganz-oben in index.css)
+function KopfSichtbar() {
+  useEffect(() => {
+    const pruefen = () => document.body.classList.toggle('ganz-oben', window.scrollY < window.innerHeight * 0.6)
+    pruefen()
+    window.addEventListener('scroll', pruefen, { passive: true })
+    return () => window.removeEventListener('scroll', pruefen)
+  }, [])
+  return null
+}
+
 function Analytics() {
   useEffect(() => {
     initAnalytics()
@@ -267,6 +278,7 @@ function Chrome({ children }: { children: React.ReactNode }) {
       <SeiteMerken />
       <ScrollToTop />
       <Analytics />
+      <KopfSichtbar />
       {!standalone && <Navbar />}
       {children}
       {!standalone && <SideContact />}

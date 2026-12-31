@@ -53,7 +53,7 @@ const kf = {
     fast: 'Fast geschafft!', check: 'Bitte prüf deine Angaben und schick die Anfrage ab.',
     errWahl: 'Bitte wählen', errDatum: 'Datum eingeben', errAnzahl: 'Anzahl eingeben', errName: 'Name eingeben', errMail: 'Gültige E-Mail eingeben',
     grpEU: 'Europa', grpFern: 'Karibik & Fernziele', offen: 'Noch offen / beraten lassen',
-    dests: ['Kroatien – Dalmatien', 'Kroatien – Kornaten', 'Kroatien – Istrien', 'Griechenland – Ionische Inseln', 'Griechenland – Kykladen', 'Griechenland – Athen/Peloponnes', 'Italien – Sizilien', 'Italien – Sardinien', 'Balearen – Mallorca', 'Balearen – Ibiza & Formentera', 'Kanaren'],
+    dests: ['Kroatien – Dalmatien', 'Kroatien – Kornaten', 'Kroatien – Istrien', 'Griechenland – Ionische Inseln', 'Griechenland – Kykladen', 'Griechenland – Athen/Peloponnes', 'Italien – Sizilien', 'Italien – Sardinien', 'Balearen – Mallorca', 'Balearen – Ibiza & Formentera', 'Kanaren', 'Türkei'],
     destsFern: ['Karibik – BVI', 'Karibik – Grenadinen', 'Seychellen', 'Thailand'],
     typen: ['Skippered (mit Skipper)', 'Bareboat (selbst segeln)', 'mit Crew (Captain+Host/Koch)', 'Kabinenbuchung', 'Noch unsicher'],
     yachten: ['Segelyacht', 'Katamaran', 'Motoryacht', 'Egal'],
@@ -75,7 +75,7 @@ const kf = {
     fast: 'Almost done!', check: 'Please check your details and submit the request.',
     errWahl: 'Please choose', errDatum: 'Enter a date', errAnzahl: 'Enter a number', errName: 'Enter your name', errMail: 'Enter a valid email',
     grpEU: 'Europe', grpFern: 'Caribbean & long-haul', offen: 'Still open / please advise me',
-    dests: ['Croatia – Dalmatia', 'Croatia – Kornati', 'Croatia – Istria', 'Greece – Ionian Islands', 'Greece – Cyclades', 'Greece – Athens/Peloponnese', 'Italy – Sicily', 'Italy – Sardinia', 'Balearics – Mallorca', 'Balearics – Ibiza & Formentera', 'Canary Islands'],
+    dests: ['Croatia – Dalmatia', 'Croatia – Kornati', 'Croatia – Istria', 'Greece – Ionian Islands', 'Greece – Cyclades', 'Greece – Athens/Peloponnese', 'Italy – Sicily', 'Italy – Sardinia', 'Balearics – Mallorca', 'Balearics – Ibiza & Formentera', 'Canary Islands', 'Turkey'],
     destsFern: ['Caribbean – BVI', 'Caribbean – Grenadines', 'Seychelles', 'Thailand'],
     typen: ['Skippered (with skipper)', 'Bareboat (sail yourself)', 'Crewed (Captain+Host/Chef)', 'Cabin booking', 'Not sure yet'],
     yachten: ['Sailing yacht', 'Catamaran', 'Motor yacht', 'No preference'],
@@ -112,8 +112,8 @@ const kk = {
     personen: 'people' },
 }
 
-// Auf einer Package-Seite steht das Revier schon fest: Destination vorauswählen (Index in dests, DE/EN gleiche Reihenfolge)
-const PACKAGE_DEST: [RegExp, number][] = [[/dalmati/, 0], [/kornat/, 1], [/istri/, 2]]
+// Auf Package- und Destinationsseiten steht das Revier schon fest: Destination vorauswählen (Index in dests + destsFern, DE/EN gleiche Reihenfolge)
+const PACKAGE_DEST: [RegExp, number][] = [[/dalmati/, 0], [/kornat/, 1], [/istri/, 2], [/kanaren|canaries/, 10], [/tuerkei|turkey/, 11], [/bvi|british-virgin/, 12], [/grenad|windward/, 13], [/seychell/, 14], [/thailand/, 15]]
 
 export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
   const lang = useLang()
@@ -128,8 +128,8 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
   const [failed, setFailed] = useState(false)
   const [form, setForm] = useState<Form>(initial)
   const { pathname } = useLocation()
-  const treffer = /\/(packages|cruises)\//.test(pathname) ? PACKAGE_DEST.find(([re]) => re.test(pathname)) : undefined
-  const vorgabe = treffer ? kfm.dests[treffer[1]] : ''
+  const treffer = /\/(packages|cruises|destinationen|destinations)\//.test(pathname) ? PACKAGE_DEST.find(([re]) => re.test(pathname)) : undefined
+  const vorgabe = treffer ? [...kfm.dests, ...kfm.destsFern][treffer[1]] : ''
   const [vorgabeAlt, setVorgabeAlt] = useState('')
   if (vorgabe !== vorgabeAlt) {
     setVorgabeAlt(vorgabe)
@@ -226,7 +226,7 @@ export default function Kontakt({ showYoga = false }: { showYoga?: boolean }) {
             </p>
 
             {[
-              { icon: <PhoneIcon size={20} />, label: kt.tel, val: '+43 1 997 15 82', sub: 'Mo–Fr 10:00–19:00, Sa 13:00–17:00', href: 'tel:+43199715820', bg: 'var(--navy)' },
+              { icon: <PhoneIcon size={20} />, label: kt.tel, val: '+43 1 997 15 82', sub: lang === 'en' ? 'Mon–Fri 10:00–19:00, Sat 13:00–17:00' : 'Mo–Fr 10:00–19:00, Sa 13:00–17:00', href: 'tel:+43199715820', bg: 'var(--navy)' },
               { icon: <WhatsAppIcon size={20} />, label: kt.wa, val: '+43 660 2652481', sub: kt.waSub, href: 'https://wa.me/436602652481', bg: '#25d366' },
               { icon: <MailIcon size={20} />, label: kt.mail, val: MAIL[lang], sub: '', href: `mailto:${MAIL[lang]}`, bg: 'var(--navy)' },
             ].map(c => (

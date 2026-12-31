@@ -871,6 +871,7 @@ const CSS = `
 .kr-clim th,.kr-clim td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--g2)}
 .kr-clim th{background:var(--navy);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .kr-clim tr.top td:first-child::after{content:"Top";margin-left:8px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:var(--gold);color:var(--navy);vertical-align:1px}
+@media(max-width:600px){.kr-clim .bar{display:none!important}.kr-clim th,.kr-clim td{padding:9px 6px!important;font-size:13px;overflow-wrap:anywhere;hyphens:auto}.kr-clim th{font-size:11px!important;letter-spacing:0!important;text-transform:none!important}}
 .kr-clim .bar{display:inline-block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--sky),var(--blue));vertical-align:middle;margin-right:8px}
 .kr-note2{font-size:13px;color:var(--mut);margin-top:10px!important}
 .kr-req{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}

@@ -291,7 +291,7 @@ const CSS = `
 @media(max-width:860px){.bv .hl.w5,.bv .hl.w7,.bv .hl.w12{grid-column:span 12;min-height:400px}.bv .hl>div{padding:20px}}
 .bv .film{display:flex;align-items:center;gap:18px;margin-top:16px;background:var(--navy);color:#fff;text-decoration:none;border-radius:4px;overflow:hidden;min-height:96px;position:relative;padding-right:20px}
 .bv .film img{width:170px;height:96px;object-fit:cover;flex:none}
-.bv .film b{display:block;font-size:18px}
+.bv .film b{display:block;color:#fff;font-size:18px}
 .bv .film small{font-size:13.5px;color:rgba(255,255,255,.75)}
 .bv .film .play{position:absolute;left:61px;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
 .bv .film .play::before{content:"";border-left:15px solid var(--navy);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}

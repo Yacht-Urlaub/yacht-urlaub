@@ -1,4 +1,5 @@
 import PinselTitel from './PinselTitel'
+import { preisText } from '../lib/preis'
 import { useEffect, useState } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n'
@@ -43,7 +44,8 @@ const T = {
     belTab: ['Ihr seid', 'Passende Yacht'],
     belZeilen: [
       ['4 Personen', 'Segelyacht für 4'],
-      ['5–6 Personen', 'Segelyacht für 6 oder Katamaran für 6'],
+      ['5 Personen', 'Segelyacht für 6'],
+      ['6 Personen', 'Segelyacht für 6 oder Katamaran für 6'],
       ['7–8 Personen', 'Segelyacht für 8 oder Katamaran für 8'],
       ['9–12 Personen', 'Katamaran für 10–12'],
     ] as [string, string][],
@@ -80,7 +82,7 @@ const T = {
   },
   en: {
     dauer: 'Duration', gruppe: 'Group', start: 'Start', anz: 'Deposit', hafen: 'Departure port', boot: 'Boat', fuer: 'Great for',
-    dauerW: '7, 10 or 14 days', gruppeW: 'from 4 people, the yacht is just yours', anzW: '25 %, balance 4 weeks before departure',
+    dauerW: '7, 10 or 14 days', gruppeW: 'from 4 people, the yacht is just yours', anzW: '25%, balance 4 weeks before departure',
     bootW: 'Sailing yacht or sailing catamaran', bootMono: 'Sailing yacht (monohull)',
     einTitel: 'First time on a yacht?',
     einSub: 'You don’t need to know how to sail. The skipper runs the yacht; you can lend a hand if you like, but you never have to.',
@@ -98,7 +100,8 @@ const T = {
     belTab: ['Your group', 'Suitable yacht'],
     belZeilen: [
       ['4 people', 'Sailing yacht for 4'],
-      ['5–6 people', 'Sailing yacht for 6 or catamaran for 6'],
+      ['5 people', 'Sailing yacht for 6'],
+      ['6 people', 'Sailing yacht for 6 or catamaran for 6'],
       ['7–8 people', 'Sailing yacht for 8 or catamaran for 8'],
       ['9–12 people', 'Catamaran for 10–12'],
     ] as [string, string][],
@@ -125,7 +128,7 @@ const T = {
     nkNicht: 'Also not included: getting there and travel insurance.',
     stTitel: 'Cancellation and minimum group size', stKern: 'There is no free cancellation, even if you cancel early.',
     st: [
-      'If you withdraw up to 8 weeks before departure, the payments made so far are kept; after that the full amount is due, or 30 % if we can re-sell your place.',
+      'If you withdraw up to 8 weeks before departure, the payments made so far are kept; after that the full amount is due, or 30% if we can re-sell your place.',
       'The trip runs from 4 people§, on a catamaran from 6§.',
       'Whether the trip goes ahead is confirmed no later than 6 weeks before departure.',
     ],
@@ -266,7 +269,7 @@ export function DirektSubnav({ ab, cta }: { ab: string; cta: React.ReactNode }) 
             <a key={a.id} href={`#${a.id}`} className={aktiv === a.id ? 'aktiv' : undefined} aria-current={aktiv === a.id ? 'location' : undefined}>{a[lang]}</a>
           ))}
         </div>
-        <span className="dz-subnav-preis" style={preisImBild ? { visibility: 'hidden' } : undefined}>{lang === 'en' ? 'from' : 'ab'} € {ab},-</span>
+        <span className="dz-subnav-preis" style={preisImBild ? { visibility: 'hidden' } : undefined}>{lang === 'en' ? 'from' : 'ab'} {preisText(ab, lang)}</span>
         {cta}
       </div>
     </nav>

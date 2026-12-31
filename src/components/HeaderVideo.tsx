@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 // Kopfvideo über dem Standbild: lädt erst nach dem Seitenaufbau, nicht bei reduzierter Bewegung, Datensparen oder langsamer Verbindung und nicht im Prerender.
 // Erwartet <basis>-720.mp4 (Querformat) und <basis>-mobil.mp4 (Hochformat)
 // `quer`: auch auf dem Handy das Querformat (gezeichnete Szene über dem Text statt dahinter)
-export default function HeaderVideo({ basis, quer = false }: { basis: string; quer?: boolean }) {
+export default function HeaderVideo({ basis, quer = false, oben = quer }: { basis: string; quer?: boolean; oben?: boolean }) {
   const [src, setSrc] = useState<string | null>(null)
   const [laeuft, setLaeuft] = useState(false)
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function HeaderVideo({ basis, quer = false }: { basis: string; qu
   }, [basis, quer])
   if (!src) return null
   return (
-    <video className={`pl-hero-video${quer ? ' szene-oben' : ''}${laeuft ? ' an' : ''}`} src={src} autoPlay muted loop playsInline preload="auto"
+    <video className={`pl-hero-video${oben ? ' szene-oben' : ''}${laeuft ? ' an' : ''}`} src={src} autoPlay muted loop playsInline preload="auto"
       aria-hidden="true" onPlaying={() => setLaeuft(true)} />
   )
 }

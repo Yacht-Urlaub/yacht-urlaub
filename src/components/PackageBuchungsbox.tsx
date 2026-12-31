@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { preisText } from '../lib/preis'
 import { useLang, type Lang } from '../i18n'
 import { STAND_EVENT, WAHL_EVENT, zurStrecke, type BuchungsStand, type TerminWahl } from '../lib/direktbuchung'
 import { HeadsetIcon, KapitaenIcon, MuenzeIcon, SchlossIcon } from './Icons'
@@ -101,7 +102,7 @@ export function BuchungsKarte({ pkg, ab }: { pkg: string; ab: string }) {
         ) : (
           <>
             <p className="pv-karte-termin">{t.deineReise}</p>
-            <p className="pv-karte-ab"><small>{t.ab}</small> € {ab},- <small>{t.pp}</small></p>
+            <p className="pv-karte-ab"><small>{t.ab}</small> {preisText(ab, lang)} <small>{t.pp}</small></p>
             <p className="pv-karte-hinweis">{t.planyo}</p>
           </>
         )}
@@ -145,7 +146,7 @@ export function BuchungsLeiste({ pkg, ab }: { pkg: string; ab: string }) {
         {gewaehlt && s ? (
           <><small>{s.personen > 1 ? t.gesamtAlle(s.personen) : t.gesamt} · {s.dauer} {t.tage}</small><strong>{s.gesamt !== null ? eur(s.gesamt, lang) : '…'}</strong></>
         ) : (
-          <><small>{t.ab}</small><strong>€ {ab},- <small>{t.pp}</small></strong></>
+          <><small>{t.ab}</small><strong>{preisText(ab, lang)} <small>{t.pp}</small></strong></>
         )}
       </div>
       <button type="button" className="btn btn-gold" tabIndex={sichtbar ? 0 : -1} onClick={zurStrecke}>{gewaehlt ? t.weiter : t.termine}</button>

@@ -25,7 +25,7 @@ function waLink(lang: 'de' | 'en', titel: string) {
 const PLANYO_ID: Record<string, string> = { Spritpauschale: 'Spritpauschale', 'Comfort-Package': 'Comfort_Package', 'Gebühren-Package': 'Geb__hren_Package', 'Premium-Yacht-Upgrade': 'Premium_Yacht_Upgrade', 'Bord-Service': 'Bord_Service' }
 const tagText = (iso: string, lang: 'de' | 'en') =>
   new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'de-AT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'))
-const eurTsd = (x: number, lang: 'de' | 'en') => `€ ${Math.round(x).toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')}`
+const eurTsd = (x: number, lang: 'de' | 'en') => lang === 'en' ? `€${Math.round(x).toLocaleString('en-GB')}` : `€ ${Math.round(x).toLocaleString('de-DE')}`
 
 const T = {
   de: {
@@ -41,9 +41,10 @@ const T = {
     bis: (b: string) => `bis ${b}`, verbrauch: (b: string) => `mit viel Restaurant und Marina bis ${b}`,
     summe: 'Deine Woche, realistisch', pp: 'pro Person', bei: (n: number) => `bei ${n} Personen an Bord`,
     hinweis: 'Richtwerte aus den Hinweisen dieses Packages und unseren FAQ. Verbindlich ist der Preis bei der Buchung. Sprit, Liegegebühren und Proviant zahlt ihr gemeinsam über die Bordkassa, außer ihr bucht die Pauschalen. Nicht enthalten: Anreise, Ausflüge, lokale Abgaben und Trinkgeld.',
+    katHinweis: 'Ab 9 Personen fahrt ihr auf einem Katamaran. Der Aufpreis ist hier noch nicht enthalten, du siehst ihn bei der Buchung.', katFix: 'Ab 9 Personen fahrt ihr auf einem Katamaran, das Upgrade ist eingerechnet.',
     kat: 'Aufpreis Katamaran', ab: (d: string) => `ab ${tagText(d, 'de')}`, verbunden: 'Deine Auswahl gilt gleich für die Buchung weiter unten.',
     optTitel: 'Was möchtet ihr dazubuchen?', rest: 'Sprit nach Verbrauch, Richtwert', zugebucht: 'zugebucht, pro Person',
-    opt: { Spritpauschale: 'Spritpauschale', 'Comfort-Package': 'Comfort-Package (mit Endreinigung)', 'Gebühren-Package': 'Gebühren-Package (alle Anlegegebühren)', 'Premium-Yacht-Upgrade': 'Premium-Yacht-Upgrade', 'Bord-Service': 'Bord-Service', Einzelkabine: 'Einzelkabine' } as Record<string, string>,
+    opt: { Spritpauschale: 'Spritpauschale', 'Comfort-Package': 'Comfort-Package (mit Endreinigung)', 'Gebühren-Package': 'Gebühren-Package (alle Anlegegebühren)', 'Premium-Yacht-Upgrade': 'Premium-Yacht-Upgrade', 'Bord-Service': 'Bord-Service', Einzelkabine: 'Einzelkabine', 'Katamaran-Upgrade': 'Katamaran-Upgrade' } as Record<string, string>,
     alleFaq: 'Alle Kosten im Detail (FAQ)', faqPfad: '/faq',
     schritteTitel: 'So einfach geht’s',
     schritte: (direkt: boolean): [string, string][] => [
@@ -71,19 +72,20 @@ const T = {
     bis: (b: string) => `up to ${b}`, verbrauch: (b: string) => `up to ${b} with lots of restaurants and marinas`,
     summe: 'Your week, realistically', pp: 'per person', bei: (n: number) => `with ${n} people on board`,
     hinweis: 'Guide values from this package’s notes and our FAQ. The price at booking is binding. Fuel, mooring fees and provisions are paid together from the onboard kitty unless you book the flat rates. Not included: travel, excursions, local taxes and tips.',
+    katHinweis: 'From 9 people you sail on a catamaran. The surcharge is not included here yet; you will see it when you book.', katFix: 'From 9 people you sail on a catamaran; the upgrade is included in the calculation.',
     kat: 'Catamaran surcharge', ab: (d: string) => `from ${tagText(d, 'en')}`, verbunden: 'Your choices carry over to the booking below.',
     optTitel: 'What would you like to add?', rest: 'fuel by consumption, guide value', zugebucht: 'added, per person',
-    opt: { Spritpauschale: 'Fuel flat rate', 'Comfort-Package': 'Comfort Package (with final cleaning)', 'Gebühren-Package': 'Fees package (all mooring fees)', 'Premium-Yacht-Upgrade': 'Premium yacht upgrade', 'Bord-Service': 'Onboard service', Einzelkabine: 'Single cabin' } as Record<string, string>,
+    opt: { Spritpauschale: 'Fuel flat rate', 'Comfort-Package': 'Comfort Package (with final cleaning)', 'Gebühren-Package': 'Fees package (all mooring fees)', 'Premium-Yacht-Upgrade': 'Premium yacht upgrade', 'Bord-Service': 'Onboard service', Einzelkabine: 'Single cabin', 'Katamaran-Upgrade': 'Catamaran upgrade' } as Record<string, string>,
     alleFaq: 'All costs in detail (FAQ)', faqPfad: '/en/faq',
     schritteTitel: 'It’s this easy',
     schritte: (direkt: boolean): [string, string][] => [
       ['Pick your dates', direkt ? 'See available dates and prices live in the calendar and book directly online.' : 'The booking calendar shows available dates and prices, and you book directly online.'],
-      direkt ? ['Pay a 25 % deposit', 'The deposit secures your trip. The balance is due 4 weeks before departure.']
-        : ['Pay the deposit', 'You receive your confirmation as an invoice. With the first payment (usually 25 %) your yacht is firmly booked.'],
+      direkt ? ['Pay a 25% deposit', 'The deposit secures your trip. The balance is due 4 weeks before departure.']
+        : ['Pay the deposit', 'You receive your confirmation as an invoice. With the first payment (usually 25%) your yacht is firmly booked.'],
       ['Briefing, then on board', '2–3 months before departure you get the packing list and all details. On day one you take over the yacht with your skipper.'],
     ],
     faqTitel: 'Questions we are often asked', zuZweit: 'There are only two of us, or I travel alone. Is that possible?',
-    kleinDazu: (kabine: string | null) => `Yes. Trips run from 4 people. If you book for 1 to 3 people, further guests are added and you sail together.${kabine ? ` If you’d like a cabin to yourself, choose the single cabin (plus € ${kabine} per person).` : ''}`,
+    kleinDazu: (kabine: string | null) => `Yes. Trips run from 4 people. If you book for 1 to 3 people, further guests are added and you sail together.${kabine ? ` If you’d like a cabin to yourself, choose the single cabin (plus €${kabine} per person).` : ''}`,
     kleinKabinen: (kat: boolean) => `A yacht sails from 4 people${kat ? ' (catamaran from 6)' : ''}. Travelling alone or as a couple, it’s best to book individual berths via our cabin offers.`,
     kabinenLink: 'See cabin offers', kabinenPfad: '/en/cabin-offers',
     frage: 'Your question isn’t here?', frageWa: 'Message us on WhatsApp', frageKurz: 'Ask on WhatsApp',
@@ -104,7 +106,7 @@ export function PackageBewertung({ pkgId }: { pkgId: string }) {
   return (
     <figure className="pl-zitat">
       <div className="pl-zitat-sterne" role="img" aria-label={lang === 'en' ? '5 out of 5 stars' : '5 von 5 Sternen'}>★★★★★</div>
-      <blockquote>„{auszug(lang === 'en' ? r.textEn : r.text)}“</blockquote>
+      <blockquote>{lang === 'en' ? `“${auszug(r.textEn)}”` : `„${auszug(r.text)}“`}</blockquote>
       <figcaption>{lang === 'en' ? (r.nameEn ?? r.name) : r.name} · {T[lang].google}</figcaption>
     </figure>
   )
@@ -138,7 +140,8 @@ export function Reiseverlauf({ sections, karten }: { sections: DetailSection[]; 
   const lang = useLang()
   const routen = sections.filter(s => s.stops.length > 1)
   const nurText = sections.filter(s => s.stops.length <= 1)
-  const [aktiv, setAktiv] = useState(0)
+  // Griechenland: die Einsteigerroute A2 steht zuerst offen, sie passt für die meisten ersten Törns
+  const [aktiv, setAktiv] = useState(() => Math.max(0, routen.findIndex(s => /\bA2\b/.test(s.heading ?? ''))))
   return (
     <>
       <p className="pl-verlauf-sub">{T[lang].verlaufSub}</p>
@@ -154,6 +157,7 @@ export function Reiseverlauf({ sections, karten }: { sections: DetailSection[]; 
           {routen.map((s, i) => (
             <button key={i} type="button" role="tab" aria-selected={aktiv === i} className={aktiv === i ? 'an' : undefined} onClick={() => setAktiv(i)}>
               {(s.heading ?? `Route ${i + 1}`).replace(/^Details zur /, '').replace(/^(Route details|Details for route) /i, 'Route ')}
+              {/\b(A2|C)\b/.test(s.heading ?? '') && <small>{lang === 'en' ? 'for beginners' : 'für Einsteiger'}</small>}
             </button>
           ))}
         </div>
@@ -170,7 +174,7 @@ export function Reiseverlauf({ sections, karten }: { sections: DetailSection[]; 
           ))}
           {s.intro && <p className="pl-verlauf-intro">{s.intro}</p>}
           <ol className="pl-ablauf">
-            {s.stops.map((st, j) => <Station key={st.name} nr={j + 1} name={st.name} text={st.text} />)}
+            {s.stops.map((st, j) => <Station key={j} nr={j + 1} name={st.name} text={st.text} />)}
           </ol>
         </div>
       ))}
@@ -180,7 +184,7 @@ export function Reiseverlauf({ sections, karten }: { sections: DetailSection[]; 
 
 // ---------- Was kostet meine Woche wirklich? ----------
 const rund = (n: number) => Math.round(n / 10) * 10
-const eur = (n: number, lang: 'de' | 'en') => `€ ${rund(n).toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE')}`
+const eur = (n: number, lang: 'de' | 'en') => lang === 'en' ? `€${rund(n).toLocaleString('en-GB')}` : `€ ${rund(n).toLocaleString('de-DE')}`
 
 // direkt (Dalmatien): Zusatzpakete per Häkchen, die Summe rechnet mit (Briefing Nr. 31), und kein Absprung auf die FAQ-Seite (Nr. 41)
 export function KostenRechner({ pkgDe, ab, direkt = false, verbunden = direkt }: { pkgDe: Package; ab: string; direkt?: boolean; verbunden?: boolean }) {
@@ -220,7 +224,11 @@ export function KostenRechner({ pkgDe, ab, direkt = false, verbunden = direkt }:
   const spritP = addon('Spritpauschale')
   const gebuehrP = addon('Gebühren-Package')
   const optionen = direkt ? [...block.zusatz, ...block.premium].filter(a => t.opt[a.name]) : []
-  const an = (name: string) => optionen.some(a => a.name === name) && opt.includes(name)
+  // Ab 9 Personen gibt es nur Katamarane (Tabelle „Wer ist an Bord?“): festen Aufpreis einrechnen (BVI), sonst darauf hinweisen
+  const nurKat = n >= 9 && pkgDe.accommodations.some(a => /katamaran/i.test(a.title))
+  const katFest = optionen.some(a => a.name === 'Katamaran-Upgrade')
+  const gewaehlt = (name: string) => opt.includes(name) || (name === 'Katamaran-Upgrade' && nurKat)
+  const an = (name: string) => optionen.some(a => a.name === name) && gewaehlt(name)
   const spritFix = spritP && (!direkt || an('Spritpauschale')) ? spritP : null
   const gebuehrFix = gebuehrP && (!direkt || an('Gebühren-Package')) ? gebuehrP : null
   const comfort = an('Comfort-Package')
@@ -238,7 +246,7 @@ export function KostenRechner({ pkgDe, ab, direkt = false, verbunden = direkt }:
     gebuehrFix ? { label: t.liege, info: t.liegePausch, von: gebuehrFix * f, bis: gebuehrFix * f } : { label: t.liege, info: t.liegeFaq, von: 0, bis: (120 * dauer) / n },
     ...(abgaben ? [{ label: t.abgaben, info: abgaben.kurz[lang], von: abgaben.von * f, bis: abgaben.bis * f }] : []),
     { label: t.proviant, info: t.proviantFaq, von: 150 * f, bis: 400 * f },
-    ...optionen.filter(a => a.name !== 'Spritpauschale' && a.name !== 'Gebühren-Package' && opt.includes(a.name)).map(a => ({ label: t.opt[a.name], info: t.zugebucht, von: Number(a.price) * f, bis: Number(a.price) * f })),
+    ...optionen.filter(a => a.name !== 'Spritpauschale' && a.name !== 'Gebühren-Package' && gewaehlt(a.name)).map(a => ({ label: t.opt[a.name], info: t.zugebucht, von: Number(a.price) * f, bis: Number(a.price) * f })),
   ]
   const von = zeilen.reduce((s, z) => s + z.von, 0)
   const bis = zeilen.reduce((s, z) => s + z.bis, 0)
@@ -255,13 +263,14 @@ export function KostenRechner({ pkgDe, ab, direkt = false, verbunden = direkt }:
           <legend>{t.optTitel}</legend>
           {optionen.map(a => (
             <label key={a.name}>
-              <input type="checkbox" checked={opt.includes(a.name)} onChange={() => waehle(n, opt.includes(a.name) ? opt.filter(x => x !== a.name) : [...opt, a.name])} />
+              <input type="checkbox" checked={gewaehlt(a.name)} disabled={a.name === 'Katamaran-Upgrade' && nurKat} onChange={() => waehle(n, opt.includes(a.name) ? opt.filter(x => x !== a.name) : [...opt, a.name])} />
               <span>{t.opt[a.name]}</span><strong>+ {eurTsd(Number(a.price) * f, lang)}</strong>
             </label>
           ))}
           {verbunden && <p className="pl-kosten-verbunden">{t.verbunden}</p>}
         </fieldset>
       )}
+      {nurKat && !kat && <p className="pl-kosten-kat" role="status">{katFest ? t.katFix : t.katHinweis}</p>}
       <dl className="pl-kosten-liste">
         {zeilen.map(z => (
           <div key={z.label}>

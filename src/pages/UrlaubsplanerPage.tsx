@@ -17,7 +17,7 @@ const yachtTypes = [
 ]
 
 const reviere = [
-  'Kroatien', 'Griechenland', 'Italien (Festland)', 'Sardinien', 'Sizilien', 'Karibik',
+  'Kroatien', 'Griechenland', 'Türkei', 'Italien (Festland)', 'Sardinien', 'Sizilien', 'Karibik',
   'Thailand', 'Seychellen', 'Balearen (Spanien)', 'Kanaren (Spanien)', 'Azoren (Portugal)', 'Südsee',
 ]
 
@@ -83,7 +83,7 @@ const optEn: Record<string, Record<string, string>> = {
   },
   reviere: {
     [REVIER_BERATEN]: 'Not sure yet – please advise me',
-    Kroatien: 'Croatia', Griechenland: 'Greece', 'Italien (Festland)': 'Italy (mainland)', Sardinien: 'Sardinia',
+    Kroatien: 'Croatia', Griechenland: 'Greece', Türkei: 'Turkey', 'Italien (Festland)': 'Italy (mainland)', Sardinien: 'Sardinia',
     Sizilien: 'Sicily', Karibik: 'Caribbean', Thailand: 'Thailand', Seychellen: 'Seychelles',
     'Balearen (Spanien)': 'Balearic Islands (Spain)', 'Kanaren (Spanien)': 'Canary Islands (Spain)',
     'Azoren (Portugal)': 'Azores (Portugal)', Südsee: 'South Seas',

@@ -122,7 +122,7 @@ export const packages: Package[] = [
       'Start immer ab Samstag, in der Nebensaison auch ab Mittwoch möglich',
     ],
     route: 'Start Marina Split (Umgebung) – Brač – Hvar – Korčula – Vis mit Biševo (Blaue Grotte, wetterabhängig) – Šolta – Ziel Marina Split (Umgebung)',
-    routeMaps: [{ src: '/images/packages/dalmatien/dalmatien_route.png', caption: 'Dalmatien Route ab Trogir/Split' }],
+    routeMaps: [{ src: '/images/packages/dalmatien/dalmatien-karte-de-v5.webp', caption: 'Dalmatien Route ab Trogir/Split' }],
     detailSections: [
       {
         heading: 'Details zur Dalmatien-Route',
@@ -143,11 +143,11 @@ export const packages: Package[] = [
           },
           {
             name: 'Korčula',
-            text: 'Die Stadt Korčula ist für viele das Juwel Kroatiens. Imposant liegt die Altstadt auf einer Halbinsel gegenüber einem hohen Gebirgsmassiv (ca. 1.000 m). Laut Überlieferungen wurde Marco Polo in Korčula geboren, zu dessen Ehren ein Museum und ein Turm gewidmet sind. Eines der Wahrzeichen Korčulas ist die im 15. Jhdt. errichtete Kathedrale Sv. Marko. Über die Sommermonate gibt es unzählige Veranstaltungen und Events. Besonderes Highlight bieten dabei die kirchlichen Prozessionen, die speziell in Korčula einen hohen Stellenwert besitzen.',
+            text: 'Die Stadt Korčula ist für viele das Juwel Kroatiens. Imposant liegt die Altstadt auf einer Halbinsel gegenüber einem hohen Gebirgsmassiv (ca. 1.000 m). Laut Überlieferungen wurde Marco Polo in Korčula geboren, ihm sind ein Museum und ein Turm gewidmet. Eines der Wahrzeichen Korčulas ist die im 15. Jahrhundert errichtete Kathedrale Sv. Marko. Über die Sommermonate gibt es unzählige Veranstaltungen und Events. Besonderes Highlight bieten dabei die kirchlichen Prozessionen, die speziell in Korčula einen hohen Stellenwert besitzen.',
           },
           {
             name: 'Vis',
-            text: 'Die ehemalige Militärinsel ist heute eines der beliebtesten Reiseziele in der Adria. Vis wurde erst 1989 dem Tourismus zugänglich gemacht. Die zwei großen Orte am Meer sind die Stadt Vis auf der Nordseite und Komiža auf der Westseite. Vis Stadt besitzt neben einem Militärmuseum auch einen ehemaligen U-Boot-Bunker. Erkundet mit einem Motorroller die gesamte Insel auf den gut ausgebauten Straßen. Vis war auch Schauplatz der berühmten Seeschlacht von Lissa zwischen Italien und Österreich im 19. Jhdt. Tauchschulen auf Vis bieten Ausflüge zu Schiffswracks und anderen spektakulären Unterwasserobjekten an.',
+            text: 'Die ehemalige Militärinsel ist heute eines der beliebtesten Reiseziele in der Adria. Vis wurde erst 1989 dem Tourismus zugänglich gemacht. Die zwei großen Orte am Meer sind die Stadt Vis auf der Nordseite und Komiža auf der Westseite. Vis Stadt besitzt neben einem Militärmuseum auch einen ehemaligen U-Boot-Bunker. Erkundet mit einem Motorroller die gesamte Insel auf den gut ausgebauten Straßen. Vis war auch Schauplatz der berühmten Seeschlacht von Lissa zwischen Italien und Österreich im 19. Jahrhundert. Tauchschulen auf Vis bieten Ausflüge zu Schiffswracks und anderen spektakulären Unterwasserobjekten an.',
           },
           {
             name: 'Biševo: Blaue Grotte (wetterabhängig)',
@@ -238,7 +238,7 @@ export const packages: Package[] = [
     ],
     route:
       'Road Town - North Sound (Virgin Gorda) - The Baths (Virgin Gorda) - Beef Island - The Dogs - Jost van Dyke - Anegada - Spanish Town - Norman Island - Peter Island - Cooper/Salt Island',
-    routeMaps: [{ src: '/images/packages/Karibik-BVI/Karibik_mit Legende.jpg', caption: 'Karibik-Route (BVI)' }],
+    routeMaps: [{ src: '/images/packages/Karibik-BVI/bvi-karte-de-v3.webp', caption: 'Karibik-Route (BVI)' }],
     detailSections: [
       {
         heading: 'Segelabenteuer in den Britischen Jungferninseln – Karibik von ihrer schönsten Seite',
@@ -259,7 +259,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Norman Island – Die geheimnisvolle Schatzinsel',
-            text: 'Die Küsten von Norman Island sind geprägt von mystischen Höhlen und natürlichen Schwimmbecken. Die berühmten Pelican Islands sind ein Muss für alle, die die faszinierende Unterwasserwelt der Karibik erkunden möchten. Abends geht es zum legendären Willy T’s, einem schwimmenden Restaurant auf einem 30 Meter langen Schoner, wo karibische Spezialitäten und Cocktails serviert werden.',
+            text: 'Die Küsten von Norman Island sind geprägt von mystischen Höhlen und natürlichen Schwimmbecken. Die berühmten Felsnadeln „The Indians“ bei Pelican Island sind ein Muss für alle, die die faszinierende Unterwasserwelt der Karibik erkunden möchten. Abends geht es zum legendären Willy T’s, einem schwimmenden Restaurant auf einem 30 Meter langen Schoner, wo karibische Spezialitäten und Cocktails serviert werden.',
           },
           {
             name: 'Spanish Town – Das Tor zu Virgin Gorda',
@@ -275,7 +275,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Anegada – Die Koralleninsel der BVIs',
-            text: 'Anegada ist die einzige Insel des Archipels mit korallinem Ursprung und begeistert mit einzigartiger Flora und Fauna. Im Anegada Reef Resort werden fangfrische Hummer-Spezialitäten serviert. Ein weiteres Highlight ist die hier ansässige Flamingo-Population, die sich bei einer Inseltour beobachten lässt.',
+            text: 'Anegada ist die einzige Insel des Archipels mit korallinem Ursprung und begeistert mit einzigartiger Flora und Fauna. Im Anegada Reef Hotel werden fangfrische Hummer-Spezialitäten serviert. Ein weiteres Highlight ist die hier ansässige Flamingo-Population, die sich bei einer Inseltour beobachten lässt.',
           },
           {
             name: 'Cane Garden Bay – Ursprüngliches Karibik-Flair auf Tortola',
@@ -330,12 +330,12 @@ export const packages: Package[] = [
         ],
         zusatz: [
           { name: 'Spritpauschale', price: '50', details: ['inkludiert den Spritverbrauch'] },
-          { name: 'Comfort-Package', price: '80', details: ['Beibootmotor', 'WLAN an Bord', 'Bettwäsche', 'Endreinigung'] },
+          { name: 'Comfort-Package', price: '150', details: ['Beibootmotor', 'WLAN an Bord', 'Bettwäsche', 'Endreinigung'] },
         ],
         premium: [
-          { name: 'Premium-Yacht-Upgrade', price: '299', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
+          { name: 'Premium-Yacht-Upgrade', price: '450', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
           { name: 'Bord-Service', price: '499', details: ['inkl. Frühstück und Mittagssnack'] },
-          { name: 'Einzelkabine', price: '400', details: ['Einzelbelegung'] },
+          { name: 'Einzelkabine', price: '500', details: ['Einzelbelegung'] },
           { name: 'Katamaran-Upgrade', price: '500', details: ['Upgrade zu einem Katamaran - auf Anfrage'] },
         ],
       },
@@ -350,12 +350,12 @@ export const packages: Package[] = [
         ],
         zusatz: [
           { name: 'Spritpauschale', price: '60', details: ['inkludiert den Spritverbrauch'] },
-          { name: 'Comfort-Package', price: '80', details: ['Beibootmotor', 'WLAN an Bord', 'Bettwäsche', 'Endreinigung'] },
+          { name: 'Comfort-Package', price: '300', details: ['Beibootmotor', 'WLAN an Bord', 'Bettwäsche', 'Endreinigung'] },
         ],
         premium: [
-          { name: 'Premium-Yacht-Upgrade', price: '399', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
+          { name: 'Premium-Yacht-Upgrade', price: '900', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
           { name: 'Bord-Service', price: '699', details: ['inkl. Frühstück und Mittagssnack'] },
-          { name: 'Einzelkabine', price: '800', details: ['Einzelbelegung'] },
+          { name: 'Einzelkabine', price: '1000', details: ['Einzelbelegung'] },
           { name: 'Katamaran-Upgrade', price: '900', details: ['Upgrade zum Katamaran - auf Anfrage'] },
         ],
       },
@@ -370,7 +370,7 @@ export const packages: Package[] = [
       { src: '/images/destinationen/karibik-bvi/bvi-anegada-hummer.webp', alt: 'Hummer vom Grill auf Anegada' },
       { src: '/images/packages/Karibik-BVI/gallery/relaxing-auf-sandy-cay-bei-yacht-urlaub (2).jpg', alt: 'Beiboot und Palme am Strand von Sandy Cay' },
       { src: '/images/packages/Karibik-BVI/gallery/Willie Ts.webp', alt: 'Das schwimmende Restaurant Willy T’s vor Norman Island' },
-      { src: '/images/packages/Karibik-BVI/gallery/DSC_1149_279.webp', alt: 'Livemusik in der Willy T’s Bar' },
+      { src: '/images/packages/Karibik-BVI/gallery/DSC_1149_279.webp', alt: 'Livemusik in einer Piratenbar' },
       { src: '/images/destinationen/karibik-bvi/own-peter-sunset-s.webp', alt: 'Abendstimmung in einer Bucht von Peter Island' },
     ],
   },
@@ -398,11 +398,11 @@ export const packages: Package[] = [
       'Start immer ab Samstag, in der Nebensaison auch ab Mittwoch möglich',
     ],
     route:
-      'In der Ägäis:\nRoute A1 (für Fortgeschrittene): Lavrion – Kea – Kythnos – Syros – Serifos – Sifnos (als Option bzw. bei 14 Tage: Mykonos/Paros/Naxos/Milos)\nRoute A2 (für Einsteiger): Athen – Egina – Poros – Hydra – Dokos – Spetses (– Porto Cheli)\nRoute B: Kos – Kalimnos – Leros – Lipsi – Patmos oder Rhodos – Symi – Tilos – Nisiros\n\nIm ionischen Meer:\nRoute C: Lefkas – Lakka – Parga – Ithaka – Kefalonia – Zakynthos (bei Wunsch Option ab Corfu – Gaios (Paxos) – Plataria – Syvota od. 14 Tage)',
+      'In der Ägäis:\nRoute A1 (für Fortgeschrittene): Lavrion – Kea – Kythnos – Syros – Serifos – Sifnos (als Option bzw. bei 14 Tage: Mykonos/Paros/Naxos/Milos)\nRoute A2 (für Einsteiger): Athen – Ägina – Poros – Hydra – Dokos – Spetses (– Porto Cheli)\nRoute B: Kos – Kalymnos – Leros – Lipsi – Patmos oder Rhodos – Symi – Tilos – Nisyros\n\nIm ionischen Meer:\nRoute C: Lefkas – Lakka – Parga – Ithaka – Kefalonia – Zakynthos (bei Wunsch Option ab Korfu – Gaios (Paxos) – Plataria – Syvota oder 14 Tage)',
     routeMaps: [
-      { src: '/images/packages/Griechenland/Griechenland_Route_A_v3.4_mit_Legende.png', caption: 'Route A (Kykladen / Saronischer Golf)' },
-      { src: '/images/packages/Griechenland/Griechenland_Route_B_v3.3_mit_Legende.png', caption: 'Route B (Dodekanes)' },
-      { src: '/images/packages/Griechenland/Griechenland_RouteC_v1.3_mit Legende.png', caption: 'Route C (Ionisches Meer)' },
+      { src: '/images/packages/Griechenland/griechenland-route-a-de-v4.webp', caption: 'Route A (Kykladen / Saronischer Golf)' },
+      { src: '/images/packages/Griechenland/griechenland-route-b-de-v4.webp', caption: 'Route B (Dodekanes)' },
+      { src: '/images/packages/Griechenland/griechenland-route-c-de-v2.webp', caption: 'Route C (Ionisches Meer)' },
     ],
     detailSections: [
       {
@@ -417,7 +417,7 @@ export const packages: Package[] = [
           'Die Route A führt dich in die Kykladen, vorbei an typisch griechischen Inseln, auf denen sonst vor allem Einheimische Urlaub machen. Lass dich von der Landschaft der Ägäis faszinieren und entdecke die griechische Leichtigkeit. Wir bringen dich zu entlegenen Buchten, einsamen Sandstränden und typisch ursprünglichen Tavernen, wo du noch mit dem Wirt persönlich bei einem Glas Wein Geschichten austauschen kannst.',
         stops: [
           {
-            name: 'Athen',
+            name: 'Anreise über Athen',
             text: 'In der griechischen Hauptstadt stehen die Erbgüter vergangener Tage im Vordergrund. Zu bestaunen gibt es hier die berühmte Akropolis, den Syntagma-Platz, die alte Universität, die Akademie und die Nationalbibliothek. Besucht man das Olympiastadion, gibt es die praktische Möglichkeit in das nicht weit entfernte Einkaufszentrum zu gehen, in die große Mall Athens. Die Stadt der Götter bietet außerdem den idealen Einstieg in das typisch griechische Nachtleben mit belebten Restaurants, einladenden Bars und gemütlichen Musiktavernen.',
           },
           {
@@ -426,31 +426,39 @@ export const packages: Package[] = [
           },
           {
             name: 'Kea',
-            text: 'Die erste Station des Inselhoppings führt uns nach Kea. Vor der Küste dieser Insel liegt das Wrack des Schwesternschiffs der berühmten Titanic – die Britannic. Sie wurde während des Ersten Weltkrieges hier versenkt und kann unter Wasser bestaunt werden. Auf Kea findet man etwas Ruhe, da hier der Tourismus weniger fortgeschritten ist. Nichts desto trotz kann man einigen Wassersportarten nachgehen, und auch für Fischer ist Kea einen Stop wert.',
+            text: 'Die erste Station des Inselhoppings führt uns nach Kea. In rund 120 m Tiefe liegt vor der Insel das Wrack der Britannic, des Schwesterschiffs der berühmten Titanic. Sie sank hier im Ersten Weltkrieg. Auf Kea findest du etwas Ruhe, da der Tourismus weniger fortgeschritten ist. Nichtsdestotrotz kannst du einigen Wassersportarten nachgehen, und auch zum Fischen ist Kea einen Stopp wert.',
+          },
+          {
+            name: 'Kythnos',
+            text: 'Kythnos beherbergt zahlreiche Weingärten, heilende Quellen und ruhige, aber moderne Dörfer. Es bietet wie gewohnt viel Leben bei Nacht und eine gute Küche. Nicht zu versäumen ist hierbei der Käse aus regionaler Produktion. Untertags laufen wir eine schöne Sandstrandbucht an, am Abend geht es dann in einen geschützten typisch-griechischen Hafen.',
           },
           {
             name: 'Syros',
             text: 'Diese Insel ist eine Perle der griechischen Kultur. Die kleinen Ortschaften haben ihren traditionellen Charakter beibehalten, trotzdem findest du hier alles, von erstklassigen Restaurants bis zur anregenden Abendunterhaltung. Sogar ein Casino kann hier besucht werden. Die zahlreichen Höhlen und naturbelassenen Strände laden zum Erkunden und Verweilen ein.',
           },
           {
-            name: 'Mykonos',
+            name: 'Serifos',
+            text: 'Über der Hafenbucht Livadi zieht sich die Chora von Serifos mit ihren weißen Häusern den Hang hinauf. Der Aufstieg durch die engen Gassen lohnt sich: Oben liegen dir die Bucht und das Meer zu Füßen.',
+          },
+          {
+            name: 'Sifnos',
+            text: 'Sifnos ist in ganz Griechenland für seine Küche und seine Töpfereien bekannt. Sehenswert sind das alte Dorf Kastro hoch über dem Meer und das Kloster Chrysopigi, das auf einem Felsen direkt am Wasser steht.',
+          },
+          {
+            name: 'Optional: Mykonos',
             text: 'Die Insel Mykonos ist zwar als Partyinsel bekannt, bietet allerdings durchaus ein romantisches wie verträumtes Ambiente. Wie auf einem Postkartenmotiv erstrecken sich weiße, quaderförmige Häuser und malerische Straßen über die kleinen Dörfer. Windmühlen, kleine Kirchen und eine atemberaubende Landschaft bieten unvergleichliche Fotomotive. Wer gerne möchte, kann sich natürlich ins Partyleben stürzen und eine Flasche Sekt oder einen Aperol zum Sonnenuntergang genießen.',
           },
           {
-            name: 'Naxos',
+            name: 'Optional: Paros',
+            text: 'Auf Paros lässt sich die traditionelle, griechische Atmosphäre miterleben. Doch obwohl der Eindruck entsteht, die Zeit sei auf dieser Insel stehen geblieben, ergeben sich auch hier zahlreiche Möglichkeiten einer vielschichtigen Freizeitgestaltung. Neben Radfahren, Kitesurfen und dem Besuch von Wasserparks kann man weite Sandstrände sowie umschlossene Sandbuchten finden.',
+          },
+          {
+            name: 'Optional: Naxos',
             text: 'Ein weißer Strand, uralte Ruinen, Museen und eine wunderschöne Altstadt erwarten dich auf Naxos. Die Insel lädt zu einem ausgiebigen Wanderausflug ein und lässt in Sachen Kultur und Geschichte nichts aus. Ein historisches Burgenviertel, welches von der Eroberung durch die Venezianer zeugt, sowie ein gewaltiges Portal eines nicht fertig gestellten Tempels sind nur zwei von vielen Sehenswürdigkeiten, die du auf Naxos besichtigen kannst. Wer sich sportlich betätigen will, kann sich ebenso beim Surfen beweisen.',
           },
           {
-            name: 'Paros',
-            text: 'Auf Paros lässt sich die traditionelle, griechische Atmosphäre miterleben. Doch obwohl der Eindruck entsteht, die Zeit sei auf dieser Insel stehen geblieben, ergeben sich auch hier zahlreiche Möglichkeiten einer vielschichtigen Freizeitgestaltung. Neben Radfahren, Kytesurfing und dem Besuch von Wasserparks kann man weite Sandstrände sowie umschlossene Sandbuchten finden.',
-          },
-          {
-            name: 'Milos',
-            text: 'Durch vergangene vulkanische Begebenheiten haben sich auf Milos unterschiedliche Erscheinungsbilder der Strände ergeben, die nicht abwechslungsreicher sein könnten. Vom Fels- und Kies- bis zum Sandstrand lässt sich hier ein spannender Badetag verbringen. Ademes ist das größere Dorf auf Milos und bietet eine gute Infrastruktur sowie reges Leben bei Tag wie bei Nacht, während man in Pollonia eine ruhigere Atmosphäre vorfindet.',
-          },
-          {
-            name: 'Kythnos',
-            text: 'Kythnos beherbergt zahlreiche Weingärten, heilende Quellen und ruhige, aber moderne Dörfer. Es bietet wie gewohnt viel Leben bei Nacht und eine gute Küche. Nicht zu versäumen ist hierbei der Käse aus regionaler Produktion. Untertags laufen wir eine schöne Sandstrandbucht an, am Abend geht es dann in einen geschützten typisch-griechischen Hafen.',
+            name: 'Optional: Milos',
+            text: 'Durch vergangene vulkanische Begebenheiten haben sich auf Milos unterschiedliche Erscheinungsbilder der Strände ergeben, die nicht abwechslungsreicher sein könnten. Vom Fels- und Kies- bis zum Sandstrand lässt sich hier ein spannender Badetag verbringen. Adamas ist das größere Dorf auf Milos und bietet eine gute Infrastruktur sowie reges Leben bei Tag wie bei Nacht, während man in Pollonia eine ruhigere Atmosphäre vorfindet.',
           },
         ],
       },
@@ -488,9 +496,9 @@ export const packages: Package[] = [
         ],
       },
       {
-        heading: 'Details zur Route B ab Kos od. Rhodos',
+        heading: 'Details zur Route B ab Kos oder Rhodos',
         intro:
-          'Die Route im Dodekanes bietet perfektes Inselhopping und dabei die Küche und Lokalitäten der Griechen kennenlernen. Als Startpunkt zählt Kos, wo wir sowohl Richtung den Norden als auch gen Süden unsere Tour starten können - wetterabhängig. Weit weg vom Massentourismus entdeckst du diese traumhaften Inseln.',
+          'Die Route im Dodekanes ist perfekt zum Inselhüpfen, und nebenbei lernst du die griechische Küche und die Tavernen kennen. Von Kos aus segeln wir je nach Wetter nach Norden oder Süden. Weit weg vom Massentourismus entdeckst du diese traumhaften Inseln.',
         stops: [
           {
             name: 'Kos',
@@ -498,7 +506,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Rhodos',
-            text: 'Weiß strahlende Hauser, türkisblaues Meer und malerische Küsten – die griechische Insel Rhodos ist für viele der Inbegriff eines Urlaubsparadieses. Hier warten nicht nur traumhafte Strände auf dich, sondern auch kulturelle Vielfalt und Gastfreundlichkeit. Wer den Spuren der Zeit nachgehen möchte, kann hier antike Ruinen und Bauwerke aus der Zeit der Besatzung durch die Ritter des Johanniterordens während der Kreuzzüge bewundern. In der Altstadt Rhodos finden sich darüber hinaus die mittelalterliche Ritterstraße sowie der festungsartige Großmeisterpalast. Bekannt unter dem Namen „Sonneninsel“ der Ägäis, darfst du hier fast ganzjährig mit strahlendem Sonnenschein und sommerlichen Temperaturen rechnen. Als größte der griechischen Dodekanes-Inseln bietet sie gleichermaßen für Erholungssuchende, Abenteurer oder aber auch Genießer genau das Richtige.',
+            text: 'Weiß strahlende Häuser, türkisblaues Meer und malerische Küsten – die griechische Insel Rhodos ist für viele der Inbegriff eines Urlaubsparadieses. Hier warten nicht nur traumhafte Strände auf dich, sondern auch kulturelle Vielfalt und Gastfreundlichkeit. Wer den Spuren der Zeit nachgehen möchte, kann hier antike Ruinen und Bauwerke aus der Zeit der Besatzung durch die Ritter des Johanniterordens während der Kreuzzüge bewundern. In der Altstadt von Rhodos finden sich darüber hinaus die mittelalterliche Ritterstraße sowie der festungsartige Großmeisterpalast. Bekannt unter dem Namen „Sonneninsel“ der Ägäis, darfst du hier fast ganzjährig mit strahlendem Sonnenschein und sommerlichen Temperaturen rechnen. Als größte der griechischen Dodekanes-Inseln bietet sie gleichermaßen für Erholungssuchende, Abenteurer oder aber auch Genießer genau das Richtige.',
           },
           {
             name: 'Symi',
@@ -506,7 +514,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Tilos',
-            text: 'Die kleine und romantische Insel Tilos bezaubert nicht nur die Besucher, sondern wird als eine Quelle der Inspiration für Poeten und Maler bezeichnet. Unberührte Natur, Hügel und Täler mit sprudelnden Quellen sowie seltene Vogelarten und ein lebhaftes Meeresleben machen die Insel zu einen Naturpark, der durch internationale Verträge geschützt wird. Ebenso befinden sich hier einmalige kulturelle Schätze, darunter byzantinische Monumente, mittelalterliche Befestigungen, Höhlen und Kirchen. Genieß hier einen Moment der Stille und vergiss deine Sorgen.',
+            text: 'Die kleine und romantische Insel Tilos bezaubert nicht nur die Besucher, sondern wird als eine Quelle der Inspiration für Poeten und Maler bezeichnet. Unberührte Natur, Hügel und Täler mit sprudelnden Quellen sowie seltene Vogelarten und ein lebhaftes Meeresleben machen die Insel zu einem Naturpark, der durch internationale Verträge geschützt wird. Ebenso befinden sich hier einmalige kulturelle Schätze, darunter byzantinische Monumente, mittelalterliche Befestigungen, Höhlen und Kirchen. Genieß hier einen Moment der Stille und vergiss deine Sorgen.',
           },
           {
             name: 'Mandraki',
@@ -518,7 +526,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Leros',
-            text: 'Leros – auch genannt die Insel der Artemis – ist ein kleines Paradies, in dem sich insbesondere Naturliebhaber wohlfühlen werden. Unberührte Orte, bedeckt von Kiefern, Eukalyptusbäumen, Eichen und Olivenhainen machen die Insel zu einer grünen Oase für Erholungssuchende. Ein eindrucksvolles Highlight der Insel ist die von den Johannitern erbaute imposante Festung aus dem 14.Jahrhundert.',
+            text: 'Leros – auch genannt die Insel der Artemis – ist ein kleines Paradies, in dem sich insbesondere Naturliebhaber wohlfühlen werden. Unberührte Orte, bedeckt von Kiefern, Eukalyptusbäumen, Eichen und Olivenhainen machen die Insel zu einer grünen Oase für Erholungssuchende. Ein eindrucksvolles Highlight der Insel ist die von den Johannitern erbaute imposante Festung aus dem 14. Jahrhundert.',
           },
           {
             name: 'Lipsi',
@@ -526,12 +534,12 @@ export const packages: Package[] = [
           },
           {
             name: 'Patmos',
-            text: 'Obwohl Patmos eine sehr kleine Insel der Inselgruppe Dodekanes ist, ist sie dennoch eine der bedeutendsten der Ägäis. Auf ihr ist eines der wichtigsten Klöster der griechisch-orthodoxen Kirchen beheimatet und dient daher als Ziel für viele Pilgerreisende. Der Ort gilt als Schöpfungsort der Offenbarung des Johannes. Durch die hügelige Struktur der Insel können zudem einige traumhafte Aussichtspunkte besucht werden. Die zerklüftete Küste bietet darüber hinaus eine Vielzahl von kleinen Buchten, in denen man ankern kann, um die Umgebung zu erforschen.',
+            text: 'Obwohl Patmos eine sehr kleine Insel der Inselgruppe Dodekanes ist, ist sie dennoch eine der bedeutendsten der Ägäis. Auf ihr ist eines der wichtigsten Klöster der griechisch-orthodoxen Kirche beheimatet, deshalb ist die Insel Ziel für viele Pilgerreisende. Der Ort gilt als Schöpfungsort der Offenbarung des Johannes. Durch die hügelige Struktur der Insel können zudem einige traumhafte Aussichtspunkte besucht werden. Die zerklüftete Küste bietet darüber hinaus eine Vielzahl von kleinen Buchten, in denen man ankern kann, um die Umgebung zu erforschen.',
           },
         ],
       },
       {
-        heading: 'Details zur Route C ab Corfu od. Lefkas',
+        heading: 'Details zur Route C ab Korfu oder Lefkas',
         intro:
           'Während die Routen A1 und B in der Ägäis eher nicht der erste Törn sein sollten, findet man im ionischen Meer gemäßigte Bedingungen vor. Wie Route A2 eignet sich Route C gut für Einsteiger und für einen ruhigeren Bade- und Erholungsurlaub.',
         stops: [
@@ -541,11 +549,11 @@ export const packages: Package[] = [
           },
           {
             name: 'Gaios (Paxos)',
-            text: 'Gaios ist der Hauptort der Insel Paxos und gleichzeitig das Zentrum der Kunst und Kultur von Paxos. Die griechische Insel ist eine der wenigen, die nicht von den Türken besetzt war. Das malerische Städtchen liegt in einer Bucht mit zwei vorgelagerten Inseln. Es bietet einen angenehmen Plateia (Stadtplatz), enge Gassen und ist insbesondere für Tagesausflüge bei Touristen beliebt.',
+            text: 'Gaios ist der Hauptort der Insel Paxos und gleichzeitig das Zentrum der Kunst und Kultur von Paxos. Die griechische Insel ist eine der wenigen, die nicht von den Türken besetzt war. Das malerische Städtchen liegt in einer Bucht mit zwei vorgelagerten Inseln. Es bietet eine angenehme Platia (Stadtplatz), enge Gassen und ist insbesondere für Tagesausflüge bei Touristen beliebt.',
           },
           {
             name: 'Lakka (Paxos)',
-            text: 'Lakka ist das Pendant zu Gaios auf Paxos. Hier wird in der seichten Bucht geankert und geschnorchelt, manche üben sich auch im Fischen. Das traditionelle Fischerdorf ist weitgehend Autofrei, bietet herrliche Tavernen, ebenso wie gute Einkaufsmöglichkeiten. Nicht umsonst ist hier eine der beliebtesten Buchten im ionischen Meer.',
+            text: 'Lakka ist das Pendant zu Gaios auf Paxos. Hier wird in der seichten Bucht geankert und geschnorchelt, manche üben sich auch im Fischen. Das traditionelle Fischerdorf ist weitgehend autofrei, bietet herrliche Tavernen, ebenso wie gute Einkaufsmöglichkeiten. Nicht umsonst ist hier eine der beliebtesten Buchten im ionischen Meer.',
           },
           {
             name: 'Lefkas',
@@ -557,11 +565,15 @@ export const packages: Package[] = [
           },
           {
             name: 'Ithaka',
-            text: 'Obwohl die Insel Ithaka mit seinen 3000 Einwohnern eine der kleinsten im ionischen Meer vor der Westküste Griechenlands ist, ist sie dennoch wohl eine der berühmtesten. Die rund 2800 Jahre alten Werke „Ilias“ und „Odyssee“ von Homer haben diesen grünen Ort zum literarischen Denkmal gemacht. Wandle auch du auf den Spuren von Odysseus, entdecke die sagenumwobene Arethusa-Quelle oder erforsche die Nymphen-Grotte. Mach Halt auf der Platia von Stavros und knips ein Foto vor dem berühmten Odysseus-Denkmal. Abends laden dich die entzückenden Strandtavernen bei einem gemütlichen Miteinander zum Ausruhen ein.',
+            text: 'Obwohl die Insel Ithaka mit ihren 3000 Einwohnern eine der kleinsten im ionischen Meer vor der Westküste Griechenlands ist, ist sie dennoch wohl eine der berühmtesten. Die rund 2800 Jahre alten Werke „Ilias“ und „Odyssee“ von Homer haben diesen grünen Ort zum literarischen Denkmal gemacht. Wandle auch du auf den Spuren von Odysseus, entdecke die sagenumwobene Arethusa-Quelle oder erforsche die Nymphen-Grotte. Mach Halt auf der Platia von Stavros und knips ein Foto vor dem berühmten Odysseus-Denkmal. Abends laden dich die entzückenden Strandtavernen bei einem gemütlichen Miteinander zum Ausruhen ein.',
+          },
+          {
+            name: 'Kefalonia',
+            text: 'Kefalonia ist die größte der Ionischen Inseln. Im Norden liegt Fiskardo, ein kleiner Hafen mit bunten venezianischen Häusern, die das Erdbeben von 1953 überstanden haben. Yachten liegen hier direkt vor den Tavernen.',
           },
           {
             name: 'Navagio-Bucht auf Zakynthos',
-            text: 'Ein ganz besonderes Highlight für jedes Auge ist die Navagio-Bucht auf Zakynthos — oft als schönster Strand Griechenlands bezeichnet, hält sie, was sie verspricht! Wie aus einem paradiesischen Postkartenmotiv herausgeschnitten, versteckt sich dieser Ort zwischen hohen Felswänden und gibt dem Erscheinungsbild hierdurch ein noch spektakuläreres Aussehen. Der Strand an sich besteht aus abertausenden Steinchen und ist nur von dem ihn umgebenen türkisblauem Meer zugänglich. Ebenso steht mitten am Strand ein großes hölzernes Wrack, welches wie aus einem Piratenfilm die eigene Fantasie anregt. Komm dem Geheimnis des Wracks auf die Spur und werde selbst zum Abenteurer!',
+            text: 'Ein ganz besonderes Highlight ist die Navagio-Bucht auf Zakynthos, oft als schönster Strand Griechenlands bezeichnet. Der helle Kiesstrand liegt versteckt zwischen hohen Felswänden, davor leuchtet das türkisblaue Meer. Mitten am Strand liegt das rostige Wrack des Frachters Panagiotis. Der Strand war zuletzt wegen Steinschlaggefahr gesperrt, wir sehen die Bucht deshalb vom Wasser aus mit Abstand.',
           },
         ],
       },
@@ -576,7 +588,7 @@ export const packages: Package[] = [
         'Alle unsere griechischen Startmarinas sind mit dem Flugzeug durch nahegelegene Flughäfen sehr leicht zu erreichen.',
         'Route A: Flughafen Athen (ATH)',
         'Route B: Flughäfen Kos (KGS) oder Rhodos (RHO)',
-        'Route C: Flughäfen Corfu (CFU) oder Preveza (PVK)',
+        'Route C: Flughäfen Korfu (CFU) oder Preveza (PVK)',
         'Mit unseren Partnern vor Ort organisieren wir gerne auch einen Transfer direkt zu deiner Yacht.',
       ],
     },
@@ -649,7 +661,7 @@ export const packages: Package[] = [
     ],
     route:
       "Startmarina St. George's / St.Vincent - Carriacou - Union Island - Mayreau - Bequia - St. Vincent - Mustique - Tobago Cays - Petite St. Vincent - St. George's / St. Vincent",
-    routeMaps: [{ src: '/images/packages/Karibik-Grenadinen/Grenadinen_Route_v1.3_mit Legende.png', caption: 'Grenadinen-Route' }],
+    routeMaps: [{ src: '/images/packages/Karibik-Grenadinen/grenadinen-karte-de-v2.webp', caption: 'Grenadinen-Route' }],
     detailSections: [
       {
         heading: 'Details zu deiner Route',
@@ -662,11 +674,11 @@ export const packages: Package[] = [
           },
           {
             name: 'Blue Lagoon (St. Vincent)',
-            text: 'An der Südseite von St. Vincent befindet sich die Blue Lagoon. Die nette Marina bietet den idealen Ausgangspunkt für unseren Törn. Die einzigartigen schwarzen Sandstrände und die unglaubliche Vegetation lockte vor Jahren sogar Hollywood an. Auf St. Vincent wurden einige Szenen für Fluch der Karibik ☠️ gedreht und wir kennen sogar den einzigen Einheimischen der Insel, der bei Fluch der Karibik mitspielen durfte. Ein absolutes Highlight ist die Vulkantour auf den Soufriere mit unserem Guide. Alleine die Fahrt nach Norden ist schon ein Abenteuer für sich. Die Wanderung auf den Vulkan führt anfangs durch den Dschungel und dann weiter über Lavagestein bis zum großen Krater des Vulkans. Nach dem großen Abenteuer und 3h Wanderung haben wir uns etwas zu Essen verdient und dann geht es ab zum Strand.',
+            text: 'An der Südseite von St. Vincent befindet sich die Blue Lagoon. Die nette Marina bietet den idealen Ausgangspunkt für unseren Törn. Die einzigartigen schwarzen Sandstrände und die unglaubliche Vegetation lockten vor Jahren sogar Hollywood an. Auf St. Vincent wurden einige Szenen für Fluch der Karibik ☠️ gedreht und wir kennen sogar den einzigen Einheimischen der Insel, der bei Fluch der Karibik mitspielen durfte. Ein absolutes Highlight ist die Vulkantour auf den Soufriere mit unserem Guide. Alleine die Fahrt nach Norden ist schon ein Abenteuer für sich. Die Wanderung auf den Vulkan führt anfangs durch den Dschungel und dann weiter über Lavagestein bis zum großen Krater des Vulkans. Nach dem großen Abenteuer und 3h Wanderung haben wir uns etwas zu essen verdient und dann geht es ab zum Strand.',
           },
           {
             name: 'Tyrrel Bay (Carriacou)',
-            text: 'Auf der Insel Carriacou ist auf der Westseite die vom Passatwind gut geschützte Tyrrel Bay, wo wir erstmals ausklarieren (abmelden von Hoheitsgebiet Grenada). Die Bucht bietet den typischen karibischen Charme mit kleinen Bars und netten Restaurants.',
+            text: 'Auf der Insel Carriacou ist auf der Westseite die vom Passatwind gut geschützte Tyrrel Bay, wo wir erstmals ausklarieren (uns aus dem Hoheitsgebiet Grenadas abmelden). Die Bucht bietet den typischen karibischen Charme mit kleinen Bars und netten Restaurants.',
           },
           {
             name: 'Sandy Island',
@@ -674,15 +686,15 @@ export const packages: Package[] = [
           },
           {
             name: 'Clifton (Union Island)',
-            text: 'Die kleine Stadt auf der Südwestseite von Union Island bietet eine der wenigen Marinas auf der Tour. Hier müssen wir wieder einklarieren, denn wir sind jetzt im Staatsgebiet von „St. Vincent and the Grenadines“. Pünktlich um 17:00 Uhr beginnt die Happy Hour im Anchorage Yacht Club, wo standesgemäß Rumpunsch serviert wird. Auch hier bekommt man sofort die Freundlichkeit und den Spirit der einheimischen Bevölkerung zu spüren. Die typisch karibische Steel Drum Band bei Lambi gehört genauso dazu, wie frischer Fisch vom Grill.',
+            text: 'Die kleine Stadt auf der Südostseite von Union Island bietet eine der wenigen Marinas auf der Tour. Hier müssen wir wieder einklarieren, denn wir sind jetzt im Staatsgebiet von „St. Vincent and the Grenadines“. Pünktlich um 17:00 Uhr beginnt die Happy Hour im Anchorage Yacht Club, wo standesgemäß Rumpunsch serviert wird. Auch hier bekommt man sofort die Freundlichkeit und den Spirit der einheimischen Bevölkerung zu spüren. Die typisch karibische Steel Drum Band bei Lambi gehört genauso dazu, wie frischer Fisch vom Grill.',
           },
           {
             name: 'Salt Whistle Bay (Mayreau)',
-            text: 'Die Bucht ist wohl einer der schönsten Plätze der Tour – weißer Sandstrand, Palmen – und über den schmalen Sandstrand sieht man Richtung Tobago Cays. Hier bietet sich die erste gute Möglichkeit ein Lobster Dinner zu genießen und danach gehts zum Feiern in die "last bar before jungle".',
+            text: 'Die Bucht ist wohl einer der schönsten Plätze der Tour – weißer Sandstrand, Palmen – und über den schmalen Sandstrand sieht man Richtung Tobago Cays. Hier bietet sich die erste gute Möglichkeit ein Lobster Dinner zu genießen und danach geht’s zum Feiern in die "last bar before jungle".',
           },
           {
             name: 'Admiralty Bay (Bequia)',
-            text: "Vor Port Elizabeth, wird geankert, danach gehts mit dem Dinghy zum Steg um die Stadt zu erkunden und Vorräte aufzufüllen. Einst nutzte auch Edward Teach, besser bekannt als 'Blackbeard ☠️', diesen Hafen als strategischen Stützpunkt und zum Aufrüsten seiner zuvor gekaperten La Concorde. Am Abend wird gemütlich in der Hängematte am Vordeck relaxed oder an Land ein Cocktail geschlürft und die karibische Abendstimmung eingefangen.",
+            text: "Vor Port Elizabeth wird geankert, danach geht’s mit dem Dinghy zum Steg um die Stadt zu erkunden und Vorräte aufzufüllen. Einst nutzte auch Edward Teach, besser bekannt als 'Blackbeard ☠️', diesen Hafen als strategischen Stützpunkt und zum Aufrüsten seiner zuvor gekaperten La Concorde. Am Abend wird gemütlich in der Hängematte am Vordeck relaxed oder an Land ein Cocktail geschlürft und die karibische Abendstimmung eingefangen.",
           },
           {
             name: 'Byahaut Point (St. Vincent)',
@@ -690,11 +702,11 @@ export const packages: Package[] = [
           },
           {
             name: 'Mustique',
-            text: 'Ein Abstecher nach Mustique sollte man auf alle Fälle machen. Mustique ist eine private Insel für die High Society. Jeder, der es sich leisten kann, kauft sich hier ein Haus. Wir legen uns einfach an eine Boje, genießen den Strand, und am Abend gibts dann Sundowner im Restaurant mit Blick auf unsere Yacht und das Meer.',
+            text: 'Einen Abstecher nach Mustique sollte man auf alle Fälle machen. Mustique ist eine private Insel für die High Society. Jeder, der es sich leisten kann, kauft sich hier ein Haus. Wir legen uns einfach an eine Boje, genießen den Strand, und am Abend gibt’s dann Sundowner im Restaurant mit Blick auf unsere Yacht und das Meer.',
           },
           {
-            name: 'Petite Tabac',
-            text: 'Why is the rum gone? Auf Petite Tabac wurden Elizabeth und Captain Jack Sparrow ☠️ im Film Fluch der Karibik ausgesetzt. Alleine deswegen muss man einmal auf Petite Tabac gewesen sein.',
+            name: 'Petit Tabac',
+            text: 'Why is the rum gone? Auf Petit Tabac wurden Elizabeth und Captain Jack Sparrow ☠️ im Film Fluch der Karibik ausgesetzt. Alleine deswegen muss man einmal auf Petit Tabac gewesen sein.',
           },
           {
             name: 'Tobago Cays',
@@ -702,7 +714,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Palm Island',
-            text: 'Der wohl weißeste Sand der ganzen Karibik ist auf der kleinen Insel Palm Island zu finden. Ein kurzer Stopp lohnt sich alle mal.',
+            text: 'Der wohl weißeste Sand der ganzen Karibik ist auf der kleinen Insel Palm Island zu finden. Ein kurzer Stopp lohnt sich allemal.',
           },
           {
             name: 'Petite St. Vincent',
@@ -710,7 +722,7 @@ export const packages: Package[] = [
           },
           {
             name: "St. George's (Grenada)",
-            text: 'Und wieder zurück nach Grenada. Vielleicht hat man bei der Heimfahrt noch Glück und erwischt einen Schwarm Barakudas. Unser Rekord liegt bei 7 gefangenen Fischen: 5 Barakudas, 1 Mahi-Mahi und 1 Thunfisch.',
+            text: 'Und wieder zurück nach Grenada. Vielleicht hat man bei der Heimfahrt noch Glück und erwischt einen Schwarm Barrakudas. Unser Rekord liegt bei 7 gefangenen Fischen: 5 Barrakudas, 1 Mahi-Mahi und 1 Thunfisch.',
           },
         ],
       },
@@ -726,7 +738,8 @@ export const packages: Package[] = [
       ],
     },
     einreise: [
-      'Du brauchst einen gültigen Reisepass.',
+      'Dein Reisepass muss noch mindestens 6 Monate über das Ende der Reise hinaus gültig sein.',
+      'Für Grenada füllst du ab 72 Stunden vor der Ankunft das Online-Einreiseformular aus.',
       'Bezahlt wird in Grenada und auf St. Vincent mit dem Ostkaribischen Dollar (1 EC$ entspricht etwa 0,33 €).',
     ],
     hints: [
@@ -748,12 +761,12 @@ export const packages: Package[] = [
         ],
         zusatz: [
           { name: 'Spritpauschale', price: '60', details: ['inkludiert den Spritverbrauch'] },
-          { name: 'Comfort-Package', price: '50', details: ['Beibootmotor', 'WLAN an Bord', 'Bettwäsche', 'Endreinigung'] },
+          { name: 'Comfort-Package', price: '60', details: ['Beibootmotor', 'WLAN an Bord', 'Bettwäsche', 'Endreinigung'] },
         ],
         premium: [
-          { name: 'Premium-Yacht-Upgrade', price: '299', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
+          { name: 'Premium-Yacht-Upgrade', price: '450', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
           { name: 'Bord-Service', price: '390', details: ['inkl. Frühstück und Mittagssnack'] },
-          { name: 'Einzelkabine', price: '400', details: ['Einzelbelegung'] },
+          { name: 'Einzelkabine', price: '500', details: ['Einzelbelegung'] },
         ],
       },
       {
@@ -766,12 +779,12 @@ export const packages: Package[] = [
         ],
         zusatz: [
           { name: 'Spritpauschale', price: '60', details: ['inkludiert den Spritverbrauch'] },
-          { name: 'Comfort-Package', price: '100', details: ['Beibootmotor', 'WLAN an Bord', 'Bettwäsche', 'Endreinigung'] },
+          { name: 'Comfort-Package', price: '120', details: ['Beibootmotor', 'WLAN an Bord', 'Bettwäsche', 'Endreinigung'] },
         ],
         premium: [
-          { name: 'Premium-Yacht-Upgrade', price: '598', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
+          { name: 'Premium-Yacht-Upgrade', price: '900', details: ['Neuwertige Yacht garantiert (max. 3 Jahre)'] },
           { name: 'Bord-Service', price: '780', details: ['inkl. Frühstück und Mittagssnack'] },
-          { name: 'Einzelkabine', price: '800', details: ['Einzelbelegung'] },
+          { name: 'Einzelkabine', price: '1000', details: ['Einzelbelegung'] },
         ],
       },
     ],
@@ -815,7 +828,7 @@ export const packages: Package[] = [
     ],
     route:
       'Startmarina Zadar (o. Umgebung) – Murter – Kornaten – Dugi Otok – Žirje / Kaprije – Skradin (Nationalpark Krka) – Zielort Zadar (o. Umgebung)',
-    routeMaps: [{ src: '/images/packages/Kornaten/kornaten-karte-1300.webp', caption: 'Kornaten-Route' }],
+    routeMaps: [{ src: '/images/packages/Kornaten/kornaten-karte-de-v3.webp', caption: 'Kornaten-Route' }],
     detailSections: [
       {
         heading: 'Details zu deiner Route',
@@ -824,7 +837,7 @@ export const packages: Package[] = [
         stops: [
           {
             name: 'Zadar',
-            text: 'Die Universitätsstadt Zadar ist der Ausgangspunkt für die Kornaten-Route. Bevor es in die Natur geht, lohnt sich ein Rundgang durch Zadars geschichtsträchtige Altstadt. Berühmte Sehenswürdigkeiten sind die Kirche Sveti Donat aus dem 9. Jahrhundert, sowie die romanische Basilika Sveti Stošija. Ein besonderes Highlight ist die Meeresorgel am Hafen, die unverwechselbare Klangbilder verbreitet.',
+            text: 'Die Universitätsstadt Zadar ist der Ausgangspunkt für die Kornaten-Route. Bevor es in die Natur geht, lohnt sich ein Rundgang durch Zadars geschichtsträchtige Altstadt. Berühmte Sehenswürdigkeiten sind die Kirche Sveti Donat aus dem 9. Jahrhundert, sowie die romanische Basilika Sveta Stošija. Ein besonderes Highlight ist die Meeresorgel am Hafen, die unverwechselbare Klangbilder verbreitet.',
           },
           {
             name: 'Murter',
@@ -832,19 +845,19 @@ export const packages: Package[] = [
           },
           {
             name: 'Dugi Otok',
-            text: 'Dugi Otok heißt zu deutsch "lange Insel" und ist auch eine der größten Inseln in der direkten Umgebung. Die Westküste ist geprägt von einer spektakulären Steilküste, die sowohl von der Yacht aus, als auch von Landseite bewundert werden kann. Der inoffizielle Hauptort im Ostteil der Insel ist Sali, welcher einen geschützten Hafen und einige Restaurants am Hafenkai bietet. Auch das Nachtleben kommt mit der allseits beliebten Bar "Maritimo" in Sali nicht zu kurz. Hier treffen sich die Einheimischen genauso gerne, wie unsere Gäste, die hierher immer wieder gerne kommen.\nIm Süden der Insel befindet sich der Nationalpark Telašćica mit dem Salzsee "Mir". Der gesamte Park ist eine riesige Erholungsoase, vorallem in den Abendstunden, wenn die Tagesgäste vom Festland schon wieder verschwunden sind. Der schönste Sandstrand der Route befindet sich ebenfalls auf Dugi Otok - im nördlichen Teil der Insel.',
+            text: 'Dugi Otok heißt zu Deutsch "lange Insel" und ist auch eine der größten Inseln in der direkten Umgebung. Die Westküste ist geprägt von einer spektakulären Steilküste, die sowohl von der Yacht aus, als auch von Landseite bewundert werden kann. Der inoffizielle Hauptort im Ostteil der Insel ist Sali, welcher einen geschützten Hafen und einige Restaurants am Hafenkai bietet. Auch das Nachtleben kommt mit der allseits beliebten Bar "Maritimo" in Sali nicht zu kurz. Hier treffen sich die Einheimischen genauso gerne, wie unsere Gäste, die hierher immer wieder gerne kommen.\nIm Süden der Insel befindet sich der Naturpark Telašćica mit dem Salzsee "Mir". Der gesamte Park ist eine riesige Erholungsoase, vor allem in den Abendstunden, wenn die Tagesgäste vom Festland schon wieder verschwunden sind. Der schönste Sandstrand der Route befindet sich ebenfalls auf Dugi Otok - im nördlichen Teil der Insel.',
           },
           {
             name: 'Kornaten',
-            text: 'Eine der Höhepunkte der Route sind die Kornaten und der Nationalpark Kornati. Die Kornaten bestehen aus ca. 150 Inseln und Riffen, zum Nationalpark gehören 90 Inseln inkl. dem streng geschützten Meeresboden in diesem Gebiet. Die Kornaten sind ein Erholungsgebiet der besonderen Art fernab vom Massentourismus, mit wenig bewohnten Inseln, unzähligen Buchten und einer einmaligen Landschaft. In den Kornaten befindet sich auch die Marina Piskera, die neben ausgezeichneten Restaurants eine gute Infrastruktur besitzt.',
+            text: 'Einer der Höhepunkte der Route sind die Kornaten und der Nationalpark Kornati. Die Kornaten bestehen aus ca. 150 Inseln und Riffen, zum Nationalpark gehören 89 Inseln und Riffe samt dem streng geschützten Meeresboden in diesem Gebiet. Die Kornaten sind ein Erholungsgebiet der besonderen Art fernab vom Massentourismus, mit wenig bewohnten Inseln, unzähligen Buchten und einer einmaligen Landschaft. In den Kornaten befindet sich auch die Marina Piskera, die neben ausgezeichneten Restaurants eine gute Infrastruktur besitzt.',
           },
           {
             name: 'Skradin (Nationalpark Krka)',
-            text: 'Skradin befindet sich am Festland und liegt am Süsswasserfluss Krka. Um mit der Yacht nach Skradin zu gelangen, fährt man ab Sibenik flussaufwärts, vorbei an Muschelfarmen und am Prokljan See. Skradin selbst ist ein kleines Städtchen mit einem der schönsten Häfen Kroatiens. Von dort starten regelmäßig Ausflugsboote zum Nationalpark Krka. Im Nationalpark befinden sich die imposanten Krka Wasserfälle, der höchste mit 45m auf 17 Stufen. Die einzigartige Artenvielfalt von Pflanzen und Tieren lässt sich am besten bei einer Wanderung auf einem der zahlreichen beschilderten Wanderpfade entdecken. Sehenswert ist auch das Franziskanerkloster Visovac.',
+            text: 'Skradin befindet sich am Festland und liegt am Süßwasserfluss Krka. Um mit der Yacht nach Skradin zu gelangen, fährt man ab Šibenik flussaufwärts, vorbei an Muschelfarmen und am Prokljan See. Skradin selbst ist ein kleines Städtchen mit einem der schönsten Häfen Kroatiens. Von dort starten regelmäßig Ausflugsboote zum Nationalpark Krka. Im Nationalpark befinden sich die imposanten Krka-Wasserfälle, der bekannteste, der Skradinski buk, fällt über 17 Stufen rund 45 m ab. Die einzigartige Artenvielfalt von Pflanzen und Tieren lässt sich am besten bei einer Wanderung auf einem der zahlreichen beschilderten Wanderpfade entdecken. Sehenswert ist auch das Franziskanerkloster Visovac.',
           },
           {
             name: 'Žirje/Kaprije',
-            text: 'Die Inseln Kaprije und Žirje bieten traumhafte einsame Buchten für Schnorchler und Taucher. Dünn besiedelt bieten sie idyllische Landschaften und eine reiche Unterwasserwelt, die du mit der Tauchstation vor Ort erkunden kannst. Im geschützten Unterwassermuseum bestaunst du dabei antike Amphoren, die auf einem gesunkenen Antikschiff (2. Jhdt. v. Chr.) gefunden wurden.',
+            text: 'Die Inseln Kaprije und Žirje bieten traumhafte einsame Buchten für Schnorchler und Taucher. Dünn besiedelt bieten sie idyllische Landschaften und eine reiche Unterwasserwelt, die du mit der Tauchstation vor Ort erkunden kannst. Im geschützten Unterwassermuseum bestaunst du dabei antike Amphoren, die auf einem gesunkenen antiken Schiff gefunden wurden.',
           },
           {
             name: 'Vodice',
@@ -933,7 +946,7 @@ export const packages: Package[] = [
       'Start immer ab Samstag, in der Nebensaison auch ab Mittwoch möglich',
     ],
     route: 'Pula/Krk – Cres – Lošinj – Ist – Molat – Silba – Rab – Krk/Pula',
-    routeMaps: [{ src: '/images/packages/Istrien/Istrien mit Legende.png', caption: 'Istrien-Route' }],
+    routeMaps: [{ src: '/images/packages/Istrien/istrien-karte-de-v3.webp', caption: 'Istrien-Route' }],
     detailSections: [
       {
         heading: 'Details zu deiner Route',
@@ -942,11 +955,11 @@ export const packages: Package[] = [
         stops: [
           {
             name: 'Pula',
-            text: 'In der größten Stadt Istriens sind zahlreiche römische Sehenswürdigkeiten zu entdecken allen voran das Amphitheater (errichtet 2 v. Chr. bis 14 n. Chr.), welches bereits beim Einlaufen in die Marina zu sehen ist. Schau dir bei einem Stadtrundgang den Augustustempel an und mach eine Pause in einem der umliegenden Cafes oder Restaurants.',
+            text: 'In der größten Stadt Istriens sind zahlreiche römische Sehenswürdigkeiten zu entdecken allen voran das Amphitheater (errichtet 2 v. Chr. bis 14 n. Chr.), welches bereits beim Einlaufen in die Marina zu sehen ist. Schau dir bei einem Stadtrundgang den Augustustempel an und mach eine Pause in einem der umliegenden Cafés oder Restaurants.',
           },
           {
             name: 'Cres',
-            text: 'Die längliche Insel in der Kvarner Bucht und der gleichnamige Hauptort der Insel bieten viele Schätze für Yacht-Urlauber. Der Ort Cres schmiegt sich in eine Bucht auf der westlichen Seite der Insel. Die gotischen Gassen waren einst zur Zeit der Venezianer (16. Jhdt.) von einer Stadtmauer umschlossen. Teile der Mauer sowie die Stadttore sind noch heute gut erhalten. Etwas südlich von Cres befindet sich das idyllische Valun mit seinen malerischen Gassen, seiner Uferpromenade und den kleinen kroatischen Restaurants, auch Konobas genannt.',
+            text: 'Die längliche Insel in der Kvarner Bucht und der gleichnamige Hauptort der Insel bieten viele Schätze für Yacht-Urlauber. Der Ort Cres schmiegt sich in eine Bucht auf der westlichen Seite der Insel. Die gotischen Gassen waren einst zur Zeit der Venezianer (16. Jahrhundert) von einer Stadtmauer umschlossen. Teile der Mauer sowie die Stadttore sind noch heute gut erhalten. Etwas südlich von Cres befindet sich das idyllische Valun mit seinen malerischen Gassen, seiner Uferpromenade und den kleinen kroatischen Restaurants, auch Konobas genannt.',
           },
           {
             name: 'Lošinj',
@@ -954,7 +967,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Ilovik',
-            text: 'Je nach Windverhältnissen bietet Ilovik zwei geschützte Buchten, eine im Süden, die andere bei der einzigen Siedlung Iloviks zwischen der Insel Ilovik und der Insel Sveti Petar. Auf Sveti Petar sind Ruinen eines Benediktinerklosters sowie der Dorffriedhof zu finden, infolge dessen müssen die Verstorbenen der Insel ihren letzten Weg mit dem Boot zurücklegen.',
+            text: 'Je nach Windverhältnissen bietet Ilovik zwei geschützte Buchten, eine im Süden, die andere bei der einzigen Siedlung Iloviks zwischen der Insel Ilovik und der Insel Sveti Petar. Auf Sveti Petar sind Ruinen eines Benediktinerklosters sowie der Dorffriedhof zu finden, infolgedessen müssen die Verstorbenen der Insel ihren letzten Weg mit dem Boot zurücklegen.',
           },
           {
             name: 'Ist',
@@ -970,7 +983,7 @@ export const packages: Package[] = [
           },
           {
             name: 'Rab',
-            text: 'Die bekannte und beliebte Insel Rab verzaubert bereits beim Einfahren in den gleichnamigen Ort Rab durch ihren schönen Anblick. Neben einer vollwertigen Marina laden zahlreiche Geschäfte zum Shoppen ein. Sehenswert sind der romanische Glockenturm (12. Jhdt.) und die Domkirche Sv. Marija, nur zwei der vielen Kulturschätze auf Rab. Im nördlichen Teil der Insel befinden sich schöne Badebuchten, die zum Schwimmen und Schnorcheln einladen.',
+            text: 'Die bekannte und beliebte Insel Rab verzaubert bereits beim Einfahren in den gleichnamigen Ort Rab durch ihren schönen Anblick. Neben einer vollwertigen Marina laden zahlreiche Geschäfte zum Shoppen ein. Sehenswert sind der romanische Glockenturm (12. Jahrhundert) und die Domkirche Sv. Marija, nur zwei der vielen Kulturschätze auf Rab. Im nördlichen Teil der Insel befinden sich schöne Badebuchten, die zum Schwimmen und Schnorcheln einladen.',
           },
         ],
       },
