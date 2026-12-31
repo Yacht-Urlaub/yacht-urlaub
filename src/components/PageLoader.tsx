@@ -20,7 +20,7 @@ const T = {
     s2: 'Gleich geht es los – die Verbindung ist gerade etwas langsam.',
     s3: 'Das dauert länger als gewöhnlich.',
     reload: 'Seite neu laden',
-    call: 'Oder rufen Sie uns an:',
+    call: 'Oder ruf uns an:',
   },
   en: {
     label: 'Loading page',

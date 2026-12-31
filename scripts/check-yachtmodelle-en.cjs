@@ -20,7 +20,7 @@ const dict = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/yachtModels.en
 const used = new Set()
 const add = s => { if (s) used.add(s) }
 for (const m of models) {
-  for (const k of ['year', 'tagline', 'reviereText']) add(m[k])
+  for (const k of ['year', 'tagline', 'snippet', 'reviereText']) add(m[k])
   for (const k of ['badges', 'glance', 'plus', 'minus', 'fitYes', 'fitNo', 'reviere', 'extras']) (m[k] || []).forEach(add)
   for (const k of ['key', 'facts', 'tech', 'faq']) (m[k] || []).forEach(p => { add(p[0]); add(p[1]) })
   ;(m.life || []).forEach(p => { add(p[0]); add(p[1]) })

@@ -23,7 +23,7 @@ const teasersDe = [
     heading: 'Destinationen',
     img: '/images/teaser/destinationen.jpg',
     title: 'Unsere Destinationen',
-    text: 'Erfahren Sie mehr über Kroatien, Griechenland und andere Reviere..',
+    text: 'Erfahre mehr über Kroatien, Griechenland und andere Reviere.',
     href: '/destinationen',
   },
   {
@@ -31,14 +31,14 @@ const teasersDe = [
     heading: 'Yachten',
     img: '/images/teaser/yachten.jpg',
     title: 'Unsere Yacht-Kategorien',
-    text: 'Erfahren Sie mehr über Einrumpf-Segler, Katamaran-Segler, Motoryachten, Motor-Katamaran ...',
+    text: 'Erfahre mehr über Einrumpf-Segler, Katamaran-Segler, Motoryachten, Motor-Katamaran ...',
     href: '/yachten',
   },
   {
     id: 'toernberichte',
     heading: 'Törnberichte',
     img: '/images/teaser/toernberichte.jpg',
-    title: 'Lesen Sie mehr ...',
+    title: 'Lies mehr ...',
     text: 'Berichte unserer Mitreisenden, Charter-Gäste oder Skipper',
     href: '/toernberichte',
   },
@@ -92,8 +92,6 @@ export default function SektionTeaser() {
           font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
           font-size: clamp(1.1rem, 1.8vw, 1.45rem);
           font-weight: 700;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
           color: var(--blue);
           margin-bottom: 1.75rem;
           transition: color 0.2s;

@@ -1,8 +1,12 @@
+import PinselTitel from './PinselTitel'
 import { useLang } from '../i18n'
 import { m } from 'framer-motion'
 import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 import { Link } from '../router'
+import { CABIN_OFFERS } from '../data/cabinOffers'
+import { USD_RATE } from '../data/exchangeRate'
+import { eurDe } from '../lib/productSchema'
 
 type Offer = {
   img: string
@@ -18,6 +22,9 @@ type Offer = {
   href?: string
 }
 
+// Ungefaehrer US-Dollar-Betrag (nur EN), auf 10 USD gerundet; verbindlich ist der Euro-Preis
+const usdApprox = (n: number) => `$${(Math.round(Math.round(n * USD_RATE.usd * 100) / 1000) * 10).toLocaleString('en-US')}`
+
 // Das Event "Sail into the Seasons – Vienna Edition"
 // richtet sich nur an den deutschsprachigen Markt (Event in Wien) — deshalb
 // nur in offersDe, kein Pendant in offersEn. Es fand am 14.11.2026 statt;
@@ -25,25 +32,39 @@ type Offer = {
 // Reihenfolge: Porto Heli ganz links (in beiden Sprachen), danach die uebrigen
 // Karten. Die Black-Friday-Karte (BlackFridayNewsCard, Aktion bis 27.11.2026) ist
 // aus der Top-News entfernt; die Komponente bleibt fuer eine spaetere Aktion erhalten.
+// Dubrovnik-Kojenangebot: Termin 05.–12.06.2027, Preis aus cabinOffers.ts; die Karte danach (oder wenn ausgebucht) ersetzen.
+// Der Link oeffnet auf der Kabinen-Seite direkt den aufgeklappten Reiter (#dubrovnik).
 const offersEn: Offer[] = [
   {
     img: '/images/news/porto-heli-monemvasia.webp',
     alt: 'Aerial view of Monemvasia: the medieval walled town beneath its rock on the Peloponnese coast, with turquoise sea',
     w: 800, h: 500,
     tag: 'New 2027',
-    title: 'SAILING FROM PORTO HELI: THE PELOPONNESE BY CATAMARAN',
+    title: 'Sailing from Porto Heli: the Peloponnese by catamaran',
     text: 'Friday-to-Friday weeks on brand-new Lagoon catamarans with skipper, from Nafplio to Monemvasia. Pick your week and see the price straight away.',
     cta: 'Dates & prices',
     href: '/en/cruises/porto-heli',
   },
   {
-    img: '/images/news/charter-modelle-2027-card.webp',
+    img: '/images/news/dubrovnik-lovrijenac-card.webp',
+    alt: 'Fort Lovrijenac on its cliff with the old town of Dubrovnik, seen from the sea',
     w: 800, h: 500,
-    tag: 'New 2027',
-    title: 'BOOK A YACHT – NEW START DAYS FOR 2027',
-    text: 'Alongside the classic Saturday charter, now also Wednesday starts and extended 10-day cruises. More weekends at sea, less hustle in the marina.',
-    cta: 'Learn more',
-    href: '/en/news/charter-models-2027',
+    tag: 'Berth offer',
+    title: 'Dubrovnik, Korčula & Mljet: your berth on a catamaran',
+    text: `June 5 to 12, 2027: seven nights with a skipper from Dubrovnik to the Elaphiti Islands, Ston, Korčula and Mljet. Book just your own berth for €${CABIN_OFFERS.dubrovnik.price.toLocaleString('en-US')} per person (about ${usdApprox(CABIN_OFFERS.dubrovnik.price)}), flights not included.`,
+    cta: 'See the Dubrovnik offer',
+    href: '/en/cabin-offers/dubrovnik',
+  },
+  // Nur auf der englischen Startseite (Vorgabe des Betreibers)
+  {
+    img: '/images/news/turkey-bay-card.webp',
+    alt: 'Sailing yachts moored in a sheltered turquoise bay between rocky hills on the Turkish coast',
+    w: 800, h: 500,
+    tag: 'Destination',
+    title: 'SAILING VACATION IN TURKEY: FROM BODRUM TO GÖCEK',
+    text: 'Pine-covered bays, ancient sites right on the shore and evenings at the restaurant jetty. Sail from Bodrum, Marmaris or Göcek with an English-speaking skipper (captain), on a catamaran or sailing yacht.',
+    cta: 'Discover Turkey',
+    href: '/en/destinations/turkey',
   },
 ]
 
@@ -53,7 +74,7 @@ const offersDe: Offer[] = [
     alt: 'Luftbild von Monemvasia: die mittelalterliche Festungsstadt unter ihrem Felsen an der Küste der Peloponnes, davor türkisfarbenes Meer',
     w: 800, h: 500,
     tag: 'Neu 2027',
-    title: 'SEGELN AB PORTO HELI: DIE PELOPONNES MIT DEM KATAMARAN',
+    title: 'Segeln ab Porto Heli: die Peloponnes mit dem Katamaran',
     text: 'Wochen von Freitag bis Freitag auf brandneuen Lagoon-Katamaranen mit Skipper, von Nafplio bis Monemvasia. Woche wählen und den Preis sofort sehen.',
     cta: 'Termine & Preise',
     href: '/toerns/porto-heli',
@@ -62,19 +83,20 @@ const offersDe: Offer[] = [
     img: '/images/events/sail-into-the-seasons-2026/rueckblick-titel-2.webp',
     w: 1620, h: 1080,
     tag: 'Rückblick',
-    title: 'SAIL INTO THE SEASONS – VIENNA EDITION',
+    title: 'Sail into the Seasons – Vienna Edition',
     text: 'Vielen Dank an alle, die am 14. November in Wien mit uns Segelfeeling erlebt haben! Hier gibt es die Fotos, die Highlights des Nachmittags und die Kojen-Angebote vom Sail-Off.',
     cta: 'Zum Rückblick',
     href: '/news/sail-into-the-seasons-2026',
   },
   {
-    img: '/images/news/charter-modelle-2027-card.webp',
+    img: '/images/news/dubrovnik-lovrijenac-card.webp',
+    alt: 'Festung Lovrijenac auf ihrem Felsen und die Altstadt von Dubrovnik vom Meer aus',
     w: 800, h: 500,
-    tag: 'Neu 2027',
-    title: 'YACHT BUCHEN – NEUE STARTTAGE 2027',
-    text: 'Neben dem klassischen Samstags-Charter jetzt auch Start am Mittwoch und verlängerte Törns mit 10 Tagen. Mehr Wochenende auf See, weniger Trubel in der Marina.',
-    cta: 'Mehr erfahren',
-    href: '/news/charter-modelle-2027',
+    tag: 'Kojen-Angebot',
+    title: 'Dubrovnik, Korčula & Mljet: Koje auf dem Katamaran',
+    text: `5. bis 12. Juni 2027: sieben Nächte mit Skipper ab Dubrovnik zu den Elaphiten, nach Ston, Korčula und Mljet. Du buchst nur deine Koje, für ${eurDe(CABIN_OFFERS.dubrovnik.price).replace(' ', '\u00a0')} pro\u00a0Person.`,
+    cta: 'Zum Dubrovnik-Angebot',
+    href: '/kabinen/dubrovnik',
   },
 ]
 
@@ -95,14 +117,14 @@ export default function News() {
           style={{ marginBottom: '3rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}
         >
           <div>
-            <p style={{ color: 'var(--blue)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
+            <p style={{ color: 'var(--blue)', fontSize: '0.95rem', marginBottom: '0.75rem', fontWeight: 600 }}>
               {lang === 'en' ? 'Latest' : 'Aktuelles'}
             </p>
-            <h2 className="section-title">{lang === 'en' ? 'News & offers' : 'Top-News & Angebote'}</h2>
+            <h2 className="section-title"><PinselTitel text={lang === 'en' ? 'News & offers' : 'Top-News & Angebote'} /></h2>
           </div>
         </m.div>
 
-        <div className="news-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(offers.length, 3)}, 1fr)`, gap: '2rem' }}>
+        <div className={`news-grid${offers.length % 2 ? ' news-grid-wide-last' : ''}`} style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(offers.length, 3)}, 1fr)`, gap: '2rem' }}>
           {offers.map((o, i) => {
             const external = !!o.href && o.href.startsWith('http')
             return (
@@ -136,8 +158,7 @@ export default function News() {
                 <span style={{
                   position: 'absolute', top: '1rem', left: '1rem',
                   background: 'var(--blue)', color: '#fff',
-                  padding: '3px 10px', fontSize: '0.65rem', fontWeight: 600,
-                  letterSpacing: '0.1em', textTransform: 'uppercase', borderRadius: '2px',
+                  padding: '4px 10px', fontSize: '0.75rem', fontWeight: 600, borderRadius: '2px',
                 }}>
                   {o.tag}
                 </span>
@@ -161,6 +182,12 @@ export default function News() {
       <style>{`
         @media (max-width: 900px) {
           .news-grid { grid-template-columns: 1fr 1fr !important; }
+        }
+        /* Zwei Spalten mit ungerader Kartenzahl: letzte Karte quer ueber beide, kein leerer Platz */
+        @media (min-width: 561px) and (max-width: 900px) {
+          .news-grid-wide-last > :last-child { grid-column: 1 / -1; flex-direction: row !important; }
+          .news-grid-wide-last > :last-child > div:first-child { flex: 0 0 50%; aspect-ratio: auto !important; min-height: 220px; }
+          .news-grid-wide-last > :last-child > div:first-child img { position: absolute; inset: 0; }
         }
         @media (max-width: 560px) {
           .news-grid { grid-template-columns: 1fr !important; }

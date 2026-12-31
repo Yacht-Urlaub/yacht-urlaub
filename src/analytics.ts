@@ -30,7 +30,7 @@
  *   Meta-Pixel strikt nur nach Einwilligung.
  */
 import { getConsent } from './consent'
-import { initMetaPixel, enableMetaPixel, disableMetaPixel, trackMetaEvent, trackMetaPageView } from './metaPixel'
+import { initMetaPixel, enableMetaPixel, disableMetaPixel, trackMetaEvent, trackMetaPageView, flushWartendeMetaEvents } from './metaPixel'
 
 type GtagArgs = unknown[]
 declare global {
@@ -73,6 +73,7 @@ export function enableAnalytics() {
   if (gtagReady()) window.gtag!('consent', 'update', GRANTED)
   enableMetaPixel()
   trackMetaPageView() // Meta laedt erst jetzt; der GA4-Treffer der Seite ist schon gezaehlt
+  flushWartendeMetaEvents() // z. B. ViewContent der Package-Seite, auf der die Zustimmung kam
 }
 
 // Google-Cookies (GA4, Ads/Conversion-Linker) beim Widerruf entfernen.
@@ -100,6 +101,17 @@ export function disableAnalytics() {
 export function trackEvent(name: string, params: Record<string, unknown> = {}) {
   trackMetaEvent(name, params) // no-op ohne Einwilligung bzw. ohne Meta-Gegenstueck
   if (!gtagReady()) return
+  window.gtag!('event', name, params)
+}
+
+/**
+ * Ereignis NUR bei gespeicherter Einwilligung ("Alle akzeptieren"). Anders
+ * als trackEvent sendet es ohne Einwilligung auch keine cookielosen Signale
+ * (Consent Mode Advanced) und hat kein Meta-Gegenstueck. Fuer die
+ * Engagement-Ereignisse in src/engagement.ts.
+ */
+export function trackConsentedEvent(name: string, params: Record<string, unknown> = {}) {
+  if (getConsent() !== 'accepted' || !gtagReady()) return
   window.gtag!('event', name, params)
 }
 

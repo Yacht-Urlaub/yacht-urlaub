@@ -2,10 +2,10 @@ import { m } from 'framer-motion'
 import { useNavigate } from '../navigate'
 
 const types = [
-  { label: 'Segelyacht', sub: 'Monohull', img: '/images/yachten/monohull.jpg', href: '/yachten?tab=monohull' },
-  { label: 'Segel-Katamaran', sub: 'Mehr Komfort', img: '/images/yachten/katamaran.jpg', href: '/yachten?tab=katamaran' },
-  { label: 'Motoryacht', sub: 'Monohull', img: '/images/yachten/motoryacht.jpg', href: '/yachten?tab=motoryacht' },
-  { label: 'Motor-Katamaran', sub: 'Power & Komfort', img: '/images/yachten/motoryacht-katamaran.jpg', href: '/yachten?tab=motorkat' },
+  { label: 'Segelyacht', sub: 'Monohull', img: '/images/yachten/monohull.jpg', href: '/yachten#monohull' },
+  { label: 'Segel-Katamaran', sub: 'Mehr Komfort', img: '/images/yachten/katamaran.jpg', href: '/yachten#katamaran' },
+  { label: 'Motoryacht', sub: 'Monohull', img: '/images/yachten/motoryacht.jpg', href: '/yachten#motoryacht' },
+  { label: 'Motor-Katamaran', sub: 'Power & Komfort', img: '/images/yachten/motoryacht-katamaran.jpg', href: '/yachten#motorkat' },
 ]
 
 export default function YachtenOverview() {
@@ -24,7 +24,7 @@ export default function YachtenOverview() {
           <div>
             <p className="section-label">Unsere Flotte</p>
             <h2 className="section-title">Yachten</h2>
-            <p className="section-subtitle">Von der klassischen Segelyacht bis zum Luxus-Katamaran — wir finden die richtige Yacht für Ihren Törn.</p>
+            <p className="section-subtitle">Von der klassischen Segelyacht bis zum Luxus-Katamaran — wir finden die richtige Yacht für deinen Törn.</p>
           </div>
           <button onClick={() => navigate('/yachten')} className="btn btn-ghost" style={{ flexShrink: 0 }}>
             Alle Yachten ansehen →

@@ -8,15 +8,18 @@ Yacht-Urlaub (yacht-urlaub.net, englischsprachig: yacht-holiday.net) vermittelt 
 
 - [Segelurlaub – Überblick](https://www.yacht-urlaub.net/segelurlaub/): Segelurlaub mit Skipper erklärt (ohne Vorkenntnisse, Skipper oder selbst segeln, Segelyacht oder Katamaran), die Reviere Kroatien, Griechenland, Karibik, Balearen, Kanaren, Seychellen und Thailand mit Reisezeiten, Preise der Packages und häufige Fragen
 - [Reise-Packages](https://www.yacht-urlaub.net/toerns/): fertige, buchbare Segeltörns mit festem Preis, nach Zielgruppe sortiert (Einsteiger, Familien, Freunde, Luxury)
-- [Kabinen-Angebote](https://www.yacht-urlaub.net/kabinen/): einzelne Kabine auf einer Gemeinschaftsyacht buchen, ideal für Alleinreisende und kleine Gruppen
-- [Destinationen](https://www.yacht-urlaub.net/destinationen/): Kroatien, Griechenland, Türkei (Bodrum, Marmaris, Göcek/Fethiye), Balearen, Kanaren, Karibik (BVI und Windward Islands), Seychellen, Thailand
+- [Mitsegeln und Kabinencharter](https://www.yacht-urlaub.net/kabinen/): einzelne Koje oder Kabine auf Yacht und Katamaran mit Skipper buchen, aktuelle Törns mit Termin, Preis pro Person und freien Plätzen, Vergleich Koje, Kabine oder ganze Yacht, Ablauf und häufige Fragen (englisch: https://www.yacht-holiday.net/cabin-offers/)
+- [Mitsegeln ab Dubrovnik](https://www.yacht-urlaub.net/kabinen/dubrovnik/): Segeltörn in Kroatien auf dem Katamaran Bali 4.1 mit Skipper, gebucht wird die einzelne Koje; Route über Elaphiten, Ston, Korčula und Mljet, Termin, Preis, Leistungen und häufige Fragen (englisch: https://www.yacht-holiday.net/cabin-offers/dubrovnik/)
+- [Mitsegeln auf den British Virgin Islands](https://www.yacht-urlaub.net/kabinen/karibik-bvi/): Segeltörn in der Karibik ab Tortola auf dem Katamaran Bali 4.2 mit Skipper, gebucht wird die einzelne Koje; The Baths, Anegada und Jost Van Dyke (englisch: https://www.yacht-holiday.net/cabin-offers/british-virgin-islands/)
+- [Mitsegeln ab Phuket](https://www.yacht-urlaub.net/kabinen/phuket/): Segeltörn in Thailand auf dem Katamaran Saona 47 mit Skipper, gebucht wird die ganze Doppelkabine für 1 oder 2 Personen; Phang-Nga-Bucht, Railay und Koh Phi Phi (englisch: https://www.yacht-holiday.net/cabin-offers/phuket/)
+- [Destinationen](https://www.yacht-urlaub.net/destinationen/): Kroatien, Griechenland (Ionisches Meer, Sporaden, Saronischer Golf, Peloponnes, Kykladen, Dodekanes), Türkei (Bodrum, Marmaris, Göcek/Fethiye), Balearen, Kanaren, Karibik (BVI und Windward Islands), Seychellen, Thailand
 - [Jetzt buchen](https://www.yacht-urlaub.net/buchen/): Startdatum und Dauer wählen, verfügbare Yachten und Packages finden und direkt online buchen
 - [Segeln ab Porto Heli](https://www.yacht-urlaub.net/toerns/porto-heli/): neu für 2027 — Katamaran-Törn Fr–Fr auf dem Peloponnes (Nafplio, Leonidio, Kyparissi, Monemvasia) mit Skipper; Termine, Preise und Buchungsanfrage direkt auf der Seite
 - [Yachtmodelle](https://www.yacht-urlaub.net/yachtmodelle/): Übersicht von 52 Charteryachten (Katamarane von Lagoon, Bali und Fountaine Pajot, Segelyachten von Jeanneau, Beneteau, Bavaria und Dufour) mit Kabinenversionen, Grundrissen, Videos und FAQ je Modell.
 - [Urlaubsplaner](https://www.yacht-urlaub.net/urlaubsplaner/): individuelle Reise nach eigenen Wünschen zusammenstellen
 - [Yachten](https://www.yacht-urlaub.net/yachten/): die Flotte — Segelyachten, Segel-Katamarane, Motoryachten und Motor-Katamarane von 35 bis 55 Fuß (Dufour, Bavaria, Lagoon, Bali u. a.)
 - [Yachtcharter](https://www.yacht-urlaub.net/charter/): Yacht ohne Skipper chartern
-- [Skipper & Bordservice](https://www.yacht-urlaub.net/skipper/): Crew-Charter, Skipper und Bordservice dazubuchen
+- [Skipper & Bordservice](https://www.yacht-urlaub.net/charter/skipper-und-bord-service/): Crew-Charter, Skipper und Bordservice dazubuchen
 - [Yoga-Retreat](https://www.yacht-urlaub.net/yoga/): Segeltörn mit Yoga an Bord
 - [Sailaway](https://www.yacht-urlaub.net/sailaway/): 7 Tage Flottillen-Törn mit Freunden und Gleichgesinnten, Kroatien-Route ab Split (Hvar, Brač, Makarska)
 

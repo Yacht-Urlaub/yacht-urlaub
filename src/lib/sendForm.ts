@@ -17,6 +17,7 @@
 import { getRecaptchaToken } from './recaptcha'
 import { langFromPath } from '../i18n'
 import { trackEvent } from '../analytics'
+import { setMetaNutzerdaten } from '../metaPixel'
 
 export async function sendForm(
   formName: string,
@@ -35,9 +36,31 @@ export async function sendForm(
       body: JSON.stringify({ formName, ...fields, recaptchaToken, recaptchaState: recaptchaToken ? 'token' : 'unavailable' }),
     })
     // Schluesselereignis: erfolgreich abgesendete Anfrage (Kontakt, Kabine, Charter, ...)
-    if (res.ok) trackEvent('generate_lead', { form_name: formName })
+    if (res.ok) {
+      setMetaNutzerdaten(kontaktAus(fields)) // nur fuer die Meta Conversions API (gehasht), nie GA4
+      trackEvent('generate_lead', { form_name: formName })
+    }
     return res.ok
   } catch {
     return false
   }
+}
+
+// Kontaktfelder der verschiedenen Formulare (email/mail, telefon/phone/tel, vorname/nachname
+// oder name) fuer die Conversions API. Nur Strings, keine Freitexte.
+function kontaktAus(f: Record<string, unknown>) {
+  const str = (...keys: string[]) => {
+    for (const k of keys) { const v = f[k]; if (typeof v === 'string' && v.trim()) return v.trim() }
+    return undefined
+  }
+  let fn = str('vorname', 'firstName')
+  let ln = str('nachname', 'lastName')
+  const name = str('name')
+  if (!fn && !ln && name) {
+    const teile = name.split(/\s+/)
+    fn = teile[0]
+    ln = teile.length > 1 ? teile[teile.length - 1] : undefined
+  }
+  const land = str('land', 'country')
+  return { em: str('email', 'mail', 'e_mail'), ph: str('telefon', 'phone', 'tel'), fn, ln, country: land && /^[a-z]{2}$/i.test(land) ? land : undefined }
 }

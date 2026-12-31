@@ -28,10 +28,10 @@ const warumEn = [
 ]
 
 const warum = [
-  { title: 'Qualität, auf die Sie sich verlassen können', text: 'Dank unserer langjährigen Erfahrung wissen wir genau, welche Flotten und Charter-Basen wirklich überzeugen. Sollten vor Ort Unstimmigkeiten auftreten, greifen wir auf unser breites Netzwerk zurück und lösen Probleme schnell und unkompliziert. Wir kennen die Flottenbetreiber, ihre Buchungsverantwortlichen und sogar die Basisleiter oft persönlich – genau die Menschen, mit denen Sie vor Ort in Kontakt treten.' },
-  { title: 'Tipps für eine stressfreie Anreise', text: 'Ihr Urlaub beginnt schon vor der Reise. Wir kennen die Marinas, ihre Umgebung und wissen, wie Charter-Basen funktionieren. Ob Einkaufsmöglichkeiten, Parkplätze oder Transfers – wir geben Ihnen wertvolle Tipps, damit Sie entspannt starten können.' },
-  { title: 'Individuelle Beratung und beste Angebote', text: 'Wir hören auf Ihre Wünsche und finden die passende Yacht für Sie – inklusive Planungshilfen für Reviere und Routen. Unser Qualitätsversprechen: Anbieter mit schlechtem Service oder schlechten Yachten kommen für uns nicht in Frage! Sollte dennoch etwas schiefgehen, stehen wir an Ihrer Seite.' },
-  { title: 'Unsere Leidenschaft für Yachting – Ihr Vorteil', text: 'Yachting ist nicht nur unser Beruf, sondern unsere Passion. Profitieren Sie von unserer Expertise und lassen Sie uns Ihren perfekten Törn gestalten – weltweit!' },
+  { title: 'Qualität, auf die du dich verlassen kannst', text: 'Dank unserer langjährigen Erfahrung wissen wir genau, welche Flotten und Charter-Basen wirklich überzeugen. Sollten vor Ort Unstimmigkeiten auftreten, greifen wir auf unser breites Netzwerk zurück und lösen Probleme schnell und unkompliziert. Wir kennen die Flottenbetreiber, ihre Buchungsverantwortlichen und sogar die Basisleiter oft persönlich – genau die Menschen, mit denen du vor Ort zu tun hast.' },
+  { title: 'Tipps für eine stressfreie Anreise', text: 'Dein Urlaub beginnt schon vor der Reise. Wir kennen die Marinas, ihre Umgebung und wissen, wie Charter-Basen funktionieren. Ob Einkaufsmöglichkeiten, Parkplätze oder Transfers – wir geben dir wertvolle Tipps, damit du entspannt starten kannst.' },
+  { title: 'Individuelle Beratung und beste Angebote', text: 'Wir hören auf deine Wünsche und finden die passende Yacht für dich – inklusive Planungshilfen für Reviere und Routen. Unser Qualitätsversprechen: Anbieter mit schlechtem Service oder schlechten Yachten kommen für uns nicht in Frage! Sollte dennoch etwas schiefgehen, stehen wir an deiner Seite.' },
+  { title: 'Unsere Leidenschaft für Yachting – dein Vorteil', text: 'Yachting ist nicht nur unser Beruf, sondern unsere Passion. Profitiere von unserer Expertise und lass uns deinen perfekten Törn gestalten – weltweit!' },
 ]
 
 const yachtBilder = [
@@ -52,7 +52,7 @@ const labelStyle = { fontSize: '0.78rem', fontWeight: 700, color: 'var(--navy)',
 
 const cl = {
   de: {
-    h1: 'Yacht-Charter', sub: 'Sie wollen eine Yacht chartern? Gerne nehmen wir Ihre Anfrage für Yacht-Charter (nur Yacht ohne Skipper/Bord-Service) entgegen!',
+    h1: 'Yacht-Charter', sub: 'Du willst eine Yacht chartern? Gerne nehmen wir deine Anfrage für Yacht-Charter (nur Yacht ohne Skipper/Bord-Service) entgegen!',
     warn: 'Wichtiger Hinweis für Charter-Kunden: Warum Preisvergleiche oft täuschen –', warnLink: 'hier unbedingt nachlesen »',
     start: 'Anfrage starten', typ: 'Yacht-Typ *', kab: 'Anzahl Kabinen *', revier: 'Revier / Wunschhäfen *',
     revierPh: '(z.B. Dalmatien / Split / ACI Split) Mehrfachnennungen möglich!', alter: 'Alter der Yacht',
@@ -63,8 +63,8 @@ const cl = {
     sd: 'Startdatum (Check-In Tag)', ed: 'Enddatum (Check-Out Tag)', kontakt: 'Kontaktdaten',
     name: 'Vor- und Nachname *', tel: 'Telefonnummer für Rückfragen *', notes: 'Anmerkungen/Wünsche',
     notesPh: 'Länge/Ausstattung/sonstiges Wissenswertes', send: 'Anfrage senden', sending: 'wird gesendet …',
-    thanks: 'Vielen Dank!', thanksSub: 'Ihre Charter-Anfrage wurde übermittelt. Wir melden uns schnellstmöglich!',
-    sidebar: 'Ihre Charter-Anfrage – einfach und persönlich!', sidebarSub: 'Schreiben Sie uns direkt an:',
+    thanks: 'Vielen Dank!', thanksSub: 'Deine Charter-Anfrage wurde übermittelt. Wir melden uns schnellstmöglich!',
+    sidebar: 'Deine Charter-Anfrage – einfach und persönlich!', sidebarSub: 'Schreib uns direkt an:',
     why: 'Warum bei uns chartern?', partner: 'Eine Auswahl unserer Partner', more: 'und viele mehr....',
     now: 'Jetzt Anfragen:', wahl: 'Bitte wählen …', warnLinkHref: 'https://archive.is/3MpMo',
     typen: ['Einrumpf-Segler', 'Katamaran', 'Motoryacht', 'Katamaran-Motoryacht', 'Trabakul'],
@@ -132,7 +132,7 @@ export default function CharterPage() {
         title={lang === 'en' ? "Yacht charter – bareboat charter worldwide | Yacht-Holiday" : "Yacht-Charter anfragen – Bareboat-Charter weltweit | Yacht-Urlaub"}
         description={lang === 'en'
           ? "Looking to charter a yacht? We're happy to take your bareboat charter request (yacht only, no skipper or board service) — worldwide, personal, and with a quality promise."
-          : 'Sie wollen eine Yacht chartern? Gerne nehmen wir Ihre Anfrage für Yacht-Charter (nur Yacht ohne Skipper/Bord-Service) entgegen – weltweit, persönlich und mit Qualitätsversprechen.'}
+          : 'Du willst eine Yacht chartern? Gerne nehmen wir deine Anfrage für Yacht-Charter (nur Yacht ohne Skipper/Bord-Service) entgegen – weltweit, persönlich und mit Qualitätsversprechen.'}
         image="/images/charter/header.png"
       />
 
@@ -175,7 +175,7 @@ export default function CharterPage() {
                   <p style={{ color: 'var(--gray)', fontSize: '0.92rem' }}>{s.thanksSub}</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit}
+                <form onSubmit={handleSubmit} data-form-name="charter-anfrage"
                   style={{ background: '#fff', borderRadius: '8px', padding: '2rem', boxShadow: '0 2px 16px rgba(0,0,0,0.07)' }}>
 
                   <div className="charter-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
@@ -254,7 +254,7 @@ export default function CharterPage() {
 
                         ? `Your request could not be sent. Please try again or email us at ${MAIL.en}.`
 
-                        : 'Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@yacht-urlaub.net.'}
+                        : 'Deine Anfrage konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib an info@yacht-urlaub.net.'}
 
                     </p>
 

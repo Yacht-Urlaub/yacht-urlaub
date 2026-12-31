@@ -54,7 +54,30 @@ export const EN_HOSTS = [
 
 export function isEnHost(hostname?: string): boolean {
   const h = hostname ?? (typeof window === 'undefined' ? '' : window.location.hostname)
-  return EN_HOSTS.includes(h)
+  return EN_HOSTS.includes(h) || (hostname === undefined && vorschauEnglisch())
+}
+
+/** Netlify-Vorschau (und lokal): beide Sprachen auf einem Host, nie auf den Live-Domains */
+const istVorschau = () => typeof window !== 'undefined' && !window.__PRERENDER__
+  && /(\.netlify\.app|^localhost)$/.test(window.location.hostname)
+
+/** Englisch auf der Vorschau: eindeutige Adressen entscheiden selbst, sonst ?sprache=en|de (gemerkt je Tab).
+ *  Einmal je Seitenaufruf bestimmt, der Sprachwechsel laedt die Seite neu. */
+let vorschauEn: boolean | undefined
+function vorschauEnglisch(): boolean {
+  if (!istVorschau()) return false
+  if (vorschauEn !== undefined) return vorschauEn
+  const pfad = window.location.pathname.replace(/(.)\/+$/, '$1')
+  const wunsch = new URLSearchParams(window.location.search).get('sprache')
+  const nurDe = pfad.startsWith('/packages/') || routePairs.some(([de, en]) => de === pfad && stripEn(en) !== pfad)
+  const nurEn = routePairs.some(([de, en]) => stripEn(en) === pfad && de !== pfad)
+  let gemerkt: string | null = null
+  try {
+    if (wunsch === 'en' || wunsch === 'de') sessionStorage.setItem('yu_sprache', wunsch)
+    gemerkt = sessionStorage.getItem('yu_sprache')
+  } catch { /* Speicher gesperrt */ }
+  vorschauEn = nurEn || (!nurDe && (wunsch ?? gemerkt) === 'en')
+  return vorschauEn
 }
 
 /** Adresszeile → interner Pfad (auf der EN-Domain wird /en ergaenzt).
@@ -103,6 +126,8 @@ export function stripEn(pathname: string): string {
 
 export function langFromPath(pathname: string): Lang {
   if (isEnHost()) return 'en'
+  // Landingpage nur auf Englisch; auf Netlify-Previews (kein EN-Host) liegt sie unter /jci-sailing, siehe App.tsx
+  if (pathname === '/jci-sailing' || pathname === '/jci-sailing/') return 'en'
   return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'de'
 }
 
@@ -127,6 +152,9 @@ export const routePairs: [de: string, en: string][] = [
   ['/packages/karibik-bvi', '/en/cruises/caribbean-bvi'],
   ['/packages/karibik-grenadinen', '/en/cruises/caribbean-grenadines'],
   ['/kabinen', '/en/cabin-offers'],
+  ['/kabinen/dubrovnik', '/en/cabin-offers/dubrovnik'],
+  ['/kabinen/karibik-bvi', '/en/cabin-offers/british-virgin-islands'],
+  ['/kabinen/phuket', '/en/cabin-offers/phuket'],
   ['/urlaubsplaner', '/en/holiday-planner'],
   ['/buchen', '/en/book-now'],
   ['/toernberichte', '/en/trip-reports'],
@@ -156,7 +184,7 @@ export const routePairs: [de: string, en: string][] = [
   ['/yachten', '/en/yachts'],
   ['/yachtmodelle', '/en/yacht-models'],
   ['/charter', '/en/charter/yacht-charter'],
-  ['/skipper', '/en/charter/crew-charter'],
+  ['/charter/skipper-und-bord-service', '/en/charter/crew-charter'],
   ['/crew', '/en/contact/crew'],
   ['/reisebuero', '/en/contact/travel-agencies'],
   ['/faq', '/en/faq'],
@@ -271,9 +299,11 @@ export function switchLangUrl(pathname: string, target: Lang): string {
   const pair = langPair(internal)
   if (target === 'en') {
     const en = pair ? pair.en : switchLangPath(internal, 'en')
+    if (istVorschau()) return `${withSlash(stripEn(en))}?sprache=en`
     return `${BASE_EN}${withSlash(stripEn(en))}`
   }
   const de = pair ? pair.de : switchLangPath(internal, 'de')
+  if (istVorschau()) return `${withSlash(de)}?sprache=de`
   return `${BASE_DE}${withSlash(de)}`
 }
 

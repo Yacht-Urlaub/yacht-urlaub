@@ -28,6 +28,8 @@ const navEn = [
     label: 'Destinations', href: '/en/destinations', items: [
       { label: 'All destinations', href: '/en/destinations' },
       { label: 'Croatia', href: '/en/destinations/croatia' },
+      { label: 'Dalmatia from Split', href: '/en/cruises/dalmatia-croatia', unter: true },
+      { label: 'Kornati from Zadar', href: '/en/cruises/kornati-croatia', unter: true },
       { label: 'Greece', href: '/en/destinations/greece' },
       { label: 'Turkey', href: '/en/destinations/turkey' },
       { label: 'Balearic Islands', href: '/en/destinations/balearic-islands' },
@@ -40,10 +42,10 @@ const navEn = [
   },
   {
     label: 'Yachts', href: '/en/yachts', items: [
-      { label: 'Sailing yacht (monohull)', href: '/en/yachts?tab=monohull' },
-      { label: 'Sailing catamaran', href: '/en/yachts?tab=katamaran' },
-      { label: 'Motor yacht (monohull)', href: '/en/yachts?tab=motoryacht' },
-      { label: 'Power catamaran', href: '/en/yachts?tab=motorkat' },
+      { label: 'Sailing yacht (monohull)', href: '/en/yachts#monohull' },
+      { label: 'Sailing catamaran', href: '/en/yachts#katamaran' },
+      { label: 'Motor yacht (monohull)', href: '/en/yachts#motoryacht' },
+      { label: 'Power catamaran', href: '/en/yachts#motorkat' },
       { label: 'Yacht models', href: '/en/yacht-models' },
     ]
   },
@@ -76,13 +78,17 @@ const navDe = [
   {
     label: 'Charter', href: '/charter', items: [
       { label: 'Yacht-Charter anfragen', href: '/charter' },
-      { label: 'Skipper- und Bord-Service', href: '/skipper' },
+      { label: 'Skipper- und Bord-Service', href: '/charter/skipper-und-bord-service' },
     ]
   },
   {
     label: 'Destinationen', href: '/destinationen', items: [
       { label: 'Alle Destinationen', href: '/destinationen' },
       { label: 'Kroatien', href: '/destinationen/kroatien' },
+      // Buchbare Packages in Kroatien, eingerückt (Wunsch Sebastian Bauer, 29.12.2026)
+      { label: 'Dalmatien ab Split', href: '/packages/dalmatien', unter: true },
+      { label: 'Kornaten ab Zadar', href: '/packages/kornaten', unter: true },
+      { label: 'Istrien ab Pula oder Krk', href: '/packages/istrien', unter: true },
       { label: 'Griechenland', href: '/destinationen/griechenland' },
       { label: 'Türkei', href: '/destinationen/tuerkei' },
       { label: 'Balearen', href: '/destinationen/balearen' },
@@ -95,17 +101,17 @@ const navDe = [
   },
   {
     label: 'Yachten', href: '/yachten', items: [
-      { label: 'Segelyacht (Monohull)', href: '/yachten?tab=monohull' },
-      { label: 'Segel-Katamaran', href: '/yachten?tab=katamaran' },
-      { label: 'Motoryacht (Monohull)', href: '/yachten?tab=motoryacht' },
-      { label: 'Motor-Katamaran', href: '/yachten?tab=motorkat' },
+      { label: 'Segelyacht (Monohull)', href: '/yachten#monohull' },
+      { label: 'Segel-Katamaran', href: '/yachten#katamaran' },
+      { label: 'Motoryacht (Monohull)', href: '/yachten#motoryacht' },
+      { label: 'Motor-Katamaran', href: '/yachten#motorkat' },
       { label: 'Yachtmodelle', href: '/yachtmodelle' },
     ]
   },
   {
     label: 'Kontakt', href: '#kontakt', items: [
       { label: 'Kontaktformular', href: '/kontakt' },
-      { label: 'Anfrage starten', href: '#kontakt' },
+      { label: 'Unverbindlich anfragen', href: '#kontakt' },
       { label: 'FAQ', href: '/faq' },
       { label: 'Unser Team', href: '/crew' },
       { label: 'Für Reisebüros/Affiliate-Partner', href: '/reisebuero' },
@@ -165,8 +171,8 @@ export default function Navbar() {
             >
               <button style={{
                 background: 'none', border: 'none', color: 'rgba(255,255,255,0.88)',
-                padding: '8px 14px', fontSize: '0.82rem', fontWeight: 600,
-                letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer',
+                padding: '8px 14px', fontSize: '0.95rem', fontWeight: 600,
+                cursor: 'pointer',
                 fontFamily: 'DM Sans, DM Sans Fallback, sans-serif',
                 transition: 'color 0.2s',
               }}
@@ -187,7 +193,7 @@ export default function Navbar() {
                   {item.items.map(sub => {
                     const isHash = sub.href.startsWith('#')
                     const linkStyle: React.CSSProperties = {
-                      display: 'block', padding: '10px 18px',
+                      display: 'block', padding: 'unter' in sub ? '10px 18px 10px 34px' : '10px 18px',
                       fontSize: '0.82rem', color: 'rgba(255,255,255,0.82)', fontWeight: 400,
                       borderBottom: '1px solid rgba(255,255,255,0.07)',
                       transition: 'background 0.15s, color 0.15s', textDecoration: 'none',
@@ -217,29 +223,32 @@ export default function Navbar() {
           </div>
         </nav>
 
-        {/* Mobile hamburger */}
-        <button
-          className="mobile-nav-toggle"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          style={{ display: 'none', background: 'none', border: 'none', color: '#fff', fontSize: '1.5rem', cursor: 'pointer' }}
-        >
-          {mobileOpen ? '✕' : '☰'}
-        </button>
+        {/* Mobile: Menü-Knopf, Sprachumschalter ganz rechts (Briefing PR 108 Nr. 29) */}
+        <div className="mobile-nav-toggle" style={{ display: 'none', alignItems: 'center', gap: '6px' }}>
+          <Link to={lang === 'en' ? '/en/holiday-planner' : '/urlaubsplaner'} className="nav-planen">{lang === 'en' ? 'Plan holiday' : 'Urlaub planen'}</Link>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={lang === 'en' ? 'Menu' : 'Menü'} aria-expanded={mobileOpen}
+            style={{ background: 'none', border: 'none', color: '#fff', fontSize: '1.5rem', cursor: 'pointer', minWidth: '40px', minHeight: '40px', padding: '0 6px' }}
+          >
+            {mobileOpen ? '✕' : '☰'}
+          </button>
+          <div style={{ display: 'flex', gap: '4px' }}>
+            {(['de', 'en'] as const).map(l => (
+              <button key={l} onClick={() => { switchTo(l); setMobileOpen(false) }} aria-label={l === 'de' ? 'Deutsch' : 'English'} className={lang === l ? 'sprache-aktiv' : undefined} style={{
+                background: lang === l ? 'rgba(255,255,255,0.12)' : 'none',
+                border: `1px solid rgba(255,255,255,${lang === l ? 0.5 : 0.2})`,
+                color: lang === l ? '#fff' : 'rgba(255,255,255,0.6)',
+                padding: '4px 8px', fontSize: '0.72rem', cursor: 'pointer', borderRadius: '2px',
+              }}>{l.toUpperCase()}</button>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Mobile menu */}
       {mobileOpen && (
         <div style={{ background: 'var(--navy)', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-          <div style={{ display: 'flex', gap: '8px', padding: '14px 20px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-            {(['de', 'en'] as const).map(l => (
-              <button key={l} onClick={() => { switchTo(l); setMobileOpen(false) }} style={{
-                background: lang === l ? 'rgba(255,255,255,0.12)' : 'none',
-                border: `1px solid rgba(255,255,255,${lang === l ? 0.5 : 0.2})`,
-                color: lang === l ? '#fff' : 'rgba(255,255,255,0.5)',
-                padding: '6px 14px', fontSize: '0.78rem', cursor: 'pointer', borderRadius: '3px',
-              }}>{l.toUpperCase()}</button>
-            ))}
-          </div>
           {nav.map(item => {
             const expanded = mobileCat === item.label
             const closeMenu = () => { setMobileOpen(false); setMobileCat(null) }
@@ -248,13 +257,13 @@ export default function Navbar() {
               <button
                 onClick={() => setMobileCat(expanded ? null : item.label)}
                 aria-expanded={expanded}
-                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'none', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '14px 20px', color: 'rgba(255,255,255,0.75)', fontSize: '0.72rem', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 700, cursor: 'pointer', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}
+                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'none', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '14px 20px', color: 'rgba(255,255,255,0.75)', fontSize: '1rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'DM Sans, DM Sans Fallback, sans-serif' }}
               >
                 {item.label}
                 <span style={{ fontSize: '0.7rem', display: 'inline-block', transition: 'transform 0.2s', transform: expanded ? 'rotate(180deg)' : 'none' }}>▾</span>
               </button>
               {expanded && item.items.map(sub => {
-                const mobileStyle = { display: 'block', padding: '11px 32px', color: 'rgba(255,255,255,0.85)', fontSize: '0.9rem', borderBottom: '1px solid rgba(255,255,255,0.05)', textDecoration: 'none' }
+                const mobileStyle = { display: 'block', padding: 'unter' in sub ? '11px 32px 11px 50px' : '11px 32px', color: 'rgba(255,255,255,0.85)', fontSize: '0.9rem', borderBottom: '1px solid rgba(255,255,255,0.05)', textDecoration: 'none' }
                 return sub.href.startsWith('#')
                   ? <a key={sub.label} href={sub.href} onClick={closeMenu} style={mobileStyle}>{sub.label}</a>
                   : <Link key={sub.label} to={sub.href} onClick={closeMenu} style={mobileStyle}>{sub.label}</Link>
@@ -267,7 +276,10 @@ export default function Navbar() {
       <style>{`
         @media (max-width: 1024px) {
           .desktop-nav { display: none !important; }
-          .mobile-nav-toggle { display: block !important; }
+          .mobile-nav-toggle { display: flex !important; }
+        }
+        @media (max-width: 380px) {
+          .logo-full { height: 34px !important; }
         }
         @media (max-width: 1150px) and (min-width: 1025px) {
           .logo-full { display: none !important; }

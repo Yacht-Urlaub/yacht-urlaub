@@ -8,6 +8,7 @@ const agb = {
     tag: 'Rechtliches', h1: 'Allgemeine Geschäftsbedingungen',
     pdfText: 'Unsere Allgemeinen Geschäftsbedingungen stehen Ihnen als PDF zum Download bereit.',
     pdfBtn: 'AGB als PDF herunterladen →',
+    pdfHref: '/agb.pdf',
     hinweis: 'Mit der Buchung einer Reise oder Dienstleistung über YACHT-URLAUB akzeptieren Sie unsere Allgemeinen Geschäftsbedingungen. Wir empfehlen Ihnen, die AGB vor der Buchung sorgfältig zu lesen.',
     fragenH: 'Fragen zu unseren AGB?',
     fragen: 'Bei Fragen stehen wir Ihnen gerne zur Verfügung:',
@@ -18,10 +19,11 @@ const agb = {
     seoTitle: 'Terms and conditions',
     seoDesc: 'General terms and conditions of YACHT-URLAUB Ing. Manuel Göschl, MBA. Our terms are available for download as a PDF.',
     tag: 'Legal', h1: 'General terms and conditions',
-    // Das PDF liegt nur auf Deutsch vor — das gehoert auf der englischen
-    // Seite dazugesagt, sonst ist der Klick eine Ueberraschung.
-    pdfText: 'Our general terms and conditions are available for download as a PDF (in German).',
+    // Englische Fassung (Terms.pdf vom Betreiber, Dezember 2026): public/terms.pdf.
+    // Punkt 14 der Fassung: bei Widerspruch gilt die deutsche Fassung (AGB).
+    pdfText: 'Our general terms and conditions are available for download as a PDF. In case of conflict, the German version applies (see section 14).',
     pdfBtn: 'Download terms as PDF →',
+    pdfHref: '/terms.pdf',
     hinweis: 'By booking a trip or a service through YACHT-URLAUB you accept our general terms and conditions. We recommend reading them carefully before booking.',
     fragenH: 'Questions about our terms?',
     fragen: 'We are happy to help:',
@@ -57,7 +59,7 @@ export default function AgbPage() {
                 {s.pdfText}
               </p>
               <a
-                href="/agb.pdf"
+                href={s.pdfHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary"

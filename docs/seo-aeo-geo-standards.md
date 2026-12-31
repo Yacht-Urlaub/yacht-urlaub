@@ -1,6 +1,8 @@
 # SEO-, AEO- und GEO-Standard für yacht-urlaub.net / yacht-holiday.net
 
-**Stand: 26. November 2026 · nächste Prüfung: spätestens 10. Dezember 2026 (alle 2 Wochen, siehe unten).**
+**Stand: 23. Dezember 2026 · nächste Prüfung: spätestens 6. Januar 2027 (alle 2 Wochen, siehe unten).**
+Umfang der Prüfung vom 23.12.2026: nur Googles Änderungsprotokoll und der KI-Leitfaden. Die übrigen Quellen der Tabelle und neue GEO-Studien
+(Schritt 2 in Abschnitt 6) sind noch offen.
 
 Gilt für jede neue oder geänderte Seite, jeden Text und jedes Bild. Ergänzt die Regeln in `CLAUDE.md`
 (Snapshot-Ablauf, beide Domains prüfen). Der Standard ist bewusst kurz und belegt; Marketing-Floskeln, die
@@ -10,7 +12,7 @@ niemand prüfen kann, stehen hier nicht.
 
 | Thema | Aussage | Quelle (Stand) |
 | --- | --- | --- |
-| KI-Funktionen in Google (AI Overviews, AI Mode) | Keine Spezialoptimierung nötig. Die Seite muss indexiert und mit Snippet anzeigbar sein. Text muss als Text vorliegen, strukturierte Daten müssen zum sichtbaren Text passen. | developers.google.com/search/docs/appearance/ai-features (10.12.2025) |
+| KI-Funktionen in Google (AI Overviews, AI Mode) | Keine Spezialoptimierung nötig. Die Seite muss indexiert und mit Snippet anzeigbar sein. Text muss als Text vorliegen, strukturierte Daten müssen zum sichtbaren Text passen. | developers.google.com/search/docs/fundamentals/ai-optimization-guide (Dezember 2026; die frühere Seite „AI features“ ist darin aufgegangen) |
 | Leitfaden „Optimizing for generative AI features“ | Eigener Blickwinkel, Inhalte jenseits des Allgemeinwissens, gute Gliederung, semantisches HTML, gute Seitenerfahrung, hochwertige Bilder/Videos. **Nicht nötig:** llms.txt, Markdown-Kopien, „Chunking“, Umschreiben für KI, künstliche Erwähnungen, Spezial-Schema. | developers.google.com/search/docs/fundamentals/ai-optimization-guide (10.07.2026) |
 | Strukturierte Daten | Unterstützt: u. a. Breadcrumb, Organization, Product, Review-Snippet, Video, Local Business. FAQ taucht in der Tabelle nicht mehr auf. | developers.google.com/search/docs/appearance/structured-data/search-gallery |
 | Bilder | Alt-Text ist das wichtigste Metadatum; sprechende Dateinamen; WebP und AVIF werden unterstützt; `<picture>`/`srcset` mit Fallback-`src`. | developers.google.com/search/docs/appearance/google-images |
@@ -23,7 +25,7 @@ niemand prüfen kann, stehen hier nicht.
 3. **Eine H1 pro Seite**, Hierarchie ohne Sprünge (H1 → H2 → H3). Überschriften als Fragen oder Nutzenversprechen, die den Suchbegriff natürlich enthalten.
 4. **Antwort zuerst.** Jeder Abschnitt beantwortet die Frage in den ersten ein bis zwei Sätzen, Details danach. FAQ-Antworten beginnen mit der Kernaussage.
 5. **Nur belegte Fakten.** Zahlen und Eigenschaften aus Werftseite, Datenblatt oder eigener Prüfung; nicht erfinden, keine Superlative ohne Beleg. Wo Angaben fehlen: Bereich oder „je nach Yacht“ statt Raten.
-6. **Eigener Mehrwert vor Wiederholung:** Das haben nur wir: Einordnung für Crews („Ist die Yacht das Richtige für Sie?“), Charter-Praxis, Vergleich ähnlicher Modelle, Beratung. Herstellertexte nicht abschreiben.
+6. **Eigener Mehrwert vor Wiederholung:** Das haben nur wir: Einordnung für Crews („Ist die Yacht das Richtige für dich?“), Charter-Praxis, Vergleich ähnlicher Modelle, Beratung. Herstellertexte nicht abschreiben.
 7. **Strukturierte Daten** (JSON-LD): BreadcrumbList auf allen Unterseiten; `WebPage`/`CollectionPage` mit `ItemList` für Übersichten; `FAQPage` nur für echte, sichtbare FAQ (für Verständlichkeit, nicht für Rich Results); `Product`/`Offer` nur bei sichtbarem Preis. Inhalte müssen mit dem sichtbaren Text übereinstimmen. Kein erfundenes Review-/Rating-Markup.
 8. **Interne Links** mit sprechendem Ankertext; jede neue Seite von mindestens einer thematisch passenden Seite verlinken und in die Sitemap aufnehmen (`lastmod` pflegt `scripts/update-sitemap-lastmod.cjs`).
 9. **robots.txt** darf Suchcrawler und KI-Suchcrawler nicht blockieren (aktuell: alles erlaubt, nur aggressive SEO-Tools gesperrt). Bei CDN-/Hosting-Änderungen prüfen, dass OAI-SearchBot, PerplexityBot, ClaudeBot, Googlebot ankommen.
@@ -41,7 +43,7 @@ niemand prüfen kann, stehen hier nicht.
 
 ## 4. Regeln für Texte (Marketing)
 
-- **Ansprache** durchgehend „Sie“, konkret, kurze Sätze, Nutzen vor Eigenschaft („Salon und Cockpit auf einer Ebene – so sitzt die ganze Crew zusammen“ statt „großer Salon“).
+- **Ansprache** auf Deutsch durchgehend „du“ (klein, außer am Satzanfang; Ausnahmen in `CLAUDE.md`), konkret, kurze Sätze, Nutzen vor Eigenschaft („Salon und Cockpit auf einer Ebene – so sitzt die ganze Crew zusammen“ statt „großer Salon“).
 - **Suchbegriffe natürlich:** „<Modell> chartern“, „Katamaran chartern“, Revier + Yachttyp. Maximal einmal pro Absatz, nie als Aufzählung. Keine Keyword-Listen, keine Text-Varianten nur für KI.
 - **Einzigartig pro Seite:** Tagline, Description und „Leben an Bord“ je Modell eigenständig. Keine Satzbausteine, die auf 50 Seiten identisch stehen (Ausnahme: sachliche Standardantworten in der FAQ).
 - **Glaubwürdigkeit:** nur belegbare Aussagen; Quellen sichtbar (z. B. Quelle des 3D-Rundgangs); Vertrauenssignale nur, wenn echt (Trusted Shops, Google-Bewertungen).
@@ -50,11 +52,13 @@ niemand prüfen kann, stehen hier nicht.
 
 ## 5. Messen
 
-Google Search Console (Leistung, Seitenindexierung, Bericht zu KI-Funktionen soweit verfügbar) und Bing Webmaster Tools (AI Performance) auswerten; Suchanfragen je Modell prüfen; Stichproben mit echten Kundenfragen in ChatGPT, Perplexity und Google („Welchen Katamaran für 8 Personen in Kroatien chartern?“) und notieren, ob und womit wir genannt werden.
+Google Search Console (Leistung, Seitenindexierung, Berichte zu generativer KI mit Klicks, CTR, Anfragegruppen und Impression-Anteil) und Bing Webmaster Tools (AI Performance) auswerten; Suchanfragen je Modell prüfen; Stichproben mit echten Kundenfragen in ChatGPT, Perplexity und Google („Welchen Katamaran für 8 Personen in Kroatien chartern?“) und notieren, ob und womit wir genannt werden.
 
 ## 6. Prüfrhythmus: alle zwei Wochen
 
-Ein geplanter Auftrag („SEO/AEO/GEO-Standard prüfen“) läuft am 1. und 15. jedes Monats und
+Eine geplante Aufgabe in der Cloud („SEO/AEO/GEO-Standard prüfen (Yacht-Urlaub)“, läuft auch ohne offene
+Desktop-App) startet am 1. und 15. jedes Monats um 11:37 Uhr Wiener Zeit. Änderungen an diesem Dokument kommen als
+Pull Request (Mergen nur auf Go). Die Aufgabe
 
 1. liest die oben genannten Google-Seiten und die Änderungsprotokolle (Search Central Blog, Search Status Dashboard) erneut,
 2. sucht nach neuen belastbaren Aussagen zu KI-Suche/GEO (nur Quellen mit Daten, keine reinen Anbieter-Behauptungen),

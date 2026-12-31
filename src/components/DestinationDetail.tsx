@@ -7,6 +7,7 @@ import { packages } from './Packages'
 import { packagesEn } from '../data/packagesEn'
 import { useLang, enPkgSlugs } from '../i18n'
 import { CalendarIcon } from './Icons'
+import { selectItemAttrs, pkgCategory } from '../engagement'
 import YouTubeFacade from './YouTubeFacade'
 
 export { destinations }
@@ -20,10 +21,12 @@ function isSubheading(b: DestBlock, next?: DestBlock) {
 const dd = {
   de: { sailing: 'Segelurlaub – alle Reviere im Überblick', back: '← Alle Destinationen', dest: 'Destination', pkgs: 'Unsere Packages in', offer: '▶ ZUM ANGEBOT',
     travel: 'Reisedaten', season: 'Ideale Reisezeit', onreq: 'auf Anfrage', geo: 'Geografie',
-    info: 'Allgemeine Informationen', cta: (n: string) => `Törn nach ${n} anfragen →`, planer: '/urlaubsplaner' },
+    info: 'Allgemeine Informationen', cta: (n: string) => `Törn nach ${n} anfragen →`, planer: '/urlaubsplaner',
+    joinH: 'Mitsegeln in Thailand', joinP: 'Du reist allein oder zu zweit? Buch eine Kabine auf dem Katamaran mit Skipper und segle mit anderen Gästen durch die Phang-Nga-Bucht bis Koh Phi Phi.', joinLink: 'Mitsegeln ab Phuket' },
   en: { sailing: 'Sailing holiday – all destinations at a glance', back: '← All destinations', dest: 'Destination', pkgs: 'Our packages in', offer: '▶ TO THE OFFER',
     travel: 'Travel facts', season: 'Best travel time', onreq: 'on request', geo: 'Geography',
-    info: 'General information', cta: (n: string) => `Get a quote for ${n} →`, planer: '/en/holiday-planner' },
+    info: 'General information', cta: (n: string) => `Get a quote for ${n} →`, planer: '/en/holiday-planner',
+    joinH: 'Join a sailing trip in Thailand', joinP: 'Traveling alone or as a couple? Book a cabin on a skippered catamaran and sail with other guests through Phang Nga Bay to Koh Phi Phi.', joinLink: 'Cabin charter from Phuket' },
 }
 const enPkgPath: Record<string, string> = Object.fromEntries(Object.entries(enPkgSlugs).map(([slug, id]) => [id, slug]))
 
@@ -73,7 +76,7 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
             <div className="dest-teaser-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(teasers.length, 3)}, 1fr)`, gap: '1.5rem' }}>
               {teasers.map(pkg => (
                 <div key={pkg.id} style={{ background: '#fff', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 2px 14px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ height: '150px', overflow: 'hidden' }}>
+                  <div style={{ aspectRatio: '3 / 2', overflow: 'hidden' }}>
                     <img src={pkg.cardImg} alt={pkg.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       onError={e => { (e.target as HTMLImageElement).src = '/images/packages/default-header-image.jpg' }} />
                   </div>
@@ -82,13 +85,25 @@ export default function DestinationDetail({ dest, onBack }: { dest: Destination;
                       {pkg.title}
                     </h3>
                     <p style={{ color: '#555', fontSize: '0.8rem', lineHeight: 1.55, flex: 1, marginBottom: '1rem' }}>{pkg.subtitle}</p>
-                    <Link to={pkgHref(pkg.id)} className="btn btn-primary" style={{ fontSize: '0.72rem', padding: '9px 16px', alignSelf: 'flex-start' }}>
+                    <Link to={pkgHref(pkg.id)} {...selectItemAttrs('destination_packages', pkg.id, pkg.title, pkgCategory(pkg.id))} className="btn btn-primary" style={{ fontSize: '0.72rem', padding: '9px 16px', alignSelf: 'flex-start' }}>
                       {s.offer}
                     </Link>
                   </div>
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* Thailand: Hinweis auf den Toern zum Mitsegeln (BVI und Kroatien haben eigene Seiten mit eigenen Links) */}
+      {dest.id === 'thailand' && (
+        <section style={{ background: 'var(--gray-light)', padding: '2.25rem 0' }}>
+          <div className="container">
+            <h2 style={{ fontFamily: 'DM Sans, DM Sans Fallback, sans-serif', color: 'var(--navy)', fontSize: '1.3rem', marginBottom: '0.5rem' }}>{s.joinH}</h2>
+            <p style={{ color: '#444', lineHeight: 1.7, maxWidth: '760px' }}>
+              {s.joinP} <Link to={lang === 'en' ? '/en/cabin-offers/phuket' : '/kabinen/phuket'} style={{ color: 'var(--blue)', fontWeight: 600, textDecoration: 'underline' }}>{s.joinLink}</Link>
+            </p>
           </div>
         </section>
       )}

@@ -39,7 +39,7 @@ const items = [
   },
   {
     id: 'anfrage',
-    label: 'Anfrage starten',
+    label: 'Urlaub planen',
     href: '/urlaubsplaner',
     hover: 'var(--gold, #f59e0b)',
     icon: (
@@ -56,7 +56,7 @@ export default function SideContact() {
   const lang = useLang()
   const labels: Record<string, string> = lang === 'en'
     ? { phone: '+43 1 997 15 82', mail: 'Write an e-mail', whatsapp: 'WhatsApp', anfrage: 'Get a quote' }
-    : { phone: '+43 1 997 15 82', mail: 'E-Mail schreiben', whatsapp: 'WhatsApp', anfrage: 'Anfrage starten' }
+    : { phone: '+43 1 997 15 82', mail: 'E-Mail schreiben', whatsapp: 'WhatsApp', anfrage: 'Urlaub planen' }
   return (
     <>
       <div className="side-contact" style={{

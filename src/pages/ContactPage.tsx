@@ -7,12 +7,12 @@ import RecaptchaHinweis from '../components/RecaptchaHinweis'
 const L = {
   de: {
     title: 'Kontakt', label: 'Kontakt',
-    intro: 'Sie haben Fragen oder möchten uns direkt erreichen? Schreiben Sie uns – wir melden uns schnellstmöglich bei Ihnen.',
-    name: 'Name *', email: 'E-Mail *', phone: 'Telefon', message: 'Ihre Nachricht *',
-    messagePh: 'Wie können wir Ihnen helfen?',
+    intro: 'Du hast Fragen oder möchtest uns direkt erreichen? Schreib uns – wir melden uns schnellstmöglich bei dir.',
+    name: 'Name *', email: 'E-Mail *', phone: 'Telefon', message: 'Deine Nachricht *',
+    messagePh: 'Wie können wir dir helfen?',
     send: 'Nachricht senden', sending: 'Wird gesendet …',
-    okH: 'Vielen Dank!', okT: 'Ihre Nachricht wurde gesendet. Wir melden uns so bald wie möglich bei Ihnen.',
-    err: 'Es ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut, rufen Sie uns direkt an oder schreiben Sie an',
+    okH: 'Vielen Dank!', okT: 'Deine Nachricht wurde gesendet. Wir melden uns so bald wie möglich bei dir.',
+    err: 'Es ist ein Fehler aufgetreten. Bitte versuch es später noch einmal, ruf uns direkt an oder schreib an',
     infoH: 'Direkter Kontakt', phoneL: 'Telefon', mailL: 'E-Mail', newReq: 'Neue Nachricht',
   },
   en: {
@@ -79,7 +79,7 @@ export default function ContactPage() {
                   <button onClick={() => { setForm({ name: '', email: '', phone: '', message: '' }); setStatus('idle') }} className="btn btn-ghost" style={{ fontSize: '0.82rem' }}>{s.newReq}</button>
                 </div>
               ) : (
-                <form onSubmit={submit}>
+                <form onSubmit={submit} data-form-name="kontakt" data-track-visible="contact_form">
                   <div className="form-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginBottom: '1.25rem' }}>
                     <div>
                       <label htmlFor="cpg-name" style={labelStyle}>{s.name}</label>

@@ -38,7 +38,7 @@ const groupsEn = [
 const groupsDe = [
   {
     title: 'Segeln ohne Vorkenntnisse',
-    text: 'Ein erfahrener Skipper ist an Bord, erklärt, was Sie wissen möchten, und kümmert sich um Navigation und Sicherheit. Sie legen Hand an, wenn Sie möchten – und genießen den Rest.',
+    text: 'Ein erfahrener Skipper ist an Bord, erklärt, was du wissen möchtest, und kümmert sich um Navigation und Sicherheit. Du legst Hand an, wenn du magst – und genießt den Rest.',
     img: '/images/toerns/card-einsteiger.webp',
     cta: 'Einsteiger-Törns',
     href: '/toerns/einsteiger',
@@ -59,7 +59,7 @@ const groupsDe = [
   },
   {
     title: 'Luxury',
-    text: 'Gönnen Sie sich Meer mit Stil. An Bord unserer Luxusyachten wird jeder Sonnenuntergang zur Privataufführung.',
+    text: 'Gönn dir Meer mit Stil. An Bord unserer Luxusyachten wird jeder Sonnenuntergang zur Privataufführung.',
     img: '/images/toerns/card-luxury.webp',
     cta: 'Luxury-Törns',
     href: '/toerns/luxury',
@@ -124,8 +124,8 @@ export default function Zielgruppen() {
           <p style={{ color: 'var(--blue)', fontSize: '0.75rem', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>
             {lang === 'en' ? 'Holiday-Trips' : 'Unsere Törns'}
           </p>
-          <h2 className="section-title">{lang === 'en' ? 'The right thing for everybody' : 'Ihr perfekter Segeltörn'}</h2>
-          <p className="section-subtitle">{lang === 'en' ? 'From your first sailing lesson to a luxury experience — we have the right cruise for you.' : 'Von der ersten Segelstunde bis zum Luxuserlebnis — wir haben den passenden Törn für Sie.'}</p>
+          <h2 className="section-title">{lang === 'en' ? 'The right thing for everybody' : 'Dein perfekter Segeltörn'}</h2>
+          <p className="section-subtitle">{lang === 'en' ? 'From your first sailing lesson to a luxury experience — we have the right cruise for you.' : 'Von der ersten Segelstunde bis zum Luxuserlebnis — wir haben den passenden Törn für dich.'}</p>
         </m.div>
 
         <div className="zielgruppen-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.5rem' }}>
@@ -148,7 +148,7 @@ export default function Zielgruppen() {
               {lang === 'en' ? 'Bespoke Cruise with the YACHT-HOLIDAY planner' : 'Individueller Törn mit dem YACHT-URLAUB Urlaubsplaner'}
             </h3>
             <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem' }}>
-              {lang === 'en' ? 'You know what you want? Start NOW your holiday planning for free!' : 'Sie wissen, was Sie möchten? Starten Sie JETZT unseren Urlaubsplaner. Unverbindlich und kostenlos!'}
+              {lang === 'en' ? 'You know what you want? Start NOW your holiday planning for free!' : 'Du weißt, was du möchtest? Starte JETZT unseren Urlaubsplaner. Unverbindlich und kostenlos!'}
             </p>
           </div>
           <Link to={lang === 'en' ? '/en/holiday-planner' : '/urlaubsplaner'} className="btn btn-gold" style={{ fontSize: '0.85rem', whiteSpace: 'nowrap' }}>
