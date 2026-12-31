@@ -347,6 +347,13 @@ Inline-SVG über `dangerouslySetInnerHTML`: immer dasselbe Objekt übergeben (`m
 jedem Rendern neu und Zoom/Auswahl gehen verloren (z. B. beim Tippen im Formular). Der `ResizeObserver` darf nur bei echter Größenänderung
 eingreifen, sonst bricht er den laufenden Zoom ab. Häfen sind klickbar (`HR_BASEROUTE`, `GR_BASEROUTE`).
 
+## Routen-Tabs auf Destinationsseiten: alle Routen immer im HTML (verbindlich)
+
+Gilt für Kroatien, Griechenland, Türkei und Kanaren (DE und EN) **und für jede künftige Destinationsseite**: Alle Routen mit allen Tagesetappen werden
+immer gerendert, je Tab ein eigener Bereich (`role="tabpanel"`, eigene `id`, vom Tab per `aria-controls` referenziert). Die nicht gewählten sind nur
+mit dem Attribut `hidden` ausgeblendet, nie erst beim Klick erzeugt (sonst fehlen sie im Snapshot und für Suchmaschinen ohne JavaScript). Dasselbe
+Prinzip bei anderen Tabs oder Aufklappern mit Inhalt. Nach dem Snapshot-Lauf `node scripts/check-routen.cjs` ausführen; neue Seite dort in `EXPECTED` eintragen.
+
 ## JCI-Landingpage (`/jci-sailing`, nur Englisch)
 
 `src/pages/JciSailingPage.tsx`: eigenstaendige Event-Landingpage "JCI Sail Retreat 2027" nur auf yacht-holiday.net (`/jci-sailing`, intern `/en/jci-sailing`),

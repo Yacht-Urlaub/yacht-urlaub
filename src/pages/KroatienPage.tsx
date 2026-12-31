@@ -421,7 +421,6 @@ export default function KroatienPage() {
     if (i < 0) return a
     return <>{a.slice(0, i)}<Link to={t.cabinPath}>{t.faqCabinWord}</Link>{a.slice(i + t.faqCabinWord.length)}</>
   }
-  const r = cur === 'all' ? null : t.routes[cur]
   const air = cur === 'all' ? null : ROUTE_AIR[cur]
 
   return (
@@ -501,7 +500,7 @@ export default function KroatienPage() {
           <p className="kr-intro">{t.routesIntro}</p>
           <div className="kr-tabs" role="tablist" aria-label={t.tabsLabel} onKeyDown={onTabKey}>
             {TABS.map(k => (
-              <button key={k} className="kr-tab" role="tab" type="button" id={`kr-t-${k}`} aria-selected={cur === k} aria-controls="kr-route" tabIndex={cur === k ? 0 : -1} onClick={() => showRoute(k)}>
+              <button key={k} className="kr-tab" role="tab" type="button" id={`kr-t-${k}`} aria-selected={cur === k} aria-controls={`kr-route-${k}`} tabIndex={cur === k ? 0 : -1} onClick={() => showRoute(k)}>
                 {k === 'all' ? t.tabAll[0] : t.routes[k].tab}<small>{k === 'all' ? t.tabAll[1] : t.routes[k].sub}</small>
               </button>
             ))}
@@ -521,8 +520,9 @@ export default function KroatienPage() {
             </div>
             <figcaption>{t.mapCap}</figcaption>
           </figure>
-          <div id="kr-route" role="tabpanel" aria-live="polite">
-            {!r || cur === 'all' ? (
+          {/* Alle Routen stehen immer im HTML (Snapshot, Suche ohne JavaScript); die nicht gewaehlten nur per hidden ausgeblendet */}
+          <div id="kr-route" aria-live="polite">
+            <div id="kr-route-all" role="tabpanel" aria-labelledby="kr-t-all" hidden={cur !== 'all'}>
               <div className="kr-ovgrid">
                 {ORDER.map(k => (
                   <button key={k} className="kr-ovc" type="button" onClick={() => showRoute(k, true)}>
@@ -530,37 +530,41 @@ export default function KroatienPage() {
                   </button>
                 ))}
               </div>
-            ) : (
-              <>
-                <div className="kr-rhead">
-                  <div>
-                    <p className="kr-kick">{r.tab} · {t.nights7} · {r.sm}</p>
-                    <h3>{r.title}</h3><p>{r.intro}</p>
-                    <div className="kr-facts">
-                      <span>{t.changeDay}</span><span>{r.sm}</span>
-                      {r.kabine ? <span className="hi">{t.alsoCabin}</span> : null}
-                      {!r.kabine && pkgPath(cur) ? <span className="hi">{t.pkgFrom}</span> : null}
+            </div>
+            {ORDER.map(k => {
+              const r = t.routes[k]
+              return (
+                <div key={k} id={`kr-route-${k}`} role="tabpanel" aria-labelledby={`kr-t-${k}`} hidden={cur !== k}>
+                  <div className="kr-rhead">
+                    <div>
+                      <p className="kr-kick">{r.tab} · {t.nights7} · {r.sm}</p>
+                      <h3>{r.title}</h3><p>{r.intro}</p>
+                      <div className="kr-facts">
+                        <span>{t.changeDay}</span><span>{r.sm}</span>
+                        {r.kabine ? <span className="hi">{t.alsoCabin}</span> : null}
+                        {!r.kabine && pkgPath(k) ? <span className="hi">{t.pkgFrom}</span> : null}
+                      </div>
+                    </div>
+                    <img src={`${IMG}/${r.img}.jpg`} alt={r.alt} loading="lazy" width={1200} height={675} />
+                  </div>
+                  <ol className="kr-days" onMouseOver={hover}>
+                    {r.days.map((d, i) => (
+                      <li key={i} className={d[4] ? 'hi' : ''} data-s={d[5] || ''}>
+                        <p className="d">{d[0]}<span>{d[1]}</span></p><h3>{d[2]}</h3><p>{d[3]}</p>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="kr-routenote">{t.routeNote}</p>
+                  <div className="kr-ext">
+                    <div><p className="kr-kick gold" style={{ margin: 0 }}>{r.tip[0]}</p><h3>{r.tip[1]}</h3><p>{r.tip[2]}</p></div>
+                    <div className="kr-extbtns">
+                      {(k === 'dubrovnik' ? t.dubrovnikPath : pkgPath(k)) && <Link className="btn kr-ghost" to={(k === 'dubrovnik' ? t.dubrovnikPath : pkgPath(k)) as string}>{r.linkLabel}</Link>}
+                      <a className="btn btn-gold" href="#anfrage" onClick={() => askRoute(k)}>{t.askRoute}</a>
                     </div>
                   </div>
-                  <img src={`${IMG}/${r.img}.jpg`} alt={r.alt} loading="lazy" width={1200} height={675} />
                 </div>
-                <ol className="kr-days" onMouseOver={hover}>
-                  {r.days.map((d, i) => (
-                    <li key={`${cur}-${i}`} className={d[4] ? 'hi' : ''} data-s={d[5] || ''}>
-                      <p className="d">{d[0]}<span>{d[1]}</span></p><h3>{d[2]}</h3><p>{d[3]}</p>
-                    </li>
-                  ))}
-                </ol>
-                <p className="kr-routenote">{t.routeNote}</p>
-                <div className="kr-ext">
-                  <div><p className="kr-kick gold" style={{ margin: 0 }}>{r.tip[0]}</p><h3>{r.tip[1]}</h3><p>{r.tip[2]}</p></div>
-                  <div className="kr-extbtns">
-                    {(cur === 'dubrovnik' ? t.dubrovnikPath : pkgPath(cur)) && <Link className="btn kr-ghost" to={(cur === 'dubrovnik' ? t.dubrovnikPath : pkgPath(cur)) as string}>{r.linkLabel}</Link>}
-                    <a className="btn btn-gold" href="#anfrage" onClick={() => askRoute(cur)}>{t.askRoute}</a>
-                  </div>
-                </div>
-              </>
-            )}
+              )
+            })}
           </div>
         </div>
       </section>
