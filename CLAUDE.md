@@ -466,10 +466,12 @@ Preislogik, Trusted Shops, offene Punkte): `docs/planyo.md`.
 - **Pinselworte** (`src/components/PinselWorte.tsx`): Trailer-Schlagworte oben rechts im Hero, Texte je Block in `worte` (DE + EN),
   reine Dekoration (`aria-hidden`), nicht im Snapshot, nicht bei reduzierter Bewegung. Dürfen Überschrift und Preis nicht verdecken.
 - **Zwei Fassungen A/B (`src/lib/seite.ts`):** `?seite=a` (Standard: echte Videos und Fotos, ohne Figur) und `?seite=b` (gezeichneter Manuel
-  aus „Tales of a Skipper“ führt durch die Seite, Clips `/video/tales/`, Bilder `/images/tales/`, Figur `Lotse.tsx` + `/images/lotse/`).
+  aus „Tales of a Skipper“ führt durch die Seite: Kopfvideos `/video/tales/`, Figur `Lotse.tsx` + `/images/lotse/`).
+  **B ist gemischt (Wunsch Manuel, 31.12.2026):** gezeichnet sind nur Kopfvideos und Figur, alle übrigen Bilder sind echte Fotos wie auf A.
+  Die Zeichnungen in `/images/tales/` sind seitdem nicht mehr eingebunden.
   Manuel trägt immer das weiße Yacht-Urlaub-Polo (Brust: Welle „Skipper“ und Yacht-Urlaub-Logo, Segel am Ärmel, Rücken: Welle „a taste of paradise“), nie
   „Skipper Ninja“; Vorlage und Schnittskript bei Sebastian Bauer. `?seite=b` bleibt auf allen Unterseiten in der Adresse (`seiteInAdresse`).
-  Preise und Buchung sind gleich, Texte bis auf die Figur-Sätze und den Tagesablauf auch; Yachten, Route und Package-Karten bleiben in beiden echt fotografiert. Neue Hero-Blöcke brauchen einen
+  Preise und Buchung sind gleich, Texte bis auf die Figur-Sätze auch. Neue Hero-Blöcke brauchen einen
   Eintrag in `DATEI_B`. Snapshots zeigen immer A. Umschalter `SeitenWahl.tsx` nur auf *.netlify.app und localhost. Die Figur steht höchstens
   einmal pro Abschnitt, ein kurzer belegter Satz.
   Bildband der Package-Seite in B: läuft alle 10 s weiter, Segelboot fährt auf der Linie mit, beginnt nach dem letzten Bild von vorn (`Bildband.tsx`).

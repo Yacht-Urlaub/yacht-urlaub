@@ -1,6 +1,7 @@
 // Zwei Fassungen derselben Website zum Vergleich (29.12.2026, Idee Sebastian Bauer):
 //   A = echte Videos und Fotos, Pinselworte, ohne Figur (Standard, auch für Snapshots und Suchmaschinen)
-//   B = gezeichneter Manuel aus „Tales of a Skipper“ führt durch die Seite, Bilder und Videos im Stil der Serie
+//   B = gemischt (Wunsch Manuel, 31.12.2026): Kopfvideos im Stil von „Tales of a Skipper“ und der gezeichnete Manuel als Begleiter,
+//       alle übrigen Bilder sind echte Fotos wie auf Seite A
 // Umschalten per ?seite=a / ?seite=b; die Wahl gilt bis zum Schließen des Tabs, auch auf Unterseiten.
 // Texte, Preise und Buchung sind in beiden Fassungen gleich, damit ein späterer A/B-Test nur den Stil misst.
 export type Seite = 'a' | 'b'

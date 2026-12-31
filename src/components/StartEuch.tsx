@@ -2,10 +2,6 @@ import PinselTitel from './PinselTitel'
 import { Link } from '../router'
 import { useLang } from '../i18n'
 import Lotse from './Lotse'
-import { istB } from '../lib/seite'
-
-// Seite B: Szenen aus der Serie über den vier Gedanken (Reihenfolge wie karten)
-const SZENEN = ['organisieren-polo', 'steuer-polo', 'familie', 'steg2']
 
 // Startseite (29.12.2026): „Klingt das nach euch?“ – die Zielgruppe erkennt sich in echten Gästen wieder.
 // Grundlage sind die Google-Rezensionen (src/data/bewertungen.ts): fast alle waren zum ersten Mal an Bord,
@@ -88,9 +84,8 @@ export default function StartEuch() {
           <Lotse pose="winken" text={t.hallo} seite="rechts" />
         </div>
         <div className="eu-raster">
-          {t.karten.map((k, i) => (
+          {t.karten.map((k) => (
             <article key={k.name} className="eu-karte">
-              {istB && <img className="eu-szene" src={`/images/tales/${SZENEN[i]}.webp`} alt="" width={800} height={600} loading="lazy" decoding="async" />}
               <h3>{k.gedanke}</h3>
               <figure>
                 <blockquote>{k.zitat}</blockquote>
