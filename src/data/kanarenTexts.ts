@@ -747,7 +747,7 @@ export const DE: KnTexts = {
     ],
     [
       "Ankern wir in Buchten oder liegen wir im Hafen?",
-      "Meist im Hafen. Geschützte Ankerbuchten sind auf den Kanaren selten, deshalb übernachtest du fast immer in Marinas oder kleinen Inselhäfen. Tagsüber legt dein Skipper bei ruhigem Wetter gerne einen Badestopp ein."
+      "Meist im Hafen. Geschützte Ankerbuchten sind auf den Kanaren selten, deshalb übernachtest du fast immer in Marinas oder kleinen Inselhäfen. Um den Liegeplatz kümmert sich dein Yacht-Urlaub-Skipper. Tagsüber legt dein Skipper bei ruhigem Wetter gerne einen Badestopp ein."
     ],
     [
       "Wie viele Seemeilen segelt man pro Woche?",
@@ -1604,7 +1604,7 @@ export const EN: KnTexts = {
     ],
     [
       "Do we anchor in bays or stay in harbours?",
-      "Mostly in harbours. Sheltered anchorages are rare in the Canary Islands, so you spend the night in marinas or small island harbours almost every time. During the day your skipper is happy to stop for a swim when the weather is calm."
+      "Mostly in harbours. Sheltered anchorages are rare in the Canary Islands, so you spend the night in marinas or small island harbours almost every time. Your Yacht-Holiday skipper takes care of the berth. During the day your skipper is happy to stop for a swim when the weather is calm."
     ],
     [
       "How many nautical miles do you sail per week?",
