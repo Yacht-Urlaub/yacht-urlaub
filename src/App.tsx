@@ -55,6 +55,7 @@ const SegelurlaubPage = lazy(() => import('./pages/SegelurlaubPage'))
 const TuerkeiPage = lazy(() => import('./pages/TuerkeiPage'))
 const KroatienPage = lazy(() => import('./pages/KroatienPage'))
 const KanarenPage = lazy(() => import('./pages/KanarenPage'))
+const BalearenPage = lazy(() => import('./pages/BalearenPage'))
 const GriechenlandPage = lazy(() => import('./pages/GriechenlandPage'))
 const BviPage = lazy(() => import('./pages/BviPage'))
 
@@ -163,6 +164,7 @@ function AnimatedRoutes() {
           <Route path="/destinationen/kroatien" element={<KroatienPage />} />
           <Route path="/destinationen/kanaren" element={<KanarenPage />} />
           <Route path="/destinationen/griechenland" element={<GriechenlandPage />} />
+          <Route path="/destinationen/balearen" element={<BalearenPage />} />
           <Route path="/destinationen/karibik-bvi" element={<BviPage />} />
           <Route path="/destinationen/:id" element={<DestinationPage />} />
           <Route path="/yachten" element={<YachtenPage />} />
@@ -206,6 +208,7 @@ function AnimatedRoutes() {
           <Route path={toHref("/en/destinations/croatia")} element={<KroatienPage />} />
           <Route path={toHref("/en/destinations/canaries")} element={<KanarenPage />} />
           <Route path={toHref("/en/destinations/greece")} element={<GriechenlandPage />} />
+          <Route path={toHref("/en/destinations/balearic-islands")} element={<BalearenPage />} />
           <Route path={toHref("/en/destinations/caribbean-british-virgin-islands")} element={<BviPage />} />
           <Route path={toHref("/en/destinations/:id")} element={<DestinationPage />} />
           <Route path={toHref("/en/yachts")} element={<YachtenPage />} />
