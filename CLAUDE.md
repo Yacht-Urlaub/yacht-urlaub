@@ -346,6 +346,8 @@ Update; dann auch diese Seite neu prerendern). Die Wikimedia-Bildnachweise am Se
 Inline-SVG über `dangerouslySetInnerHTML`: immer dasselbe Objekt übergeben (`mapHtml` per `useMemo`), sonst setzt React 19 das SVG bei
 jedem Rendern neu und Zoom/Auswahl gehen verloren (z. B. beim Tippen im Formular). Der `ResizeObserver` darf nur bei echter Größenänderung
 eingreifen, sonst bricht er den laufenden Zoom ab. Häfen sind klickbar (`HR_BASEROUTE`, `GR_BASEROUTE`).
+**Namen in der Karte immer mit `svgRect()` (`src/lib/svgRect.ts`) messen**, nie mit `getBoundingClientRect()`: Firefox rechnet dort den weißen Rand mit und
+blendet dann fast alle Namen aus. Änderungen an den Karten auch in Firefox prüfen, nicht nur in Chrome.
 
 ## Routen-Tabs auf Destinationsseiten: alle Routen immer im HTML (verbindlich)
 
