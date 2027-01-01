@@ -264,7 +264,7 @@ export const BAL_T = {
   ctaKick: ['Persönliche Beratung', 'Talk to us'],
   ctaH2: ['Noch unsicher, ob Mallorca oder Ibiza?', 'Not sure between Mallorca and Ibiza?'],
   credits: ['Fotos: Yacht-Urlaub, Unsplash und Pixabay, außer dem unten genannten. Revierkarte schematisch, nicht zur Navigation. Kartendaten © OpenStreetMap-Mitwirkende (ODbL).', 'Photos: Yacht-Holiday, Unsplash and Pixabay, except the one listed below. Schematic chart, not for navigation. Map data © OpenStreetMap contributors (ODbL).'],
-  creditsWm: ['Bildnachweis (Wikimedia Commons, Bild zugeschnitten):', 'Photo credit (Wikimedia Commons, image cropped):'],
+  creditsWm: ['Bildnachweis (Wikimedia Commons, Bild zugeschnitten und farblich angepasst):', 'Photo credit (Wikimedia Commons, image cropped and colour-adjusted):'],
   tdName: ['Segelurlaub Balearen', 'Sailing vacation in the Balearic Islands'],
   tdDesc: ['Segeltörns auf den Balearen mit Skipper: Mallorca, Menorca, Cabrera, Ibiza und Formentera.', 'Skippered sailing trips in the Balearic Islands: Mallorca, Menorca, Cabrera, Ibiza and Formentera.'],
   tripName: ['Segeltörn', 'Sailing trip'],
