@@ -3,7 +3,7 @@
  *
  * Ersetzt die fruehere DestinationPage-Fassung. Aus dem Artefakt "Segelurlaub Balearen" (Stand 01.01.2027), Aufbau wie die
  * Griechenland-Seite (Praefix bl-, Farben/Buttons aus index.css): Hero, Warum + Reisedaten, vier Routen im Vergleich, Revierkarte
- * (Zoom, Tabs, Klick auf einen Anker), Erlebnisse, Galerie, Reisezeit, Anfrage, Anreise mit Flugsuche, FAQ, Bildnachweis.
+ * (Zoom, Tabs, Klick auf einen Anker), Erlebnisse, Galerie, Reisezeit, Anfrage, Anreise mit Flugsuche, FAQ.
  *
  * - Texte DE/EN als Paare: src/data/balearenTexts.ts. Karte: src/data/balearen-karte.ts (+ .svg fuer Land und Meer).
  * - Keine Package-Preise: alle Toerns auf Anfrage. Endreinigung in der FAQ aus BAL_CLEANING, EN zusaetzlich in US-Dollar.

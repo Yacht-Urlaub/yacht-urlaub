@@ -20,7 +20,7 @@ export const BAL_CLEANING = 50
 
 export const BAL_BASES: BalBase[] = [
   {
-    route: "menorca", img: "cala-macarella-menorca", alt: ["Segelyachten in der Cala Macarella auf Menorca am Abend","Sailing yachts in Cala Macarella, Menorca, in the evening"],
+    route: "menorca", img: "cala-macarella-bucht", alt: ["Türkises Wasser und Sandstrand in der Cala Macarella auf Menorca","Turquoise water and sandy beach at Cala Macarella, Menorca"],
     name: ["Mallorca & Menorca","Mallorca & Menorca"], tag: ["14 Tage · die große Acht","14 days · the big figure of eight"], air: ["Palma (PMI)","Palma (PMI)"],
     best: ["Entdecker, Crews mit Zeit","Explorers, crews with time"],
     hi: ["Port de Sóller, Ciutadella, Maó, Cala Macarella","Port de Sóller, Ciutadella, Maó, Cala Macarella"],
@@ -108,7 +108,7 @@ export const BAL_ROUTES: Record<BalRouteKey, BalRoute> = {
   },
   ibiza: {
     nights: 7, sm: 75, air: ["ibz"], extra: [], back: false,
-    img: "ibiza-altstadt", alt: ["Gasse mit Palme und Blumen in der Altstadt von Ibiza","Lane with a palm tree and flowers in Ibiza’s old town"],
+    img: "ibiza-dalt-vila-kathedrale", alt: ["Hafen von Ibiza-Stadt, darüber die Altstadt Dalt Vila mit der Kathedrale","Ibiza Town harbour below the cathedral and the old town of Dalt Vila"],
     tab: ["Ibiza & Formentera","Ibiza & Formentera"],
     title: ["Ibiza – Espalmador – Formentera – Cala d’Hort – Sant Antoni – Portinatx – Ibiza","Ibiza – Espalmador – Formentera – Cala d’Hort – Sant Antoni – Portinatx – Ibiza"],
     intro: ["Einmal rund um Ibiza mit Abstecher nach Formentera. Viel Zeit zum Baden, abends entscheidest du zwischen Bucht und Altstadt.","Once around Ibiza with a hop to Formentera. Plenty of time to swim, and every evening you choose between bay and old town."],
@@ -128,16 +128,19 @@ export const BAL_ROUTES: Record<BalRouteKey, BalRoute> = {
 /** Galerie: [Bild, Beschriftung, breit: 1 = ab 1000 px, 2 = immer]. Zellenzahl muss bei 2, 3 und 4 Spalten aufgehen. */
 export const BAL_GALLERY: [string, P2, 0 | 1 | 2][] = [
   ["cabrera-festung-ankerbucht",["Festung und Bucht von Cabrera","Fortress and bay of Cabrera"],1],
-  ["cala-dhort-es-vedra",["Cala d’Hort mit Es Vedrà, Ibiza","Cala d’Hort with Es Vedrà, Ibiza"],1],
+  ["segelyacht-vor-palma",["Segelyacht vor Palma de Mallorca","Sailing yacht off Palma de Mallorca"],0],
+  ["cala-dhort-es-vedra",["Cala d’Hort mit Es Vedrà, Ibiza","Cala d’Hort with Es Vedrà, Ibiza"],0],
+  ["ibiza-hafen-dalt-vila",["Hafen und Altstadt von Ibiza","Harbour and old town of Ibiza"],2],
   ["sa-foradada-yachten",["Sa Foradada, Mallorca","Sa Foradada, Mallorca"],0],
+  ["cala-macarella-bucht",["Cala Macarella, Menorca","Cala Macarella, Menorca"],0],
   ["port-de-soller-hafen",["Port de Sóller, Mallorca","Port de Sóller, Mallorca"],2],
-  ["cala-macarella-menorca",["Cala Macarella, Menorca","Cala Macarella, Menorca"],0],
+  ["ankern-kleine-insel",["Vor Anker neben einer kleinen Insel","At anchor beside a small island"],0],
   ["ciutadella-hafen",["Hafen von Ciutadella, Menorca","Ciutadella harbour, Menorca"],0],
-  ["kap-formentor",["Kap Formentor im Gegenlicht","Cape Formentor against the sun"],0],
+  ["formentera-ses-illetes",["Ses Illetes, Formentera, mit Blick nach Ibiza","Ses Illetes, Formentera, looking towards Ibiza"],2],
+  ["leuchtturm-klippen-morgenlicht",["Leuchtturm über den Klippen im Morgenlicht","Lighthouse above the cliffs in the morning light"],0],
   ["mao-bei-nacht",["Maó bei Nacht, Menorca","Maó at night, Menorca"],1],
-  ["cabrera-ankerfeld",["Ankerfeld vor Cabrera","Yachts moored off Cabrera"],0],
-  ["ibiza-altstadt",["Altstadt von Ibiza","Ibiza old town"],0],
-  ["ses-illetes-formentera",["Ses Illetes, Formentera","Ses Illetes, Formentera"],1],
+  ["palma-kathedrale-la-seu",["Palma mit der Kathedrale La Seu, vom Meer aus","Palma and La Seu cathedral, seen from the sea"],2],
+  ["kap-formentor",["Kap Formentor im Gegenlicht","Cape Formentor against the sun"],0],
 ]
 
 /** Klima: [Monat, Luft, Wasser, Text, Top] */
@@ -261,7 +264,7 @@ export const BAL_T = {
   ctaKick: ['Persönliche Beratung', 'Talk to us'],
   ctaH2: ['Noch unsicher, ob Mallorca oder Ibiza?', 'Not sure between Mallorca and Ibiza?'],
   credits: ['Fotos: Yacht-Urlaub, Unsplash und Pixabay, außer dem unten genannten. Revierkarte schematisch, nicht zur Navigation. Kartendaten © OpenStreetMap-Mitwirkende (ODbL).', 'Photos: Yacht-Holiday, Unsplash and Pixabay, except the one listed below. Schematic chart, not for navigation. Map data © OpenStreetMap contributors (ODbL).'],
-  creditsWm: ['Bildnachweis (Wikimedia Commons, Bild verkleinert und zugeschnitten):', 'Photo credit (Wikimedia Commons, image resized and cropped):'],
+  creditsWm: ['Bildnachweis (Wikimedia Commons, Bild zugeschnitten und farblich angepasst):', 'Photo credit (Wikimedia Commons, image cropped and colour-adjusted):'],
   tdName: ['Segelurlaub Balearen', 'Sailing vacation in the Balearic Islands'],
   tdDesc: ['Segeltörns auf den Balearen mit Skipper: Mallorca, Menorca, Cabrera, Ibiza und Formentera.', 'Skippered sailing trips in the Balearic Islands: Mallorca, Menorca, Cabrera, Ibiza and Formentera.'],
   tripName: ['Segeltörn', 'Sailing trip'],
@@ -356,5 +359,5 @@ export const BAL_ATTRACTIONS: P2[] = [['Nationalpark Cabrera', 'Cabrera National
 
 /** Bildnachweis (Lizenzpflicht): [Motiv, Urheber und Lizenz, Seite bei Wikimedia Commons, Lizenz-Link] */
 export const BAL_CREDITS: [string, string, string, string][] = [
-  ['Ses Illetes', 'acediscovery, CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Platje-de-Ses-Illetes_Formentera.jpg', 'https://creativecommons.org/licenses/by/4.0/'],
+  ['Cala Macarella', 'Marcelsala007, CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Cala_Macarella_2.jpg', 'https://creativecommons.org/licenses/by-sa/3.0/'],
 ]
