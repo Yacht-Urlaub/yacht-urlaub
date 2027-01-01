@@ -86,7 +86,7 @@ const DE = {
   routesIntro: 'Unsere Routenvorschläge sind ein Rahmen, kein Fahrplan. Dein Skipper passt die Etappen an Wind, Wetter und deine Wünsche an.',
   tabsLabel: 'Route wählen',
   mapTitle: 'Revierkarte Südwest-Türkei mit den Ausgangshäfen Bodrum, Marmaris und Göcek/Fethiye',
-  legend: ['Ausgangshafen', 'Zwischenstopp', 'Gewählte Route', 'Einwegtörn', 'Verlängerung'],
+  mapOpen: 'Route anzeigen', legend: ['Ausgangshafen (anklicken für die Route)', 'Zwischenstopp', 'Gewählte Route', 'Einwegtörn', 'Verlängerung'],
   mapCap: 'Schematische Revierkarte, nicht zur Navigation. (GR) = griechische Inseln.',
   nights7: '7 Nächte', changeDay: 'Wechseltag Samstag', loop: 'Rundtörn', owFee: 'Aufpreis: Einweggebühr', owLimited: 'Nur eingeschränkt verfügbar',
   askRoute: 'Diese Route anfragen',
@@ -276,7 +276,7 @@ const EN: typeof DE = {
   routesIntro: 'Our route suggestions are a framework, not a timetable. Your skipper adapts the legs to wind, weather and your wishes.',
   tabsLabel: 'Choose a route',
   mapTitle: 'Map of the south-west Turkish sailing area with the departure ports Bodrum, Marmaris and Göcek/Fethiye',
-  legend: ['Departure port', 'Stopover', 'Selected route', 'One-way cruise', 'Extension'],
+  mapOpen: 'show route', legend: ['Departure port (click for the route)', 'Stopover', 'Selected route', 'One-way cruise', 'Extension'],
   mapCap: 'Schematic map, not for navigation. (GR) = Greek islands.',
   nights7: '7 nights', changeDay: 'Changeover Saturday', loop: 'Round trip', owFee: 'Surcharge: one-way fee', owLimited: 'Limited availability only',
   askRoute: 'Request this route',
@@ -437,10 +437,14 @@ const EN: typeof DE = {
 
 const TXT: Record<Lang, typeof DE> = { de: DE, en: EN }
 
+// Anker in der Karte: Klick zeigt die Route ab diesem Hafen (der Einwegtoern ist nur ueber den Tab waehlbar)
+const BASE_NAMES: Record<string, string> = { bodrum: 'Bodrum', marmaris: 'Marmaris', gocek: 'Göcek' }
+
 // Revierkarte: nur Beschriftungen, die im Deutschen stehen, fuer EN ersetzen (Ortsnamen sind tuerkisch)
-function svgFor(lang: Lang, title: string): string {
+function svgFor(lang: Lang, title: string, open: string): string {
   // Kein <title> im SVG: Crawler ohne JS (WhatsApp & Co.) sollen genau einen Seitentitel im HTML finden
   const base = mapSvg.replace(/<title id="mapT">[^<]*<\/title>/, '').replace('aria-labelledby="mapT"', `aria-label="${title}"`)
+    .replace(/class="base" data-b="(\w+)"/g, (m, id: string) => `${m} role="button" tabindex="0" aria-label="${BASE_NAMES[id]}: ${open}"`)
   if (lang === 'de') return base
   return base
     .replace('>Ägäis<', '>Aegean Sea<').replace('>Golf von Gökova<', '>Gulf of Gökova<').replace('>Hisarönü-Golf<', '>Hisarönü Gulf<')
@@ -461,7 +465,7 @@ export default function TuerkeiPage() {
   const base = isEnHost() ? BASE_EN : BASE_DE
   const pageUrl = `${base}${withSlash(en ? '/destinations/turkey' : '/destinationen/tuerkei')}`
   const destUrl = `${base}${withSlash(en ? '/destinations' : '/destinationen')}`
-  const svg = useMemo(() => svgFor(lang, t.mapTitle), [lang, t.mapTitle])
+  const svg = useMemo(() => svgFor(lang, t.mapTitle, t.mapOpen), [lang, t.mapTitle, t.mapOpen])
   // Gleiches Objekt bei jedem Rendern: sonst setzt React das innerHTML neu und die Karte verliert Zoom und Auswahl
   const mapHtml = useMemo(() => ({ __html: svg }), [svg])
 
@@ -494,18 +498,22 @@ export default function TuerkeiPage() {
     if (!svgEl) return
     const b = svgEl.getBoundingClientRect()
     svgEl.style.setProperty('--k', (MAPW / Math.max(1, svgEl.clientWidth) * (svgEl.clientWidth < 600 ? 0.72 : 1)).toFixed(4))
+    svgEl.querySelector('pattern')?.setAttribute('patternTransform', `scale(${(MAPW / Math.max(1, svgEl.clientWidth)).toFixed(4)})`) // Wellen gleich gross wie auf den anderen Karten
     const placed: DOMRect[] = []
     const out = (r: DOMRect) => r.left < b.left + 2 || r.right > b.right - 2 || r.top < b.top + 2 || r.bottom > b.bottom - 2
     const hit = (r: DOMRect) => placed.some(q => r.left < q.right + 2 && r.right > q.left - 2 && r.top < q.bottom + 1 && r.bottom > q.top - 1)
     orderRef.current.forEach(id => { const c = svgEl.querySelector(`.st[data-s="${id}"] circle`); if (c) placed.push(svgRect(c)) })
-    svgEl.querySelectorAll('.base').forEach(g => placed.push(svgRect(g)))
+    // Anker ueber die unsichtbare Klickflaeche (r 24) messen: das Symbol selbst ist beim Darueberfahren vergroessert
+    svgEl.querySelectorAll('.base .z > circle').forEach(c => { const r = svgRect(c), i = r.width * 0.17; placed.push(new DOMRect(r.x + i, r.y + i, r.width - 2 * i, r.height - 2 * i)) })
     const POS: ([number, number, string] | null)[] = [null, [11, 5, 'start'], [-11, 5, 'end'], [0, -11, 'middle'], [0, 19, 'middle'], [9, -8, 'start'], [-9, -8, 'end']]
+    const PB: typeof POS = [null, [19, 5, 'start'], [-19, 5, 'end'], [0, -20, 'middle'], [0, 32, 'middle'], [16, -14, 'start'], [-16, -14, 'end'], [16, 25, 'start'], [-16, 25, 'end'], [22, -24, 'start'], [0, -32, 'middle']] // um den Anker herum
+    const PA: typeof POS = [null, [10, -15, 'end'], [10, -24, 'end'], [10, -30, 'end'], [14, 4, 'start'], [0, 24, 'middle']] // Flughafen-Name
     const place = (el: SVGElement) => {
       el.style.visibility = ''
       if (el.tagName === 'text') {
         if (!el.dataset.o) el.dataset.o = [el.getAttribute('x'), el.getAttribute('y'), el.getAttribute('text-anchor')].join('|')
         const o = el.dataset.o.split('|')
-        for (const pos of POS) {
+        for (const pos of el.closest('.bs') ? PB : el.closest('.air') ? PA : POS) {
           const [x, y, a] = pos || o
           el.setAttribute('x', String(x)); el.setAttribute('y', String(y)); el.setAttribute('text-anchor', String(a))
           const r = svgRect(el)
@@ -518,8 +526,15 @@ export default function TuerkeiPage() {
       const r = svgRect(el)
       if (out(r) || hit(r)) el.style.visibility = 'hidden'; else placed.push(r)
     }
-    svgEl.querySelectorAll<SVGElement>('.air').forEach(g => { g.style.visibility = ''; placed.push(svgRect(g)) })
-    orderRef.current.forEach(id => { const tx = svgEl.querySelector<SVGElement>(`.st[data-s="${id}"] text`); if (tx) place(tx) })
+    // Erst das Flugzeug, dann der Name des Ausgangshafens der Route, dann weicht der Flughafen-Name aus
+    const planes = [...svgEl.querySelectorAll('.air path')].map(svgRect)
+    placed.push(...planes)
+    const start = orderRef.current.slice(0, 1).map(id => svgEl.querySelector<SVGElement>(`.st.bs[data-s="${id}"] text`))[0]
+    if (start) place(start)
+    planes.forEach(q => placed.splice(placed.indexOf(q), 1)) // der eigene Name darf das Flugzeug beruehren
+    svgEl.querySelectorAll<SVGElement>('.air text').forEach(place)
+    placed.push(...planes)
+    orderRef.current.forEach(id => { const tx = svgEl.querySelector<SVGElement>(`.st[data-s="${id}"] text`); if (tx && tx !== start) place(tx) })
     svgEl.querySelectorAll<SVGElement>('.lbl > g:not(.air)').forEach(place)
   }
 
@@ -565,6 +580,24 @@ export default function TuerkeiPage() {
   const showRoute = (k: RouteKey, scroll = false) => {
     setCur(k)
     if (scroll) document.getElementById('routen')?.scrollIntoView()
+  }
+  const openBase = (g: Element | null) => {
+    const k = (g as SVGElement | null)?.dataset.b as RouteKey | undefined
+    if (k && k !== cur) showRoute(k)
+  }
+  const onMapClick = (e: MouseEvt) => {
+    let best: Element | null = null, bd = 26
+    mapBox.current?.querySelectorAll('.base').forEach(g => {
+      const r = (g.querySelector('.anc') as Element).getBoundingClientRect()
+      const d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2)
+      if (d < bd) { bd = d; best = g }
+    })
+    openBase(best || (e.target as Element).closest('.base'))
+  }
+  const onMapKey = (e: KeyEvt) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return
+    const g = (e.target as Element).closest('.base')
+    if (g) { e.preventDefault(); openBase(g) }
   }
   const onTabKey = (e: KeyEvt) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
@@ -745,7 +778,7 @@ export default function TuerkeiPage() {
             ))}
           </div>
           <figure className="tk-mapbox">
-            <div ref={mapBox} dangerouslySetInnerHTML={mapHtml} />
+            <div ref={mapBox} onClick={onMapClick} onKeyDown={onMapKey} dangerouslySetInnerHTML={mapHtml} />
             <div className="tk-legend2">
               <span><svg viewBox="-26 -26 52 52" aria-hidden="true"><circle r="21" fill="#e3b83a" /><g fill="none" stroke="#2b2b2b" strokeWidth="3.6" strokeLinecap="round" transform="scale(.58)"><circle cx="0" cy="-17" r="6" /><path d="M0 -11V20M-11 -3H11M-19 5Q-17 21 0 21Q17 21 19 5" /></g></svg>{t.legend[0]}</span>
               <span><i className="dot" />{t.legend[1]}</span>
@@ -1032,9 +1065,16 @@ const CSS = `
 .tk-mapbox svg .st.hl circle{r:8}
 .tk-mapbox svg .base{opacity:.55;transition:opacity .3s}
 .tk-mapbox svg .base.on{opacity:1}
+.tk-mapbox svg .base{cursor:pointer;outline:none}
+.tk-mapbox svg .base:hover,.tk-mapbox svg .base:focus-visible{opacity:1}
+.tk-mapbox svg .anc{transition:transform .18s}
+.tk-mapbox svg .base:hover .anc,.tk-mapbox svg .base:focus-visible .anc{transform:scale(1.25)}
+.tk-mapbox svg .base:focus-visible .anc>circle{stroke:#0b5ea8;stroke-width:4}
+.tk-mapbox svg .st,.tk-mapbox svg .air{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.tk-mapbox svg .anc{transition:none}}
 .tk-legend2{display:flex;flex-wrap:wrap;gap:6px 18px;background:#eeebe6;padding:12px 16px;border-radius:0 0 4px 4px;font-style:italic;font-size:14px;color:#555;box-shadow:0 2px 12px rgba(0,0,0,.1)}
 .tk-legend2 span{display:inline-flex;align-items:center;gap:7px}
-.tk-legend2 svg{width:24px;height:24px}
+.tk-mapbox .tk-legend2 svg{width:24px;height:24px;aspect-ratio:auto;background:none;border-radius:0}
 .tk-legend2 .dot{width:11px;height:11px;border-radius:50%;background:#0b5ea8;display:inline-block}
 .tk-legend2 .ln{width:30px;height:4px;border-radius:2px;display:inline-block}
 .tk-legend2 .dash{background:repeating-linear-gradient(90deg,#e3b83a 0 8px,transparent 8px 13px)}
