@@ -21,6 +21,7 @@ import { trackEvent } from '../analytics'
 import { Link } from '../router'
 import { useLang, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
 import { sendForm } from '../lib/sendForm'
+import { svgRect } from '../lib/svgRect'
 import { phFromPp, phFromWeek } from '../lib/portoHeliPrice'
 import { USD_RATE } from '../data/exchangeRate'
 import { PH_SKYSCANNER_URL } from '../data/portoHeli'
@@ -140,13 +141,13 @@ export default function GriechenlandPage() {
     const all = curRef.current === 'all'
     const out = (r: DOMRect) => r.left < b.left + 2 || r.right > b.right - 2 || r.top < b.top + 2 || r.bottom > b.bottom - 2
     const hit = (r: DOMRect) => placed.some(q => r.left < q.right + 1 && r.right > q.left - 1 && r.top < q.bottom && r.bottom > q.top)
-    el.querySelectorAll('.base.on .anc > circle, .st.on circle').forEach(c => placed.push(c.getBoundingClientRect()))
-    el.querySelectorAll('.air path').forEach(p => placed.push(p.getBoundingClientRect()))
+    el.querySelectorAll('.base.on .anc > circle, .st.on circle').forEach(c => placed.push(svgRect(c)))
+    el.querySelectorAll('.air path').forEach(p => placed.push(svgRect(p)))
     const place = (tx: SVGElement, pos: Pos[]) => {
       tx.style.visibility = ''
       for (const [x, y, a] of pos) {
         tx.setAttribute('x', String(x)); tx.setAttribute('y', String(y)); tx.setAttribute('text-anchor', a)
-        const r = tx.getBoundingClientRect()
+        const r = svgRect(tx)
         if (!out(r) && !hit(r)) { placed.push(r); return }
       }
       tx.style.visibility = 'hidden'
@@ -158,7 +159,7 @@ export default function GriechenlandPage() {
       const m = g.querySelector('.sy') as SVGElement
       for (const [dx, dy] of g.querySelector('text') ? [[0, 0], [-8, 3], [-14, 5], [-20, 6], [-26, 4], [-32, 0]] : [[0, 0]]) {
         m.setAttribute('transform', `translate(${dx} ${dy})`)
-        const r = (m.firstElementChild as SVGElement).getBoundingClientRect()
+        const r = svgRect(m.firstElementChild as SVGElement)
         if (!out(r) && !hit(r)) { g.style.visibility = ''; placed.push(r); break }
       }
     })
@@ -172,7 +173,7 @@ export default function GriechenlandPage() {
     el.querySelectorAll<SVGElement>('.lb').forEach(g => {
       g.style.visibility = ''
       if (g.classList.contains('ovl') && !all) { g.style.visibility = 'hidden'; return }
-      const r = g.getBoundingClientRect()
+      const r = svgRect(g)
       if (!r.width) return
       if (out(r) || hit(r)) g.style.visibility = 'hidden'; else placed.push(r)
     })

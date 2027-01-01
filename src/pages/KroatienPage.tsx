@@ -23,6 +23,7 @@ import { packagesEn } from '../data/packagesEn'
 import { Link } from '../router'
 import { useLang, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
 import { sendForm } from '../lib/sendForm'
+import { svgRect } from '../lib/svgRect'
 import { DE, EN } from '../data/kroatienTexts'
 import type { HrTexts } from '../data/kroatienTexts'
 import { HR_AIRPORTS, HR_BASEIDS, HR_BASEROUTE, HR_GEO, HR_PTS } from '../data/kroatien-karte'
@@ -169,25 +170,25 @@ export default function KroatienPage() {
     const placed: DOMRect[] = []
     const out = (r: DOMRect) => r.left < b.left + 2 || r.right > b.right - 2 || r.top < b.top + 2 || r.bottom > b.bottom - 2
     const hit = (r: DOMRect) => placed.some(q => r.left < q.right + 2 && r.right > q.left - 2 && r.top < q.bottom + 1 && r.bottom > q.top - 1)
-    svgEl.querySelectorAll('.base .anc > circle, .st.on circle, .base .arena, .wreck.on path, .deco .z > g, .msign rect, .dolph.on path').forEach(c => placed.push(c.getBoundingClientRect()))
+    svgEl.querySelectorAll('.base .anc > circle, .st.on circle, .base .arena, .wreck.on path, .deco .z > g, .msign rect, .dolph.on path').forEach(c => placed.push(svgRect(c)))
     const narrow = b.width < 600
     svgEl.querySelectorAll<SVGGElement>('.air').forEach(g => { // Flughaefen immer sichtbar, Text weicht aus
       const tx = g.querySelector('text') as SVGTextElement, a = HR_AIRPORTS[g.dataset.a || '']
       if (!tx || !a) return
       const name = en ? a[1] : a[0]
       tx.textContent = narrow ? a[2] : `${t.mapWords.airport} ${name}`
-      placed.push((g.querySelector('path') as SVGPathElement).getBoundingClientRect())
-      const set = ([x, y, an]: [number, number, string]) => { tx.setAttribute('x', String(x)); tx.setAttribute('y', String(y)); tx.setAttribute('text-anchor', an); return tx.getBoundingClientRect() }
+      placed.push(svgRect(g.querySelector('path') as SVGPathElement))
+      const set = ([x, y, an]: [number, number, string]) => { tx.setAttribute('x', String(x)); tx.setAttribute('y', String(y)); tx.setAttribute('text-anchor', an); return svgRect(tx) }
       let ok = false
       for (const p of PA) { const r = set(p); if (!out(r) && !hit(r)) { placed.push(r); ok = true; break } }
       if (!ok && !narrow) { tx.textContent = a[2]; for (const p of PA) { const r = set(p); if (!out(r) && !hit(r)) { placed.push(r); ok = true; break } } }
-      if (!ok) { for (const p of PA) { if (!out(set(p))) break } placed.push(tx.getBoundingClientRect()) }
+      if (!ok) { for (const p of PA) { if (!out(set(p))) break } placed.push(svgRect(tx)) }
     })
     const place = (el: SVGElement) => {
       el.style.visibility = ''
       for (const [x, y, a] of (el.classList.contains('bl') ? PB : POS)) {
         el.setAttribute('x', String(x)); el.setAttribute('y', String(y)); el.setAttribute('text-anchor', a)
-        const r = el.getBoundingClientRect()
+        const r = svgRect(el)
         if (!out(r) && !hit(r)) { placed.push(r); return }
       }
       el.style.visibility = 'hidden'
@@ -196,7 +197,7 @@ export default function KroatienPage() {
     svgEl.querySelectorAll<SVGElement>('.base:not(.on) text').forEach(place)
     svgEl.querySelectorAll<SVGElement>('#mlabels > g').forEach(g => {
       g.style.visibility = ''
-      const r = g.getBoundingClientRect()
+      const r = svgRect(g)
       if (out(r) || hit(r)) g.style.visibility = 'hidden'; else placed.push(r)
     })
   }

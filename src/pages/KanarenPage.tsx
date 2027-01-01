@@ -21,6 +21,7 @@ import RecaptchaHinweis from '../components/RecaptchaHinweis'
 import { Link } from '../router'
 import { useLang, isEnHost, BASE_DE, BASE_EN, withSlash } from '../i18n'
 import { sendForm } from '../lib/sendForm'
+import { svgRect } from '../lib/svgRect'
 import { DE, EN } from '../data/kanarenTexts'
 import type { KnRouteKey, KnTexts } from '../data/kanarenTexts'
 import mapSvg from '../data/kanaren-karte.svg?raw'
@@ -123,8 +124,8 @@ export default function KanarenPage() {
     const placed: DOMRect[] = []
     const out = (r: DOMRect) => r.left < b.left + 2 || r.right > b.right - 2 || r.top < b.top + 2 || r.bottom > b.bottom - 2
     const hit = (r: DOMRect) => placed.some(q => r.left < q.right + 2 && r.right > q.left - 2 && r.top < q.bottom + 1 && r.bottom > q.top - 1)
-    orderRef.current.forEach(id => { const c = svgEl.querySelector(`.st[data-s="${id}"] circle`); if (c) placed.push(c.getBoundingClientRect()) })
-    svgEl.querySelectorAll('.base').forEach(g => placed.push(g.getBoundingClientRect()))
+    orderRef.current.forEach(id => { const c = svgEl.querySelector(`.st[data-s="${id}"] circle`); if (c) placed.push(svgRect(c)) })
+    svgEl.querySelectorAll('.base').forEach(g => placed.push(svgRect(g)))
     const place = (el: SVGElement) => {
       const list = el.closest('.st')?.classList.contains('bs') ? BPOS : POS
       el.style.visibility = ''
@@ -133,13 +134,13 @@ export default function KanarenPage() {
       for (const pos of list) {
         const [x, y, a] = pos[2] ? pos : [o[0], o[1], o[2]]
         el.setAttribute('x', String(x)); el.setAttribute('y', String(y)); el.setAttribute('text-anchor', String(a))
-        const r = el.getBoundingClientRect()
+        const r = svgRect(el)
         if (!out(r) && !hit(r)) { placed.push(r); return }
       }
       el.setAttribute('x', o[0]); el.setAttribute('y', o[1]); el.setAttribute('text-anchor', o[2])
       el.style.visibility = 'hidden'
     }
-    svgEl.querySelectorAll<SVGGElement>('.air').forEach(g => { g.style.visibility = ''; placed.push(g.getBoundingClientRect()) }) // Flughaefen immer sichtbar
+    svgEl.querySelectorAll<SVGGElement>('.air').forEach(g => { g.style.visibility = ''; placed.push(svgRect(g)) }) // Flughaefen immer sichtbar
     orderRef.current.forEach(id => { const tx = svgEl.querySelector<SVGElement>(`.st[data-s="${id}"] text`); if (tx) place(tx) })
   }
   const applyScale = () => {
