@@ -1,8 +1,9 @@
 # SEO-, AEO- und GEO-Standard für yacht-urlaub.net / yacht-holiday.net
 
-**Stand: 23. Dezember 2026 · nächste Prüfung: spätestens 6. Januar 2027 (alle 2 Wochen, siehe unten).**
-Umfang der Prüfung vom 23.12.2026: nur Googles Änderungsprotokoll und der KI-Leitfaden. Die übrigen Quellen der Tabelle und neue GEO-Studien
-(Schritt 2 in Abschnitt 6) sind noch offen.
+**Stand: 1. Januar 2027 · nächste Prüfung: spätestens 15. Januar 2027 (alle 2 Wochen, siehe unten).**
+Umfang der Prüfung vom 01.01.2027: alle Google-Seiten der Tabelle, Änderungsprotokoll, Blog und Search Status Dashboard im Original gelesen.
+Nicht im Original geprüft: die GEO-Studien (arxiv.org, ahrefs.com und mdpi.com sind aus der Cloud-Umgebung gesperrt); ihre Aussagen stammen aus
+Suchergebnissen und Zusammenfassungen und sind unten entsprechend gekennzeichnet.
 
 Gilt für jede neue oder geänderte Seite, jeden Text und jedes Bild. Ergänzt die Regeln in `CLAUDE.md`
 (Snapshot-Ablauf, beide Domains prüfen). Der Standard ist bewusst kurz und belegt; Marketing-Floskeln, die
@@ -12,11 +13,12 @@ niemand prüfen kann, stehen hier nicht.
 
 | Thema | Aussage | Quelle (Stand) |
 | --- | --- | --- |
-| KI-Funktionen in Google (AI Overviews, AI Mode) | Keine Spezialoptimierung nötig. Die Seite muss indexiert und mit Snippet anzeigbar sein. Text muss als Text vorliegen, strukturierte Daten müssen zum sichtbaren Text passen. | developers.google.com/search/docs/fundamentals/ai-optimization-guide (Dezember 2026; die frühere Seite „AI features“ ist darin aufgegangen) |
-| Leitfaden „Optimizing for generative AI features“ | Eigener Blickwinkel, Inhalte jenseits des Allgemeinwissens, gute Gliederung, semantisches HTML, gute Seitenerfahrung, hochwertige Bilder/Videos. **Nicht nötig:** llms.txt, Markdown-Kopien, „Chunking“, Umschreiben für KI, künstliche Erwähnungen, Spezial-Schema. | developers.google.com/search/docs/fundamentals/ai-optimization-guide (10.07.2026) |
-| Strukturierte Daten | Unterstützt: u. a. Breadcrumb, Organization, Product, Review-Snippet, Video, Local Business. FAQ taucht in der Tabelle nicht mehr auf. | developers.google.com/search/docs/appearance/structured-data/search-gallery |
-| Bilder | Alt-Text ist das wichtigste Metadatum; sprechende Dateinamen; WebP und AVIF werden unterstützt; `<picture>`/`srcset` mit Fallback-`src`. | developers.google.com/search/docs/appearance/google-images |
-| Andere KI-Suchen (ChatGPT, Perplexity, Claude) | Lesen meist nur das ausgelieferte HTML (kein JavaScript). Crawler (OAI-SearchBot, PerplexityBot, ClaudeBot) dürfen nicht blockiert sein. Wirksam laut Studien: direkte Antwort in den ersten Sätzen, konkrete Zahlen, eigene Daten, kurze Absätze unter klaren Überschriften. Kein Effekt belegt: FAQ-/Schema-Blöcke allein, llms.txt. | GEO-Studien 2024–2026 (u. a. Aggarwal et al., arXiv 2311.09735; Sammelauswertungen 2026) – Wirkung je Engine unterschiedlich |
+| KI-Funktionen in Google (AI Overviews, AI Mode) | Keine Spezialoptimierung nötig. Die Seite muss indexiert und mit Snippet anzeigbar sein, und die Website muss in der Search Console für die generativen KI-Funktionen der Suche zugelassen sein. Wichtige Angaben müssen als Text vorliegen. | developers.google.com/search/docs/fundamentals/ai-optimization-guide (02.12.2026; die frühere Seite „AI features“ ist darin aufgegangen), …/fundamentals/gen-ai-controls (24.11.2026), …/fundamentals/gen-ai-attribution-factuality (10.12.2026) |
+| Leitfaden „Optimizing for generative AI features“ | Eigener Blickwinkel, Inhalte jenseits des Allgemeinwissens, gute Gliederung, semantisches HTML, gute Seitenerfahrung, hochwertige Bilder/Videos. **Nicht nötig:** llms.txt, Markdown-Kopien, „Chunking“, Umschreiben für KI, künstliche Erwähnungen, Spezial-Schema. | developers.google.com/search/docs/fundamentals/ai-optimization-guide (02.12.2026) |
+| Strukturierte Daten | Unterstützt: u. a. Breadcrumb, Organization, Product, Review-Snippet, Video, Local Business. FAQ taucht in der Tabelle nicht mehr auf. | developers.google.com/search/docs/appearance/structured-data/search-gallery (16.10.2026) |
+| Bilder | Alt-Text ist das wichtigste Metadatum; sprechende Dateinamen; WebP und AVIF werden unterstützt; `<picture>`/`srcset` mit Fallback-`src`. | developers.google.com/search/docs/appearance/google-images (02.03.2026) |
+| Core-Updates | Das Dezember-Update 2026 ist seit 18.12.2026 abgeschlossen. Für Januar 2027 ist das nächste angekündigt: bessere Bewertung von Inhalten, auch ihrer Aktualität, vor allem bei längeren, komplexeren Fragen. Ein Starttag ist nicht genannt. | status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history (gelesen 01.01.2027) |
+| Andere KI-Suchen (ChatGPT, Perplexity, Claude) | Lesen meist nur das ausgelieferte HTML (kein JavaScript). Crawler (OAI-SearchBot, PerplexityBot, ClaudeBot) dürfen nicht blockiert sein. **Kein Effekt belegt:** Schema-Markup, FAQ-Blöcke oder llms.txt allein. **Nur Hinweise, keine gesicherte Wirkung:** Am ehesten zählen die Passung zur Frage und die Position im Kontext, den die KI auswertet. Zahlen, Zitate und Quellen halfen im Versuch von Aggarwal et al.; getestet wurde das aber nur an Seiten, die der KI bereits vorlagen. Laut einer Übersicht über 45 Studien hat keine Technik eine stabile, plattformübergreifende Wirkung auf die Auffindbarkeit. | Aggarwal et al., arXiv 2311.09735; Übersicht arXiv 2607.14035 (Juli 2026, Preprint); arXiv 2609.35077 (2 Mio. Zitate, Preprint mit Anbieterdaten); Ahrefs-Schema-Test (Mai 2026, 1.885 Seiten, Anbieter): ahrefs.com/blog/schema-ai-citations; SE Ranking zu llms.txt (ca. 300.000 Domains, Anbieter). Studien nur über Zusammenfassungen geprüft |
 
 ## 2. Regeln für Seiten
 
@@ -30,7 +32,7 @@ niemand prüfen kann, stehen hier nicht.
 8. **Interne Links** mit sprechendem Ankertext; jede neue Seite von mindestens einer thematisch passenden Seite verlinken und in die Sitemap aufnehmen (`lastmod` pflegt `scripts/update-sitemap-lastmod.cjs`).
 9. **robots.txt** darf Suchcrawler und KI-Suchcrawler nicht blockieren (aktuell: alles erlaubt, nur aggressive SEO-Tools gesperrt). Bei CDN-/Hosting-Änderungen prüfen, dass OAI-SearchBot, PerplexityBot, ClaudeBot, Googlebot ankommen.
 10. **llms.txt** (`public/llms.txt`) bleibt als günstige Übersicht für KI-Agenten bestehen, wird aber nicht als Rankingfaktor behandelt.
-11. **Aktualität:** Veraltete Aussagen und Zahlen entfernen oder datieren (z. B. „Stand November 2026“). Geänderte Inhalte lösen über den Hash in `scripts/sitemap-lastmod.json` ein neues `lastmod` aus.
+11. **Aktualität:** Veraltete Aussagen und Zahlen entfernen oder datieren (z. B. „Stand November 2026“). Geänderte Inhalte lösen über den Hash in `scripts/sitemap-lastmod.json` ein neues `lastmod` aus. Ein sichtbares Datum nur ändern, wenn sich der Inhalt wesentlich geändert hat (Google, gen-ai-attribution-factuality).
 
 ## 3. Regeln für Bilder
 
@@ -52,7 +54,9 @@ niemand prüfen kann, stehen hier nicht.
 
 ## 5. Messen
 
-Google Search Console (Leistung, Seitenindexierung, Berichte zu generativer KI mit Klicks, CTR, Anfragegruppen und Impression-Anteil) und Bing Webmaster Tools (AI Performance) auswerten; Suchanfragen je Modell prüfen; Stichproben mit echten Kundenfragen in ChatGPT, Perplexity und Google („Welchen Katamaran für 8 Personen in Kroatien chartern?“) und notieren, ob und womit wir genannt werden.
+Google Search Console (Leistung, Seitenindexierung, Berichte zu generativer KI mit Klicks, CTR, Anfragegruppen und Impression-Anteil; die Anfragegruppen werden erst schrittweise freigeschaltet) und Bing Webmaster Tools (AI Performance) auswerten; Suchanfragen je Modell prüfen; Stichproben mit echten Kundenfragen in ChatGPT, Perplexity und Google („Welchen Katamaran für 8 Personen in Kroatien chartern?“) und notieren, ob und womit wir genannt werden.
+
+Klicks aus Googles KI-Funktionen von Nutzern im Vereinigten Königreich tragen den URL-Parameter `googsrc=ai-uk` (für yacht-holiday.net interessant). Er deckt nur diesen Teil ab; Weiterleitungen dürfen ihn nicht entfernen. Quelle: developers.google.com/search/docs/monitor-debug/identify-google-search-traffic (01.12.2026).
 
 ## 6. Prüfrhythmus: alle zwei Wochen
 
@@ -60,7 +64,7 @@ Eine geplante Aufgabe in der Cloud („SEO/AEO/GEO-Standard prüfen (Yacht-Urlau
 Desktop-App) startet am 1. und 15. jedes Monats um 11:37 Uhr Wiener Zeit. Änderungen an diesem Dokument kommen als
 Pull Request (Mergen nur auf Go). Die Aufgabe
 
-1. liest die oben genannten Google-Seiten und die Änderungsprotokolle (Search Central Blog, Search Status Dashboard) erneut,
+1. liest die oben genannten Google-Seiten und die Änderungsprotokolle (developers.google.com/search/updates, Search Central Blog, Search Status Dashboard) erneut,
 2. sucht nach neuen belastbaren Aussagen zu KI-Suche/GEO (nur Quellen mit Daten, keine reinen Anbieter-Behauptungen),
 3. gleicht das mit diesem Dokument ab und aktualisiert Stand-Datum und Regeln, wenn sich etwas geändert hat,
 4. meldet das Ergebnis kurz („unverändert“ oder „Änderungen: …“). Änderungen an Seiten erfolgen nie ohne Auftrag.
