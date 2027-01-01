@@ -353,7 +353,7 @@ Update; dann auch diese Seite neu prerendern). Die Wikimedia-Bildnachweise am Se
 Eigene Seite `src/pages/BalearenPage.tsx` (Aufbau wie Griechenland, Präfix `bl-`). Texte als Paare [DE, EN] in `src/data/balearenTexts.ts`, Karte in
 `src/data/balearen-karte.ts` + `.svg`, Abflughäfen gemeinsam mit Griechenland in `src/data/flugsuche.ts`. Alle vier Routen nur auf Anfrage (kein Package, kein
 Product-/Offer-Schema), Formular `balearen-anfrage`. Ab Palma starten drei Routen: Jeder Klick auf den Anker zeigt die nächste. Galerie: Die Zellenzahl muss bei
-2, 3 und 4 Spalten aufgehen (siehe Kommentar an `BAL_GALLERY`).
+2, 3 und 4 Spalten aufgehen (siehe Kommentar an `BAL_GALLERY`). Der Wikimedia-Bildnachweis am Seitenende (`BAL_CREDITS`) ist Lizenzpflicht.
 
 ## Revierkarten (Kroatien, Griechenland, Türkei, Kanaren, Balearen)
 

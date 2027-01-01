@@ -22,7 +22,7 @@ import { svgRect } from '../lib/svgRect'
 import { USD_RATE } from '../data/exchangeRate'
 import { PH_SKYSCANNER_URL } from '../data/portoHeli'
 import { FLY_MAIN, FLY_MORE } from '../data/flugsuche'
-import { BAL_ATTRACTIONS, BAL_BASES, BAL_CLEANING, BAL_CLIM_HEAD, BAL_CLIMATE, BAL_FAQ, BAL_GALLERY, BAL_OPTS, BAL_ROUTES, BAL_SIDE, BAL_T, BAL_TILES, BAL_TRAVEL, BAL_WHY } from '../data/balearenTexts'
+import { BAL_ATTRACTIONS, BAL_BASES, BAL_CLEANING, BAL_CLIM_HEAD, BAL_CLIMATE, BAL_CREDITS, BAL_FAQ, BAL_GALLERY, BAL_OPTS, BAL_ROUTES, BAL_SIDE, BAL_T, BAL_TILES, BAL_TRAVEL, BAL_WHY } from '../data/balearenTexts'
 import type { P2 } from '../data/balearenTexts'
 import { BAL_AIRPORTS, BAL_ALLSTOPS, BAL_BASEROUTES, BAL_EXTRASTOPS, BAL_LINESTOPS, BAL_ORDER, BAL_OVERVIEW, BAL_PTS, buildBalMap } from '../data/balearen-karte'
 import type { BalRouteKey } from '../data/balearen-karte'
@@ -721,6 +721,9 @@ export default function BalearenPage() {
             </div>
           </div>
           <p className="bl-credits">{s('credits')}</p>
+          <p className="bl-credits">{s('creditsWm')} {BAL_CREDITS.map(([what, who, href, lic]) => (
+            <span key={what}><a href={href} target="_blank" rel="noopener noreferrer">{what}</a>, <a href={lic} target="_blank" rel="noopener noreferrer license">{who}</a></span>
+          ))}</p>
         </div>
       </section>
 
@@ -875,6 +878,7 @@ const CSS = `
 .bl-cta .act{display:flex;flex-direction:column;gap:10px}
 .bl-cta .act small{font-size:13px;color:rgba(255,255,255,.75);text-align:center}
 .bl-credits{margin-top:18px!important;font-size:12px;color:#475569}
+.bl .bl-credits a{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.bl *{scroll-behavior:auto}}
 .bl [hidden]{display:none!important}
 @media(max-width:600px){.bl-tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.bl-tab{flex:none;scroll-snap-align:start}}
