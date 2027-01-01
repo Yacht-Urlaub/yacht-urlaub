@@ -31,6 +31,13 @@ im Nachgang, nicht nur beim ersten Anlegen.
 - **Kundenmails auf Englisch:** Absender „Yacht-Holiday“, Antwortadresse office@yacht-holiday.net (`kundenAbsender()` in
   `netlify/functions/contact.mjs`). Neue Bestätigungsmails darüber versenden.
 
+# Organisatorische Fragen: „Dein Skipper kümmert sich darum“ (verbindlich)
+
+Geht es in FAQ, Etappen- oder Hinweistexten um Organisatorisches während des Törns (Genehmigungen, Bojen, Ankerplatz, Liegeplatz, Versorgung mit Wasser und
+Treibstoff), zuerst sachlich antworten und dann sagen, dass der Gast sich nicht darum kümmern muss. Vorlage des Betreibers: „Dein Yacht-Urlaub-Skipper
+organisiert es für dich und deine Crew unkompliziert.“ (EN: „Your Yacht-Holiday skipper …“). Je Seite eigens formulieren. Nur zusagen, was Skipper oder Team wirklich
+übernehmen: Ausweis, Visum, Einreiseformular und Flug bleiben Sache des Gastes, und freie Bojen nie garantieren.
+
 # Englische Seiten: fürs Zielpublikum schreiben, nicht nur übersetzen (verbindlich)
 
 Die englische Seite richtet sich an Gäste aus den **USA und UK, die USA haben Vorrang**. Inhalte, die aus deutscher bzw.
