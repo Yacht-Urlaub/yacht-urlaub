@@ -17,8 +17,8 @@ const path = require('node:path')
 const PUBLIC = path.resolve(__dirname, '..', 'public')
 const MIN_DAYS = 5
 // Seiten, die Routen-Tabs haben muessen. Neue Destinationsseite mit Routen-Tabs: hier eintragen.
-const EXPECTED = ['destinationen/kroatien', 'destinationen/griechenland', 'destinationen/tuerkei', 'destinationen/kanaren',
-  'destinations/croatia', 'destinations/greece', 'destinations/turkey', 'destinations/canaries']
+const EXPECTED = ['destinationen/kroatien', 'destinationen/griechenland', 'destinationen/tuerkei', 'destinationen/kanaren', 'destinationen/balearen',
+  'destinations/croatia', 'destinations/greece', 'destinations/turkey', 'destinations/canaries', 'destinations/balearic-islands']
 
 const attr = (tag, name) => (new RegExp(`\\s${name}="([^"]*)"`).exec(tag) || [])[1]
 const text = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()

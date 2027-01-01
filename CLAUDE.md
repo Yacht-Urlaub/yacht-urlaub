@@ -341,7 +341,14 @@ Karte in `src/data/griechenland-karte.ts` + `.svg`. **Package-Preise je Monat nu
 Porto-Heli-Preise aus `src/lib/portoHeliPrice.ts` (gemeinsam mit der Porto-Heli-Seite, ändern sich also mit deren wöchentlichem
 Update; dann auch diese Seite neu prerendern). Die Wikimedia-Bildnachweise am Seitenende sind Lizenzpflicht. Kein Product-/Offer-Schema.
 
-## Revierkarten (Kroatien, Griechenland, Türkei, Kanaren)
+## Balearen-Seite (`/destinationen/balearen`, EN `/destinations/balearic-islands`)
+
+Eigene Seite `src/pages/BalearenPage.tsx` (Aufbau wie Griechenland, Präfix `bl-`). Texte als Paare [DE, EN] in `src/data/balearenTexts.ts`, Karte in
+`src/data/balearen-karte.ts` + `.svg`, Abflughäfen gemeinsam mit Griechenland in `src/data/flugsuche.ts`. Alle vier Routen nur auf Anfrage (kein Package, kein
+Product-/Offer-Schema), Formular `balearen-anfrage`. Ab Palma starten drei Routen: Jeder Klick auf den Anker zeigt die nächste. Galerie: Die Zellenzahl muss bei
+2, 3 und 4 Spalten aufgehen (siehe Kommentar an `BAL_GALLERY`). Der Wikimedia-Bildnachweis am Seitenende ist Lizenzpflicht.
+
+## Revierkarten (Kroatien, Griechenland, Türkei, Kanaren, Balearen)
 
 Inline-SVG über `dangerouslySetInnerHTML`: immer dasselbe Objekt übergeben (`mapHtml` per `useMemo`), sonst setzt React 19 das SVG bei
 jedem Rendern neu und Zoom/Auswahl gehen verloren (z. B. beim Tippen im Formular). Der `ResizeObserver` darf nur bei echter Größenänderung
@@ -351,7 +358,7 @@ blendet dann fast alle Namen aus. Änderungen an den Karten auch in Firefox prü
 
 ## Routen-Tabs auf Destinationsseiten: alle Routen immer im HTML (verbindlich)
 
-Gilt für Kroatien, Griechenland, Türkei und Kanaren (DE und EN) **und für jede künftige Destinationsseite**: Alle Routen mit allen Tagesetappen werden
+Gilt für Kroatien, Griechenland, Türkei, Kanaren und Balearen (DE und EN) **und für jede künftige Destinationsseite**: Alle Routen mit allen Tagesetappen werden
 immer gerendert, je Tab ein eigener Bereich (`role="tabpanel"`, eigene `id`, vom Tab per `aria-controls` referenziert). Die nicht gewählten sind nur
 mit dem Attribut `hidden` ausgeblendet, nie erst beim Klick erzeugt (sonst fehlen sie im Snapshot und für Suchmaschinen ohne JavaScript). Dasselbe
 Prinzip bei anderen Tabs oder Aufklappern mit Inhalt. Nach dem Snapshot-Lauf `node scripts/check-routen.cjs` ausführen; neue Seite dort in `EXPECTED` eintragen.
