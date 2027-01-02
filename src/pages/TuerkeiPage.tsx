@@ -70,7 +70,7 @@ const DE = {
     ['Geschützte Buchten, kurze Wege', 'Tagesetappen meist zwischen 8 und 25 Seemeilen. Viel Zeit zum Baden, Schnorcheln und Ankommen.'],
     ['Antike direkt an der Bucht', 'Knidos, Kaunos, Loryma und die lykischen Felsengräber: Du ankerst dort, wo andere mit dem Reisebus hinfahren.'],
     ['Abends am Restaurant-Steg', 'Viele Buchtrestaurants haben eigene Stege. Wer dort isst, liegt meist kostenlos, mit frischem Fisch und Mezze vor der Badeleiter.'],
-    ['Lange Saison', 'Selbst im Oktober hat das Meer noch rund 23 °C. Du badest und segelst hier, wenn die Saison anderswo am Mittelmeer schon ausklingt.'],
+    ['Lange Saison', 'Selbst im Oktober hat das Meer noch rund 23\u00a0°C. Du badest und segelst hier, wenn die Saison anderswo am Mittelmeer schon ausklingt.'],
   ],
   answer: '**Kurz gesagt:** Die drei wichtigsten Ausgangshäfen für eine Segelreise in der Türkei sind **Bodrum** (Golf von Gökova und Knidos), **Marmaris** (Bozburun-Halbinsel und Hisarönü-Golf) und **Göcek/Fethiye** (12 Inseln und Lykische Küste). Angereist wird über die Flughäfen Bodrum-Milas oder Dalaman, eine Woche Törn mit Skipper ist ohne Segelschein möglich.',
   sideH: 'Reisedaten Türkei', sideBtn: 'Angebot anfragen →',
@@ -180,7 +180,7 @@ const DE = {
     ['Juli', 'Hochsommer und Ferienzeit. Bei Bodrum nachmittags oft kräftiger Wind.'],
     ['August', 'Wärmstes Wasser des Jahres, belebte Buchten, Meltemi im Westen.'],
     ['September', 'Für viele der schönste Monat: warmes Meer, ruhiger, mildes Licht.'],
-    ['Oktober', 'Unser Tipp: weiterhin Badewetter, warmes Meer und leere Buchten.'],
+    ['Oktober', 'Unser Tipp: weiterhin Badewetter, warmes Meer und ruhige Buchten.'],
   ],
   climNote: 'Gerundete Durchschnittswerte für die Region Bodrum bis Fethiye. Das tatsächliche Wetter kann abweichen.',
   reqKick: 'Unverbindliche Anfrage', reqH2: 'Deine Segelreise in der Türkei: Angebot in 24 Stunden',
@@ -370,7 +370,7 @@ const EN: typeof DE = {
     ['July', 'High summer and holiday season. Often a strong wind near Bodrum in the afternoon.'],
     ['August', 'Warmest water of the year, busy bays, meltemi in the west.'],
     ['September', 'For many the best month: warm sea, calmer, soft light.'],
-    ['October', 'Our tip: still swimming weather, a warm sea and empty bays.'],
+    ['October', 'Our tip: still swimming weather, a warm sea and quiet bays.'],
   ],
   climNote: 'Rounded averages for the region from Bodrum to Fethiye. Actual weather may differ.',
   reqKick: 'Non-binding enquiry', reqH2: 'Your sailing holiday in Turkey: a quote within 24 hours',
@@ -1022,7 +1022,8 @@ const CSS = `
 .tk-intro{max-width:720px;margin-bottom:28px!important;color:#334155}
 .tk-two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
 @media(max-width:960px){.tk-two{grid-template-columns:minmax(0,1fr)}}
-.tk-why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.tk-why{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media(min-width:560px){.tk-why{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tk-why>div{display:flex;gap:14px}
 .tk-why svg{flex:none;width:44px;height:44px;padding:11px;border-radius:50%;background:var(--navy);stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tk-why b{display:block;color:var(--navy)}
@@ -1127,6 +1128,8 @@ const CSS = `
 .tk-clim th{background:var(--navy);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .tk-clim tr.top td:first-child::after{content:"Top";margin-left:8px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:var(--gold);color:var(--navy);vertical-align:1px}
 .tk-clim .bar{display:inline-block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--sky),var(--blue));vertical-align:middle;margin-right:8px}
+.tk-clim td:nth-child(2),.tk-clim td:nth-child(3){white-space:nowrap}
+@media(max-width:600px){.tk-clim .bar,.tk-clim th:nth-child(4){display:none}.tk-clim tr{display:grid;grid-template-columns:1.15fr 1fr 1fr}.tk-clim td{border:0;padding:10px 8px 2px 12px}.tk-clim th{padding:10px 8px 10px 12px}.tk-clim td:nth-child(4){grid-column:1/-1;padding:0 12px 10px;color:#475569;border-bottom:1px solid var(--g2)}}
 .tk-note2{font-size:13px;color:var(--mut);margin-top:10px!important}
 .tk-req{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
 @media(max-width:960px){.tk-req{grid-template-columns:minmax(0,1fr)}}
