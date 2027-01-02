@@ -70,7 +70,7 @@ const DE = {
     ['Geschützte Buchten, kurze Wege', 'Tagesetappen meist zwischen 8 und 25 Seemeilen. Viel Zeit zum Baden, Schnorcheln und Ankommen.'],
     ['Antike direkt an der Bucht', 'Knidos, Kaunos, Loryma und die lykischen Felsengräber: Du ankerst dort, wo andere mit dem Reisebus hinfahren.'],
     ['Abends am Restaurant-Steg', 'Viele Buchtrestaurants haben eigene Stege. Wer dort isst, liegt meist kostenlos, mit frischem Fisch und Mezze vor der Badeleiter.'],
-    ['Lange Saison', 'Von April bis Oktober segelst du bei warmem Wasser. Im September ist das Meer oft noch über 24 °C warm.'],
+    ['Lange Saison', 'Selbst im Oktober hat das Meer noch rund 23\u00a0°C. Du badest und segelst hier, wenn die Saison anderswo am Mittelmeer schon ausklingt.'],
   ],
   answer: '**Kurz gesagt:** Die drei wichtigsten Ausgangshäfen für eine Segelreise in der Türkei sind **Bodrum** (Golf von Gökova und Knidos), **Marmaris** (Bozburun-Halbinsel und Hisarönü-Golf) und **Göcek/Fethiye** (12 Inseln und Lykische Küste). Angereist wird über die Flughäfen Bodrum-Milas oder Dalaman, eine Woche Törn mit Skipper ist ohne Segelschein möglich.',
   sideH: 'Reisedaten Türkei', sideBtn: 'Angebot anfragen →',
@@ -86,7 +86,7 @@ const DE = {
   routesIntro: 'Unsere Routenvorschläge sind ein Rahmen, kein Fahrplan. Dein Skipper passt die Etappen an Wind, Wetter und deine Wünsche an.',
   tabsLabel: 'Route wählen',
   mapTitle: 'Revierkarte Südwest-Türkei mit den Ausgangshäfen Bodrum, Marmaris und Göcek/Fethiye',
-  legend: ['Ausgangshafen', 'Zwischenstopp', 'Gewählte Route', 'Einwegtörn', 'Verlängerung'],
+  mapOpen: 'Route anzeigen', legend: ['Ausgangshafen (anklicken für die Route)', 'Zwischenstopp', 'Gewählte Route', 'Einwegtörn', 'Verlängerung'],
   mapCap: 'Schematische Revierkarte, nicht zur Navigation. (GR) = griechische Inseln.',
   nights7: '7 Nächte', changeDay: 'Wechseltag Samstag', loop: 'Rundtörn', owFee: 'Aufpreis: Einweggebühr', owLimited: 'Nur eingeschränkt verfügbar',
   askRoute: 'Diese Route anfragen',
@@ -171,7 +171,7 @@ const DE = {
     'Marina Marmaris aus der Luft', 'Marina bei Nacht', 'Bucht bei Nacht', 'Inseln und Flachwasser aus der Luft'],
   galOpen: 'Bild vergrößern', lbClose: 'Schließen', lbPrev: 'Vorheriges Bild', lbNext: 'Nächstes Bild', lbLabel: 'Bildansicht',
   climKick: 'Beste Reisezeit', climH2: 'Wann ist die beste Zeit zum Segeln in der Türkei?',
-  climIntro: '**Mai, Juni und September** sind für die meisten Gäste ideal: warmes Wasser, angenehme Temperaturen und ruhige Buchten. Im Juli und August ist es heiß, dann weht rund um Bodrum nachmittags oft ein kräftiger Meltemi. Im Golf von Fethiye bleibt es geschützter.',
+  climIntro: '**Mai, Juni und September** sind für die meisten Gäste ideal: warmes Wasser, angenehme Temperaturen und ruhige Buchten. Im Juli und August ist es heiß, dann weht rund um Bodrum nachmittags oft ein kräftiger Meltemi. Im Golf von Fethiye bleibt es geschützter. Unser Tipp ist der **Oktober**: Das Meer hat noch rund 23 °C, und in den Buchten ist viel Platz.',
   climHead: ['Monat', 'Luft (Tag)', 'Wasser', 'So fühlt es sich an'],
   climate: [
     ['April', 'Frühling, alles blüht, Buchten fast leer. Wasser noch frisch.'],
@@ -180,7 +180,7 @@ const DE = {
     ['Juli', 'Hochsommer und Ferienzeit. Bei Bodrum nachmittags oft kräftiger Wind.'],
     ['August', 'Wärmstes Wasser des Jahres, belebte Buchten, Meltemi im Westen.'],
     ['September', 'Für viele der schönste Monat: warmes Meer, ruhiger, mildes Licht.'],
-    ['Oktober', 'Noch Badewetter, angenehme Temperaturen, Saisonausklang.'],
+    ['Oktober', 'Unser Tipp: weiterhin Badewetter, warmes Meer und ruhige Buchten.'],
   ],
   climNote: 'Gerundete Durchschnittswerte für die Region Bodrum bis Fethiye. Das tatsächliche Wetter kann abweichen.',
   reqKick: 'Unverbindliche Anfrage', reqH2: 'Deine Segelreise in der Türkei: Angebot in 24 Stunden',
@@ -224,7 +224,7 @@ const DE = {
   faq: [
     ['Brauche ich für eine Segelreise in der Türkei einen Segelschein?', 'Nein, wenn du mit Skipper reist. Der Skipper übernimmt die Verantwortung für die Yacht, du genießt Buchten, Baden und Landgänge. Wer selbst skippern möchte, braucht einen gültigen Bootsführerschein für das Meer und ein Funkzeugnis. Wir prüfen gerne, ob dein Schein anerkannt wird.'],
     ['Welches Revier in der Türkei ist das beste für Einsteiger und Familien?', 'Göcek und Fethiye. Die 12 Inseln im Golf von Fethiye liegen geschützt, die Tagesetappen sind kurz und fast jede Bucht hat einen Restaurant-Steg. Der Flughafen Dalaman ist nur rund 20 Autominuten von Göcek entfernt.'],
-    ['Wann ist die beste Reisezeit zum Segeln in der Türkei?', 'Die Saison läuft von April bis Oktober. Mai, Juni und September sind ideal: warmes Wasser, angenehme Temperaturen und ruhigere Buchten. Juli und August sind am heißesten, dann weht rund um Bodrum nachmittags oft ein kräftiger Meltemi, im Golf von Fethiye ist es deutlich geschützter.'],
+    ['Wann ist die beste Reisezeit zum Segeln in der Türkei?', 'Die Saison läuft von April bis Oktober. Mai, Juni und September sind ideal: warmes Wasser, angenehme Temperaturen und ruhigere Buchten. Juli und August sind am heißesten, dann weht rund um Bodrum nachmittags oft ein kräftiger Meltemi, im Golf von Fethiye ist es deutlich geschützter. Auch der Oktober lohnt sich: Das Meer hat dann noch rund 23 °C.'],
     ['Bodrum, Marmaris oder Göcek: Welcher Ausgangshafen passt zu mir?', 'Bodrum verbindet Szene-Marinas mit dem ursprünglichen Golf von Gökova und der antiken Stadt Knidos, ideal für alle, die gerne segeln. Marmaris ist der Ausgangspunkt für die Bozburun-Halbinsel mit ihren Fischerdörfern und einsamen Buchten. Göcek und Fethiye bieten das geschützteste Revier mit den 12 Inseln, Butterfly Valley und dem Dalyan-Fluss.'],
     ['Kann ich von der Türkei aus zu den griechischen Inseln segeln?', 'Nein. Unsere Törns in der Türkei bleiben in türkischen Gewässern. Inseln wie Kos, Symi oder Rhodos siehst du zwar am Horizont, Abstecher dorthin bieten wir grundsätzlich nicht an. Die türkische Küste hat genug Buchten für mehrere Wochen.'],
     ['Sind Einwegtörns zwischen Bodrum und Göcek möglich?', 'Nur eingeschränkt. Einwegtörns sind mit wenigen ausgewählten Yachten möglich und immer mit einem Aufpreis (Einweggebühr) verbunden. Wir prüfen Verfügbarkeit und Aufpreis für deinen Termin und nennen dir den genauen Betrag im Angebot.'],
@@ -260,13 +260,13 @@ const EN: typeof DE = {
     ['Sheltered bays, short hops', 'Daily legs mostly between 8 and 25 nautical miles. Plenty of time for swimming, snorkelling and arriving.'],
     ['Antiquity right at the bay', 'Knidos, Kaunos, Loryma and the Lycian rock tombs: you anchor where others arrive by coach.'],
     ['Evenings at the restaurant jetty', 'Many bay restaurants have their own jetties. If you dine there, you usually moor for free, with fresh fish and meze right by your bathing ladder.'],
-    ['A long season', 'From April to October you sail in warm water. In September the sea is often still above 24 °C.'],
+    ['A long season', 'Even in October the sea is still around 73 °F (23 °C). You swim and sail here while the season is winding down elsewhere in the Mediterranean.'],
   ],
   answer: '**In short:** The three most important departure ports for a sailing holiday in Turkey are **Bodrum** (Gulf of Gökova and Knidos), **Marmaris** (Bozburun Peninsula and Hisarönü Gulf) and **Göcek/Fethiye** (12 Islands and the Lycian Coast). You fly into Bodrum-Milas or Dalaman, and a week with skipper needs no sailing licence.',
   sideH: 'Travel facts Turkey', sideBtn: 'Request a quote →',
   side: [
     ['Ports', 'Bodrum, Marmaris, Göcek, Fethiye'], ['Changeover day', 'usually Saturday'], ['Duration', 'from 7 nights'], ['One-way', 'limited, with surcharge'],
-    ['Season', 'April to October'], ['Water', 'up to approx. 26 °C in August'], ['Yachts', 'Catamaran, sailing yacht, motor yacht'],
+    ['Season', 'April to October'], ['Water', 'up to approx. 79 °F (26 °C) in August'], ['Yachts', 'Catamaran, sailing yacht, motor yacht'],
     ['Skipper', 'bookable, with hostess on request'], ['Airports', 'Bodrum-Milas (BJV), Dalaman (DLM)'],
   ],
   basesKick: 'The departure ports', basesH2: 'Bodrum, Marmaris or Göcek: which departure port suits you?',
@@ -276,7 +276,7 @@ const EN: typeof DE = {
   routesIntro: 'Our route suggestions are a framework, not a timetable. Your skipper adapts the legs to wind, weather and your wishes.',
   tabsLabel: 'Choose a route',
   mapTitle: 'Map of the south-west Turkish sailing area with the departure ports Bodrum, Marmaris and Göcek/Fethiye',
-  legend: ['Departure port', 'Stopover', 'Selected route', 'One-way cruise', 'Extension'],
+  mapOpen: 'show route', legend: ['Departure port (click for the route)', 'Stopover', 'Selected route', 'One-way cruise', 'Extension'],
   mapCap: 'Schematic map, not for navigation. (GR) = Greek islands.',
   nights7: '7 nights', changeDay: 'Changeover Saturday', loop: 'Round trip', owFee: 'Surcharge: one-way fee', owLimited: 'Limited availability only',
   askRoute: 'Request this route',
@@ -361,7 +361,7 @@ const EN: typeof DE = {
     'Marmaris marina from the air', 'Marina at night', 'Bay at night', 'Islands and shallows from the air'],
   galOpen: 'Enlarge picture', lbClose: 'Close', lbPrev: 'Previous picture', lbNext: 'Next picture', lbLabel: 'Picture view',
   climKick: 'Best time to travel', climH2: 'When is the best time to sail in Turkey?',
-  climIntro: '**May, June and September** are ideal for most guests: warm water, pleasant temperatures and quiet bays. July and August are hot, and around Bodrum a strong meltemi often blows in the afternoon. The Gulf of Fethiye stays more sheltered.',
+  climIntro: '**May, June and September** are ideal for most guests: warm water, pleasant temperatures and quiet bays. July and August are hot, and around Bodrum a strong meltemi often blows in the afternoon. The Gulf of Fethiye stays more sheltered. Our tip is **October**: the sea is still around 73 °F (23 °C), and there is plenty of room in the bays.',
   climHead: ['Month', 'Air (day)', 'Water', 'What it feels like'],
   climate: [
     ['April', 'Spring, everything in bloom, bays almost empty. Water still fresh.'],
@@ -370,7 +370,7 @@ const EN: typeof DE = {
     ['July', 'High summer and holiday season. Often a strong wind near Bodrum in the afternoon.'],
     ['August', 'Warmest water of the year, busy bays, meltemi in the west.'],
     ['September', 'For many the best month: warm sea, calmer, soft light.'],
-    ['October', 'Still swimming weather, pleasant temperatures, end of the season.'],
+    ['October', 'Our tip: still swimming weather, a warm sea and quiet bays.'],
   ],
   climNote: 'Rounded averages for the region from Bodrum to Fethiye. Actual weather may differ.',
   reqKick: 'Non-binding enquiry', reqH2: 'Your sailing holiday in Turkey: a quote within 24 hours',
@@ -414,7 +414,7 @@ const EN: typeof DE = {
   faq: [
     ['Do I need a sailing licence for a sailing holiday in Turkey?', 'No, if you travel with a skipper. The skipper is responsible for the yacht while you enjoy bays, swimming and trips ashore. If you want to skipper yourself, you need a valid sea-going boating licence and a radio certificate. We are happy to check whether your licence is recognised.'],
     ['Which sailing area in Turkey is best for beginners and families?', 'Göcek and Fethiye. The 12 Islands in the Gulf of Fethiye are sheltered, the daily legs are short and almost every bay has a restaurant jetty. Dalaman airport is only about 20 minutes by car from Göcek.'],
-    ['When is the best time to sail in Turkey?', 'The season runs from April to October. May, June and September are ideal: warm water, pleasant temperatures and quieter bays. July and August are the hottest, when a strong meltemi often blows near Bodrum in the afternoon, while the Gulf of Fethiye is much more sheltered.'],
+    ['When is the best time to sail in Turkey?', 'The season runs from April to October. May, June and September are ideal: warm water, pleasant temperatures and quieter bays. July and August are the hottest, when a strong meltemi often blows near Bodrum in the afternoon, while the Gulf of Fethiye is much more sheltered. October is well worth it too, with the sea still around 73 °F (23 °C).'],
     ['Bodrum, Marmaris or Göcek: which departure port suits me?', 'Bodrum combines trendy marinas with the unspoilt Gulf of Gökova and the ancient city of Knidos, ideal for anyone who loves sailing. Marmaris is the starting point for the Bozburun Peninsula with its fishing villages and secluded bays. Göcek and Fethiye offer the most sheltered sailing area with the 12 Islands, Butterfly Valley and the Dalyan river.'],
     ['Can I sail from Turkey to the Greek islands?', 'No. Our cruises in Turkey stay in Turkish waters. You can see islands such as Kos, Symi or Rhodes on the horizon, but as a rule we do not offer side trips there. The Turkish coast has enough bays for several weeks.'],
     ['Are one-way cruises between Bodrum and Göcek possible?', 'Only to a limited extent. One-way cruises are possible with a few selected yachts and always carry a surcharge (one-way fee). We check availability and the surcharge for your dates and give you the exact amount in your quote.'],
@@ -437,10 +437,14 @@ const EN: typeof DE = {
 
 const TXT: Record<Lang, typeof DE> = { de: DE, en: EN }
 
+// Anker in der Karte: Klick zeigt die Route ab diesem Hafen (der Einwegtoern ist nur ueber den Tab waehlbar)
+const BASE_NAMES: Record<string, string> = { bodrum: 'Bodrum', marmaris: 'Marmaris', gocek: 'Göcek' }
+
 // Revierkarte: nur Beschriftungen, die im Deutschen stehen, fuer EN ersetzen (Ortsnamen sind tuerkisch)
-function svgFor(lang: Lang, title: string): string {
+function svgFor(lang: Lang, title: string, open: string): string {
   // Kein <title> im SVG: Crawler ohne JS (WhatsApp & Co.) sollen genau einen Seitentitel im HTML finden
   const base = mapSvg.replace(/<title id="mapT">[^<]*<\/title>/, '').replace('aria-labelledby="mapT"', `aria-label="${title}"`)
+    .replace(/class="base" data-b="(\w+)"/g, (m, id: string) => `${m} role="button" tabindex="0" aria-label="${BASE_NAMES[id]}: ${open}"`)
   if (lang === 'de') return base
   return base
     .replace('>Ägäis<', '>Aegean Sea<').replace('>Golf von Gökova<', '>Gulf of Gökova<').replace('>Hisarönü-Golf<', '>Hisarönü Gulf<')
@@ -461,7 +465,7 @@ export default function TuerkeiPage() {
   const base = isEnHost() ? BASE_EN : BASE_DE
   const pageUrl = `${base}${withSlash(en ? '/destinations/turkey' : '/destinationen/tuerkei')}`
   const destUrl = `${base}${withSlash(en ? '/destinations' : '/destinationen')}`
-  const svg = useMemo(() => svgFor(lang, t.mapTitle), [lang, t.mapTitle])
+  const svg = useMemo(() => svgFor(lang, t.mapTitle, t.mapOpen), [lang, t.mapTitle, t.mapOpen])
   // Gleiches Objekt bei jedem Rendern: sonst setzt React das innerHTML neu und die Karte verliert Zoom und Auswahl
   const mapHtml = useMemo(() => ({ __html: svg }), [svg])
 
@@ -494,18 +498,22 @@ export default function TuerkeiPage() {
     if (!svgEl) return
     const b = svgEl.getBoundingClientRect()
     svgEl.style.setProperty('--k', (MAPW / Math.max(1, svgEl.clientWidth) * (svgEl.clientWidth < 600 ? 0.72 : 1)).toFixed(4))
+    svgEl.querySelector('pattern')?.setAttribute('patternTransform', `scale(${(MAPW / Math.max(1, svgEl.clientWidth)).toFixed(4)})`) // Wellen gleich gross wie auf den anderen Karten
     const placed: DOMRect[] = []
     const out = (r: DOMRect) => r.left < b.left + 2 || r.right > b.right - 2 || r.top < b.top + 2 || r.bottom > b.bottom - 2
     const hit = (r: DOMRect) => placed.some(q => r.left < q.right + 2 && r.right > q.left - 2 && r.top < q.bottom + 1 && r.bottom > q.top - 1)
     orderRef.current.forEach(id => { const c = svgEl.querySelector(`.st[data-s="${id}"] circle`); if (c) placed.push(svgRect(c)) })
-    svgEl.querySelectorAll('.base').forEach(g => placed.push(svgRect(g)))
+    // Anker ueber die unsichtbare Klickflaeche (r 24) messen: das Symbol selbst ist beim Darueberfahren vergroessert
+    svgEl.querySelectorAll('.base .z > circle').forEach(c => { const r = svgRect(c), i = r.width * 0.17; placed.push(new DOMRect(r.x + i, r.y + i, r.width - 2 * i, r.height - 2 * i)) })
     const POS: ([number, number, string] | null)[] = [null, [11, 5, 'start'], [-11, 5, 'end'], [0, -11, 'middle'], [0, 19, 'middle'], [9, -8, 'start'], [-9, -8, 'end']]
+    const PB: typeof POS = [null, [19, 5, 'start'], [-19, 5, 'end'], [0, -20, 'middle'], [0, 32, 'middle'], [16, -14, 'start'], [-16, -14, 'end'], [16, 25, 'start'], [-16, 25, 'end'], [22, -24, 'start'], [0, -32, 'middle']] // um den Anker herum
+    const PA: typeof POS = [null, [10, -15, 'end'], [10, -24, 'end'], [10, -30, 'end'], [14, 4, 'start'], [0, 24, 'middle']] // Flughafen-Name
     const place = (el: SVGElement) => {
       el.style.visibility = ''
       if (el.tagName === 'text') {
         if (!el.dataset.o) el.dataset.o = [el.getAttribute('x'), el.getAttribute('y'), el.getAttribute('text-anchor')].join('|')
         const o = el.dataset.o.split('|')
-        for (const pos of POS) {
+        for (const pos of el.closest('.bs') ? PB : el.closest('.air') ? PA : POS) {
           const [x, y, a] = pos || o
           el.setAttribute('x', String(x)); el.setAttribute('y', String(y)); el.setAttribute('text-anchor', String(a))
           const r = svgRect(el)
@@ -518,8 +526,15 @@ export default function TuerkeiPage() {
       const r = svgRect(el)
       if (out(r) || hit(r)) el.style.visibility = 'hidden'; else placed.push(r)
     }
-    svgEl.querySelectorAll<SVGElement>('.air').forEach(g => { g.style.visibility = ''; placed.push(svgRect(g)) })
-    orderRef.current.forEach(id => { const tx = svgEl.querySelector<SVGElement>(`.st[data-s="${id}"] text`); if (tx) place(tx) })
+    // Erst das Flugzeug, dann der Name des Ausgangshafens der Route, dann weicht der Flughafen-Name aus
+    const planes = [...svgEl.querySelectorAll('.air path')].map(svgRect)
+    placed.push(...planes)
+    const start = orderRef.current.slice(0, 1).map(id => svgEl.querySelector<SVGElement>(`.st.bs[data-s="${id}"] text`))[0]
+    if (start) place(start)
+    planes.forEach(q => placed.splice(placed.indexOf(q), 1)) // der eigene Name darf das Flugzeug beruehren
+    svgEl.querySelectorAll<SVGElement>('.air text').forEach(place)
+    placed.push(...planes)
+    orderRef.current.forEach(id => { const tx = svgEl.querySelector<SVGElement>(`.st[data-s="${id}"] text`); if (tx && tx !== start) place(tx) })
     svgEl.querySelectorAll<SVGElement>('.lbl > g:not(.air)').forEach(place)
   }
 
@@ -565,6 +580,24 @@ export default function TuerkeiPage() {
   const showRoute = (k: RouteKey, scroll = false) => {
     setCur(k)
     if (scroll) document.getElementById('routen')?.scrollIntoView()
+  }
+  const openBase = (g: Element | null) => {
+    const k = (g as SVGElement | null)?.dataset.b as RouteKey | undefined
+    if (k && k !== cur) showRoute(k)
+  }
+  const onMapClick = (e: MouseEvt) => {
+    let best: Element | null = null, bd = 26
+    mapBox.current?.querySelectorAll('.base').forEach(g => {
+      const r = (g.querySelector('.anc') as Element).getBoundingClientRect()
+      const d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2)
+      if (d < bd) { bd = d; best = g }
+    })
+    openBase(best || (e.target as Element).closest('.base'))
+  }
+  const onMapKey = (e: KeyEvt) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return
+    const g = (e.target as Element).closest('.base')
+    if (g) { e.preventDefault(); openBase(g) }
   }
   const onTabKey = (e: KeyEvt) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
@@ -660,6 +693,7 @@ export default function TuerkeiPage() {
   ]
 
   const waHref = `${WA}?text=${encodeURIComponent(t.waText)}`
+  const deg = (c: number) => (en ? `${Math.round(c * 1.8 + 32)} °F (${c} °C)` : `${c} °C`)
   const chipRow = (key: 'base' | 'type' | 'crew', list: string[], style?: CSSProperties) => (
     <div className="tk-chips" style={style}>
       {list.map((o, i) => (
@@ -745,7 +779,7 @@ export default function TuerkeiPage() {
             ))}
           </div>
           <figure className="tk-mapbox">
-            <div ref={mapBox} dangerouslySetInnerHTML={mapHtml} />
+            <div ref={mapBox} onClick={onMapClick} onKeyDown={onMapKey} dangerouslySetInnerHTML={mapHtml} />
             <div className="tk-legend2">
               <span><svg viewBox="-26 -26 52 52" aria-hidden="true"><circle r="21" fill="#e3b83a" /><g fill="none" stroke="#2b2b2b" strokeWidth="3.6" strokeLinecap="round" transform="scale(.58)"><circle cx="0" cy="-17" r="6" /><path d="M0 -11V20M-11 -3H11M-19 5Q-17 21 0 21Q17 21 19 5" /></g></svg>{t.legend[0]}</span>
               <span><i className="dot" />{t.legend[1]}</span>
@@ -833,8 +867,8 @@ export default function TuerkeiPage() {
                 {t.climate.map(([m, txt], i) => (
                   <tr key={m} className={CLIMATE[i][2] ? 'top' : ''}>
                     <td><b>{m}</b></td>
-                    <td><span className="bar" style={{ width: (CLIMATE[i][0] - 15) * 4 }} />{CLIMATE[i][0]} °C</td>
-                    <td><span className="bar" style={{ width: (CLIMATE[i][1] - 14) * 5 }} />{CLIMATE[i][1]} °C</td>
+                    <td><span className="bar" style={{ width: (CLIMATE[i][0] - 15) * 4 }} />{deg(CLIMATE[i][0])}</td>
+                    <td><span className="bar" style={{ width: (CLIMATE[i][1] - 14) * 5 }} />{deg(CLIMATE[i][1])}</td>
                     <td>{txt}</td>
                   </tr>
                 ))}
@@ -988,7 +1022,8 @@ const CSS = `
 .tk-intro{max-width:720px;margin-bottom:28px!important;color:#334155}
 .tk-two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
 @media(max-width:960px){.tk-two{grid-template-columns:minmax(0,1fr)}}
-.tk-why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.tk-why{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media(min-width:560px){.tk-why{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tk-why>div{display:flex;gap:14px}
 .tk-why svg{flex:none;width:44px;height:44px;padding:11px;border-radius:50%;background:var(--navy);stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tk-why b{display:block;color:var(--navy)}
@@ -1032,9 +1067,16 @@ const CSS = `
 .tk-mapbox svg .st.hl circle{r:8}
 .tk-mapbox svg .base{opacity:.55;transition:opacity .3s}
 .tk-mapbox svg .base.on{opacity:1}
+.tk-mapbox svg .base{cursor:pointer;outline:none}
+.tk-mapbox svg .base:hover,.tk-mapbox svg .base:focus-visible{opacity:1}
+.tk-mapbox svg .anc{transition:transform .18s}
+.tk-mapbox svg .base:hover .anc,.tk-mapbox svg .base:focus-visible .anc{transform:scale(1.25)}
+.tk-mapbox svg .base:focus-visible .anc>circle{stroke:#0b5ea8;stroke-width:4}
+.tk-mapbox svg .st,.tk-mapbox svg .air{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.tk-mapbox svg .anc{transition:none}}
 .tk-legend2{display:flex;flex-wrap:wrap;gap:6px 18px;background:#eeebe6;padding:12px 16px;border-radius:0 0 4px 4px;font-style:italic;font-size:14px;color:#555;box-shadow:0 2px 12px rgba(0,0,0,.1)}
 .tk-legend2 span{display:inline-flex;align-items:center;gap:7px}
-.tk-legend2 svg{width:24px;height:24px}
+.tk-mapbox .tk-legend2 svg{width:24px;height:24px;aspect-ratio:auto;background:none;border-radius:0}
 .tk-legend2 .dot{width:11px;height:11px;border-radius:50%;background:#0b5ea8;display:inline-block}
 .tk-legend2 .ln{width:30px;height:4px;border-radius:2px;display:inline-block}
 .tk-legend2 .dash{background:repeating-linear-gradient(90deg,#e3b83a 0 8px,transparent 8px 13px)}
@@ -1086,6 +1128,8 @@ const CSS = `
 .tk-clim th{background:var(--navy);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .tk-clim tr.top td:first-child::after{content:"Top";margin-left:8px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:var(--gold);color:var(--navy);vertical-align:1px}
 .tk-clim .bar{display:inline-block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--sky),var(--blue));vertical-align:middle;margin-right:8px}
+.tk-clim td:nth-child(2),.tk-clim td:nth-child(3){white-space:nowrap}
+@media(max-width:600px){.tk-clim .bar,.tk-clim th:nth-child(4){display:none}.tk-clim tr{display:grid;grid-template-columns:1.15fr 1fr 1fr}.tk-clim td{border:0;padding:10px 8px 2px 12px}.tk-clim th{padding:10px 8px 10px 12px}.tk-clim td:nth-child(4){grid-column:1/-1;padding:0 12px 10px;color:#475569;border-bottom:1px solid var(--g2)}}
 .tk-note2{font-size:13px;color:var(--mut);margin-top:10px!important}
 .tk-req{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
 @media(max-width:960px){.tk-req{grid-template-columns:minmax(0,1fr)}}
