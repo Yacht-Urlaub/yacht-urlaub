@@ -70,7 +70,7 @@ const DE = {
     ['Geschützte Buchten, kurze Wege', 'Tagesetappen meist zwischen 8 und 25 Seemeilen. Viel Zeit zum Baden, Schnorcheln und Ankommen.'],
     ['Antike direkt an der Bucht', 'Knidos, Kaunos, Loryma und die lykischen Felsengräber: Du ankerst dort, wo andere mit dem Reisebus hinfahren.'],
     ['Abends am Restaurant-Steg', 'Viele Buchtrestaurants haben eigene Stege. Wer dort isst, liegt meist kostenlos, mit frischem Fisch und Mezze vor der Badeleiter.'],
-    ['Lange Saison', 'Von April bis Oktober segelst du bei warmem Wasser. Im September ist das Meer oft noch über 24 °C warm.'],
+    ['Lange Saison', 'Selbst im Oktober hat das Meer noch rund 23 °C. Du badest und segelst hier, wenn die Saison anderswo am Mittelmeer schon ausklingt.'],
   ],
   answer: '**Kurz gesagt:** Die drei wichtigsten Ausgangshäfen für eine Segelreise in der Türkei sind **Bodrum** (Golf von Gökova und Knidos), **Marmaris** (Bozburun-Halbinsel und Hisarönü-Golf) und **Göcek/Fethiye** (12 Inseln und Lykische Küste). Angereist wird über die Flughäfen Bodrum-Milas oder Dalaman, eine Woche Törn mit Skipper ist ohne Segelschein möglich.',
   sideH: 'Reisedaten Türkei', sideBtn: 'Angebot anfragen →',
@@ -171,7 +171,7 @@ const DE = {
     'Marina Marmaris aus der Luft', 'Marina bei Nacht', 'Bucht bei Nacht', 'Inseln und Flachwasser aus der Luft'],
   galOpen: 'Bild vergrößern', lbClose: 'Schließen', lbPrev: 'Vorheriges Bild', lbNext: 'Nächstes Bild', lbLabel: 'Bildansicht',
   climKick: 'Beste Reisezeit', climH2: 'Wann ist die beste Zeit zum Segeln in der Türkei?',
-  climIntro: '**Mai, Juni und September** sind für die meisten Gäste ideal: warmes Wasser, angenehme Temperaturen und ruhige Buchten. Im Juli und August ist es heiß, dann weht rund um Bodrum nachmittags oft ein kräftiger Meltemi. Im Golf von Fethiye bleibt es geschützter.',
+  climIntro: '**Mai, Juni und September** sind für die meisten Gäste ideal: warmes Wasser, angenehme Temperaturen und ruhige Buchten. Im Juli und August ist es heiß, dann weht rund um Bodrum nachmittags oft ein kräftiger Meltemi. Im Golf von Fethiye bleibt es geschützter. Unser Tipp ist der **Oktober**: Das Meer hat noch rund 23 °C, und in den Buchten ist viel Platz.',
   climHead: ['Monat', 'Luft (Tag)', 'Wasser', 'So fühlt es sich an'],
   climate: [
     ['April', 'Frühling, alles blüht, Buchten fast leer. Wasser noch frisch.'],
@@ -180,7 +180,7 @@ const DE = {
     ['Juli', 'Hochsommer und Ferienzeit. Bei Bodrum nachmittags oft kräftiger Wind.'],
     ['August', 'Wärmstes Wasser des Jahres, belebte Buchten, Meltemi im Westen.'],
     ['September', 'Für viele der schönste Monat: warmes Meer, ruhiger, mildes Licht.'],
-    ['Oktober', 'Noch Badewetter, angenehme Temperaturen, Saisonausklang.'],
+    ['Oktober', 'Unser Tipp: weiterhin Badewetter, warmes Meer und leere Buchten.'],
   ],
   climNote: 'Gerundete Durchschnittswerte für die Region Bodrum bis Fethiye. Das tatsächliche Wetter kann abweichen.',
   reqKick: 'Unverbindliche Anfrage', reqH2: 'Deine Segelreise in der Türkei: Angebot in 24 Stunden',
@@ -224,7 +224,7 @@ const DE = {
   faq: [
     ['Brauche ich für eine Segelreise in der Türkei einen Segelschein?', 'Nein, wenn du mit Skipper reist. Der Skipper übernimmt die Verantwortung für die Yacht, du genießt Buchten, Baden und Landgänge. Wer selbst skippern möchte, braucht einen gültigen Bootsführerschein für das Meer und ein Funkzeugnis. Wir prüfen gerne, ob dein Schein anerkannt wird.'],
     ['Welches Revier in der Türkei ist das beste für Einsteiger und Familien?', 'Göcek und Fethiye. Die 12 Inseln im Golf von Fethiye liegen geschützt, die Tagesetappen sind kurz und fast jede Bucht hat einen Restaurant-Steg. Der Flughafen Dalaman ist nur rund 20 Autominuten von Göcek entfernt.'],
-    ['Wann ist die beste Reisezeit zum Segeln in der Türkei?', 'Die Saison läuft von April bis Oktober. Mai, Juni und September sind ideal: warmes Wasser, angenehme Temperaturen und ruhigere Buchten. Juli und August sind am heißesten, dann weht rund um Bodrum nachmittags oft ein kräftiger Meltemi, im Golf von Fethiye ist es deutlich geschützter.'],
+    ['Wann ist die beste Reisezeit zum Segeln in der Türkei?', 'Die Saison läuft von April bis Oktober. Mai, Juni und September sind ideal: warmes Wasser, angenehme Temperaturen und ruhigere Buchten. Juli und August sind am heißesten, dann weht rund um Bodrum nachmittags oft ein kräftiger Meltemi, im Golf von Fethiye ist es deutlich geschützter. Auch der Oktober lohnt sich: Das Meer hat dann noch rund 23 °C.'],
     ['Bodrum, Marmaris oder Göcek: Welcher Ausgangshafen passt zu mir?', 'Bodrum verbindet Szene-Marinas mit dem ursprünglichen Golf von Gökova und der antiken Stadt Knidos, ideal für alle, die gerne segeln. Marmaris ist der Ausgangspunkt für die Bozburun-Halbinsel mit ihren Fischerdörfern und einsamen Buchten. Göcek und Fethiye bieten das geschützteste Revier mit den 12 Inseln, Butterfly Valley und dem Dalyan-Fluss.'],
     ['Kann ich von der Türkei aus zu den griechischen Inseln segeln?', 'Nein. Unsere Törns in der Türkei bleiben in türkischen Gewässern. Inseln wie Kos, Symi oder Rhodos siehst du zwar am Horizont, Abstecher dorthin bieten wir grundsätzlich nicht an. Die türkische Küste hat genug Buchten für mehrere Wochen.'],
     ['Sind Einwegtörns zwischen Bodrum und Göcek möglich?', 'Nur eingeschränkt. Einwegtörns sind mit wenigen ausgewählten Yachten möglich und immer mit einem Aufpreis (Einweggebühr) verbunden. Wir prüfen Verfügbarkeit und Aufpreis für deinen Termin und nennen dir den genauen Betrag im Angebot.'],
@@ -260,13 +260,13 @@ const EN: typeof DE = {
     ['Sheltered bays, short hops', 'Daily legs mostly between 8 and 25 nautical miles. Plenty of time for swimming, snorkelling and arriving.'],
     ['Antiquity right at the bay', 'Knidos, Kaunos, Loryma and the Lycian rock tombs: you anchor where others arrive by coach.'],
     ['Evenings at the restaurant jetty', 'Many bay restaurants have their own jetties. If you dine there, you usually moor for free, with fresh fish and meze right by your bathing ladder.'],
-    ['A long season', 'From April to October you sail in warm water. In September the sea is often still above 24 °C.'],
+    ['A long season', 'Even in October the sea is still around 73 °F (23 °C). You swim and sail here while the season is winding down elsewhere in the Mediterranean.'],
   ],
   answer: '**In short:** The three most important departure ports for a sailing holiday in Turkey are **Bodrum** (Gulf of Gökova and Knidos), **Marmaris** (Bozburun Peninsula and Hisarönü Gulf) and **Göcek/Fethiye** (12 Islands and the Lycian Coast). You fly into Bodrum-Milas or Dalaman, and a week with skipper needs no sailing licence.',
   sideH: 'Travel facts Turkey', sideBtn: 'Request a quote →',
   side: [
     ['Ports', 'Bodrum, Marmaris, Göcek, Fethiye'], ['Changeover day', 'usually Saturday'], ['Duration', 'from 7 nights'], ['One-way', 'limited, with surcharge'],
-    ['Season', 'April to October'], ['Water', 'up to approx. 26 °C in August'], ['Yachts', 'Catamaran, sailing yacht, motor yacht'],
+    ['Season', 'April to October'], ['Water', 'up to approx. 79 °F (26 °C) in August'], ['Yachts', 'Catamaran, sailing yacht, motor yacht'],
     ['Skipper', 'bookable, with hostess on request'], ['Airports', 'Bodrum-Milas (BJV), Dalaman (DLM)'],
   ],
   basesKick: 'The departure ports', basesH2: 'Bodrum, Marmaris or Göcek: which departure port suits you?',
@@ -361,7 +361,7 @@ const EN: typeof DE = {
     'Marmaris marina from the air', 'Marina at night', 'Bay at night', 'Islands and shallows from the air'],
   galOpen: 'Enlarge picture', lbClose: 'Close', lbPrev: 'Previous picture', lbNext: 'Next picture', lbLabel: 'Picture view',
   climKick: 'Best time to travel', climH2: 'When is the best time to sail in Turkey?',
-  climIntro: '**May, June and September** are ideal for most guests: warm water, pleasant temperatures and quiet bays. July and August are hot, and around Bodrum a strong meltemi often blows in the afternoon. The Gulf of Fethiye stays more sheltered.',
+  climIntro: '**May, June and September** are ideal for most guests: warm water, pleasant temperatures and quiet bays. July and August are hot, and around Bodrum a strong meltemi often blows in the afternoon. The Gulf of Fethiye stays more sheltered. Our tip is **October**: the sea is still around 73 °F (23 °C), and there is plenty of room in the bays.',
   climHead: ['Month', 'Air (day)', 'Water', 'What it feels like'],
   climate: [
     ['April', 'Spring, everything in bloom, bays almost empty. Water still fresh.'],
@@ -370,7 +370,7 @@ const EN: typeof DE = {
     ['July', 'High summer and holiday season. Often a strong wind near Bodrum in the afternoon.'],
     ['August', 'Warmest water of the year, busy bays, meltemi in the west.'],
     ['September', 'For many the best month: warm sea, calmer, soft light.'],
-    ['October', 'Still swimming weather, pleasant temperatures, end of the season.'],
+    ['October', 'Our tip: still swimming weather, a warm sea and empty bays.'],
   ],
   climNote: 'Rounded averages for the region from Bodrum to Fethiye. Actual weather may differ.',
   reqKick: 'Non-binding enquiry', reqH2: 'Your sailing holiday in Turkey: a quote within 24 hours',
@@ -414,7 +414,7 @@ const EN: typeof DE = {
   faq: [
     ['Do I need a sailing licence for a sailing holiday in Turkey?', 'No, if you travel with a skipper. The skipper is responsible for the yacht while you enjoy bays, swimming and trips ashore. If you want to skipper yourself, you need a valid sea-going boating licence and a radio certificate. We are happy to check whether your licence is recognised.'],
     ['Which sailing area in Turkey is best for beginners and families?', 'Göcek and Fethiye. The 12 Islands in the Gulf of Fethiye are sheltered, the daily legs are short and almost every bay has a restaurant jetty. Dalaman airport is only about 20 minutes by car from Göcek.'],
-    ['When is the best time to sail in Turkey?', 'The season runs from April to October. May, June and September are ideal: warm water, pleasant temperatures and quieter bays. July and August are the hottest, when a strong meltemi often blows near Bodrum in the afternoon, while the Gulf of Fethiye is much more sheltered.'],
+    ['When is the best time to sail in Turkey?', 'The season runs from April to October. May, June and September are ideal: warm water, pleasant temperatures and quieter bays. July and August are the hottest, when a strong meltemi often blows near Bodrum in the afternoon, while the Gulf of Fethiye is much more sheltered. October is well worth it too, with the sea still around 73 °F (23 °C).'],
     ['Bodrum, Marmaris or Göcek: which departure port suits me?', 'Bodrum combines trendy marinas with the unspoilt Gulf of Gökova and the ancient city of Knidos, ideal for anyone who loves sailing. Marmaris is the starting point for the Bozburun Peninsula with its fishing villages and secluded bays. Göcek and Fethiye offer the most sheltered sailing area with the 12 Islands, Butterfly Valley and the Dalyan river.'],
     ['Can I sail from Turkey to the Greek islands?', 'No. Our cruises in Turkey stay in Turkish waters. You can see islands such as Kos, Symi or Rhodes on the horizon, but as a rule we do not offer side trips there. The Turkish coast has enough bays for several weeks.'],
     ['Are one-way cruises between Bodrum and Göcek possible?', 'Only to a limited extent. One-way cruises are possible with a few selected yachts and always carry a surcharge (one-way fee). We check availability and the surcharge for your dates and give you the exact amount in your quote.'],
@@ -693,6 +693,7 @@ export default function TuerkeiPage() {
   ]
 
   const waHref = `${WA}?text=${encodeURIComponent(t.waText)}`
+  const deg = (c: number) => (en ? `${Math.round(c * 1.8 + 32)} °F (${c} °C)` : `${c} °C`)
   const chipRow = (key: 'base' | 'type' | 'crew', list: string[], style?: CSSProperties) => (
     <div className="tk-chips" style={style}>
       {list.map((o, i) => (
@@ -866,8 +867,8 @@ export default function TuerkeiPage() {
                 {t.climate.map(([m, txt], i) => (
                   <tr key={m} className={CLIMATE[i][2] ? 'top' : ''}>
                     <td><b>{m}</b></td>
-                    <td><span className="bar" style={{ width: (CLIMATE[i][0] - 15) * 4 }} />{CLIMATE[i][0]} °C</td>
-                    <td><span className="bar" style={{ width: (CLIMATE[i][1] - 14) * 5 }} />{CLIMATE[i][1]} °C</td>
+                    <td><span className="bar" style={{ width: (CLIMATE[i][0] - 15) * 4 }} />{deg(CLIMATE[i][0])}</td>
+                    <td><span className="bar" style={{ width: (CLIMATE[i][1] - 14) * 5 }} />{deg(CLIMATE[i][1])}</td>
                     <td>{txt}</td>
                   </tr>
                 ))}
